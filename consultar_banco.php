@@ -112,7 +112,7 @@
             echo "<td>" . $row["dureza_superficie"] . "</td>";
             echo "<td>" . $row["dureza_nucleo"] . "</td>";
             echo "<td>" . $row["microdureza"] . "</td>";
-            echo "<td>" . $row["impacto_charpy_20"] . "</td>";
+            // echo "<td>" . $row["impacto_charpy_20"] . "</td>";
             echo "<td>" . $row["impacto_charpy_menos_20"] . "</td>";
             echo "<td>" . $row["analise_macrografica"] . "</td>";
             
@@ -129,10 +129,10 @@
             echo "<td>" . $row["analise_falhas"] . "</td>";
             echo "<td>" . $row["prioridade"] . "</td>";
             echo "<td>" . $row["tecnico_responsavel"] . "</td>";
-            echo "<td>" . $row["MES"]. "</td>";
-            echo "<td>" . $row["DATA DE ENTRADA	"]. "</td>";
-            echo "<td>" . $row["DATA PREVISTA DE SAÍDA	"]. "</td>";
-            echo "<td>" . $row["DATA REAL DE SAÍDA	"]. "</td>";
+            echo "<td>" . $row["mes"]. "</td>";
+            echo "<td>" . $row["data_entrada"]. "</td>";
+            echo "<td>" . $row["data_prevista"]. "</td>";
+            echo "<td>" . $row["data_saida"]. "</td>";
             echo "</tr>";
         }
     } else {
