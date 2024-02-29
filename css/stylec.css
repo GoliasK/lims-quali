@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@400;600&display=swap');
+
+
+:root {--blue:#192942;
+    --yellow: #ffb300 
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+
+    box-sizing: border-box;
+    background-color: #000000;
+    color: #F6F6F6;
+}
+.botao{
+    background-color: rgb(17, 51, 39);
+}
+.cabecalho {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+.cabecalho__menu {
+    display: flex;
+    gap: 50px;
+}
+.cabecalho__menu__link{
+    color: #526a82;
+    text-decoration: none;
+
+}
+.cabecalho__menu__link:hover {
+    font-size: 26px;
+    align-items:center;
+    color: #506f91;
+    font-weight: 400;
+    text-decoration: none;
+}
+.apresentacao__links__link{
+ margin: 5px  50px;
+ font-weight: 400;
+ text-decoration: none;
+}
+
+.rodape {
+    padding: 24px;
+    color: #000000;
+    background-color: #15292e;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+}

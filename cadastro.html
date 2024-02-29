@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <link rel="stylesheet" href="././css/stylec.css">
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+       
+    #clientCode {   
+        min-width: 50px;
+    }
+
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+            <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Dados</a>
+        </nav>
+    </header>
+    <main class="apresentacao">
+        <h2>Upload de Arquivo Excel - Clientes</h2>
+        <form action="inserindoTabela.php" method="post" enctype="multipart/form-data">
+            Selecione o arquivo Excel:
+            <input type="file" name="arquivo_excel" id="arquivo_excel">
+            <input type="submit" value="Enviar Arquivo" name="submit">
+        </form>
+        
+        <div class="container">
+            <h2>Formulário de Cadastro</h2>
+
+            <form id="cadastroForm" action="ponte.php" method="post">
+
+             <table class="cima">
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Entrada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><label for="search">Pesquisar Cliente:</label></td>
+                            <td class="input-group" >
+                            <input type="text" id="search" name="cliente" placeholder="Digite o nome do cliente..."  required>
+                                <select id="clientDropdown" > </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="amostraInput">Amostra:</label></td>
+                            <td><input type="text" id="amostraInput" name="amostra" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="materialInput">Material:</label></td>
+                            <td><input type="text" id="materialInput" name="material" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="numOsInput">Codigo:</label></td>
+                            <td class="input-group">
+                                <input type="hidden" id="numOsInput" name="COD_CLIENTE" value="">
+                                <span id="clientCode"></span>
+                            </td>
+                            <!-- <td><input type="number" id="numOsInput" name="COD_CLIENTE" required></td> -->
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="tabela-container">
+                    <h2>Análise ou Ensaios</h2>
+                    <table>
+                        <tr>
+                            <td><label for="analiseMetalograficaInput">Análise Metalográfica:</label></td>
+                            <td><input type="number" id="analiseMetalograficaInput" name="analise_metalografica"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="analiseQuimicaInput">Análise Química:</label></td>
+                            <td><input type="number" id="analiseQuimicaInput" name="analise_quimica"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="ensaioTracaoInput">Ensaio de Tração:</label></td>
+                            <td><input type="number" id="ensaioTracaoInput" name="ensaio_tracao"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="durezaSuperficieInput">Dureza de Superfície (HB ou HRC):</label></td>
+                            <td><input type="number" id="durezaSuperficieInput" name="dureza_superficie"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="durezaNucleoInput">Dureza de Núcleo (HB ou HRC):</label></td>
+                            <td><input type="number" id="durezaNucleoInput" name="dureza_nucleo"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="microdurezaInput">Microdureza (HV):</label></td>
+                            <td><input type="number" id="microdurezaInput" name="microdureza"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="impactoCharpy20Input">Ensaio de Impacto Charpy (=20°C):</label></td>
+                            <td><input type="number" id="impactoCharpy20Input" name="impacto_charpy_20"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="impactoCharpyMenos20Input">Ensaio de Impacto Charpy (< 20°C):</label></td>
+                            <td><input type="number" id="impactoCharpyMenos20Input" name="impacto_charpy_menos_20"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="analiseMacrograficaInput">Análise Macrográfica:</label></td>
+                            <td><input type="number" id="analiseMacrograficaInput" name="analise_macrografica"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="tabela-container">
+                    <h2>Análise ou Ensaios</h2>
+                    <table>
+                        <tr>
+                            <td><label for="ensaioAchatamentoInput">Ensaio de Achatamento:</label></td>
+                            <td><input type="number" id="ensaioAchatamentoInput" name="ensaio_achatamento"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="ensaioExpansaoInput">Ensaio de Expansão:</label></td>
+                            <td><input type="number" id="ensaioExpansaoInput" name="ensaio_expansao"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="ensaioFlangamentoInput">Ensaio de Flangamento:</label></td>
+                            <td><input type="number" id="ensaioFlangamentoInput" name="ensaio_flangamento"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="profundidadeCamadaInput">Profundidade de Camada Endurecida:</label></td>
+                            <td><input type="number" id="profundidadeCamadaInput" name="profundidade_camada"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="ensaioCorrosaoInput">Ensaio de Corrosão:</label></td>
+                            <td><input type="number" id="ensaioCorrosaoInput" name="ensaio_corrosao"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="ensaioDobramentoInput">Ensaio de Dobramento:</label></td>
+                            <td><input type="number" id="ensaioDobramentoInput" name="ensaio_dobramento"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="qualificacaoSoldadorInput">Qualificação de Soldador:</label></td>
+                            <td><input type="number" id="qualificacaoSoldadorInput" name="qualificacao_soldador"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="especificacaoProcedimentoInput">Especificação de Procedimento de Soldagem:</label></td>
+                            <td><input type="number" id="especificacaoProcedimentoInput" name="especificacao_procedimento"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="tratamentoTermicoInput">Tratamento Térmico em Corpos de Prova:</label></td>
+                            <td><input type="number" id="tratamentoTermicoInput" name="tratamento_termico"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="analiseFalhasInput">Análise de Falhas:</label></td>
+                            <td><input type="number" id="analiseFalhasInput" name="analise_falhas"></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <table class="baixo">
+                    <tbody>
+                        <tr>
+                            <td><label for="prioridadeInput">Prioridade:</label></td>
+                            <td><input type="number" id="prioridadeInput" name="prioridade" required></td>
+                        </tr>
+                        <tr>
+                            <td><label for="tecnicoResponsavelInput">Técnico Responsável:</label></td>
+                            <td><input type="text" id="tecnicoResponsavelInput" name="tecnico_responsavel" required></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <input type="submit" class="botao" value="Enviar">
+            </form>
+            
+        </div>
+    </main>
+    <script src="script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+$(document).ready(function() {
+    $('#search').on('input', function() {
+    const searchTerm = $(this).val();
+    if (searchTerm.length >= 1) {
+        $.ajax({
+            url: 'select_clients.php',
+            type: 'GET',
+            data: { search: searchTerm },
+            success: function(response) {
+                $('#clientDropdown').html(response);
+                // Update the client code element and the num_os input field every time the search input changes
+                const selectedClientId = $('#clientDropdown').find(':selected').data('client-id');
+                console.log(selectedClientId);
+                $('#clientCode').text(selectedClientId);
+                $('#numOsInput').val(selectedClientId);
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.log(textStatus, errorThrown);
+            }
+        });
+    } else {
+        $('#clientDropdown').empty(); // Clear the dropdown if the search term is too short
+        $('#clientCode').empty(); // Clear the client code element
+        $('#numOsInput').val(''); // Clear the num_os input field
+    }
+});
+});
+
+    </script>
+</body>
+</html>
