@@ -37,10 +37,27 @@ $tratamento_termico = $_POST['tratamento_termico'];
 $analise_falhas = $_POST['analise_falhas'];
 $prioridade = $_POST['prioridade'];
 $tecnico_responsavel = $_POST['tecnico_responsavel'];
-$Ano = date('Y');
+// $Ano = date('Y');
+// $mes = date('m'); // Obtém o mês atual no formato de 2 dígitos (por exemplo, 02 para fevereiro)
+// $hoje = date('Y-m-d'); // Obtém a data atual no formato 'Y-m-d' (por exemplo, '2024-02-28' para 28 de fevereiro de 2024)
+// $tempo_finalizacao = NULL;
+// if ($prioridade == 0) {
+//     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+8 hours'));
+// } elseif ($prioridade == 1) {
+//     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+24 hours'));
+// } elseif ($prioridade == 2) {
+//     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+48 hours'));
+// } elseif ($prioridade == 3) {
+//     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
+// } else {
+//     $tempo_finalizacao = null; // Se a prioridade não corresponder a nenhuma das opções, define como null ou trata conforme necessário
+// }
+
+// echo "Tempo de Finalização: $tempo_finalizacao";
+
 
 // Insert data into database
-$sql = "INSERT INTO amostra (amostra, material, COD_CLIENTE, analise_metalografica, analise_quimica, ensaio_tracao, dureza_superficie, dureza_nucleo, microdureza, impacto_charpy_20, impacto_charpy_menos_20, analise_macrografica, ensaio_achatamento, ensaio_expansao, ensaio_flangamento, profundidade_camada, ensaio_corrosao, ensaio_dobramento, qualificacao_soldador, especificacao_procedimento, tratamento_termico, analise_falhas, prioridade, tecnico_responsavel)
+$sql = "INSERT INTO amostra (amostra, material, COD_CLIENTE, analise_metalografica, analise_quimica, ensaio_tracao, dureza_superficie, dureza_nucleo, microdureza, impacto_charpy_20, impacto_charpy_menos_20, analise_macrografica, ensaio_achatamento, ensaio_expansao, ensaio_flangamento, profundidade_camada, ensaio_corrosao, ensaio_dobramento, qualificacao_soldador, especificacao_procedimento, tratamento_termico, analise_falhas, prioridade, tecnico_responsavel,)
 VALUES ('$amostra', '$material', '$COD_CLIENTE', '$analise_metalografica', '$analise_quimica', '$ensaio_tracao', '$dureza_superficie', '$dureza_nucleo', '$microdureza', '$impacto_charpy_20', '$impacto_charpy_menos_20', '$analise_macrografica', '$ensaio_achatamento', '$ensaio_expansao', '$ensaio_flangamento', '$profundidade_camada', '$ensaio_corrosao', '$ensaio_dobramento', '$qualificacao_soldador', '$especificacao_procedimento', '$tratamento_termico', '$analise_falhas', '$prioridade', '$tecnico_responsavel')";
 
 // Execute a consulta

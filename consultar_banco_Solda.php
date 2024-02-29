@@ -46,13 +46,15 @@
 
 <table>
     <tr>
-        <th>ID</th>
+        
         <th>Ano</th>
         <th>Cod</th>
         <th>Sequencia</th>
+        
         <th> SQL</th>
         <th> RQL</th>
         <th>Identificação Cupom</th>
+        <th>N° do Relatório</th>
         <th>Cliente</th>
         <th>Técnico Responsável</th>
         <th>Observação</th>
@@ -84,13 +86,15 @@
         // Output dos dados em formato de tabela
         while ($row = $result->fetch_assoc()) {
             echo "<tr>";
-            echo "<td>" . $row["id"] . "</td>";
+            
             echo "<td>" . $row["Ano"] . "</td>";
             echo "<td>" . $row["Cod"] . "</td>";
-            echo "<td>" . $row["Sequencia"] . "</td>";
+            echo "<td>" . $row["id"] . "</td>";
+            
             echo "<td>" . $row["RQS"] . "</td>";
             echo "<td>" . $row["EPS"] . "</td>";
             echo "<td>" . $row["IdentificacaoCupom"] . "</td>";
+            echo "<td>" . $row["Sequencia"] . "</td>";
             echo "<td>" . $row["Cliente"] . "</td>";
             echo "<td>" . $row["TecnicoResponsavel"] . "</td>";
             echo "<td>" . $row["Observacao"] . "</td>";

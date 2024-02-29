@@ -46,6 +46,7 @@
 
 <table>
     <tr>
+        <th>O.S.</th>
         <th>Amostra</th>
         <th>Material</th>
         <th>COD_CLIENTE</th>
@@ -58,7 +59,7 @@
         <th>Ensaio de Impacto Charpy (=20°C)</th>
         <th>Ensaio de Impacto Charpy (< 20°C)</th>
         <th>Análise Macrográfica</th>
-        <th>Prioridade</th>
+        
         
         <th>Ensaio de Achatamento</th>
         <th>Ensaio de Expansão</th>
@@ -70,7 +71,12 @@
         <th>Especificação de Procedimento de Soldagem</th>
         <th>Tratamento Térmico em Corpos de Prova</th>
         <th>Análise de Falhas</th>
+        <th>Prioridade</th>
         <th>Técnico Responsável</th>
+        <th>MES</th>
+        <th>Data de Entrada</th>
+        <th>Data prevista</th>
+        <Th>Data real de saida </Th>
     </tr>
 
     <?php
@@ -96,6 +102,7 @@
         // Output dos dados em formato de tabela
         while ($row = $result->fetch_assoc()) {
             echo "<tr>";
+            echo "<td>" . $row["id"] . "</td>";
             echo "<td>" . $row["amostra"] . "</td>";
             echo "<td>" . $row["material"] . "</td>";
             echo "<td>" . $row["COD_CLIENTE"] . "</td>";
@@ -108,7 +115,7 @@
             echo "<td>" . $row["impacto_charpy_20"] . "</td>";
             echo "<td>" . $row["impacto_charpy_menos_20"] . "</td>";
             echo "<td>" . $row["analise_macrografica"] . "</td>";
-            echo "<td>" . $row["prioridade"] . "</td>";
+            
             
             echo "<td>" . $row["ensaio_achatamento"] . "</td>";
             echo "<td>" . $row["ensaio_expansao"] . "</td>";
@@ -120,7 +127,12 @@
             echo "<td>" . $row["especificacao_procedimento"] . "</td>";
             echo "<td>" . $row["tratamento_termico"] . "</td>";
             echo "<td>" . $row["analise_falhas"] . "</td>";
+            echo "<td>" . $row["prioridade"] . "</td>";
             echo "<td>" . $row["tecnico_responsavel"] . "</td>";
+            echo "<td>" . $row["MES"]. "</td>";
+            echo "<td>" . $row["DATA DE ENTRADA	"]. "</td>";
+            echo "<td>" . $row["DATA PREVISTA DE SAÍDA	"]. "</td>";
+            echo "<td>" . $row["DATA REAL DE SAÍDA	"]. "</td>";
             echo "</tr>";
         }
     } else {
