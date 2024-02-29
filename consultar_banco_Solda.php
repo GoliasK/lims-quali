@@ -53,7 +53,6 @@
         <th> SQL</th>
         <th> RQL</th>
         <th>Identificação Cupom</th>
-        <th>Número Relatório Laboratório</th>
         <th>Cliente</th>
         <th>Técnico Responsável</th>
         <th>Observação</th>
@@ -89,10 +88,9 @@
             echo "<td>" . $row["Ano"] . "</td>";
             echo "<td>" . $row["Cod"] . "</td>";
             echo "<td>" . $row["Sequencia"] . "</td>";
-            echo "<td>" . $row["qualificacaoSoldadorInput"] . "</td>";
-            echo "<td>" . $row["especificacaoProcedimentoInput"] . "</td>";
+            echo "<td>" . $row["RQS"] . "</td>";
+            echo "<td>" . $row["EPS"] . "</td>";
             echo "<td>" . $row["IdentificacaoCupom"] . "</td>";
-            echo "<td>" . $row["NumeroRelatorioLaboratorio"] . "</td>";
             echo "<td>" . $row["Cliente"] . "</td>";
             echo "<td>" . $row["TecnicoResponsavel"] . "</td>";
             echo "<td>" . $row["Observacao"] . "</td>";
@@ -100,9 +98,7 @@
             echo "</tr>";
             
         }
-    } else {
-        echo "<tr><td colspan='25'>0 resultados</td></tr>";
-    }
+    } 
 
     $conn->close();
     ?>
