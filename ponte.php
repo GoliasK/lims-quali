@@ -11,7 +11,7 @@ $conn = new mysqli($servername, $username, $password, $database, $port);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
+require_once 'conector.php';
 // Obter form data
 
 $amostra = $_POST['amostra'];
@@ -69,13 +69,30 @@ if ($prioridade == 0) {
 } else {
     $tempo_finalizacao = null; // Se a prioridade não corresponder a nenhuma das opções, define como null ou trata conforme necessário
 }
+$query_nome_cliente = "SELECT COD FROM clientes WHERE codigo_cliente = ?";
+$stmt_nome_cliente = $conn->prepare($query_nome_cliente);
+$stmt_nome_cliente->bind_param("i", $codigo_cliente);
+$stmt_nome_cliente->execute();
+$result_nome_cliente = $stmt_nome_cliente->get_result();
+
+if ($result_nome_cliente->num_rows > 0) {
+    // Se encontrou o cliente com o código fornecido
+    $row = $result_nome_cliente->fetch_assoc();
+    $nome_cliente = $row['nome'];
+    
+    // Agora você pode usar $nome_cliente conforme necessário
+} else {
+    // Caso não encontre nenhum cliente com o código fornecido
+    echo "Cliente não encontrado";
+}
+
 
 echo "Tempo de Finalização: ";
 
 
 // Insert data into database
-$sql = "INSERT INTO amostra (amostra, material, COD_CLIENTE, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento	, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento,     prioridade, tecnico_responsavel, mes, data_entrada, data_prevista)
-VALUES ('$amostra', '$material', '$COD_CLIENTE', '$analise_falhas', '$analise_macrografica', '$macrografia_ASMED1', '$macrografica_ASME_IX', '$analise_metalografica', '$analise_quimica', '$camada_endurecida', '$impacto_charpy', '$ensaio_achatamento', '$ensaio_achatamento_reverso', '$ensaio_corrosao_G36', '$ensaio_corrosão_G48', '$ensaio_dobramento_face_raiz_AWSD1','$ensaio_dobramento_face_raiz_ASME', '$ensaio_dobramento_lateral_ASME', '$ensaio_dobramento_lateral_AWSD1', '$ensaio_durezaHRC', '$ensaio_durezaHB', '$ensaio_durezaHV', '$ensaio_dureza_N133_HV', '$ensaio_expansao', '$ensaio_flangamento', '$ensaio_nick_breack', '$ensaio_tracao', '$ensaio_tracao_solda_ASME_IX', '$teste_de_fratura_ASME_IX', '$teste_fratura_AWS1', '$tratamento_térmico_CPS', '$medicao_camada_endurecimento',     '$prioridade', '$tecnico_responsavel', '$mes', '$hoje', '$tempo_finalizacao')";
+$sql = "INSERT INTO amostra (cliente, amostra, material, COD_CLIENTE, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento	, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento,     prioridade, tecnico_responsavel, mes, data_entrada, data_prevista)
+VALUES ('$cliente','$amostra', '$material', '$COD_CLIENTE', '$analise_falhas', '$analise_macrografica', '$macrografia_ASMED1', '$macrografica_ASME_IX', '$analise_metalografica', '$analise_quimica', '$camada_endurecida', '$impacto_charpy', '$ensaio_achatamento', '$ensaio_achatamento_reverso', '$ensaio_corrosao_G36', '$ensaio_corrosão_G48', '$ensaio_dobramento_face_raiz_AWSD1','$ensaio_dobramento_face_raiz_ASME', '$ensaio_dobramento_lateral_ASME', '$ensaio_dobramento_lateral_AWSD1', '$ensaio_durezaHRC', '$ensaio_durezaHB', '$ensaio_durezaHV', '$ensaio_dureza_N133_HV', '$ensaio_expansao', '$ensaio_flangamento', '$ensaio_nick_breack', '$ensaio_tracao', '$ensaio_tracao_solda_ASME_IX', '$teste_de_fratura_ASME_IX', '$teste_fratura_AWS1', '$tratamento_térmico_CPS', '$medicao_camada_endurecimento',     '$prioridade', '$tecnico_responsavel', '$mes', '$hoje', '$tempo_finalizacao')";
 
 // Fecha a conexão com o banco de dados
 if ($conn->query($sql) === TRUE) {
