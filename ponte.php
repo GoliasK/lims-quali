@@ -13,28 +13,46 @@ if ($conn->connect_error) {
 }
 
 // Obter form data
+$cliente = $_POST['cliente'];
 $amostra = $_POST['amostra'];
 $material = $_POST['material'];
 $COD_CLIENTE = $_POST['COD_CLIENTE'];
+$analise_falhas = $_POST['analise_falhas'];
+$analise_macrografica = $_POST['analise_macrografica'];
+$macrografia_ASMED1 = $_POST['macrografia_ASMED1'];
+$macrografica_ASME_IX = $_POST['macrografica_ASME_IX'];
 $analise_metalografica = $_POST['analise_metalografica'];
 $analise_quimica = $_POST['analise_quimica'];
-$ensaio_tracao = $_POST['ensaio_tracao'];
-$dureza_superficie = $_POST['dureza_superficie'];
-$dureza_nucleo = $_POST['dureza_nucleo'];
-$microdureza = $_POST['microdureza'];
-$impacto_charpy_20 = $_POST['impacto_charpy_20'];
-$impacto_charpy_menos_20 = $_POST['impacto_charpy_menos_20'];
-$analise_macrografica = $_POST['analise_macrografica'];
+$camada_endurecida = $_POST['camada_endurecida'];
+$impacto_charpy = $_POST['impacto_charpy'];
 $ensaio_achatamento = $_POST['ensaio_achatamento'];
+$ensaio_achatamento_reverso = $_POST['ensaio_achatamento_reverso'];
+$ensaio_corrosao_G36 = $_POST['ensaio_corrosao_G36'];
+$ensaio_corrosão_G48 = $_POST['ensaio_corrosão_G48'];
+$ensaio_desgaste = $_POST['ensaio_desgaste'];
+$ensaio_dobramento_face_raiz_AWSD1 = $_POST['ensaio_dobramento_face_raiz_AWSD1'];
+$ensaio_dobramento_face_raiz_ASME = $_POST['ensaio_dobramento_face_raiz_ASME'];
+$ensaio_dobramento_lateral_ASME = $_POST['ensaio_dobramento_lateral_ASME'];
+$ensaio_dobramento_lateral_AWSD1 = $_POST['ensaio_dobramento_lateral_AWSD1'];
+$ensaio_durezaHRC = $_POST['ensaio_durezaHRC'];
+$ensaio_durezaHB = $_POST['ensaio_durezaHB'];
+$ensaio_durezaHV = $_POST['ensaio_durezaHB'];
+$ensaio_dureza_N133_HV = $_POST['ensaio_dureza_N133_HV'];
 $ensaio_expansao = $_POST['ensaio_expansao'];
 $ensaio_flangamento = $_POST['ensaio_flangamento'];
-$profundidade_camada = $_POST['profundidade_camada'];
-$ensaio_corrosao = $_POST['ensaio_corrosao'];
-$ensaio_dobramento = $_POST['ensaio_dobramento'];
+$ensaio_nick_breack = $_POST['ensaio_nick_breack'];
+$ensaio_tracao = $_POST['ensaio_tracao'];
+$ensaio_tracao_solda_ASME_IX = $_POST['ensaio_tracao_solda_ASME_IX'];
+$ensaio_desgaste = $_POST['ensaio_desgaste'];
+$teste_de_fratura_ASME_IX = $_POST['teste_de_fratura_ASME_IX'];
+$teste_fratura_AWS1 = $_POST['teste_fratura_AWS1'];
+$tratamento_térmico_CPS = $_POST['tratamento_térmico_CPS'];
+$ensaio_dobramento_lateral_ASME = $_POST['ensaio_dobramento_lateral_ASME'];
+
+$medicao_camada_endurecimento = $_POST['medicao_camada_endurecimento'];
+
 $qualificacao_soldador = $_POST['qualificacao_soldador'];
 $especificacao_procedimento = $_POST['especificacao_procedimento'];
-$tratamento_termico = $_POST['tratamento_termico'];
-$analise_falhas = $_POST['analise_falhas'];
 $prioridade = $_POST['prioridade'];
 $tecnico_responsavel = $_POST['tecnico_responsavel'];
 $Ano = date('Y');
@@ -57,40 +75,41 @@ echo "Tempo de Finalização: ";
 
 
 // Insert data into database
-$sql = "INSERT INTO amostra (amostra, material, COD_CLIENTE, analise_metalografica, analise_quimica, ensaio_tracao, dureza_superficie, dureza_nucleo, microdureza, impacto_charpy_20, impacto_charpy_menos_20, analise_macrografica, ensaio_achatamento, ensaio_expansao, ensaio_flangamento, profundidade_camada, ensaio_corrosao, ensaio_dobramento, qualificacao_soldador, especificacao_procedimento, tratamento_termico, analise_falhas, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista)
-VALUES ('$amostra', '$material', '$COD_CLIENTE', '$analise_metalografica', '$analise_quimica', '$ensaio_tracao', '$dureza_superficie', '$dureza_nucleo', '$microdureza', '$impacto_charpy_20', '$impacto_charpy_menos_20', '$analise_macrografica', '$ensaio_achatamento', '$ensaio_expansao', '$ensaio_flangamento', '$profundidade_camada', '$ensaio_corrosao', '$ensaio_dobramento', '$qualificacao_soldador', '$especificacao_procedimento', '$tratamento_termico', '$analise_falhas', '$prioridade', '$tecnico_responsavel', '$mes', '$hoje', '$tempo_finalizacao')";
+$sql = "INSERT INTO amostra (cliente, amostra, material, COD_CLIENTE, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento	, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento,     prioridade, tecnico_responsavel, mes, data_entrada, data_prevista)
+VALUES ('$cliente', '$amostra', '$material', '$COD_CLIENTE', '$analise_falhas', '$analise_macrografica', '$macrografia_ASMED1', '$macrografica_ASME_IX', '$analise_metalografica', '$analise_quimica', '$camada_endurecida', '$impacto_charpy', '$ensaio_achatamento', '$ensaio_achatamento_reverso', '$ensaio_corrosao_G36', '$ensaio_corrosão_G48', '$ensaio_dobramento_face_raiz_AWSD1','$ensaio_dobramento_face_raiz_ASME', '$ensaio_dobramento_lateral_ASME', '$ensaio_dobramento_lateral_AWSD1', '$ensaio_durezaHRC', '$ensaio_durezaHB', '$ensaio_durezaHV', '$ensaio_dureza_N133_HV', '$ensaio_expansao', '$ensaio_flangamento', '$ensaio_nick_breack', '$ensaio_tracao', '$ensaio_tracao_solda_ASME_IX', '$teste_de_fratura_ASME_IX', '$teste_fratura_AWS1', '$tratamento_térmico_CPS', '$medicao_camada_endurecimento',     '$prioridade', '$tecnico_responsavel', '$mes', '$hoje', '$tempo_finalizacao')";
 
-// Execute a consulta
-if ($conn->query($sql) === TRUE) {
-    echo "Registro inserido com sucesso.";
-} else {
-    echo "Erro ao inserir registro: " . $conn->error;
-}
-
-if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
-    // Se ambos tiverem valor
-    if (!empty($qualificacao_soldador) && !empty($especificacao_procedimento)) {
-        $sql = "INSERT INTO solda (Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom, TecnicoResponsavel)
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iisssds", $Ano, $COD_CLIENTE, $query_numero_relatorio, $RQS, $EPS, $amostra, $tecnico_responsavel);
-        $stmt->execute();
-    } elseif (!empty($especificacao_procedimento)) { // Se apenas especificacao_procedimento tiver valor                
-        $sql = "INSERT INTO solda (Ano, Cod, Sequencia, EPS, IdentificacaoCupom, TecnicoResponsavel)
-            VALUES (?, ?, ?, ?, ?, ?)";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iisss", $Ano, $COD_CLIENTE, $query_numero_relatorio, $EPS,  $amostra, $tecnico_responsavel);
-        $stmt->execute();
-    } elseif (!empty($qualificacao_soldador)) { // Se apenas qualificacao_soldador tiver valor
-        $sql = "INSERT INTO solda (Ano, Cod, Sequencia, RQS, IdentificacaoCupom, TecnicoResponsavel)
-            VALUES (?, ?, ?, ?, ?, ?)";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iisss", $Ano, $COD_CLIENTE, $query_numero_relatorio, $RQS, $amostra, $tecnico_responsavel);
-        $stmt->execute();
-    } else {
-        echo "não foi ";
-    }
-}
+// // Execute a consulta
+// if ($conn->query($sql) === TRUE) {
+//     echo "Registro inserido com sucesso.";
+// } else {
+//     echo "Erro ao inserir registro: " . $conn->error;
+// }
+// $qualificacao_soldador =$_POST['qualificacao_soldador'];
+// $especificacao_procedimento = $_POST['especificacao_procedimento'];
+// if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
+//     // Se ambos tiverem valor
+//     if (!empty($qualificacao_soldador) && !empty($especificacao_procedimento)) {
+//         $sql = "INSERT INTO solda (Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom, TecnicoResponsavel)
+//             VALUES (?, ?, ?, ?, ?, ?, ?)";
+//         $stmt = $conn->prepare($sql);
+//         $stmt->bind_param("iisssds", $Ano, $COD_CLIENTE, $query_numero_relatorio, $qualificacao_soldador, $especificacao_procedimento, $amostra, $tecnico_responsavel);
+//         $stmt->execute();
+//     } elseif (!empty($especificacao_procedimento)) { // Se apenas especificacao_procedimento tiver valor                
+//         $sql = "INSERT INTO solda (Ano, Cod, Sequencia, EPS, IdentificacaoCupom, TecnicoResponsavel)
+//             VALUES (?, ?, ?, ?, ?, ?)";
+//         $stmt = $conn->prepare($sql);
+//         $stmt->bind_param("iisss", $Ano, $COD_CLIENTE, $query_numero_relatorio, $especificacao_procedimento,  $amostra, $tecnico_responsavel);
+//         $stmt->execute();
+//     } elseif (!empty($qualificacao_soldador)) { // Se apenas qualificacao_soldador tiver valor
+//         $sql = "INSERT INTO solda (Ano, Cod, Sequencia, RQS, IdentificacaoCupom, TecnicoResponsavel)
+//             VALUES (?, ?, ?, ?, ?, ?)";
+//         $stmt = $conn->prepare($sql);
+//         $stmt->bind_param("iisss", $Ano, $COD_CLIENTE, $query_numero_relatorio, $qualificacao_soldador, $amostra, $tecnico_responsavel);
+//         $stmt->execute();
+//     } else {
+//         echo "não foi ";
+//     }
+// }
 
 
 // Fecha a conexão com o banco de dados
