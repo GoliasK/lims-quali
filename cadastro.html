@@ -30,6 +30,7 @@
             <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
             <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Dados</a>
         </nav>
+        <script src="script.js"></script>
     </header>
     <main class="apresentacao">
         <h2>Upload de Arquivo Excel - Clientes</h2>
@@ -55,8 +56,11 @@
                         <tr>
                             <td><label for="search">Pesquisar Cliente:</label></td>
                             <td class="input-group" >
-                            <input type="text" id="search"   placeholder="Digite o nome do cliente..." required> 
-                              <td>  <select id="clientDropdown"  required > </select>
+                                <input type="text" id="search"   placeholder="Digite o nome do cliente..." > 
+                                <td>  <select id="clientDropdown"  > </select>
+                                    <!-- Adicione este código no final do seu formulário em ponte.php -->
+
+
                             </td>
                         </tr>
                         <tr>
@@ -247,6 +251,7 @@
                         </tr>
                     </tbody>
                 </table>
+                <input type="hidden" name="cliente" value=" <?php echo $cliente; ?>">
                 <input type="submit" class="botao" value="Enviar">
             </form>
             
@@ -280,6 +285,7 @@ $(document).ready(function() {
         $('#clientCode').empty(); // Clear the client code element
         $('#numOsInput').val(''); // Clear the num_os input field
     }
+
 });
 });
 
