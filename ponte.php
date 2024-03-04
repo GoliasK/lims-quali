@@ -1,9 +1,48 @@
 <?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "cliente";
+$port = 3306;
+
+$conn = new mysqli($servername, $username, $password, $database, $port);
+
+// Verifica a conexão
+if ($conn->connect_error) {
+    die("Falha na conexão: " . $conn->connect_error);
+} else {
+    echo "Conexão bem-sucedida!";
+}
 
 
-require_once "select_clients.php";
+
+$searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
+
+$sql = "SELECT COD, COD_CLIENTE FROM clientes";
+
+if (!empty($searchTerm)) {
+    $searchTerm = '%' . $searchTerm . '%';
+    $sql .= " WHERE COD LIKE ?";
+}
+
+$stmt = $conn->prepare($sql);
+
+if (!empty($searchTerm)) {
+    $stmt->bind_param('s', $searchTerm);
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows > 0) {
+    while($row = $result->fetch_assoc()) {
+        // echo "<option value='" . $row["COD"] . "' data-client-id='" . $row["COD_CLIENTE"] . "'>" . $row["COD"] . "</option>";
+    }
+} else {
+    echo "<option value=''>Nenhum resultado encontrado</option>";
+}
 // Obter form data
-$cliente  = $_POST['cliente'];
+
 $amostra = $_POST['amostra'];
 $material = $_POST['material'];
 $COD_CLIENTE = $_POST['COD_CLIENTE'];
@@ -59,7 +98,41 @@ if ($prioridade == 0) {
 }
 
 // Estabelecer a conexão com o banco de dados
+// Verifica se o código do cliente foi enviado via POST
+require_once 'conector.php';
+if(isset($_POST['COD_CLIENTE'])) {
+    // Obtém o código do cliente enviado via POST
+    $cliente = $_POST['COD_CLIENTE'];
+    
+    // Consulta o banco de dados para obter os detalhes do cliente selecionado
+    $sql = "SELECT COD, COD_CLIENTE FROM clientes WHERE COD = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param('s', $cliente);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    if ($result->num_rows > 0) {
+        // O cliente foi encontrado, agora você pode salvar os detalhes do cliente no banco de dados conforme necessário
+        $row = $result->fetch_assoc();
+        
+        // Aqui você pode realizar as operações necessárias para salvar os detalhes do cliente no banco de dados
+        // Por exemplo, você pode salvar o código do cliente em outra tabela
+        
+        // Exemplo de código para salvar o código do cliente em outra tabela
+        $sql = "INSERT INTO cadastro.amostra (COD_CLIENTE) VALUES (?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param('s', $cliente);
+        $stmt->execute();
+        
+        echo "Cliente selecionado salvo com sucesso!";
+    } else {
+        echo "Cliente não encontrado no banco de dados.";
+    }
+    
 
+} else {
+    echo "Nenhum código de cliente foi enviado.";
+}
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
