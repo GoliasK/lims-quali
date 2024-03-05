@@ -65,11 +65,12 @@
         <th>Ensaio de Achatamento Reverso</th>
         <th>Ensaio Corrosao G36</th>
         <th>Ensaio Corrosão G48</th>
-        <th>Ensaio Desgaste</th>
+        
         <th>Ensaio de Dobramento Face Raiz AWSD1</th>
         <th>Ensaio de Dobramento Face Raiz ASME</th>
         <th>Ensaio Dobramento Lateral ASME</th>
         <th>Ensaio Dobramento Lateral AWSD1</th>
+        <th>Ensaio Desgaste</th>
         <th>Ensaio DurezaHRC</th>
         <th>Ensaio DurezaHB</th>
         <th>Ensaio DurezaHV</th>
@@ -142,11 +143,12 @@
             echo "<td>" . $row["ensaio_achatamento_reverso"] . "</td>";
             echo "<td>" . $row["ensaio_corrosao_G36"] . "</td>";
             echo "<td>" . $row["ensaio_corrosão_G48"] . "</td>";
-            echo "<td>" . $row["ensaio_desgaste"] . "</td>";
+            
             echo "<td>" . $row["ensaio_dobramento_face_raiz_AWSD1"] . "</td>";
             echo "<td>" . $row["ensaio_dobramento_face_raiz_ASME"] . "</td>";
             echo "<td>" . $row["ensaio_dobramento_lateral_ASME"] . "</td>";
             echo "<td>" . $row["ensaio_dobramento_lateral_AWSD1"] . "</td>";
+            echo "<td>" . $row["ensaio_desgaste"] . "</td>";
             echo "<td>" . $row["ensaio_durezaHRC"] . "</td>";
             echo "<td>" . $row["ensaio_durezaHB"] . "</td>";
             echo "<td>" . $row["ensaio_durezaHV"] . "</td>";
