@@ -1,27 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Cadastro</title>
-    <link rel="stylesheet" href="././css/stylec.css">
-    <style>
-        .tabela-container {
-            display: inline-block;
-            margin-right: 20px; /* Margem entre as tabelas */
-        }
-        .input-group {
-            display: flex;
-            align-items: center;
-        }
-       
-    #clientCode {   
-        min-width: 50px;
-    }
-
-    </style>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulário de Cadastro</title>
+        <link rel="stylesheet" href="././css/stylec.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <style>
+            .tabela-container{
+                display: inline-block;
+                margin-right: 20px; /* Margem entre as tabelas*/
+            }
+            .input-group{
+                display: flex;
+                align-items: center;
+            }
+           #clientCode {
+               min-width: 50px;
+           }
+        </style>
+    </head>
 <body>
     <header class="cabecalho">
         <nav class="cabecalho__menu">
@@ -42,14 +41,35 @@
         
         <div class="container">
             <h2>Formulário de Cadastro</h2>
+            <!-- <h1>Último ID da amostra:</h1> -->
+
+            <div id="resultado"></div>
+            
+            <script>
+            $(document).ready(function(){
+                $.ajax({
+                    url: 'OS.php',
+                    type: 'GET',
+                    success: function(response) {
+                        $('#resultado').html(response);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            });
+            </script>
 
             <form id="cadastroForm" action="ponte.php" method="post">
 
+                
              <table class="cima">
                     <thead>
                         <tr>
                             <th>Campo</th>
                             <th>Entrada</th>
+                            
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -57,11 +77,8 @@
                             <td><label for="search">Pesquisar Cliente:</label></td>
                             <td class="input-group" >
                                 <input type="text" id="search"   placeholder="Digite o nome do cliente..." > 
-                                <td>  <select id="clientDropdown"  > </select>
-                                    <!-- Adicione este código no final do seu formulário em ponte.php -->
-
-
-                            </td>
+                                <td>  <select id="clientDropdown" > </select>
+                                </td>
                         </tr>
                         <tr>
                             <td><label for="amostraInput">Amostra:</label></td>
@@ -79,6 +96,7 @@
                             </td>
                             <!-- <td><input type="number" id="numOsInput" name="COD_CLIENTE" required></td> -->
                         </tr>
+                       
                     </tbody>
                 </table>
                 
@@ -259,32 +277,34 @@
     <script>
 $(document).ready(function() {
     $('#search').on('input', function() {
-    const searchTerm = $(this).val();
-    if (searchTerm.length >= 1) {
-        $.ajax({
-            url: 'select_clients.php',
-            type: 'GET',
-            data: { search: searchTerm },
-            success: function(response) {
-                $('#clientDropdown').html(response);
-                // Update the client code element and the num_os input field every time the search input changes
-                const selectedClientId = $('#clientDropdown').find(':selected').data('client-id');
-                console.log(selectedClientId);
-                $('#clientCode').text(selectedClientId) ;
-                $('#numOsInput').val(selectedClientId);
-            },
-            error: function(jqXHR, textStatus, errorThrown) {
-                console.log(textStatus, errorThrown);
-            }
-        });
-    } else {
-        $('#clientDropdown').empty(); // Clear the dropdown if the search term is too short
-        $('#clientCode').empty(); // Clear the client code element
-        $('#numOsInput').val(''); // Clear the num_os input field
-    }
+        const searchTerm = $(this).val();
+        if (searchTerm.length >= 1) {
+            $.ajax({
+                url: 'select_clients.php',
+                type: 'GET',
+                data: { search: searchTerm },
+                success: function(response) {
+                    $('#clientDropdown').html(response);
+                    // Update the client code element and the num_os input field every time the search input changes
+                    const selectedClientId = $('#clientDropdown').find(':selected').data('client-id');
+                    console.log(selectedClientId);
+                    $('#clientCode').text(selectedClientId);
+                    $('#numOsInput').val(selectedClientId);
+                    $('#O.SInput').val(query_OS); // Set the value of OSInput to query_OS
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.log(textStatus, errorThrown);
+                }
+            });
+        } else {
+            $('#clientDropdown').empty(); // Clear the dropdown if the search term is too short
+            $('#clientCode').empty(); // Clear the client code element
+            $('#numOsInput').val(''); // Clear the num_os input field
+        }
+    });
+});
 
-});
-});
+
 
     </script>
 </body>

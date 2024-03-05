@@ -27,6 +27,11 @@ if ($result->num_rows > 0) {
     echo "<option value=''>Nenhum resultado encontrado</option>";
 }
 
+// Obter o valor de query_OS
+require_once "conectorS.php";
+$query_OS ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
+echo "<script>var query_OS = '" . $query_OS . "';</script>";
+
 $stmt->close();
 $conn->close();
 ?>
