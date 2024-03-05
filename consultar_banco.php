@@ -47,6 +47,7 @@
 <table>
     <tr>
         <th>O.S.</th>
+        <th>Versão</th>
         <th>cliente</th>
         <th>Amostra</th>
         <th>material</th>
@@ -125,6 +126,7 @@
         while ($row = $result->fetch_assoc()) {
             echo "<tr>";
             echo "<td>" . $row["id"] . "</td>";
+            echo "<td>" . $row["versao"] . "</td>";
             echo "<td>" . $row["cliente"] . "</td>";
             echo "<td>" . $row["amostra"] . "</td>";
             echo "<td>" . $row["material"] . "</td>";
