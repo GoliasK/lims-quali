@@ -176,14 +176,11 @@ $query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
 $result = $conn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 $sequencia = $row['id']+1;
+$versao = $row['id']+1;
 
 
-$versao = "SELECT versao FROM amostra ORDER BY id DESC LIMIT 1;";
-
-
-// Insert data into database
-$sql = "INSERT INTO amostra(  id,           cliente,  amostra,    material,    COD_CLIENTE,    analise_falhas,    analise_macrografica,    macrografia_ASMED1,    macrografica_ASME_IX,    analise_metalografica,    analise_quimica,    camada_endurecida,    impacto_charpy,    ensaio_achatamento,    ensaio_achatamento_reverso,    ensaio_corrosao_G36,    ensaio_corrosão_G48,    ensaio_desgaste,    ensaio_dobramento_face_raiz_AWSD1,    ensaio_dobramento_face_raiz_ASME,    ensaio_dobramento_lateral_ASME,    ensaio_dobramento_lateral_AWSD1,    ensaio_durezaHRC,    ensaio_durezaHB,    ensaio_durezaHV,    ensaio_dureza_N133_HV,    ensaio_expansao,    ensaio_flangamento,    ensaio_nick_breack,    ensaio_tracao,     ensaio_tracao_solda_AWSD1,   ensaio_tracao_solda_ASME_IX,     teste_de_fratura_ASME_IX,    teste_fratura_AWS1,    tratamento_térmico_CPS,    medicao_camada_endurecimento,    qualificação,    especificacao,    prioridade,    tecnico_responsavel,    mes,    data_entrada, data_prevista) 
-                    VALUES ('$sequencia', '$cliente','$amostra', '$material', '$COD_CLIENTE', '$analise_falhas', '$analise_macrografica', '$macrografia_ASMED1', '$macrografica_ASME_IX', '$analise_metalografica', '$analise_quimica', '$camada_endurecida', '$impacto_charpy', '$ensaio_achatamento', '$ensaio_achatamento_reverso', '$ensaio_corrosao_G36', '$ensaio_corrosão_G48','$ensaio_desgaste', '$ensaio_dobramento_face_raiz_AWSD1', '$ensaio_dobramento_face_raiz_ASME', '$ensaio_dobramento_lateral_ASME', '$ensaio_dobramento_lateral_AWSD1', '$ensaio_durezaHRC', '$ensaio_durezaHB', '$ensaio_durezaHV', '$ensaio_dureza_N133_HV', '$ensaio_expansao', '$ensaio_flangamento', '$ensaio_nick_breack', '$ensaio_tracao', '$ensaio_tracao_solda_AWSD1', '$ensaio_tracao_solda_ASME_IX', '$teste_de_fratura_ASME_IX', '$teste_fratura_AWS1', '$tratamento_térmico_CPS', '$medicao_camada_endurecimento', '$qualificação', '$especificacao', '$prioridade', '$tecnico_responsavel', '$mes', '$hoje', '$tempo_finalizacao')";
+$sql = "INSERT INTO amostra(versao,        id,           cliente,  amostra,    material,    COD_CLIENTE,    analise_falhas,    analise_macrografica,    macrografia_ASMED1,    macrografica_ASME_IX,    analise_metalografica,    analise_quimica,    camada_endurecida,    impacto_charpy,    ensaio_achatamento,    ensaio_achatamento_reverso,    ensaio_corrosao_G36,    ensaio_corrosão_G48,    ensaio_desgaste,    ensaio_dobramento_face_raiz_AWSD1,    ensaio_dobramento_face_raiz_ASME,    ensaio_dobramento_lateral_ASME,    ensaio_dobramento_lateral_AWSD1,    ensaio_durezaHRC,    ensaio_durezaHB,    ensaio_durezaHV,    ensaio_dureza_N133_HV,    ensaio_expansao,    ensaio_flangamento,    ensaio_nick_breack,    ensaio_tracao,     ensaio_tracao_solda_AWSD1,   ensaio_tracao_solda_ASME_IX,     teste_de_fratura_ASME_IX,    teste_fratura_AWS1,    tratamento_térmico_CPS,    medicao_camada_endurecimento,    qualificação,    especificacao,    prioridade,    tecnico_responsavel,    mes,    data_entrada, data_prevista) 
+                    VALUES ('$versao', '$sequencia', '$cliente','$amostra', '$material', '$COD_CLIENTE', '$analise_falhas', '$analise_macrografica', '$macrografia_ASMED1', '$macrografica_ASME_IX', '$analise_metalografica', '$analise_quimica', '$camada_endurecida', '$impacto_charpy', '$ensaio_achatamento', '$ensaio_achatamento_reverso', '$ensaio_corrosao_G36', '$ensaio_corrosão_G48','$ensaio_desgaste', '$ensaio_dobramento_face_raiz_AWSD1', '$ensaio_dobramento_face_raiz_ASME', '$ensaio_dobramento_lateral_ASME', '$ensaio_dobramento_lateral_AWSD1', '$ensaio_durezaHRC', '$ensaio_durezaHB', '$ensaio_durezaHV', '$ensaio_dureza_N133_HV', '$ensaio_expansao', '$ensaio_flangamento', '$ensaio_nick_breack', '$ensaio_tracao', '$ensaio_tracao_solda_AWSD1', '$ensaio_tracao_solda_ASME_IX', '$teste_de_fratura_ASME_IX', '$teste_fratura_AWS1', '$tratamento_térmico_CPS', '$medicao_camada_endurecimento', '$qualificação', '$especificacao', '$prioridade', '$tecnico_responsavel', '$mes', '$hoje', '$tempo_finalizacao')";
 
 // Fecha a conexão com o banco de dados
 if ($conn->query($sql) === TRUE) {
@@ -207,22 +204,22 @@ $especificacao_procedimento = $_POST['especificacao_procedimento'];
 if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
     // Se ambos tiverem valor
     if (!empty($qualificacao_soldador) && !empty($especificacao_procedimento)) {
-        $sql = "INSERT INTO solda (Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
+            VALUES (?,?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiisssss", $Ano, $COD_CLIENTE, $sequencia, $RQS, $EPS, $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiisssss",$versao, $Ano, $COD_CLIENTE, $sequencia, $RQS, $EPS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
     } elseif (!empty($especificacao_procedimento)) { // Se apenas especificacao_procedimento tiver valor                
-        $sql = "INSERT INTO solda (Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
+            VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiissss", $Ano, $COD_CLIENTE, $sequencia, $EPS,  $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiissss",$versao, $Ano, $COD_CLIENTE, $sequencia, $EPS,  $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
     } elseif (!empty($qualificacao_soldador)) { // Se apenas qualificacao_soldador tiver valor
-        $sql = "INSERT INTO solda (Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
+            VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiissss", $Ano, $COD_CLIENTE, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiissss",$versao, $Ano, $COD_CLIENTE, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
     } else {
         echo "não foi ";

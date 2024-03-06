@@ -30,12 +30,20 @@
             <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Dados</a>
             <a class="cabecalho__menu__link" href="editar.html"> Editar</a>
         </nav>
-        <script src="script.js"></script>
+        <!-- <script src="script.js"></script> -->
     </header>
     <h1>Dados do Formulário - Banco de Dados</h1>
 
-    <div id="registros">
-        <!-- Aqui os registros serão exibidos pelo JavaScript -->
+    <main class="apresentacao">
+
+        <div class="container">
+        <h1>Formulário de Edição de Cadastro</h1>
+        <h2> -- </h2>
+        <h2>Lembre-se que sera registrado :</h2>
+        <form action="editar.php" method="post">
+            <td><input type="text" id="numeroversaoInput" name="numeroversao" required></td>
+        </form>
+
     </div>
 
     <script>
