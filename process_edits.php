@@ -20,36 +20,26 @@ if ($conn->connect_error) {
 
 
 
-$searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
 
-$sql = "SELECT COD, COD_CLIENTE FROM clientes";
-
-if (!empty($searchTerm)) {
-    $searchTerm = '%' . $searchTerm . '%';
-    $sql .= " WHERE COD LIKE ?";
-}
-
-$stmt = $conn->prepare($sql);
-
-if (!empty($searchTerm)) {
-    $stmt->bind_param('s', $searchTerm);
-}
-
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
-        // echo "<option value='" . $row["COD"] . "' data-client-id='" . $row["COD_CLIENTE"] . "'>" . $row["COD"] . "</option>";
-    }
-} else {
-    echo "<option value=''>Nenhum resultado encontrado</option>";
-}
 // Obter form data
-$os = $_POST['os'];
-$versaoA = $_POST['versao'];
+
+$sequencia = $os;
+function getCurrentVersion() {
+
+
+    $query = "SELECT MAX(versao) FROM amostra WHERE id = '$sequencia'";
+    $result = $conn->query($query);
+    $row = $result->fetch_assoc();
+    $currentVersion = $row['MAX(versao)'];
+    $conn->close();
+
+    return $currentVersion;
+}
+$versaoA = getCurrentVersion() + 0.1;
+$os = $_POST["os"];
 $amostra = $_POST['amostra'];
 $material = $_POST['material'];
+$cliente = $_POST['cliente'];
 $COD_CLIENTE = $_POST['COD_CLIENTE'];
 $analise_falhas = $_POST['analise_falhas'];
 $analise_macrografica = $_POST['analise_macrografica'];
@@ -84,7 +74,7 @@ $teste_fratura_AWS1 = $_POST['teste_fratura_AWS1'];
 $tratamento_térmico_CPS = $_POST['tratamento_térmico_CPS'];
 $medicao_camada_endurecimento = $_POST['medicao_camada_endurecimento'];
 $qualificação =$_POST['qualificacao_soldador'];
-$especificacao= $_POST['especificacao_procedimento'];
+$especificacao= $_POST['especificacao'];
 
 $prioridade = $_POST['prioridade'];
 $tecnico_responsavel = $_POST['tecnico_responsavel'];
@@ -105,52 +95,6 @@ if ($prioridade == 0) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
 
-// Estabelecer a conexão com o banco de dados
-// Verifica se o código do cliente foi enviado via POST
-require_once 'conector.php';
-
-if(isset($_POST['COD_CLIENTE'])) {
-    // Obtém o código do cliente enviado via POST
-    $cliente = $_POST['COD_CLIENTE'];
-    
-    // Consulta o banco de dados para obter os detalhes do cliente selecionado
-    $sql = "SELECT COD FROM clientes WHERE COD_CLIENTE = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param('s', $cliente);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    
-    if ($result->num_rows > 0) {
-        // O cliente foi encontrado, agora você pode salvar os detalhes do cliente no banco de dados conforme necessário
-        $row = $result->fetch_assoc();
-        
-        // Atribui o código do cliente retornado da consulta à variável $cliente
-        $cliente = $row['COD'];
-        
- 
-        echo "Cliente selecionado salvo com sucesso!";
-    } else {
-        echo "Cliente não encontrado no banco de dados.";
-    }
-}
-
-// Fechamento do bloco if(isset($_POST['COD_CLIENTE']))
-else {
-    echo "O código do cliente não foi enviado.";
-}
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-    // $cliente = $row["COD"];
-  if($cliente !=NULL)  {
-    echo "pessoa encontrada";
-    // Agora você pode usar $nome_cliente conforme necessário
-} else {
-    // Caso não encontre nenhum cliente com o código fornecido
-    echo "Cliente não encontrado";
-}
-echo "Tempo de Finalização: ";
 
 require_once "conectorS.php";
 // Estabelecer a conexão com o banco de dados
@@ -173,12 +117,10 @@ if ($conn->connect_error) {
 
 
 
-$RQS = 'RQS';
-$EPS = "EPS";
 $query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
 $result = $conn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
-$sequencia = $os;
+
 $versao = $versaoA+0.1;
 
 

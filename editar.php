@@ -21,6 +21,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($result && mysqli_num_rows($result) > 0) {
             // Iterar sobre os resultados da consulta
             while ($row = $result->fetch_assoc()) {
+                $COD_CLIENTE = $_POST['COD_CLIENTE'];
+               $qualificacao_soldador- $_POST['qualificacao_soldador_'];
             echo " <style>";
             echo ".tabela-container {";
             echo "    display: inline-block;";
@@ -37,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "<td> OS: </td>";
             echo "<td><input type='text' name='os' value='" . $row["id"] . "'></td>";
             echo "<td> Versão: </td>";
-            echo "<td><input type='text' name='versao' value='" . $row["versao"] . "'></td>";
+            echo "<td><input type='text' name='versao' value='" . $row["versao"] . "'>  </td>";
             echo "<table style='float: left;'>";
             echo "<tbody>";
 
