@@ -7,47 +7,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portifolio</title>
     <link rel="stylesheet" href="./css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 18px;
+            background-color: #42152c;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #421726;
+        }
+    </style>
 </head>
 
-<body>
-    <header class="cabecalho">
-        <nav class="cabecalho__menu">
-            <a class="cabecalho__menu__link" href="./index.html">Home</a>
-            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-            <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-        </nav>
-    </header>
-    <main class="apresentacao">
-        <section class="apresentacao__conteudo">
-            <h1 class="apresentacao__conteudo__titulo">Este cadastro por enquanto serve apenas como <strong 
-            class="titulo-destaque">TEXTE!
-            </strong></h1>
-            <p class="apresentacao__conteudo__texto">
-                A soldagem é um processo essencial em diversos setores industriais,
-                 desde a construção civil até a fabricação de equipamentos complexos.
-                  Consiste na união de materiais através da fusão das partes a serem unidas,
-                   geralmente utilizando calor, pressão ou ambos,
-                    além de um material de adição conhecido como metal de solda.
-            </p>
-            <div class="apresentacao__links">
-                <h2 class="apresentacao__links__subtitulo">
-                    Acesse os links
-                </h2>
-                <a class="apresentacao__links__link" href="cadastro.html">
-                <img src=""> 
-                Cadastro</a>
-                <a class="apresentacao__links__link" href="banco-de-dados.html">
-                <img src="">
-                Banco de Dados</a>
-            </div>
-        </section>
-        <img src="" alt=" Imagem ilustrativa">
-    </main>
-    <footer>
-        <p class="rodape">
-            © 2024 - Projeto desenvolvido por: Marcus
-        </p>
-    </footer>
-</body>
 
+<body>
+    <div class="container">
+        <h1>Bem-vindo ao Meu Projeto</h1>
+        <a href="./index.html" class="btn">Home</a>
+        <a href="cadastro.html" class="btn">Cadastro</a>
+        <a href="banco-de-dados.html" class="btn">Banco de dados</a>
+        <a href="editar.html" class="btn">Editar Cadastro</a>
+        <a href="pagina5.html" class="btn">Página 5</a>
+    </div>
+</body>
 </html>

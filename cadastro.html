@@ -15,9 +15,6 @@
             display: flex;
             align-items: center;
         }
-        .tabela-container #clientCode {   
-            min-width: 50px;
-        }
     </style>
 </head>
 <body>
@@ -36,24 +33,8 @@
             <input type="file" name="arquivo_excel" id="arquivo_excel">
             <input type="submit" value="Enviar Arquivo" name="submit">
         </form>
-        <div class="container">
-            <div class="tabela-container">
-                <h2>Formulário para edição de OS</h2>
-                <form action="editar.php">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Número da Versão</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><input type="text" id="numeroversaoinput" name="numeroversao"></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </form>
-            </div>
+
+
             <div class="tabela-container">
                 <h2>Formulário de Cadastro</h2>
                 <form action="ponte.php" method="post">
@@ -101,67 +82,67 @@
                 <tbody>
                     <tr>
                         <td><label for="analise_falhasInput">Análise Falhas:</label></td>
-                        <td><input type="number" id="analise_falhasInput" name="analise_falhas"></td>
+                        <td><input type="number" id="analise_falhasInput" min="0" step="1" name="analise_falhas"></td>
                     </tr>
                     <tr>
                         <td><label for="analise_macrograficaInput">Análise Macrográfica:</label></td>
-                        <td><input type="number" id="analise_macrograficaInput" name="analise_macrografica"></td>
+                        <td><input type="number" id="analise_macrograficaInput" min="0" step="1" name="analise_macrografica"></td>
                     </tr>
                     <tr>
                         <td><label for="macrografia_ASMED1Input">Ensaio de Macrográfica ASMED1.1:</label></td>
-                        <td><input type="number" id="macrografia_ASMED1" name="macrografia_ASMED1"></td>
+                        <td><input type="number" id="macrografia_ASMED1" min="0" step="1" name="macrografia_ASMED1"></td>
                     </tr>
                     <tr>
                         <td><label for="macrografica_ASME_IXInput">Dureza de Macrográfica ASME_IX:</label></td>
-                        <td><input type="number" id="macrografica_ASME_IXInput" name="macrografica_ASME_IX"></td>
+                        <td><input type="number" id="macrografica_ASME_IXInput" min="0" step="1" name="macrografica_ASME_IX"></td>
                     </tr>
                     <tr>
                         <td><label for="analise_metalograficaInput">Análise Metalográfica:</label></td>
-                        <td><input type="number" id="analise_metalograficaInput" name="analise_metalografica"></td>
+                        <td><input type="number" id="analise_metalograficaInput" min="0" step="1" name="analise_metalografica"></td>
                     </tr>
                     <tr>
                         <td><label for="analise_quimicaInput">Análise Química:</label></td>
-                        <td><input type="number" id="analise_quimicaInput" name="analise_quimica"></td>
+                        <td><input type="number" id="analise_quimicaInput" min="0" step="1" name="analise_quimica"></td>
                     </tr>
                     <tr>
                         <td><label for="camada_endurecidaInput">Camada Endurecida:</label></td>
-                        <td><input type="number" id="camada_endurecidaInput" name="camada_endurecida"></td>
+                        <td><input type="number" id="camada_endurecidaInput" min="0" step="1" name="camada_endurecida"></td>
                     </tr> 
                     <tr>
                         <td><label for="impacto_charpyInput">Ensaio de Impacto Charpy:</label></td>
-                        <td><input type="number" id="impacto_charpyInput" name="impacto_charpy"></td>
+                        <td><input type="number" id="impacto_charpyInput" min="0" step="1" name="impacto_charpy"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_achatamentoInput">Ensaio de Achatamento:</label></td>
-                        <td><input type="number" id="ensaio_achatamentoInput" name="ensaio_achatamento"></td>
+                        <td><input type="number" id="ensaio_achatamentoInput" min="0" step="1" name="ensaio_achatamento"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_achatamento_reversoInput">Ensaio de Achatamento Reverso:</label></td>
-                        <td><input type="number" id="ensaio_achatamento_reversoInput" name="ensaio_achatamento_reverso"></td>
+                        <td><input type="number" id="ensaio_achatamento_reversoInput" min="0" step="1" name="ensaio_achatamento_reverso"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_corrosao_G36Input">Ensaio de Corrosão G36:</label></td>
-                        <td><input type="number" id="ensaio_corrosao_G36Input" name="ensaio_corrosao_G36"></td>
+                        <td><input type="number" id="ensaio_corrosao_G36Input" min="0" step="1" name="ensaio_corrosao_G36"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_corrosão_G48Input">Ensaio de Corrosão G48:</label></td>
-                        <td><input type="number" id="ensaio_corrosão_G48Input" name="ensaio_corrosão_G48"></td>
+                        <td><input type="number" id="ensaio_corrosão_G48Input"  min="0" step="1" name="ensaio_corrosão_G48"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_dobramento_face_raiz_AWSD1Input">Ensaio de Dobramento Face Raiz AWSD1.1:</label></td>
-                        <td><input type="number" id="ensaio_dobramento_face_raiz_AWSD1Input" name="ensaio_dobramento_face_raiz_AWSD1"></td>
+                        <td><input type="number" id="ensaio_dobramento_face_raiz_AWSD1Input" min="0" step="1" name="ensaio_dobramento_face_raiz_AWSD1"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_dobramento_face_raiz_ASMEInput">Ensaio de Dobramento Face Raiz ASME:</label></td>
-                        <td><input type="number" id="ensaio_dobramento_face_raiz_ASMEInput" name="ensaio_dobramento_face_raiz_ASME"></td>
+                        <td><input type="number" id="ensaio_dobramento_face_raiz_ASMEInput" min="0" step="1" name="ensaio_dobramento_face_raiz_ASME"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_dobramento_lateral_ASMEInput">Ensaio de Dobramento Lateral ASME:</label></td>
-                        <td><input type="number" id="ensaio_dobramento_lateral_ASMEInput" name="ensaio_dobramento_lateral_ASME"></td>
+                        <td><input type="number" id="ensaio_dobramento_lateral_ASMEInput" min="0" step="1" name="ensaio_dobramento_lateral_ASME"></td>
                     </tr>
                     <tr>
                         <td><label for="ensaio_dobramento_lateral_AWSD1Input">Ensaio de Dobramento Lateral AWSD1.1:</label></td>
-                        <td><input type="number" id="ensaio_dobramento_lateral_AWSD1Input" name="ensaio_dobramento_lateral_AWSD1"></td>
+                        <td><input type="number" id="ensaio_dobramento_lateral_AWSD1Input" min="0" step="1" name="ensaio_dobramento_lateral_AWSD1"></td>
                     </tr>
                 </tbody>
             </table>
@@ -172,64 +153,64 @@
             <table>
                 <tr>
                     <td><label for="ensaio_desgasteInput">Ensaio de Desgaste:</label></td>
-                    <td><input type="number" id="ensaio_desgasteInput" name="ensaio_desgaste"></td>
+                    <td><input type="number" id="ensaio_desgasteInput" min="0" step="1" name="ensaio_desgaste"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_durezaHRCInput">Ensaio de Dureza HRC:</label></td>
-                    <td><input type="number" id="ensaio_durezaHRCInputInput" name="ensaio_durezaHRC"></td>
+                    <td><input type="number" id="ensaio_durezaHRCInputInput" min="0" step="1" name="ensaio_durezaHRC"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_durezaHBInput">Ensaio de Dureza HB:</label></td>
-                    <td><input type="number" id="ensaio_durezaHBInput" name="ensaio_durezaHB"></td>
+                    <td><input type="number" id="ensaio_durezaHBInput" min="0" step="1" name="ensaio_durezaHB"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_durezaHVInput">Ensaio de Dureza HV:</label></td>
-                    <td><input type="number" id="ensaio_durezaHVInput" name="ensaio_durezaHV"></td>
+                    <td><input type="number" id="ensaio_durezaHVInput" min="0" step="1" name="ensaio_durezaHV"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_dureza_N133_HVInput">Ensaio de Dureza N133 HV:</label></td>
-                    <td><input type="number" id="ensaio_dureza_N133_HVInput" name="ensaio_dureza_N133_HV"></td>
+                    <td><input type="number" id="ensaio_dureza_N133_HVInput" min="0" step="1" name="ensaio_dureza_N133_HV"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_expansaoInput">Ensaio de Expansão:</label></td>
-                    <td><input type="number" id="ensaio_expansaoInput" name="ensaio_expansao"></td>
+                    <td><input type="number" id="ensaio_expansaoInput"  min="0" step="1"name="ensaio_expansao"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_flangamentoInput">Ensaio de Flagamento:</label></td>
-                    <td><input type="number" id="ensaio_flangamentoInput" name="ensaio_flangamento"></td>
+                    <td><input type="number" id="ensaio_flangamentoInput" min="0" step="1" name="ensaio_flangamento"></td>
                 </tr>
                 
                 <tr>
                     <td><label for="ensaio_nick_breackInput">Ensaio de Nick Breack:</label></td>
-                    <td><input type="number" id="ensaio_nick_breackInput" name="ensaio_nick_breack"></td>
+                    <td><input type="number" id="ensaio_nick_breackInput" min="0" step="1" name="ensaio_nick_breack"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_tracaoInput">Ensaio de Tenção:</label></td>
-                    <td><input type="number" id="ensaio_tracaoInput" name="ensaio_tracao"></td>
+                    <td><input type="number" id="ensaio_tracaoInput" min="0" step="1" name="ensaio_tracao"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_tracao_solda_AWSD1Input">Ensaio de Tração de Solda AWSD1.1:</label></td>
-                    <td><input type="number" id="ensaio_tracao_solda_AWSD1Input" name="ensaio_tracao_solda_AWSD1"></td>
+                    <td><input type="number" id="ensaio_tracao_solda_AWSD1Input" min="0" step="1" name="ensaio_tracao_solda_AWSD1"></td>
                 </tr>
                 <tr>
                     <td><label for="ensaio_tracao_solda_ASME_IXInput">Ensaio de Tração de Solda ASME IX:</label></td>
-                    <td><input type="number" id="ensaio_tracao_solda_ASME_IXInput" name="ensaio_tracao_solda_ASME_IX"></td>
+                    <td><input type="number" id="ensaio_tracao_solda_ASME_IXInput" min="0" step="1" name="ensaio_tracao_solda_ASME_IX"></td>
                 </tr>
                 <tr>
                     <td><label for="teste_de_fratura_ASME_IXInput">Teste de Fratura ASME IX:</label></td>
-                    <td><input type="number" id="teste_de_fratura_ASME_IXInput" name="teste_de_fratura_ASME_IX"></td>
+                    <td><input type="number" id="teste_de_fratura_ASME_IXInput" min="0" step="1" name="teste_de_fratura_ASME_IX"></td>
                 </tr>
                 <tr>
                     <td><label for="teste_fratura_AWS1Input">Teste de Fratura AWS1.1:</label></td>
-                    <td><input type="number" id="teste_fratura_AWS1 Input" name="teste_fratura_AWS1"></td>
+                    <td><input type="number" id="teste_fratura_AWS1 Input" min="0" step="1" name="teste_fratura_AWS1"></td>
                 </tr>
                 <tr>
                     <td><label for="tratamento_térmico_CPSInput">Tratamento térmico CPS:</label></td>
-                    <td><input type="number" id="tratamento_térmico_CPSInput" name="tratamento_térmico_CPS"></td>
+                    <td><input type="number" id="tratamento_térmico_CPSInput" min="0" step="1"name="tratamento_térmico_CPS"></td>
                 </tr>
                 <tr>
                     <td><label for="medicao_camada_endurecimentoInput">Medição da camada de Endurecimento:</label></td>
-                    <td><input type="number" id="medicao_camada_endurecimentoInput" name="medicao_camada_endurecimento"></td>
+                    <td><input type="number" id="medicao_camada_endurecimentoInput" min="0" step="1"name="medicao_camada_endurecimento"></td>
                 </tr>
             </table>
         </div>
@@ -241,11 +222,11 @@
                 <tbody>
                     <tr>
                         <td><label for="qualificacao_soldadorInput">Qualificação de Soldador:</label></td>
-                        <td><input type="number" id="qualificacao_soldadorInput" name="qualificacao_soldador"></td>
+                        <td><input type="number" id="qualificacao_soldadorInput" min="0" step="1" name="qualificacao_soldador"></td>
                     </tr>
                     <tr>
                         <td><label for="especificacao_procedimentoInput">Especificação de Procedimento:</label></td>
-                        <td><input type="number" id="especificacao_procedimentoInput" name="especificacao_procedimento"></td>
+                        <td><input type="number" id="especificacao_procedimentoInput" min="0" step="1" name="especificacao_procedimento"></td>
                     </tr>
                 </tbody>
             </table>
@@ -255,7 +236,12 @@
             <tbody>
                 <tr>
                     <td><label for="prioridadeInput">Prioridade:</label></td>
-                    <td><input type="number" id="prioridadeInput" name="prioridade" required></td>
+                   <td> <select id="prioridadeInput" name="prioridade" required>
+                        <option value="">Select a priority</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select></td>
                 </tr>
                 <tr>
                     <td><label for="tecnicoResponsavelInput">Técnico Responsável:</label></td>
@@ -299,6 +285,22 @@ $(document).ready(function() {
         }
     });
 });
+
+
+        function validarCampo() {
+            var input = document.getElementById("input-field").value.trim();
+            var errorMessage = document.getElementById("error-message");
+
+            if (input === "") {
+                errorMessage.textContent = "Por favor, preencha o campo.";
+            } else if (!/^[\w\s]+$/.test(input)) {
+                errorMessage.textContent = "Por favor, use apenas letras, números e espaços.";
+            } else {
+                // Redirecionar para outra página
+                window.location.href = "outra_pagina.html";
+            }
+        }
+
 </script>
 
 </body>
