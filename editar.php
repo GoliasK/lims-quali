@@ -12,7 +12,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $numeroversao = $_POST['numeroversao'];
 
         // Consulta SQL para selecionar os dados com base no numeroversao
-        $sql = "SELECT * FROM amostra WHERE versao = '$numeroversao'";
+
+
+
+        $sql = "SELECT * 
+FROM amostra 
+WHERE versao = (
+    SELECT MAX(versao) 
+    FROM amostra 
+    WHERE id = '$numeroversao'
+);";
 
         // Executar a consulta SQL usando a conexão previamente estabelecida
         $result = mysqli_query($conn, $sql);
@@ -20,6 +29,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Verificar se a consulta retornou algum resultado
         if ($result && mysqli_num_rows($result) > 0) {
             // Iterar sobre os resultados da consulta
+
+
             while ($row = $result->fetch_assoc()) {
 
             echo " <style>";
@@ -36,14 +47,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "<div class='tabela-container'>";
             echo "<h2>Análise ou Ensaios</h2>";
             echo "<td> OS: </td>";
-            echo "<td><input type='text' name='os' value='" . $row["id"] . "'></td>";
+            echo "<td><span>" . $row["id"] . "</span></td>";
             echo "<td> Versão: </td>";
-            echo "<td><input type='text' name='versao' value='" . $row["versao"] . "'>  </td>";
+            echo "<td><span>" . $row["versao"] . "</span></td>";
             echo "<table style='float: left;'>";
             echo "<tbody>";
-
-
             
+
                 echo "<tr>";
 
                echo "<td> Cliente: </td>";

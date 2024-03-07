@@ -27,26 +27,38 @@ $allowedFields = [
     'ensaio_tracao_solda_ASME_IX', 'teste_de_fratura_ASME_IX',
     'teste_fratura_AWS1', 'tratamento_térmico_CPS',
     'medicao_camada_endurecimento', 'qualificação',
-    'especificacao', 'tecnico_responsavel'
+    'especificacao', 'tecnico_responsavel', 'prioridade', 'data_entrada', 'data_prevista'
 ];
+
+// Define os valores padrão para prioridade, data de entrada e data prevista
 $prioridade = isset($_POST['prioridade']) ? $_POST['prioridade'] : 0;
+$data_entrada = isset($_POST['data_entrada']) ? $_POST['data_entrada'] : date('Y-m-d');
+$data_prevista = isset($_POST['data_prevista']) ? $_POST['data_prevista'] : date('Y-m-d');
+
+$versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
+
+// Preenche o array $data com os valores dos campos permitidos
 foreach ($_POST as $key => $value) {
     if (in_array($key, $allowedFields)) {
         $data[$key] = trim($value);
     }
 }
-// Set default values for missing fields
-$data += [
-    'prioridade' => $prioridade,
-    'mes' => date('F'), // Full month name
-    'data_entrada' => date('Y-m-d'),
-    'data_prevista' => date('Y-m-d', strtotime('+1 day')),
-];
-
-// Initialize $versao with a default value
-$versao = isset($_POST['id']) ? ($_POST['id'] + 0.01) : ($_POST['os'] + 0.01);
 
 require_once "conectorS.php";
+
+// Calcula a data prevista com base na prioridade
+$tempo_finalizacao = null;
+if ($prioridade == 0) {
+    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+8 hours'));
+} elseif ($prioridade == 1) {
+    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+24 hours'));
+} elseif ($prioridade == 2) {
+    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+48 hours'));
+} elseif ($prioridade == 3) {
+    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
+}
+$data['data_prevista'] = $tempo_finalizacao;
+$data['data_entrada'] = date('Y-m-d');
 
 // Prepare and bind parameters
 $stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, material, COD_CLIENTE, 
@@ -66,6 +78,7 @@ $stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, mate
 if ($stmt === false) {
     die("Error in preparing the statement: " . $conn->error);
 }
+$data['mes'] = date('m');
 
 // Bind parameters
 $stmt->bind_param(
@@ -80,7 +93,7 @@ $stmt->bind_param(
     $data['ensaio_flangamento'], $data['ensaio_nick_breack'], $data['ensaio_tracao'], $data['ensaio_tracao_solda_AWSD1'],
     $data['ensaio_tracao_solda_ASME_IX'], $data['teste_de_fratura_ASME_IX'], $data['teste_fratura_AWS1'],
     $data['tratamento_térmico_CPS'], $data['medicao_camada_endurecimento'], $data['qualificação'],
-    $data['especificacao'], $data['prioridade'], $data['tecnico_responsavel'], $data['mes'], $data['data_entrada'], $data['data_prevista']
+    $data['especificacao'], $prioridade, $data['tecnico_responsavel'], $data['mes'], $data_entrada, $data_prevista
 );
 
 // Execute the statement
