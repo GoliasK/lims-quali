@@ -49,7 +49,7 @@ $versao = isset($_POST['id']) ? ($_POST['id'] + 0.01) : ($_POST['os'] + 0.01);
 require_once "conectorS.php";
 
 // Prepare and bind parameters
-$stmt = $conn->prepare("INSERT INTO amostra (versao, cliente, amostra, material, COD_CLIENTE, 
+$stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, material, COD_CLIENTE, 
     analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, 
     analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, 
     ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, 
@@ -60,7 +60,7 @@ $stmt = $conn->prepare("INSERT INTO amostra (versao, cliente, amostra, material,
     ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, 
     tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, 
     especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista) 
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
 
 // Debug: Verifica se a preparação da declaração foi bem-sucedida
 if ($stmt === false) {
@@ -69,8 +69,8 @@ if ($stmt === false) {
 
 // Bind parameters
 $stmt->bind_param(
-    "dsssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisiii",
-    $versao, $data['cliente'], $data['amostra'], $data['material'], $data['COD_CLIENTE'],
+    "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisiii",
+    $versao, $data['os'],$data['cliente'], $data['amostra'], $data['material'], $data['COD_CLIENTE'],
     $data['analise_falhas'], $data['analise_macrografica'], $data['macrografia_ASMED1'], $data['macrografica_ASME_IX'],
     $data['analise_metalografica'], $data['analise_quimica'], $data['camada_endurecida'], $data['impacto_charpy'],
     $data['ensaio_achatamento'], $data['ensaio_achatamento_reverso'], $data['ensaio_corrosao_G36'], $data['ensaio_corrosão_G48'],
@@ -97,8 +97,3 @@ echo "Record inserted successfully.";
 $stmt->close();
 $conn->close();
 ?>
-
-
-
-
-

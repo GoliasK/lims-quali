@@ -174,7 +174,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Se o formulário não foi enviado, exiba uma mensagem de erro
     echo "O formulário não foi enviado.";
 }
-
+echo "<input type='hidden' name='numeroversao' value='" . $numeroversao . "'>"; // Adicione um campo oculto para armazenar a versão atual
 echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
 echo "</form>"; 
 ?>

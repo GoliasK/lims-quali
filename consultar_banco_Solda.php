@@ -52,6 +52,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <th>Ano</th>
         <th>Cod</th>
         <th>Sequencia</th>
+        <th>Versão</th>
         
         <th> SQL</th>
         <th> RQL</th>
@@ -81,7 +82,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     }
 
     // Consulta SQL para selecionar todos os registros
-    $sql = "SELECT * FROM solda  ORDER BY id DESC;";
+    $sql = "SELECT * FROM solda  ORDER BY versao DESC;";
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) {
@@ -92,6 +93,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             echo "<td>" . $row["Ano"] . "</td>";
             echo "<td>" . $row["Cod"] . "</td>";
             echo "<td>" . $row["id"] . "</td>";
+            echo "<td>" . $row["versao"] . "</td>";
             
             echo "<td>" . $row["RQS"] . "</td>";
             echo "<td>" . $row["EPS"] . "</td>";
