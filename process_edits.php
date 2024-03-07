@@ -1,6 +1,7 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
+
 session_start();
 
 // Add this block to validate and sanitize the input
@@ -12,7 +13,48 @@ foreach ($requiredFields as $field) {
     }
 }
 
-$data = [];
+$data = [
+    'analise_falhas' => null,
+    'analise_macrografica' => null,
+    'macrografia_ASMED1' => null,
+    'macrografica_ASME_IX' => null,
+    'analise_metalografica' => null,
+    'analise_quimica' => null,
+    'camada_endurecida' => null,
+    'impacto_charpy' => null,
+    'ensaio_achatamento' => null,
+    'ensaio_achatamento_reverso' => null,
+    'ensaio_corrosao_G36' => null,
+    'ensaio_corrosão_G48' => null,
+    'ensaio_desgaste' => null,
+    'ensaio_dobramento_face_raiz_AWSD1' => null,
+    'ensaio_dobramento_face_raiz_ASME' => null,
+    'ensaio_dobramento_lateral_ASME' => null,
+    'ensaio_dobramento_lateral_AWSD1' => null,
+    'ensaio_durezaHRC' => null,
+    'ensaio_durezaHB' => null,
+    'ensaio_durezaHV' => null,
+    'ensaio_dureza_N133_HV' => null,
+    'ensaio_expansao' => null,
+    'ensaio_flangamento' => null,
+    'ensaio_nick_breack' => null,
+    'ensaio_tracao' => null,
+    'ensaio_tracao_solda_AWSD1' => null,
+    'ensaio_tracao_solda_ASME_IX' => null,
+    'teste_de_fratura_ASME_IX' => null,
+    'teste_fratura_AWS1' => null,
+    'tratamento_térmico_CPS' => null,
+    'medicao_camada_endurecimento' => null,
+    'qualificação' => null,
+    'especificacao' => null,
+    'tecnico_responsavel' => null,
+    'prioridade' => 0, // Valor padrão para prioridade
+    'mes'  => date('m'),
+    'data_entrada' =>  date('Y-m-d'), // Data de entrada padrão
+    'data_prevista' => null, // Será definido posteriormente com base na prioridade
+    'data_saida' => null // Data de saída padrão
+];
+
 $allowedFields = [
     'os', 'amostra', 'material', 'cliente', 'COD_CLIENTE', 'analise_falhas',
     'analise_macrografica', 'macrografia_ASMED1', 'macrografica_ASME_IX',
@@ -27,13 +69,11 @@ $allowedFields = [
     'ensaio_tracao_solda_ASME_IX', 'teste_de_fratura_ASME_IX',
     'teste_fratura_AWS1', 'tratamento_térmico_CPS',
     'medicao_camada_endurecimento', 'qualificação',
-    'especificacao', 'tecnico_responsavel', 'prioridade', 'data_entrada', 'data_prevista'
+    'especificacao', 'tecnico_responsavel', 'prioridade','mes', 'data_entrada', 'data_prevista', 'data_saida'
 ];
 
-// Define os valores padrão para prioridade, data de entrada e data prevista
-$prioridade = isset($_POST['prioridade']) ? $_POST['prioridade'] : 0;
-$data_entrada = isset($_POST['data_entrada']) ? $_POST['data_entrada'] : date('Y-m-d');
-$data_prevista = isset($_POST['data_prevista']) ? $_POST['data_prevista'] : date('Y-m-d');
+
+
 
 $versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
 
@@ -46,20 +86,6 @@ foreach ($_POST as $key => $value) {
 
 require_once "conectorS.php";
 
-// Calcula a data prevista com base na prioridade
-$tempo_finalizacao = null;
-if ($prioridade == 0) {
-    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+8 hours'));
-} elseif ($prioridade == 1) {
-    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+24 hours'));
-} elseif ($prioridade == 2) {
-    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+48 hours'));
-} elseif ($prioridade == 3) {
-    $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
-}
-$data['data_prevista'] = $tempo_finalizacao;
-$data['data_entrada'] = date('Y-m-d');
-
 // Prepare and bind parameters
 $stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, material, COD_CLIENTE, 
     analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, 
@@ -71,18 +97,20 @@ $stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, mate
     ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_AWSD1, 
     ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, 
     tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, 
-    especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista) 
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
+    especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista, data_saida) 
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
 
 // Debug: Verifica se a preparação da declaração foi bem-sucedida
 if ($stmt === false) {
     die("Error in preparing the statement: " . $conn->error);
 }
-$data['mes'] = date('m');
+
+
+
 
 // Bind parameters
 $stmt->bind_param(
-    "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisiii",
+    "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisssss",
     $versao, $data['os'],$data['cliente'], $data['amostra'], $data['material'], $data['COD_CLIENTE'],
     $data['analise_falhas'], $data['analise_macrografica'], $data['macrografia_ASMED1'], $data['macrografica_ASME_IX'],
     $data['analise_metalografica'], $data['analise_quimica'], $data['camada_endurecida'], $data['impacto_charpy'],
@@ -93,7 +121,7 @@ $stmt->bind_param(
     $data['ensaio_flangamento'], $data['ensaio_nick_breack'], $data['ensaio_tracao'], $data['ensaio_tracao_solda_AWSD1'],
     $data['ensaio_tracao_solda_ASME_IX'], $data['teste_de_fratura_ASME_IX'], $data['teste_fratura_AWS1'],
     $data['tratamento_térmico_CPS'], $data['medicao_camada_endurecimento'], $data['qualificação'],
-    $data['especificacao'], $prioridade, $data['tecnico_responsavel'], $data['mes'], $data_entrada, $data_prevista
+    $data['especificacao'], $data['prioridade'], $data['tecnico_responsavel'], $data['mes'], $data['data_entrada'] , $data['data_prevista'],$data['data_saida']
 );
 
 // Execute the statement

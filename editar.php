@@ -47,13 +47,14 @@ WHERE versao = (
             echo "<div class='tabela-container'>";
             echo "<h2>Análise ou Ensaios</h2>";
             echo "<td> OS: </td>";
-            echo "<td><span>" . $row["id"] . "</span></td>";
+            echo "<td><input type='text' name='os' value='" . $row["id"] . "'></td>";
             echo "<td> Versão: </td>";
-            echo "<td><span>" . $row["versao"] . "</span></td>";
+            echo "<td><input type='text' name='versao' value='" . $row["versao"] . "'>  </td>";
             echo "<table style='float: left;'>";
             echo "<tbody>";
-            
 
+
+            
                 echo "<tr>";
 
                echo "<td> Cliente: </td>";
