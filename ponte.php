@@ -11,15 +11,6 @@ $port = 3306;
 
 $conn = new mysqli($servername, $username, $password, $database, $port);
 
-// Verifica a conexão
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-} else {
-    echo "Conexão bem-sucedida!";
-}
-
-
-
 $searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
 
 $sql = "SELECT COD, COD_CLIENTE FROM clientes";
@@ -42,10 +33,7 @@ if ($result->num_rows > 0) {
     while($row = $result->fetch_assoc()) {
         // echo "<option value='" . $row["COD"] . "' data-client-id='" . $row["COD_CLIENTE"] . "'>" . $row["COD"] . "</option>";
     }
-} else {
-    echo "<option value=''>Nenhum resultado encontrado</option>";
-}
-// Obter form data
+} 
 
 $amostra = $_POST['amostra'];
 $material = $_POST['material'];
@@ -125,9 +113,7 @@ if(isset($_POST['COD_CLIENTE'])) {
         
         // Atribui o código do cliente retornado da consulta à variável $cliente
         $cliente = $row['COD'];
-        
- 
-        echo "Cliente selecionado salvo com sucesso!";
+
     } else {
         echo "Cliente não encontrado no banco de dados.";
     }
@@ -141,15 +127,7 @@ else {
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-    // $cliente = $row["COD"];
-  if($cliente !=NULL)  {
-    echo "pessoa encontrada";
-    // Agora você pode usar $nome_cliente conforme necessário
-} else {
-    // Caso não encontre nenhum cliente com o código fornecido
-    echo "Cliente não encontrado";
-}
-echo "Tempo de Finalização: ";
+
 
 require_once "conectorS.php";
 // Estabelecer a conexão com o banco de dados
@@ -160,13 +138,6 @@ $database = "cadastro";
 $port = 3306;
 
 $conn = new mysqli($servername, $username, $password, $database, $port);
-
-// Verificar a conexão
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-} else {
-    echo "Conexão bem-sucedida!";
-}
 
 
 
