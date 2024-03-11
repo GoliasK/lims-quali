@@ -135,6 +135,8 @@ if ($result === false) {
 // Debug: Mostra uma mensagem de sucesso se a inserção for bem-sucedida
 echo "Record inserted successfully.";
 
+header( 'Location: cadastro.html?success=1' );
+exit();
 $stmt->close();
 $conn->close();
 ?>

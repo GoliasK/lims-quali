@@ -198,9 +198,10 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
         echo "não foi ";
     }
 }
-
+header( 'Location: cadastro.html?success=1' );
+exit();
 
 $stmt->close();
 $conn->close();
 
-?>
+?>                                                                     

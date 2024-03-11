@@ -33,6 +33,7 @@ WHERE versao = (
 
             while ($row = $result->fetch_assoc()) {
 
+
             echo " <style>";
             echo ".tabela-container {";
             echo "    display: inline-block;";
@@ -188,4 +189,5 @@ WHERE versao = (
 echo "<input type='hidden' name='numeroversao' value='" . $numeroversao . "'>"; // Adicione um campo oculto para armazenar a versão atual
 echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
 echo "</form>"; 
+
 ?>
