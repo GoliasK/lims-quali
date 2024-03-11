@@ -2,11 +2,76 @@
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portifolio</title>
-    <link rel="stylesheet" href="./css/style.css">
-    
+    <title>Formulário de Relatórios</title>
+    <link rel="stylesheet" href="././css/stylec.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        #clientCode {
+            min-width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <body>
+        <header class="cabecalho">
+            <nav class="cabecalho__menu">
+                <a class="cabecalho__menu__link" href="index.html">Home</a>
+                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+                <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
+                <a class="cabecalho__menu__link" hred="relatorio.html"> Relatórios</a>
+            </nav>
+</header>
+<h1>Dados do Formulário - Banco de Dados</h1>
+<main class="apresentacao">
+    <div class="container">
+        <h1>Formulário de Edição de Relatórios</h1>
+        <h2> -- </h2>
+        <h2>Lembre-se que sera registrado :</h2>
+        <form action="editar.php" method="post">
+            <div class="input-group">
+                <label for="numeroversaoInput">Número de OS:</label>
+                <input type="text" id="numeroversaoInput" name="numeroversao" required>
+            </div>
+            <!-- <button type="button" id="buscarVersao">Buscar Versão</button> -->
+        </form>
+    </div>
+</main>
+<script>
+    $(document).ready(function () {
+        // Event listener para o botão de buscar versão
+        $("#buscarVersao").click(function () {
+            var os = $("#numeroversaoInput").val();
+            // Faz uma requisição AJAX para buscar a versão
+            $.ajax({
+                url: "buscar_versao.php", // Arquivo PHP que fará a consulta SQL
+                method: "POST",
+                data: { os: os }, // Envia a OS para o PHP
+                success: function (response) {
+                    // Atualiza o valor do campo numeroversao com a versão encontrada
+                    $("#numeroversaoInput").val(response);
+                    
+                    numeroversaoInput = numeroversao;
+                },
+                error: function () {
+                    alert("Erro ao buscar a versão.");
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
