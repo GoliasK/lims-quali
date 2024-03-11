@@ -17,7 +17,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             padding: 8px;
             text-align: left;
             border-bottom: 1px solid #ddd;
-            text-align: center;
+            text-align: center;                                                                                                                                                                  
             height: 30px;
         }
         th {
@@ -27,7 +27,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             color: #333; /* cor do texto */
             background-color: #f0f0f0; /* cor de fundo */
             padding: 10px;
-            text-align: center;
+            text-align: center;                                                                                                                                                                                         
             height: 10px;
             
             
@@ -113,5 +113,30 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
 </table>
 
+<script>
+    // Função para filtrar a tabela com base no texto digitado
+    function filtrarTabela() {
+        var filtro = document.getElementById('filtro').value.toUpperCase();
+        var tabela = document.getElementById('tabela');
+        var linhas = tabela.getElementsByTagName('tr');
+
+        // Iterar sobre as linhas da tabela e mostrar/esconder com base no filtro
+        for (var i = 0; i < linhas.length; i++) {
+            var celulas = linhas[i].getElementsByTagName('td');
+            var mostrar = false;
+            for (var j = 0; j < celulas.length; j++) {
+                var textoCelula = celulas[j].textContent.toUpperCase() || celulas[j].innerText.toUpperCase();
+                if (textoCelula.indexOf(filtro) > -1) {
+                    mostrar = true;
+                    break;
+                }
+            }
+            linhas[i].style.display = mostrar ? '' : 'none';
+        }
+    }
+
+    // Adicionar um ouvinte de eventos para o campo de filtro
+    document.getElementById('filtro').addEventListener('keyup', filtrarTabela);
+</script>
 </body>
 </html>

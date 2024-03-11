@@ -47,6 +47,9 @@ $data = [
     'medicao_camada_endurecimento' => null,
     'qualificação' => null,
     'especificacao' => null,
+    'Ano' => date('Y'),
+    'RQS' => 'RQS',
+    'EPS' => "EPS",
     'tecnico_responsavel' => null,
     'prioridade' => 0, // Valor padrão para prioridade
     'mes'  => date('m'),
@@ -130,6 +133,38 @@ $result = $stmt->execute();
 // Debug: Verifica se a execução da declaração foi bem-sucedida
 if ($result === false) {
     die("Error in executing the statement: " . $stmt->error);
+}
+
+
+$query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
+$result = $conn->query($query_numero_relatorio);
+$row = $result->fetch_assoc();
+$sequencia = $row['id'];
+
+
+if (!empty($data['qualificação']) || !empty($data['especificacao'])) {
+    // Se ambos tiverem valor
+    if (!empty($data['qualificação']) && !empty($data['especificacao'])) {
+        $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
+            VALUES (?,?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("siiisssss",$versao, $data['Ano'], $data['COD_CLIENTE'], $data['os'], $data['RQS'], $data['EPS'], $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
+        $stmt->execute();
+    } elseif (!empty($data['especificacao'])) { // Se apenas especificacao_procedimento tiver valor                
+        $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
+            VALUES (?,?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("siiissss",$versao, $data['Ano'], $data['COD_CLIENTE'], $data['os'], $data['EPS'],  $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
+        $stmt->execute();
+    } elseif (!empty($data['qualificação'])) { // Se apenas qualificacao_soldador tiver valor
+        $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
+            VALUES (?,?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("siiissss",$versao, $data['Ano'], $data['COD_CLIENTE'], $data['os'], $data['RQS'],  $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
+        $stmt->execute();
+    } else {
+        echo "não foi ";
+    }
 }
 
 // Debug: Mostra uma mensagem de sucesso se a inserção for bem-sucedida
