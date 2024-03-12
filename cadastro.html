@@ -17,6 +17,9 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             display: flex;
             align-items: center;
         }
+        .bts {
+            background-color: rgb(15, 15, 37);
+        }
     </style>
 </head>
 
@@ -26,9 +29,10 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                 <a class="cabecalho__menu__link" href="index.html">Home</a>
                 <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
                 <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+                <!-- <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a> -->
                 <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
                 <a class="cabecalho__menu__link" hred="relatorio.html"> Relatórios</a>
+            
             </nav>
 </header>
     <main class="apresentacao">
@@ -36,7 +40,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <form action="inserindoTabela.php" method="post" enctype="multipart/form-data">
             Selecione o arquivo Excel:
             <input type="file" name="arquivo_excel" id="arquivo_excel">
-            <input type="submit" value="Enviar Arquivo" name="submit">
+            <input  class="bts" type="submit" value="Enviar Arquivo" name="submit">
         </form>
 
 
@@ -255,7 +259,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             </tbody>
         </table>
         <input type="hidden" name="cliente" value="<?php echo $cliente; ?>">
-        <button type="submit" name="submit">Cadastrar</button>
+        <button class="bts" type="submit" name="submit">Cadastrar</button>
     </form>
 </div>
 

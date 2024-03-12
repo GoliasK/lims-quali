@@ -1,0 +1,322 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <link rel="stylesheet" href="./css/stylec.css">
+    <title>Tabela de Análise Química</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .table-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            margin-left: 300px;
+            margin-right: 300px;
+        }
+        .table-container table {
+            width: 48%;
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+            <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+            <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
+            <a class="cabecalho__menu__link" hred="relatorio.html"> Relatórios</a>
+        </nav>
+</header>
+    <h2>Material: Fornecedor</h2>
+    <h3>Análise Química</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>C</th>
+                <th>Mn</th>
+                <th>P</th>
+                <th>S</th>
+                <th>Si</th>
+                <th>Cr</th>
+                <th>Ni</th>
+                <th>Mo</th>
+                <th>Cu</th>
+                <th>N</th>
+                <th>Al</th>
+                <th>V</th>
+                <th>W</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Especificado (mín.)</td>
+                <td contenteditable="true" id="C_minInput" name="C_min">-</td>
+                <td contenteditable="true" id="Mn_minInput" name="Mn_min">-</td>
+                <td contenteditable="true" id="P_minInput" name="P_min">-</td>
+                <td contenteditable="true" id="S_minInput" name="S_min">-</td>
+                <td contenteditable="true" id="Si_minInput" name="Si_min">-</td>
+                <td contenteditable="true" id="Cr_minInput" name="Cr_min">-</td>
+                <td contenteditable="true" id="Ni_minInput" name="Ni_min">-</td>
+                <td contenteditable="true" id="Mo_minInput" name="Mo_min">-</td>
+                <td contenteditable="true" id="Cu_minInput" name="Cu_min">-</td>
+                <td contenteditable="true" id="N_minInput" name="N_min">-</td>
+                <td contenteditable="true" id="Al_minInput" name="Al_min">-</td>
+                <td contenteditable="true" id="V_minInput" name="V_min">-</td>
+                <td contenteditable="true" id="W_minInput" name="W_min">-</td>
+            </tr>
+            <tr>
+                <td>Especificado (máx.)</td>
+                <td contenteditable="true" id="C_maxInput" name="C_max">-</td>
+                <td contenteditable="true" id="Mn_maxInput" name="Mn_max">-</td>
+                <td contenteditable="true" id="P_maxInput" name="P_max">-</td>
+                <td contenteditable="true" id="S_maxInput" name="S_max">-</td>
+                <td contenteditable="true" id="Si_maxInput" name="Si_max">-</td>
+                <td contenteditable="true" id="Cr_maxInput" name="Cr_max">-</td>
+                <td contenteditable="true" id="Ni_maxInput" name="Ni_max">-</td>
+                <td contenteditable="true" id="Mo_maxInput" name="Mo_max">-</td>
+                <td contenteditable="true" id="Cu_maxInput" name="Cu_max">-</td>
+                <td contenteditable="true" id="N_maxInput" name="N_max">-</td>
+                <td contenteditable="true" id="Al_maxInput" name="Al_max">-</td>
+                <td contenteditable="true" id="V_maxInput" name="V_max">-</td>
+                <td contenteditable="true" id="W_maxInput" name="W_max">-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Composição (% peso)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Co</th>
+                <th>Ti</th>
+                <th>Pb</th>
+                <th>B</th>
+                <th>Ca</th>
+                <th>Mg</th>
+                <th>Ce</th>
+                <th>Zr</th>
+                <th>Ta</th>
+                <th>Sn</th>
+                <th>...</th>
+                <th>...</th>
+                <th>...</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+    <tr>
+        <td>Especificado (mín.)</td>
+        <td contenteditable="true" id="Co_minInput" name="Co_min">-</td>
+        <td contenteditable="true" id="Ti_minInput" name="Ti_min">-</td>
+        <td contenteditable="true" id="Pb_minInput" name="Pb_min">-</td>
+        <td contenteditable="true" id="B_minInput" name="B_min">-</td>
+        <td contenteditable="true" id="Ca_minInput" name="Ca_min">-</td>
+        <td contenteditable="true" id="Mg_minInput" name="Mg_min">-</td>
+        <td contenteditable="true" id="Ce_minInput" name="Ce_min">-</td>
+        <td contenteditable="true" id="Zr_minInput" name="Zr_min">-</td>
+        <td contenteditable="true" id="Ta_minInput" name="Ta_min">-</td>
+        <td contenteditable="true" id="Sn_minInput" name="Sn_min">-</td>
+    </tr>
+    <tr>
+        <td>Especificado (máx.)</td>
+        <td contenteditable="true" id="Co_maxInput" name="Co_max">-</td>
+        <td contenteditable="true" id="Ti_maxInput" name="Ti_max">-</td>
+        <td contenteditable="true" id="Pb_maxInput" name="Pb_max">-</td>
+        <td contenteditable="true" id="B_maxInput" name="B_max">-</td>
+        <td contenteditable="true" id="Ca_maxInput" name="Ca_max">-</td>
+        <td contenteditable="true" id="Mg_maxInput" name="Mg_max">-</td>
+        <td contenteditable="true" id="Ce_maxInput" name="Ce_max">-</td>
+        <td contenteditable="true" id="Zr_maxInput" name="Zr_max">-</td>
+        <td contenteditable="true" id="Ta_maxInput" name="Ta_max">-</td>
+        <td contenteditable="true" id="Sn_maxInput" name="Sn_max">-</td>
+    </tr>
+</tbody>
+</table>
+
+    <h3>Ensaio de Tração</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Limite de Resistencia (MPa)</th>
+                <th>Limite de Escoamento (MPa)</th>
+                <th>Alongamento (%)</th>
+                <th>Redução de Área (%)</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+
+    <tr>
+        <td>mín.</td>
+        <td contenteditable="true" id="Limite_Resistencia_minInput" name="Limite_Resistencia_min">-</td>
+        <td contenteditable="true" id="Limite_Escoamento_minInput" name="Limite_Escoamento_min">-</td>
+        <td contenteditable="true" id="Alongamento_minInput" name="Alongamento_min">-</td>
+        <td contenteditable="true" id="Reducao_Area_minInput" name="Reducao_Area_min">-</td>
+    </tr>
+    <tr>
+        <td>máx.</td>
+        <td contenteditable="true" id="Limite_Resistencia_maxInput" name="Limite_Resistencia_max">-</td>
+        <td contenteditable="true" id="Limite_Escoamento_maxInput" name="Limite_Escoamento_max">-</td>
+        <td contenteditable="true" id="Alongamento_maxInput" name="Alongamento_max">-</td>
+        <td contenteditable="true" id="Reducao_Area_maxInput" name="Reducao_Area_max">-</td>
+    </tr>
+</tbody>
+</table>
+
+<h3>Ensaio de Dureza - Núcleo</h3>
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Dureza Brinell</th>
+            <th>Dureza Rockwell C</th>
+            <th>AlDureza Vickers</th>
+            <th>Dureza Vickers</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+
+
+        <td>mín.</td>
+    <td contenteditable="true" id="Dureza_Brinell_minInput" name="Dureza_Brinell_min">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_C_minInput" name="Dureza_Rockwell_C_min">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_A_minInput" name="Dureza_Rockwell_A_min">-</td>
+    <td contenteditable="true" id="Dureza_Vickers_minInput" name="Dureza_Vickers_min">-</td>
+</tr>
+<tr>
+    <td>máx. (mm)</td>
+    <td contenteditable="true" id="Dureza_Brinell_maxInput" name="Dureza_Brinell_max">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_C_maxInput" name="Dureza_Rockwell_C_max">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_A_maxInput" name="Dureza_Rockwell_A_max">-</td>
+    <td contenteditable="true" id="Dureza_Vickers_maxInput" name="Dureza_Vickers_max">-</td>
+</tr>
+</tbody>
+</table><h3>Ensaio de Dureza - Núcleo</h3>
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Dureza Brinell</th>
+            <th>Dureza Rockwell C</th>
+            <th>AlDureza Vickers</th>
+            <th>Dureza Vickers</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+
+
+    <td>mín.</td>
+    <td contenteditable="true" id="Dureza_Brinell_minInput" name="Dureza_Brinell_min">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_C_minInput" name="Dureza_Rockwell_C_min">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_A_minInput" name="Dureza_Rockwell_A_min">-</td>
+    <td contenteditable="true" id="Dureza_Vickers_minInput" name="Dureza_Vickers_min">-</td>
+</tr>
+<tr>
+    <td>máx. (mm)</td>
+    <td contenteditable="true" id="Dureza_Brinell_maxInput" name="Dureza_Brinell_max">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_C_maxInput" name="Dureza_Rockwell_C_max">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_A_maxInput" name="Dureza_Rockwell_A_max">-</td>
+    <td contenteditable="true" id="Dureza_Vickers_maxInput" name="Dureza_Vickers_max">-</td>
+</tr>
+</tbody>
+</table>
+<h3>Ensaio de Dureza - Superfície</h3>
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Dureza Brinell</th>
+            <th>Dureza Rockwell C</th>
+            <th>AlDureza Vickers</th>
+            <th>Dureza Vickers</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+
+
+    <td>mín.</td>
+    <td contenteditable="true" id="Dureza_Brinell_minInput" name="Dureza_Brinell_min">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_C_minInput" name="Dureza_Rockwell_C_min">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_A_minInput" name="Dureza_Rockwell_A_min">-</td>
+    <td contenteditable="true" id="Dureza_Vickers_minInput" name="Dureza_Vickers_min">-</td>
+</tr>
+<tr>
+    <td>máx. (mm)</td>
+    <td contenteditable="true" id="Dureza_Brinell_maxInput" name="Dureza_Brinell_max">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_C_maxInput" name="Dureza_Rockwell_C_max">-</td>
+    <td contenteditable="true" id="Dureza_Rockwell_A_maxInput" name="Dureza_Rockwell_A_max">-</td>
+    <td contenteditable="true" id="Dureza_Vickers_maxInput" name="Dureza_Vickers_max">-</td>
+</tr>
+</tbody>
+</table>
+<div class="table-container">
+    <div>
+        <h3>Ensaio de Impacto Charpy</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Especificação</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>mín. (mm)</td>
+                    <td contenteditable="true" id="Impacto_Charpy_minInput" name="Impacto_Charpy_min">-</td>
+                </tr>
+                <tr>
+                    <td>máx. (mm)</td>
+                    <td contenteditable="true" id="Impacto_Charpy_maxInput" name="Impacto_Charpy_max">-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <h3>Camada Endurecida</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Especificação</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>mín. (mm)</td>
+                    <td contenteditable="true" id="Camada_Endurecida_minInput" name="Camada_Endurecida_min">-</td>
+                </tr>
+                <tr>
+                    <td>máx. (mm)</td>
+                    <td contenteditable="true" id="Camada_Endurecida_maxInput" name="Camada_Endurecida_max">-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

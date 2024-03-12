@@ -1,0 +1,109 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <link rel="stylesheet" href="./css/stylec.css">
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        .bts {
+            background-color: rgb(15, 15, 37);
+        }
+    </style>
+</head>
+
+    <body>
+        <header class="cabecalho">
+            <nav class="cabecalho__menu">
+                <a class="cabecalho__menu__link" href="index.html">Home</a>
+                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+                <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
+                <a class="cabecalho__menu__link" hred="relatorio.html"> Relatórios</a>
+            </nav>
+</header>
+
+
+
+    <h1>
+        Formulário de Cadastro de Novos Clientes !
+    </h1>
+    <h2>
+        Lembre de preencher os campos de forma uniforme 
+    </h2>
+
+    <!-- Formulário para cadastro dos clientes -->
+    <form action="cadastrar_cliente.php" method="post" id="formulario"> 
+        <!------------------------------ DADOS PESSOAIS --------------------------->
+        
+        <div class="tabela-container">
+            <h3>Dados Pessoais</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><label for="COD">Nome do Cliente:</label></td>
+                        <td><input type="text" id="COD" name="COD"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="Endereco">Endereço:</label></td>
+                        <td><input type="text" id="Endereco" name="Endereco"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="TELEFONE_1">Telefone 1:</label></td>
+                        <td><input type="text" id="TELEFONE_1" name="TELEFONE_1"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="TELEFONE_2">Telefone 2:</label></td>
+                        <td><input type="text" id="TELEFONE_2" name="TELEFONE_2"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="TELEFONE_3">Telefone 3:</label></td>
+                        <td><input type="text" id="TELEFONE_3" name="TELEFONE_3"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="TELEFONE_4">Telefone 4:</label></td>
+                        <td><input type="text" id="TELEFONE_4" name="TELEFONE_4"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="CNPJ">CNPJ:</label></td>
+                        <td><input type="text" id="CNPJ" name="CNPJ"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="IE">IE:</label></td>
+                        <td><input type="text" id="IE" name="IE"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="EMAIL">Email:</label></td>
+                        <td><input type="text" id="EMAIL" name="EMAIL"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="END_EMPRESA">Endereço da Empresa:</label></td>
+                        <td><input type="text" id="END_EMPRESA" name="END_EMPRESA"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="END_CORRESPONDENCIA">Endereço de Corresp.:</label></td>
+                        <td><input type="text" id="END_CORRESPONDENCIA" name="END_CORRESPONDENCIA"></td>
+                    </tr>
+                </tbody>
+                
+            </table>
+            <button class="bts" type="submit" name="submit">Cadastrar</button>
+        </div>
+        
+    
+    
+    </form>
+
+</body>
