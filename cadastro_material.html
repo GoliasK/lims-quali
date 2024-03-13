@@ -43,10 +43,10 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
             <a class="cabecalho__menu__link" href="relatorio.html"> Relatórios</a>
         </nav>
-</header>
+    </header>
     <h1>Análise Química</h1>
     <h2> Mantenha o registro Unificado</h2>
-    <h3>Use sempre letra maiuscula e "_" no lugar do espaço*.</h3>
+    <h3>Use sempre letra maiúscula e "_" no lugar do espaço*.</h3>
     <h3> ---------------------------</h3>
     <form action="cadastrar_material.php" method="post">
         <table>
@@ -55,18 +55,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                     <td><label for="amostraInput">Material: </label></td>
                     <td><input type="text" id="amostraInput" name="amostra" required></td>
                 </tr>
-    <tr>
-        <td><label for="materialInput">Fornecedor:</label></td>
-        <td><input type="text" id="materialInput" name="fornecedor" required></td>
-    </tr>
-    
-    </table>
-    <h3>Composição (% peso)</h3>
-    <table>
-        <thead>
-            <tr>
-                <th></th>
-                <th>C</th>
+                <tr>
+                    <td><label for="materialInput">Fornecedor:</label></td>
+                    <td><input type="text" id="materialInput" name="fornecedor" required></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Composição (% peso)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>C</th>
                 <th>Mn</th>
                 <th>P</th>
                 <th>S</th>
@@ -84,8 +85,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <tbody>
             <tr>
                 <td>Especificado (mín.)</td>
-                    <td contenteditable="true" id="C_minInput">-</td>
-                    <input type="hidden" id="C_min" name="C_min">
+                <td contenteditable="true" id="C_minInput" name="C_min">-</td>
+                <input type="hidden" id="C_min" name="C_min">
                     <td contenteditable="true" id="Mn_minInput">-</td>
                     <input type="hidden" id="Mn_min" name="Mn_min">
                     <td contenteditable="true" id="P_minInput">-</td>
@@ -217,25 +218,23 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 </tbody>
 </table>
 
-    <h3>Ensaio de Tração</h3>
-    <table>
-        <thead>
-            <tr>
-                <th></th>
-                <th>Limite de Resistencia (MPa)</th>
+
+<h3>Ensaio de Tração</h3>
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Limite de Resistência (MPa)</th>
                 <th>Limite de Escoamento (MPa)</th>
                 <th>Alongamento (%)</th>
                 <th>Redução de Área (%)</th>
-
             </tr>
         </thead>
         <tbody>
             <tr>
-
-                <tr>
-                    <td>mín.</td>
-                    <td contenteditable="true" id="Limite_Resistencia_minInput" name="Limite_Resistencia_min">-</td>
-                    <input type="hidden" id="Limite_Resistencia_min" name="Limite_Resistencia_min">
+                <td>mín.</td>
+                <td contenteditable="true" id="Limite_Resistencia_minInput" name="Limite_Resistencia_min">-</td>
+                <input type="hidden" id="Limite_Resistencia_min" name="Limite_Resistencia_min">
                     <td contenteditable="true" id="Limite_Escoamento_minInput" name="Limite_Escoamento_min">-</td>
                     <input type="hidden" id="Limite_Escoamento_min" name="Limite_Escoamento_min">
                     <td contenteditable="true" id="Alongamento_minInput" name="Alongamento_min">-</td>
@@ -254,9 +253,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                     <td contenteditable="true" id="Reducao_Area_maxInput" name="Reducao_Area_max">-</td>
                     <input type="hidden" id="Reducao_Area_max" name="Reducao_Area_max">
                 </tr>
-                
-</tbody>
-</table>
+            </tbody>
+        </table>
 
 <h3>Ensaio de Dureza - Núcleo</h3>
 <table>
@@ -387,11 +385,10 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                     <input type="hidden" id="Impacto_Charpy_min" name="Impacto_Charpy_min">
                 </tr>
                 <tr>
-                    <td>máx. (mm)</td>
+                    <td>máx. (J)</td>
                     <td contenteditable="true" id="Impacto_Charpy_maxInput" name="Impacto_Charpy_max">-</td>
                     <input type="hidden" id="Impacto_Charpy_max" name="Impacto_Charpy_max">
                 </tr>
-                
             </tbody>
         </table>
     </div>
@@ -406,26 +403,21 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             </thead>
             <tbody>
                 <tr>
-                    <td>mín. (mm)</td>
-                    <td contenteditable="true" id="Camada_Endurecida_minInput" name="Camada_Endurecida_min">-</td>
-                    <input type="hidden" id="Camada_Endurecida_min" name="Camada_Endurecida_min">
+                    <td>Profundidade (mm)</td>
+                    <td contenteditable="true" id="Camada_EndurecidaInput" name="Camada_Endurecida">-</td>
+                    <input type="hidden" id="Camada_Endurecida" name="Camada_Endurecida">
                 </tr>
                 <tr>
-                    <td>máx. (mm)</td>
-                    <td contenteditable="true" id="Camada_Endurecida_maxInput" name="Camada_Endurecida_max">-</td>
-                    <input type="hidden" id="Camada_Endurecida_max" name="Camada_Endurecida_max">
-                </tr>
-                
+                <td>máx. (J)</td>
+                    <td contenteditable="true" id="Impacto_Charpy_maxInput" name="Impacto_Charpy_max">-</td>
+                    <input type="hidden" id="Impacto_Charpy_max" name="Impacto_Charpy_max">
             </tbody>
-            
         </table>
-        
     </div>
-
 </div>
-<label for="submit">Cadastrar:</label>
-        <button class="bts" type="submit" id="submit" name="submit">Cadastrar</button>
-        <input type="hidden" id="" name="">
-    </form>
+
+<button class="bts" type="submit" id="submit" name="submit">Cadastrar</button>
+<input type="hidden" id="hiddenInput" name="hiddenInput">
+</form>
 </body>
 </html>
