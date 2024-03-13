@@ -49,10 +49,12 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <h3>Use sempre letra maiuscula e "_" no lugar do espaço*.</h3>
     <h3> ---------------------------</h3>
     <form action="cadastrar_material.php" method="post">
-    <tr>
-        <td><label for="amostraInput">Material: </label></td>
-        <td><input type="text" id="amostraInput" name="amostra" required></td>
-    </tr>
+        <table>
+            <tbody>
+                <tr>
+                    <td><label for="amostraInput">Material: </label></td>
+                    <td><input type="text" id="amostraInput" name="amostra" required></td>
+                </tr>
     <tr>
         <td><label for="materialInput">Fornecedor:</label></td>
         <td><input type="text" id="materialInput" name="fornecedor" required></td>
@@ -79,7 +81,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <tbody>
             <tr>
                 <td>Especificado (mín.)</td>
-                    <td contenteditable="true" id="C_minInput" name="C_min">-</td>
+                <td contenteditable="true" id="C_minInput">-</td>
+                <input type="hidden" id="C_min" name="C_min">
                     <td contenteditable="true" id="Mn_minInput" name="Mn_min">-</td>
                 <td contenteditable="true" id="P_minInput" name="P_min">-</td>
                 <td contenteditable="true" id="S_minInput" name="S_min">-</td>
@@ -224,7 +227,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <td contenteditable="true" id="Dureza_Vickers_maxInput" name="Dureza_Vickers_max">-</td>
 </tr>
 </tbody>
-</table><h3>Ensaio de Dureza - Núcleo</h3>
+</table>
+<h3>Ensaio de Dureza - Núcleo</h3>
 <table>
     <thead>
         <tr>
@@ -332,6 +336,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
 </div>
 <label for="submit">Cadastrar:</label>
-<button class="bts" type="submit" id="submit" name="submit">Cadastrar</button></form>
+        <button class="bts" type="submit" id="submit" name="submit">Cadastrar</button>
+    </form>
 </body>
 </html>
