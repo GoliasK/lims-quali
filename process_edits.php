@@ -166,12 +166,30 @@ if (!empty($data['qualificação']) || !empty($data['especificacao'])) {
         echo "não foi ";
     }
 }
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "material";
+$port = 3306;
+$monn = new mysqli($servername, $username, $password, $database, $port);
+
+$sql = "INSERT INTO especificacao (amostra, versao) VALUES (?, ?)";
+$stmt = $monn->prepare($sql);
+$stmt->bind_param("si",$data['material'], $versao);
+$stmt->execute();
+// Fecha a conexão com o banco de dados
+if ($monn->query($sql) === TRUE) {
+    echo "New record created successfully";
+} else {
+    echo "Error: " . $sql . "<br>" . $monn->error;
+} 
 
 // Debug: Mostra uma mensagem de sucesso se a inserção for bem-sucedida
 echo "Record inserted successfully.";
 
 header( 'Location: cadastro.html?success=1' );
 exit();
+$monn->close();
 $stmt->close();
 $conn->close();
 ?>
