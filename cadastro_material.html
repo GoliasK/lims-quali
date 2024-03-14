@@ -25,12 +25,40 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             display: flex;
             justify-content: space-between;
             margin-top: 8px;
-            margin-left: 300px;
-            margin-right: 300px;
+            margin-left: 250px;
+            margin-right: 250px;
+            max-width: 1000px; 
         }
         .table-container table {
-            width: 48%;
+            width: 100%;
         }
+
+        body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f0f0; /* Defina a cor de fundo da página */
+    }
+    table {
+        width: 100%;
+        max-width: 1920px; /* Defina o tamanho máximo da tabela */
+        margin: 0 auto; /* Centraliza a tabela na página */
+        border-collapse: collapse;
+    }
+    table td {
+        padding: 10px; /* Espaçamento entre as células */
+        border: 1px solid #ccc; /* Borda entre as células */
+    }
+    input[type="text"] {
+        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+        text-align: center; /* Alinha o texto centralmente */
+    }
+    .left-column, .right-column {
+        width: 50%;
+        text-align: center; /* Centraliza o conteúdo na coluna */
+    }
+
     </style>
 </head>
 <body>
@@ -48,7 +76,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <h2> Mantenha o registro Unificado</h2>
     <h3>Use sempre letra maiúscula e "_" no lugar do espaço*.</h3>
     <h3> ---------------------------</h3>
-    <form id="myForm" action="cadastrar_material.php" method="post">
+    <form action="cadastrar_material.php" method="post">
 
     
 
@@ -89,61 +117,37 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <tr>
                 <td>Especificado (mín.)</td>
 
-                    <td contenteditable="true" id="C_minInput">-</td>
-                    <input type="hidden" id="C_min" name="C_min">
-                    <td contenteditable="true" id="Mn_minInput">-</td>
-                    <input type="hidden" id="Mn_min" name="Mn_min">
-                    <td contenteditable="true" id="P_minInput">-</td>
-                    <input type="hidden" id="P_min" name="P_min">
-                    <td contenteditable="true" id="S_minInput">-</td>
-                    <input type="hidden" id="S_min" name="S_min">
-                    <td contenteditable="true" id="Si_minInput">-</td>
-                    <input type="hidden" id="Si_min" name="Si_min">
-                    <td contenteditable="true" id="Cr_minInput">-</td>
-                    <input type="hidden" id="Cr_min" name="Cr_min">
-                    <td contenteditable="true" id="Ni_minInput">-</td>
-                    <input type="hidden" id="Ni_min" name="Ni_min">
-                    <td contenteditable="true" id="Mo_minInput">-</td>
-                    <input type="hidden" id="Mo_min" name="Mo_min">
-                    <td contenteditable="true" id="Cu_minInput">-</td>
-                    <input type="hidden" id="Cu_min" name="Cu_min">
-                    <td contenteditable="true" id="N_minInput">-</td>
-                    <input type="hidden" id="N_min" name="N_min">
-                    <td contenteditable="true" id="Al_minInput">-</td>
-                    <input type="hidden" id="Al_min" name="Al_min">
-                    <td contenteditable="true" id="V_minInput">-</td>
-                    <input type="hidden" id="V_min" name="V_min">
-                    <td contenteditable="true" id="W_minInput">-</td>
-                    <input type="hidden" id="W_min" name="W_min">
+                <td><input type="text" id="C_min" name="C_min" placeholder="-"></td>
+                <td><input type="text" id="Mn_min" name="Mn_min" placeholder="-"></td>
+                <td><input type="text" id="P_min" name="P_min" placeholder="-"></td>
+                <td><input type="text" id="S_min" name="S_min" placeholder="-"></td>
+                <td><input type="text" id="Si_min" name="Si_min" placeholder="-"></td>
+                <td><input type="text" id="Cr_min" name="Cr_min"placeholder="-"></td>
+                <td><input type="text" id="Ni_min" name="Ni_min" placeholder="-"></td>
+                <td><input type="text" id="Mo_min" name="Mo_min"placeholder="-"></td>
+                <td><input type="text" id="Cu_min" name="Cu_min" placeholder="-"></td>
+                <td><input type="text" id="N_min" name="N_min" placeholder="-"></td>
+                <td><input type="text" id="Al_min" name="Al_min" placeholder="-"></td>
+                <td><input type="text" id="V_min" name="V_min"placeholder="-"></td>
+                <td><input type="text" id="W_min" name="W_min"placeholder="-"></td>
+                
                   </tr>
             <tr>
                 <td>Especificado (máx.)</td>
-                <td contenteditable="true" id="C_maxInput" name="C_max">-</td>
-                <input type="hidden" id="C_max" name="C_max">
-                <td contenteditable="true" id="Mn_maxInput" name="Mn_max">-</td>
-                <input type="hidden" id="Mn_max" name="Mn_max">
-                <td contenteditable="true" id="P_maxInput" name="P_max">-</td>
-                <input type="hidden" id="P_max" name="P_max">
-                <td contenteditable="true" id="S_maxInput" name="S_max">-</td>
-                <input type="hidden" id="S_max" name="S_max">
-                <td contenteditable="true" id="Si_maxInput" name="Si_max">-</td>
-                <input type="hidden" id="Si_max" name="Si_max">
-                <td contenteditable="true" id="Cr_maxInput" name="Cr_max">-</td>
-                <input type="hidden" id="Cr_max" name="Cr_max">
-                <td contenteditable="true" id="Ni_maxInput" name="Ni_max">-</td>
-                <input type="hidden" id="Ni_max" name="Ni_max">
-                <td contenteditable="true" id="Mo_maxInput" name="Mo_max">-</td>
-                <input type="hidden" id="Mo_max" name="Mo_max">
-                <td contenteditable="true" id="Cu_maxInput" name="Cu_max">-</td>
-                <input type="hidden" id="Cu_max" name="Cu_max">
-                <td contenteditable="true" id="N_maxInput" name="N_max">-</td>
-                <input type="hidden" id="N_max" name="N_max">
-                <td contenteditable="true" id="Al_maxInput" name="Al_max">-</td>
-                <input type="hidden" id="Al_max" name="Al_max">
-                <td contenteditable="true" id="V_maxInput" name="V_max">-</td>
-                <input type="hidden" id="V_max" name="V_max">
-                <td contenteditable="true" id="W_maxInput" name="W_max">-</td>
-                <input type="hidden" id="W_max" name="W_max">
+                <td><input type="text" id="C_max" name="C_max" placeholder="-"></td>
+                <td><input type="text" id="Mn_max" name="Mn_max" placeholder="-"></td>
+                <td><input type="text" id="P_max" name="P_max" placeholder="-"></td>
+                <td><input type="text" id="S_max" name="S_max" placeholder="-"></td>
+                <td><input type="text" id="Si_max" name="Si_max" placeholder="-"></td>
+                <td><input type="text" id="Cr_max" name="Cr_max" placeholder="-"></td>
+                <td><input type="text" id="Ni_max" name="Ni_max" placeholder="-"></td>
+                <td><input type="text" id="Mo_max" name="Mo_max" placeholder="-"></td>
+                <td><input type="text" id="Cu_max" name="Cu_max" placeholder="-"></td>
+                <td><input type="text" id="N_max" name="N_max" placeholder="-"></td>
+                <td><input type="text" id="Al_max" name="Al_max" placeholder="-"></td>
+                <td><input type="text" id="V_max" name="V_max" placeholder="-"></td>
+                <td><input type="text" id="W_max" name="W_max" placeholder="-"></td>
+
                 
             </tr>
         </tbody>
@@ -173,50 +177,32 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <tr>
     <tr>
         <td>Especificado (mín.)</td>
-        <td contenteditable="true" id="Co_minInput" name="Co_min">-</td>
-        <input type="hidden" id="Co_min" name="Co_min">
-        <td contenteditable="true" id="Ti_minInput" name="Ti_min">-</td>
-        <input type="hidden" id="Ti_min" name="Ti_min">
-        <td contenteditable="true" id="Pb_minInput" name="Pb_min">-</td>
-        <input type="hidden" id="Pb_min" name="Pb_min">
-        <td contenteditable="true" id="B_minInput" name="B_min">-</td>
-        <input type="hidden" id="B_min" name="B_min">
-        <td contenteditable="true" id="Ca_minInput" name="Ca_min">-</td>
-        <input type="hidden" id="Ca_min" name="Ca_min">
-        <td contenteditable="true" id="Mg_minInput" name="Mg_min">-</td>
-        <input type="hidden" id="Mg_min" name="Mg_min">
-        <td contenteditable="true" id="Ce_minInput" name="Ce_min">-</td>
-        <input type="hidden" id="Ce_min" name="Ce_min">
-        <td contenteditable="true" id="Zr_minInput" name="Zr_min">-</td>
-        <input type="hidden" id="Zr_min" name="Zr_min">
-        <td contenteditable="true" id="Ta_minInput" name="Ta_min">-</td>
-        <input type="hidden" id="Ta_min" name="Ta_min">
-        <td contenteditable="true" id="Sn_minInput" name="Sn_min">-</td>
-        <input type="hidden" id="Sn_min" name="Sn_min">
+        <td><input type="text" id="Co_min" name="Co_min" placeholder="-"></td>
+        <td><input type="text" id="Ti_min" name="Ti_min" placeholder="-"></td>
+        <td><input type="text" id="Pb_min" name="Pb_min" placeholder="-"></td>
+        <td><input type="text" id="B_min" name="B_min" placeholder="-"></td>
+        <td><input type="text" id="Ca_min" name="Ca_min" placeholder="-"></td>
+        <td><input type="text" id="Mg_min" name="Mg_min" placeholder="-"></td>
+        <td><input type="text" id="Ce_min" name="Ce_min" placeholder="-"></td>
+        <td><input type="text" id="Zr_min" name="Zr_min" placeholder="-"></td>
+        <td><input type="text" id="Ta_min" name="Ta_min" placeholder="-"></td>
+        <td><input type="text" id="Sn_min" name="Sn_min" placeholder="-"></td>
+        
         
     </tr>
     <tr>
         <td>Especificado (máx.)</td>
-        <td contenteditable="true" id="Co_maxInput" name="Co_max">-</td>
-        <input type="hidden" id="Co_max" name="Co_max">
-        <td contenteditable="true" id="Ti_maxInput" name="Ti_max">-</td>
-        <input type="hidden" id="Ti_max" name="Ti_max">
-        <td contenteditable="true" id="Pb_maxInput" name="Pb_max">-</td>
-        <input type="hidden" id="Pb_max" name="Pb_max">
-        <td contenteditable="true" id="B_maxInput" name="B_max">-</td>
-        <input type="hidden" id="B_max" name="B_max">
-        <td contenteditable="true" id="Ca_maxInput" name="Ca_max">-</td>
-        <input type="hidden" id="Ca_max" name="Ca_max">
-        <td contenteditable="true" id="Mg_maxInput" name="Mg_max">-</td>
-        <input type="hidden" id="Mg_max" name="Mg_max">
-        <td contenteditable="true" id="Ce_maxInput" name="Ce_max">-</td>
-        <input type="hidden" id="Ce_max" name="Ce_max">
-        <td contenteditable="true" id="Zr_maxInput" name="Zr_max">-</td>
-        <input type="hidden" id="Zr_max" name="Zr_max">
-        <td contenteditable="true" id="Ta_maxInput" name="Ta_max">-</td>
-        <input type="hidden" id="Ta_max" name="Ta_max">
-        <td contenteditable="true" id="Sn_maxInput" name="Sn_max">-</td>
-        <input type="hidden" id="Sn_max" name="Sn_max">
+        <td><input type="text" id="Co_max" name="Co_max" placeholder="-"></td>
+        <td><input type="text" id="Ti_max" name="Ti_max" placeholder="-"></td>
+        <td><input type="text" id="Pb_max" name="Pb_max" placeholder="-"></td>
+        <td><input type="text" id="B_max" name="B_max" placeholder="-"></td>
+        <td><input type="text" id="Ca_min" name="Ca_min" placeholder="-"></td>
+        <td><input type="text" id="Mg_max" name="Mg_max" placeholder="-"></td>
+        <td><input type="text" id="Ce_max" name="Ce_max" placeholder="-"></td>
+        <td><input type="text" id="Zr_max" name="Zr_max" placeholder="-"></td>
+        <td><input type="text" id="Ta_max" name="Ta_max" placeholder="-"></td>
+        <td><input type="text" id="Sn_max" name="Sn_max" placeholder="-"></td>
+        
         
     </tr>
 </tbody>
@@ -237,25 +223,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <tbody>
             
                 <td>mín.</td>
-                <td contenteditable="true" id="Limite_Resistencia_minInput" name="Limite_Resistencia_min">-</td>
-                <input type="hidden" id="Limite_Resistencia_min" name="Limite_Resistencia_min">
-                    <td contenteditable="true" id="Limite_Escoamento_minInput" name="Limite_Escoamento_min">-</td>
-                    <input type="hidden" id="Limite_Escoamento_min" name="Limite_Escoamento_min">
-                    <td contenteditable="true" id="Alongamento_minInput" name="Alongamento_min">-</td>
-                    <input type="hidden" id="Alongamento_min" name="Alongamento_min">
-                    <td contenteditable="true" id="Reducao_Area_minInput" name="Reducao_Area_min">-</td>
-                    <input type="hidden" id="Reducao_Area_min" name="Reducao_Area_min">
+                <td><input type="text" id="Limite_Resistencia_min" name="Limite_Resistencia_min" placeholder="-"></td>
+                <td><input type="text" id="Limite_Escoamento_min" name="Limite_Escoamento_min" placeholder="-"></td>
+                <td><input type="text" id="Alongamento_min" name="Alongamento_min" placeholder="-"></td>
+                <td><input type="text" id="Reducao_Area_min" name="Reducao_Area_min" placeholder="-"></td>
+                
                 </tr>
                 <tr>
                     <td>máx.</td>
-                    <td contenteditable="true" id="Limite_Resistencia_maxInput" name="Limite_Resistencia_max">-</td>
-                    <input type="hidden" id="Limite_Resistencia_max" name="Limite_Resistencia_max">
-                    <td contenteditable="true" id="Limite_Escoamento_maxInput" name="Limite_Escoamento_max">-</td>
-                    <input type="hidden" id="Limite_Escoamento_max" name="Limite_Escoamento_max">
-                    <td contenteditable="true" id="Alongamento_maxInput" name="Alongamento_max">-</td>
-                    <input type="hidden" id="Alongamento_max" name="Alongamento_max">
-                    <td contenteditable="true" id="Reducao_Area_maxInput" name="Reducao_Area_max">-</td>
-                    <input type="hidden" id="Reducao_Area_max" name="Reducao_Area_max">
+                    <td><input type="text" id="Limite_Resistencia_max" name="Limite_Resistencia_max" placeholder="-"></td>
+                    <td><input type="text" id="Limite_Escoamento_max" name="Limite_Escoamento_max" placeholder="-"></td>
+                    <td><input type="text" id="Alongamento_max" name="Alongamento_max" placeholder="-"></td>
+                    <td><input type="text" id="Reducao_Area_max" name="Reducao_Area_max" placeholder="-"></td>
+                    
                 </tr>
             </tbody>
         </table>
@@ -274,25 +254,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <tbody>
         <tr>
             <td>mín.</td>
-            <td contenteditable="true" id="Dureza_Brinell_minInput" name="Dureza_Brinell_min">-</td>
-            <input type="hidden" id="Dureza_Brinell_min" name="Dureza_Brinell_min">
-            <td contenteditable="true" id="Dureza_Rockwell_C_minInput" name="Dureza_Rockwell_C_min">-</td>
-            <input type="hidden" id="Dureza_Rockwell_C_min" name="Dureza_Rockwell_C_min">
-            <td contenteditable="true" id="Dureza_Rockwell_A_minInput" name="Dureza_Rockwell_A_min">-</td>
-            <input type="hidden" id="Dureza_Rockwell_A_min" name="Dureza_Rockwell_A_min">
-            <td contenteditable="true" id="Dureza_Vickers_minInput" name="Dureza_Vickers_min">-</td>
-            <input type="hidden" id="Dureza_Vickers_min" name="Dureza_Vickers_min">
+            <td><input type="text" id="Dureza_Brinell_min" name="Dureza_Brinell_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_Rockwell_C_min" name="Dureza_Rockwell_C_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_Rockwell_A_min" name="Dureza_Rockwell_A_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_Vickers_min" name="Dureza_Vickers_min" placeholder="-"></td>
+            
         </tr>
         <tr>
             <td>máx. (mm)</td>
-            <td contenteditable="true" id="Dureza_Brinell_maxInput" name="Dureza_Brinell_max">-</td>
-            <input type="hidden" id="Dureza_Brinell_max" name="Dureza_Brinell_max">
-            <td contenteditable="true" id="Dureza_Rockwell_C_maxInput" name="Dureza_Rockwell_C_max">-</td>
-            <input type="hidden" id="Dureza_Rockwell_C_max" name="Dureza_Rockwell_C_max">
-            <td contenteditable="true" id="Dureza_Rockwell_A_maxInput" name="Dureza_Rockwell_A_max">-</td>
-            <input type="hidden" id="Dureza_Rockwell_A_max" name="Dureza_Rockwell_A_max">
-            <td contenteditable="true" id="Dureza_Vickers_maxInput" name="Dureza_Vickers_max">-</td>
-            <input type="hidden" id="Dureza_Vickers_max" name="Dureza_Vickers_max">
+            <td><input type="text" id="Dureza_Brinell_max" name="Dureza_Brinell_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_Rockwell_C_max" name="Dureza_Rockwell_C_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_Rockwell_A_max" name="Dureza_Rockwell_A_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_Vickers_max" name="Dureza_Vickers_max" placeholder="-"></td>
+            
         </tr>
         
 </tbody>
@@ -311,25 +285,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <tbody>
         <tr>
             <td>mín.</td>
-            <td contenteditable="true" id="Dureza_BrinellN_minInput" name="Dureza_BrinellN_min">-</td>
-            <input type="hidden" id="Dureza_BrinellN_min" name="Dureza_BrinellN_min">
-            <td contenteditable="true" id="Dureza_RockwellN_C_minInput" name="Dureza_RockwellN_C_min">-</td>
-            <input type="hidden" id="Dureza_RockwellN_C_min" name="Dureza_RockwellN_C_min">
-            <td contenteditable="true" id="Dureza_RockwellN_A_minInput" name="Dureza_RockwellN_A_min">-</td>
-            <input type="hidden" id="Dureza_RockwellN_A_min" name="Dureza_RockwellN_A_min">
-            <td contenteditable="true" id="Dureza_VickersN_minInput" name="Dureza_VickersN_min">-</td>
-            <input type="hidden" id="Dureza_VickersN_min" name="Dureza_VickersN_min">
+            <td><input type="text" id="Dureza_BrinellN_min" name="Dureza_BrinellN_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellN_C_min" name="Dureza_RockwellN_C_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellN_A_min" name="Dureza_RockwellN_A_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_VickersN_min" name="Dureza_VickersN_min" placeholder="-"></td>
+            
         </tr>
         <tr>
             <td>máx. (mm)</td>
-            <td contenteditable="true" id="Dureza_BrinellN_maxInput" name="Dureza_BrinellN_max">-</td>
-            <input type="hidden" id="Dureza_BrinellN_max" name="Dureza_BrinellN_max">
-            <td contenteditable="true" id="Dureza_RockwellN_C_maxInput" name="Dureza_RockwellN_C_max">-</td>
-            <input type="hidden" id="Dureza_RockwellN_C_max" name="Dureza_RockwellN_C_max">
-            <td contenteditable="true" id="Dureza_RockwellN_A_maxInput" name="Dureza_RockwellN_A_max">-</td>
-            <input type="hidden" id="Dureza_RockwellN_A_max" name="Dureza_RockwellN_A_max">
-            <td contenteditable="true" id="Dureza_VickersN_maxInput" name="Dureza_VickersN_max">-</td>
-            <input type="hidden" id="Dureza_VickersN_max" name="Dureza_VickersN_max">
+            <td><input type="text" id="Dureza_BrinellN_max" name="Dureza_BrinellN_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellN_C_max" name="Dureza_RockwellN_C_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellN_A_max" name="Dureza_RockwellN_A_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_VickersN_max" name="Dureza_VickersN_max" placeholder="-"></td>
+            
         </tr>
         
 </tbody>
@@ -348,25 +316,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <tbody>
         <tr>
             <td>mín.</td>
-            <td contenteditable="true" id="Dureza_BrinellS_minInput" name="Dureza_BrinellS_min">-</td>
-            <input type="hidden" id="Dureza_BrinellS_min" name="Dureza_BrinellS_min">
-            <td contenteditable="true" id="Dureza_RockwellS_C_minInput" name="Dureza_RockwellS_C_min">-</td>
-            <input type="hidden" id="Dureza_RockwellS_C_min" name="Dureza_RockwellS_C_min">
-            <td contenteditable="true" id="Dureza_RockwellS_A_minInput" name="Dureza_RockwellS_A_min">-</td>
-            <input type="hidden" id="Dureza_RockwellS_A_min" name="Dureza_RockwellS_A_min">
-            <td contenteditable="true" id="Dureza_VickersS_minInput" name="Dureza_VickersS_min">-</td>
-            <input type="hidden" id="Dureza_VickersS_min" name="Dureza_VickersS_min">
+            <td><input type="text" id="Dureza_BrinellS_min" name="Dureza_BrinellS_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellS_C_min" name="Dureza_RockwellS_C_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellS_A_min" name="Dureza_RockwellS_A_min" placeholder="-"></td>
+            <td><input type="text" id="Dureza_VickersS_min" name="Dureza_VickersS_min" placeholder="-"></td>
+            
         </tr>
         <tr>
             <td>máx. (mm)</td>
-            <td contenteditable="true" id="Dureza_BrinellS_maxInput" name="Dureza_BrinellS_max">-</td>
-            <input type="hidden" id="Dureza_BrinellS_max" name="Dureza_BrinellS_max">
-            <td contenteditable="true" id="Dureza_RockwellS_C_maxInput" name="Dureza_RockwellS_C_max">-</td>
-            <input type="hidden" id="Dureza_RockwellS_C_max" name="Dureza_RockwellS_C_max">
-            <td contenteditable="true" id="Dureza_RockwellS_A_maxInput" name="Dureza_RockwellS_A_max">-</td>
-            <input type="hidden" id="Dureza_RockwellS_A_max" name="Dureza_RockwellS_A_max">
-            <td contenteditable="true" id="Dureza_VickersS_maxInput" name="Dureza_VickersS_max">-</td>
-            <input type="hidden" id="Dureza_VickersS_max" name="Dureza_VickersS_max">
+            <td><input type="text" id="Dureza_BrinellS_max" name="Dureza_BrinellS_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellS_C_max" name="Dureza_RockwellS_C_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_RockwellS_A_max" name="Dureza_RockwellS_A_max" placeholder="-"></td>
+            <td><input type="text" id="Dureza_VickersS_max" name="Dureza_VickersS_max" placeholder="-"></td>
+            
         </tr>
         
 </tbody>
@@ -384,20 +346,20 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <tbody>
                 <tr>
                     <td>mín. (mm)</td>
-                    <td contenteditable="true" id="Impacto_Charpy_minInput" name="Impacto_Charpy_min">-</td>
-                    <input type="hidden" id="Impacto_Charpy_min" name="Impacto_Charpy_min">
+                    <td><input class="left-column" type="text" id="Impacto_Charpy_min" name="Impacto_Charpy_min" placeholder="-"></td>
+
                 </tr>
                 <tr>
                     <td>máx. (J)</td>
-                    <td contenteditable="true" id="Impacto_Charpy_maxInput" name="Impacto_Charpy_max">-</td>
-                    <input type="hidden" id="Impacto_Charpy_max" name="Impacto_Charpy_max">
+                    <td><input class="left-column"type="text" id="Impacto_Charpy_max" name="Impacto_Charpy_max" placeholder="-"></td>
+
                 </tr>
             </tbody>
         </table>
     </div>
     <div>
         <h3>Camada Endurecida</h3>
-        <table>
+        <table >
             <thead>
                 <tr>
                     <th>Especificação</th>
@@ -407,13 +369,13 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <tbody>
                 <tr>
                     <td>Profundidade (mm)</td>
-                    <td contenteditable="true" id="Camada_Endurecida_minInput" name="Camada_Endurecida_min">-</td>
-                    <input type="hidden" id="Camada_Endurecida_min" name="Camada_Endurecida_min">
+                    <td><input class="right-column" type="text" id="Camada_Endurecida_min" name="Camada_Endurecida_min" placeholder="-"></td>
+
                 </tr>
                 <tr>
                 <td>máx. (J)</td>
-                    <td contenteditable="true" id="Camada_Endurecida_maxInput" name="Camada_Endurecida_max">-</td>
-                    <input type="hidden" id="Camada_Endurecida_maxInput" name="Camada_Endurecida_max">
+                <td><input class="right-column" type="text" id="Camada_Endurecida_max" name="Camada_Endurecida_max" placeholder="-"></td>
+
             </tbody>
         </table>
     </div>
@@ -427,29 +389,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <button class="bts" type="submit" id="submit" name="submit">Cadastrar</button>
 <input type="hidden" id="hiddenInput" name="hiddenInput">
 </form>
-<script>
-    // Captura o evento de envio do formulário
-    document.getElementById('myForm').addEventListener('submit', function(event) {
-        event.preventDefault(); // Evita o envio padrão do formulário
 
-        // Captura os valores dos elementos contenteditable
-        var dados = {};
-        var elementosEditaveis = document.querySelectorAll('[contenteditable="true"]');
-        elementosEditaveis.forEach(function(elemento) {
-            dados[elemento.id] = elemento.innerText.trim(); // Use innerText para capturar o texto e trim() para remover espaços em branco extras
-        });
-
-        // Envia os dados para o servidor usando AJAX
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', 'cadastrar_material.php', true);
-        xhr.setRequestHeader('Content-Type', 'application/json');
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                console.log('Dados salvos no banco de dados com sucesso!');
-            }
-        };
-        xhr.send(JSON.stringify(dados));
-    });
-</script>
 </body>
 </html>

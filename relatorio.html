@@ -41,37 +41,5 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <h1>Formulário de Edição de Relatórios</h1>
         <h2> -- </h2>
         <h2>Lembre-se que sera registrado :</h2>
-        <form action="editar.php" method="post">
-            <div class="input-group">
-                <label for="numeroversaoInput">Número de OS:</label>
-                <input type="text" id="numeroversaoInput" name="numeroversao" required>
-            </div>
-            <!-- <button type="button" id="buscarVersao">Buscar Versão</button> -->
-        </form>
-    </div>
-</main>
-<script>
-    $(document).ready(function () {
-        // Event listener para o botão de buscar versão
-        $("#buscarVersao").click(function () {
-            var os = $("#numeroversaoInput").val();
-            // Faz uma requisição AJAX para buscar a versão
-            $.ajax({
-                url: "buscar_versao.php", // Arquivo PHP que fará a consulta SQL
-                method: "POST",
-                data: { os: os }, // Envia a OS para o PHP
-                success: function (response) {
-                    // Atualiza o valor do campo numeroversao com a versão encontrada
-                    $("#numeroversaoInput").val(response);
-                    
-                    numeroversaoInput = numeroversao;
-                },
-                error: function () {
-                    alert("Erro ao buscar a versão.");
-                }
-            });
-        });
-    });
-</script>
-</body>
-</html>
+        
+       

@@ -42,6 +42,7 @@ $Ce_min = $_POST['Ce_min'];
 $Zr_min = $_POST['Zr_min'];
 $Ta_min = $_POST['Ta_min'];
 $Sn_min = $_POST['Sn_min'];
+$Ca_min = $_POST['Ca_min'];
 $Co_max = $_POST['Co_max'];
 $Ti_max = $_POST['Ti_max'];
 $Pb_max = $_POST['Pb_max'];
@@ -94,41 +95,22 @@ $campos = "amostra, fornecedor, C_min, Mn_min, P_min, S_min, Si_min, Cr_min, Ni_
 // Montando os placeholders para a instrução preparada
 $placeholders = implode(', ', array_fill(0, count(explode(', ', $campos)), '?'));
 
-// Recupera os dados enviados via POST
-$dados = json_decode(file_get_contents('php://input'), true);
 
-// Aqui você pode processar e armazenar os dados no banco de dados
-// Exemplo simples: inserção dos dados em um banco de dados MySQL usando PDO
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=material', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+// Preparando a instrução SQL
+$stmt = $conn->prepare("INSERT INTO especificacao ($campos) VALUES ($placeholders)");
 
-    // Exemplo de inserção dos dados em uma tabela chamada 'dados_editaveis'
-    $stmt = $pdo->prepare('INSERT INTO especificacao (id, valor) VALUES (:id, :valor)');
-    foreach ($dados as $id => $valor) {
-        $stmt->execute(['id' => $id, 'valor' => $valor]);
-    }
+// Vincule os parâmetros à declaração preparada
+$stmt->bind_param("sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss", 
+    $amostra, $fornecedor, $C_min, $Mn_min, $P_min, $S_min, $Si_min, $Cr_min, $Ni_min, $Mo_min, $Cu_min, $N_min, $Al_min, $V_min, $W_min, $C_max, $Mn_max, $P_max, $S_max, $Si_max, $Cr_max, $Ni_max, $Mo_max, $Cu_max, $N_max, $Al_max, $V_max, $W_max, $Co_min, $Ti_min, $Pb_min, $B_min, $Ca_min, $Mg_min, $Ce_min, $Zr_min, $Ta_min, $Sn_min, $Co_max, $Ti_max, $Pb_max, $B_max, $Mg_max, $Ce_max, $Zr_max, $Ta_max, $Sn_max, $Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max, $Dureza_Brinell_min, $Dureza_Rockwell_C_min, $Dureza_Rockwell_A_min, $Dureza_Vickers_min, $Dureza_Brinell_max, $Dureza_Rockwell_C_max, $Dureza_Rockwell_A_max, $Dureza_Vickers_max, $Dureza_BrinellN_min, $Dureza_RockwellN_C_min, $Dureza_RockwellN_A_min, $Dureza_VickersN_min, $Dureza_BrinellN_max, $Dureza_RockwellN_C_max, $Dureza_RockwellN_A_max, $Dureza_VickersN_max, $Dureza_BrinellS_min, $Dureza_RockwellS_C_min, $Dureza_RockwellS_A_min, $Dureza_VickersS_min, $Dureza_BrinellS_max, $Dureza_RockwellS_C_max, $Dureza_RockwellS_A_max, $Dureza_VickersS_max, $Impacto_Charpy_min, $Impacto_Charpy_max, $Camada_Endurecida_min, $Camada_Endurecida_max);
 
-    echo 'Dados salvos com sucesso!';
-} catch (PDOException $e) {
-    echo 'Erro ao salvar os dados no banco de dados: ' . $e->getMessage();
-}
+// Execute a declaração preparada
+$stmt->execute();
 
-// // Preparando a instrução SQL
-// $stmt = $conn->prepare("INSERT INTO especificacao ($campos) VALUES ($placeholders)");
+// Feche a declaração preparada e a conexão
+$stmt->close();
+$conn->close();
 
-// // Vincule os parâmetros à declaração preparada
-// $stmt->bind_param("sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss", 
-//     $amostra, $fornecedor, $C_min, $Mn_min, $P_min, $S_min, $Si_min, $Cr_min, $Ni_min, $Mo_min, $Cu_min, $N_min, $Al_min, $V_min, $W_min, $C_max, $Mn_max, $P_max, $S_max, $Si_max, $Cr_max, $Ni_max, $Mo_max, $Cu_max, $N_max, $Al_max, $V_max, $W_max, $Co_min, $Ti_min, $Pb_min, $B_min, $Ca_min, $Mg_min, $Ce_min, $Zr_min, $Ta_min, $Sn_min, $Co_max, $Ti_max, $Pb_max, $B_max, $Mg_max, $Ce_max, $Zr_max, $Ta_max, $Sn_max, $Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max, $Dureza_Brinell_min, $Dureza_Rockwell_C_min, $Dureza_Rockwell_A_min, $Dureza_Vickers_min, $Dureza_Brinell_max, $Dureza_Rockwell_C_max, $Dureza_Rockwell_A_max, $Dureza_Vickers_max, $Dureza_BrinellN_min, $Dureza_RockwellN_C_min, $Dureza_RockwellN_A_min, $Dureza_VickersN_min, $Dureza_BrinellN_max, $Dureza_RockwellN_C_max, $Dureza_RockwellN_A_max, $Dureza_VickersN_max, $Dureza_BrinellS_min, $Dureza_RockwellS_C_min, $Dureza_RockwellS_A_min, $Dureza_VickersS_min, $Dureza_BrinellS_max, $Dureza_RockwellS_C_max, $Dureza_RockwellS_A_max, $Dureza_VickersS_max, $Impacto_Charpy_min, $Impacto_Charpy_max, $Camada_Endurecida_min, $Camada_Endurecida_max);
-
-// // Execute a declaração preparada
-// $stmt->execute();
-
-// // Feche a declaração preparada e a conexão
-// $stmt->close();
-// $conn->close();
-
-// // Redirecione o usuário de volta para o formulário
-// header("Location: cadastro_material.html");
-// exit();
+// Redirecione o usuário de volta para o formulário
+header("Location: cadastro_material.html");
+exit();
 ?>
