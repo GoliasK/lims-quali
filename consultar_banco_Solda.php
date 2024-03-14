@@ -1,9 +1,14 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Registro de Amostras</title>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANCO DE SOLDA</title>
+    <link rel="stylesheet" href="././css/stylec.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
         table {
             width: 100%;
