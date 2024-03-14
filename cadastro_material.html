@@ -48,7 +48,10 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <h2> Mantenha o registro Unificado</h2>
     <h3>Use sempre letra maiúscula e "_" no lugar do espaço*.</h3>
     <h3> ---------------------------</h3>
-    <form action="cadastrar_material.php" method="post">
+    <form id="myForm" action="cadastrar_material.php" method="post">
+
+    
+
         <table>
             <tbody>
                 <tr>
@@ -85,8 +88,9 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <tbody>
             <tr>
                 <td>Especificado (mín.)</td>
-                <td contenteditable="true" id="C_minInput" name="C_min">-</td>
-                <input type="hidden" id="C_min" name="C_min">
+
+                    <td contenteditable="true" id="C_minInput">-</td>
+                    <input type="hidden" id="C_min" name="C_min">
                     <td contenteditable="true" id="Mn_minInput">-</td>
                     <input type="hidden" id="Mn_min" name="Mn_min">
                     <td contenteditable="true" id="P_minInput">-</td>
@@ -231,7 +235,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             </tr>
         </thead>
         <tbody>
-            <tr>
+            
                 <td>mín.</td>
                 <td contenteditable="true" id="Limite_Resistencia_minInput" name="Limite_Resistencia_min">-</td>
                 <input type="hidden" id="Limite_Resistencia_min" name="Limite_Resistencia_min">
@@ -272,7 +276,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <td>mín.</td>
             <td contenteditable="true" id="Dureza_Brinell_minInput" name="Dureza_Brinell_min">-</td>
             <input type="hidden" id="Dureza_Brinell_min" name="Dureza_Brinell_min">
-            <input type="hidden" id="" name="">
             <td contenteditable="true" id="Dureza_Rockwell_C_minInput" name="Dureza_Rockwell_C_min">-</td>
             <input type="hidden" id="Dureza_Rockwell_C_min" name="Dureza_Rockwell_C_min">
             <td contenteditable="true" id="Dureza_Rockwell_A_minInput" name="Dureza_Rockwell_A_min">-</td>
@@ -404,20 +407,49 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <tbody>
                 <tr>
                     <td>Profundidade (mm)</td>
-                    <td contenteditable="true" id="Camada_EndurecidaInput" name="Camada_Endurecida">-</td>
-                    <input type="hidden" id="Camada_Endurecida" name="Camada_Endurecida">
+                    <td contenteditable="true" id="Camada_Endurecida_minInput" name="Camada_Endurecida_min">-</td>
+                    <input type="hidden" id="Camada_Endurecida_min" name="Camada_Endurecida_min">
                 </tr>
                 <tr>
                 <td>máx. (J)</td>
-                    <td contenteditable="true" id="Impacto_Charpy_maxInput" name="Impacto_Charpy_max">-</td>
-                    <input type="hidden" id="Impacto_Charpy_max" name="Impacto_Charpy_max">
+                    <td contenteditable="true" id="Camada_Endurecida_maxInput" name="Camada_Endurecida_max">-</td>
+                    <input type="hidden" id="Camada_Endurecida_maxInput" name="Camada_Endurecida_max">
             </tbody>
         </table>
     </div>
 </div>
+</div>
+
+
+
+
 
 <button class="bts" type="submit" id="submit" name="submit">Cadastrar</button>
 <input type="hidden" id="hiddenInput" name="hiddenInput">
 </form>
+<script>
+    // Captura o evento de envio do formulário
+    document.getElementById('myForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Evita o envio padrão do formulário
+
+        // Captura os valores dos elementos contenteditable
+        var dados = {};
+        var elementosEditaveis = document.querySelectorAll('[contenteditable="true"]');
+        elementosEditaveis.forEach(function(elemento) {
+            dados[elemento.id] = elemento.innerText.trim(); // Use innerText para capturar o texto e trim() para remover espaços em branco extras
+        });
+
+        // Envia os dados para o servidor usando AJAX
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'cadastrar_material.php', true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+                console.log('Dados salvos no banco de dados com sucesso!');
+            }
+        };
+        xhr.send(JSON.stringify(dados));
+    });
+</script>
 </body>
 </html>
