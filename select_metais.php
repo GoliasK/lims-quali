@@ -1,9 +1,9 @@
 <?php
-require_once 'conectorM.php';
+require 'conectorM.php';
 
 $searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
 
-$sql = "SELECT amostra FROM material";
+$sql = "SELECT amostra FROM especificacao";
 
 if (!empty($searchTerm)) {
     $searchTerm = '%' . $searchTerm . '%';
@@ -21,10 +21,10 @@ $result = $stmt->get_result();
 
 if ($result->num_rows > 0) {
     while($row = $result->fetch_assoc()) {
-        echo "<option value='" . $row["amostra"] . "'>" . $row["amostra"] . "</option>";
+        echo "<li class='option'>" . $row["amostra"] . "</li>";
     }
 } else {
-    echo "<option value=''>Nenhum resultado encontrado</option>";
+    echo "<li class='option'>Nenhum resultado encontrado</li>";
 }
 
 $stmt->close();

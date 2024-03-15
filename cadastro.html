@@ -20,6 +20,38 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         .bts {
             background-color: rgb(15, 15, 37);
         }
+        .material-dropdown {
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        background-color: #fff;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        z-index: 1000;
+        position: absolute;
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .material-dropdown li {
+        padding: 0.5rem;
+        cursor: pointer;
+    }
+
+    .material-dropdown li:hover {
+        background-color: #e9ecef;
+    }
+
+    .material-dropdown li.selected {
+        background-color: #e9ecef;
+    }
+
+    .material-dropdown li.option {
+        display: flex;
+        justify-content: space-between;
+    }
     </style>
 </head>
 
@@ -65,14 +97,13 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                             <tr>
                                 <td><label for="amostraInput">Amostra:</label></td>
                                 <td><input type="text" id="amostraInput" name="amostra" required></td>
-                            </tr>
-                            <tr>
-                                <td><label for="searchMaterial">Pesquisar Material:</label></td>
-                                <td class="input-group">
-                                    <input type="text" id="searchMaterial" placeholder="Digite o nome do material..." name="material" required>
-                                    <select id="materialDropdown"></select>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td><label for="material">Pesquisar Material:</label></td>
+                                    <td class="input-group">
+                                    <input type="text" id="material" placeholder="Degite o nome do material..." name="material" required>
+                                        <select id="materialDropdown" </select>
+                                    </td>
+                                </tr>
                             
                             <tr>
                                 <td><label for="numOsInput">Código:</label></td>
@@ -268,6 +299,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 </div>
 
 <script src="script.js"></script>
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
@@ -299,32 +331,39 @@ $(document).ready(function() {
     });
 });
 
-    $(document).ready(function() {
-        $('#searchMaterial').on('input', function() {
-            const searchTerm = $(this).val();
-            if (searchTerm.length >= 1) {
-                $.ajax({
-                    url: 'select_metais.php',
-                    type: 'GET',
-                    data: { search: searchTerm },
-                    success: function(response) {
-                        $('#materialDropdown').html(response);
-                        // Atualize o código do material e o campo de entrada sempre que a entrada de pesquisa mudar
-                        const selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
-                        console.log(selectedMaterialId);
-                        $('#numOsInput').val(selectedMaterialId); // Se deseja adicionar o código do material ao campo de entrada, substitua 'numOsInput' pelo nome do seu campo de input correspondente.
-                    },
-                    error: function(jqXHR, textStatus, errorThrown) {
-                        console.log(textStatus, errorThrown);
-                    }
-                });
-            } else {
-                $('#materialDropdown').empty(); // Limpe a dropdown se o termo de pesquisa for muito curto
-                // $('#numOsInput').val(''); // Se deseja limpar o campo de input quando o termo de pesquisa é muito curto, descomente esta linha.
-            }
-        });
-    });
+function searchMaterial(event) {
+        const inputValue = event.currentTarget.value;
 
+        if (inputValue.length >= 1) {
+            $.ajax({
+                url: 'select_matais.php',
+                type: 'GET',
+                data: {
+                    search: inputValue
+                },
+                success: function(response) {
+                    $('#materialDropdown').html(response);
+                    // Update the client code element and the num_os input field every time the search input changes
+                    const materialList = $('#materialDropdown');
+                    console.log(materialList);
+                    $('#clientCode').text(materialList);
+
+                    materialList.append(response);
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.log(textStatus, errorThrown);
+                },
+            });
+        } else {
+            $('#materialList').empty();
+        }
+    }
+
+    $('#materialList').on('click', 'li.option', function() {
+        const selectedValue = $(this).data('id');
+        $('#material').val(selectedValue);
+        $('#materialList').empty();
+    });
 
         function validarCampo() {
             var input = document.getElementById("input-field").value.trim();
