@@ -166,17 +166,6 @@ if (!empty($data['qualificação']) || !empty($data['especificacao'])) {
         echo "não foi ";
     }
 }
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "material";
-$port = 3306;
-$monn = new mysqli($servername, $username, $password, $database, $port);
-
-$sql = "INSERT INTO especificacao (amostra, versao) VALUES (?, ?)";
-$stmt = $monn->prepare($sql);
-$stmt->bind_param("ss", $data['material'], $versao);
-$stmt->execute();
 
 
 header( 'Location: cadastro.html?success=1' );

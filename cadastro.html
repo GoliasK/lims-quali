@@ -67,9 +67,13 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                 <td><input type="text" id="amostraInput" name="amostra" required></td>
                             </tr>
                             <tr>
-                                <td><label for="materialInput">Material:</label></td>
-                                <td><input type="text" id="materialInput" name="material" required></td>
+                                <td><label for="searchMaterial">Pesquisar Material:</label></td>
+                                <td class="input-group">
+                                    <input type="text" id="searchMaterial" placeholder="Digite o nome do material..." name="material" required>
+                                    <select id="materialDropdown"></select>
+                                </td>
                             </tr>
+                            
                             <tr>
                                 <td><label for="numOsInput">Código:</label></td>
                                 <td class="input-group">
@@ -294,6 +298,32 @@ $(document).ready(function() {
         }
     });
 });
+
+    $(document).ready(function() {
+        $('#searchMaterial').on('input', function() {
+            const searchTerm = $(this).val();
+            if (searchTerm.length >= 1) {
+                $.ajax({
+                    url: 'select_metais.php',
+                    type: 'GET',
+                    data: { search: searchTerm },
+                    success: function(response) {
+                        $('#materialDropdown').html(response);
+                        // Atualize o código do material e o campo de entrada sempre que a entrada de pesquisa mudar
+                        const selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
+                        console.log(selectedMaterialId);
+                        $('#numOsInput').val(selectedMaterialId); // Se deseja adicionar o código do material ao campo de entrada, substitua 'numOsInput' pelo nome do seu campo de input correspondente.
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        console.log(textStatus, errorThrown);
+                    }
+                });
+            } else {
+                $('#materialDropdown').empty(); // Limpe a dropdown se o termo de pesquisa for muito curto
+                // $('#numOsInput').val(''); // Se deseja limpar o campo de input quando o termo de pesquisa é muito curto, descomente esta linha.
+            }
+        });
+    });
 
 
         function validarCampo() {

@@ -3,6 +3,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 // Inclua o arquivo de conexão com o banco de dados
 require_once "conectorM.php";
+require_once "conectorS.php";
 echo "<form method='post' action='process_edits.php'>"; // Adicione um formulário e especifique a ação e o método
 // Verifique se o formulário foi enviado
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -15,8 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-        $sql = "SELECT * 
-FROM amostra 
+        $sql = "SELECT * FROM material.especificacao
 WHERE versao = (
     SELECT MAX(versao) 
     FROM amostra 
@@ -32,3 +32,5 @@ WHERE versao = (
 
 
             while ($row = $result->fetch_assoc()) {
+
+            }}}};?>
