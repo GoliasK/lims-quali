@@ -100,8 +100,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                 <tr>
                                     <td><label for="material">Pesquisar Material:</label></td>
                                     <td class="input-group">
-                                    <input type="text" id="material" placeholder="Degite o nome do material..." name="material" required>
-                                        <select id="materialDropdown" </select>
+                                    <input type="text" id="material" placeholder="Degite o nome do material..." name="material" >
+                                        <select id="materialDropdown" ></select>
                                     </td>
                                 </tr>
                             
@@ -330,40 +330,34 @@ $(document).ready(function() {
         }
     });
 });
-
-function searchMaterial(event) {
-        const inputValue = event.currentTarget.value;
-
-        if (inputValue.length >= 1) {
+$(document).ready(function() {
+    $('#material').on('input', function() {
+        const searchTerm = $(this).val();
+        if (searchTerm.length >= 1) {
             $.ajax({
-                url: 'select_matais.php',
+                url: 'select_material.php',
                 type: 'GET',
-                data: {
-                    search: inputValue
-                },
+                data: { search: searchTerm },
                 success: function(response) {
                     $('#materialDropdown').html(response);
                     // Update the client code element and the num_os input field every time the search input changes
-                    const materialList = $('#materialDropdown');
+                    const materialList = $('#materialDropdown').find(":selected").data("list");
                     console.log(materialList);
-                    $('#clientCode').text(materialList);
-
-                    materialList.append(response);
+                    $('#materialInput').text(materialList)
+                    $('#material').val(materialList);
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
-                },
+                }
             });
         } else {
             $('#materialList').empty();
+            $('#materialInput').empty();
+            $('#material').val('');
         }
-    }
-
-    $('#materialList').on('click', 'li.option', function() {
-        const selectedValue = $(this).data('id');
-        $('#material').val(selectedValue);
-        $('#materialList').empty();
     });
+});   
+
 
         function validarCampo() {
             var input = document.getElementById("input-field").value.trim();
