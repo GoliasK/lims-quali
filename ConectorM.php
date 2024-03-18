@@ -7,6 +7,12 @@ $password = "";
 $database = "material";
 $port = 3306;
 
+// Criar uma nova conexão
 $conn = new mysqli($servername, $username, $password, $database, $port);
+
+// Verificar conexão
+if ($conn->connect_error) {
+    die("Falha na conexão: " . $conn->connect_error);
+}
 
 ?>
