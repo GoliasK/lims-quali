@@ -178,10 +178,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             echo "<td>" . $row["data_prevista"]. "</td>";
             echo "<td>" . $row["data_saida"]. "</td>";
             echo "</tr>";
-        }
-    } else {
-        echo "<tr><td colspan='25'>0 resultados</td></tr>";
-    }
+        }}
+   
 
     $conn->close();
     ?>
