@@ -100,8 +100,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                 <tr>
                                     <td><label for="material">Pesquisar Material:</label></td>
                                     <td class="input-group">
-                                        <input type="text" id="material" placeholder="Digite o nome do material..." name="material">
-                                        <select id="materialDropdown"></select>
+                                        <input type="text" id="material" placeholder="Digite o nome do material..." name="material" >
+                                        <select id="materialDropdown" ></select>
                                     </td>
                                 </tr>
                             
@@ -298,7 +298,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     </form>
 </div>
 
-<script src="script.js"></script>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
@@ -329,26 +328,32 @@ $(document).ready(function() {
             $('#numOsInput').val(''); // Clear the num_os input field
         }
     });
+    $(document).ready(function() {
+    $('#materialDropdown').on('change', function() {
+        const selectedMaterial = $(this).val();
+        $('#material').val(selectedMaterial);
+    });
 
-$('#material').on('input', function() {
-                const searchTerm = $(this).val();
-                if (searchTerm.length >= 1) {
-                    $.ajax({
-                        url: 'select_material.php',
-                        type: 'GET',
-                        data: { search: searchTerm },
-                        success: function(response) {
-                            $('#materialDropdown').html(response);
-                        },
-                        error: function(jqXHR, textStatus, errorThrown) {
-                            console.log(textStatus, errorThrown);
-                        }
-                    });
-                } else {
-                    $('#materialDropdown').empty(); // Limpa o dropdown de materiais se o termo de pesquisa for muito curto
-                    $('#material').val(''); // Limpa o campo de entrada de material
+    $('#material').on('input', function() {
+        const searchTerm = $(this).val();
+        if (searchTerm.length >= 1) {
+            $.ajax({
+                url: 'select_metais.php',
+                type: 'GET',
+                data: { search: searchTerm },
+                success: function(response) {
+                    $('#materialDropdown').html(response);
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.log(textStatus, errorThrown);
                 }
             });
+        } else {
+            $('#materialDropdown').empty(); // Limpa a lista se a barra de pesquisa estiver vazia
+        }
+    });
+});
+
             
             $('#materialDropdown').on('change', function() {
                 const materialList = $(this).find(":selected").data("list");
