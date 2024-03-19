@@ -29,7 +29,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     </style>
 </head>
 <body>
-    <table>
+    <table id="tabela"> <!-- Adicionando o identificador 'tabela' -->
         <tr>
             <th>Amostra</th>
             <th>Fornecedor</th>
@@ -59,24 +59,24 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <th>Sn</th>
 
 <th>Lim_Res</th>
-<th>Lim_Esco</th>
-<th>Alongamento</th>
-<th>Red_Area</th>
+<th>Lim_Esc</th>
+<th>Alongam</th>
+<th>Red_Are</th>
 
-<th>Dur_Brinell</th>
-<th>Dur_Rockwell_C</th>
-<th>Dur_Rockwell_A</th>
-<th>Dur_Vickers</th>
+<th>Dur_Bri</th>
+<th>Dur_Roc_C</th>
+<th>Dur_Roc_A</th>
+<th>Dur_Vics</th>
 
-<th>Dur_BrinellN</th>
-<th>Dur_RockwellN_C</th>
-<th>Dur_RockwellN_A</th>
-<th>Dur_VickersN</th>
+<th>Dur_BriN</th>
+<th>Dur_RocN_C</th>
+<th>Dur_RocN_A</th>
+<th>Dur_VicN</th>
 
-<th>Dur_BrinellS</th>
-<th>Dur_RockwellS_C</th>
-<th>Dur_RockwellS_A</th>
-<th>Dur_VickersS</th>
+<th>Dur_BriS</th>
+<th>Dur_RocS_C</th>
+<th>Dur_RocS_A</th>
+<th>Dur_VicS</th>
 
 <th>Imp_Charpy</th>
 
@@ -109,7 +109,7 @@ $result = $conn->query($sql);
 if ($result->num_rows > 0) {
     // Output dos dados em formato de tabela
     while ($row = $result->fetch_assoc()) {
-        while ($row = $result->fetch_assoc()) {
+       
             // Primeira linha para os valores mínimos
             echo "<tr>";
             echo "<td rowspan='2' style='vertical-align: middle; text-align: center;'>" . $row['amostra'] . "</td>";
@@ -203,13 +203,42 @@ if ($result->num_rows > 0) {
             echo "<td>" . $row["Camada_Endurecida_max"] . "</td>";
             echo "</tr>";
         }
-        }
-    }
-   
+    };
+     
 
     $conn->close();
     ?>
 </table>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // Make the table editable
+    const cells = document.querySelectorAll('#tabela td[contenteditable="true"]');
+    cells.forEach(cell => {
+        cell.addEventListener('input', function() {
+            // Save the data to the server using AJAX
+            const conteudoAnterior = $(this).text().trim();
+            $(this).html('<input type="text" value="' + conteudoAnterior + '">');
+
+            $(this).blur(function() {
+                const novoConteudo = $(this).val().trim();
+                const campo = $(this).closest('td').index();
+                const linha = $(this).closest('tr').index();
+
+                $.ajax({
+                    url: 'salvar_dados.php',
+                    type: 'POST',
+                    data: { linha: linha, campo: campo, novoValor: novoConteudo },
+                    success: function(response) {
+                        console.log('Dados salvos com sucesso!');
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        console.error('Erro ao salvar dados:', textStatus, errorThrown);
+                    }
+                });
+            });
+        });
+    });
+</script>
 </body>
-</html>
-            
+ </html>
