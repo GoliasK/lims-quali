@@ -26,7 +26,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         tr:hover {
             background-color: #ddd;
         }
-    </style>
+        </style>
 </head>
 <body>
     <h1>Lembre de Apertar ENTER para salvar !!</h1>
@@ -86,181 +86,162 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
     </tr>
 
+    <?php
+    // Conexão com o banco de dados
+    $servername = "localhost";
+    $username = "root";
+    $password = "";
+    $dbname = "material";
 
+    // Criar conexão
+    $conn = new mysqli($servername, $username, $password, $dbname);
 
-<?php
-// Conexão com o banco de dados
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "material";
+    // Verificar conexão
+    if ($conn->connect_error) {
+        die("Falha na conexão: " . $conn->connect_error);
+    }
 
-// Criar conexão
-$conn = new mysqli($servername, $username, $password, $dbname);
+    // Consulta SQL para selecionar todos os registros
+    $sql = "SELECT * FROM `especificacao` ORDER BY `amostra` DESC;";
+    $result = $conn->query($sql);
 
-// Verificar conexão
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
-
-// Consulta SQL para selecionar todos os registros
-$sql = "SELECT * FROM `especificacao` ORDER BY `amostra` DESC;";
-$result = $conn->query($sql);
-
-if ($result->num_rows > 0) {
-    // Output dos dados em formato de tabela
-    while ($row = $result->fetch_assoc()) {
-       
-            // Primeira linha para os valores mínimos
+    if ($result->num_rows > 0) {
+        // Output dos dados em formato de tabela
+        while ($row = $result->fetch_assoc()) {
+            
             echo "<tr>";
-            echo '<td rowspan="2" style="vertical-align: middle; text-align: center;" contenteditable="true">' . $row['amostra'] . '</td>';
-            echo '<td rowspan="2" style="vertical-align: middle; text-align: center;" contenteditable="true">' . $row['fornecedor'] . '</td>';
-            
-            
-echo '<td contenteditable="true">' . $row['C_min'] . '</td>';
-echo '<td contenteditable="true">' . $row["Mn_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["P_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["S_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Si_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Cr_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Ni_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Mo_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Cu_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["N_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Al_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["V_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["W_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Co_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Ti_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Pb_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["B_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Ca_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Mg_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Ce_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Zr_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Ta_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Sn_min"] . '</td>';
+        echo '<td rowspan="2" style="vertical-align: middle; text-align: center;" contenteditable="true">' . $row['amostra'] . '</td>';
+        echo '<td rowspan="2" style="vertical-align: middle; text-align: center;" contenteditable="true">' . $row['fornecedor'] . '</td>';     
+        echo '<td contenteditable="true">' . $row['C_min'] . '</td>';
+    echo '<td contenteditable="true">' . $row["Mn_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["P_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["S_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Si_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Cr_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Ni_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Mo_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Cu_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["N_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Al_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["V_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["W_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Co_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Ti_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Pb_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["B_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Ca_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Mg_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Ce_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Zr_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Ta_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Sn_min"] . '</td>';
 
-echo '<td contenteditable="true">' . $row["Limite_Resistencia_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Limite_Escoamento_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Alongamento_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Reducao_Area_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_Brinell_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_Rockwell_C_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_Rockwell_A_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_Vickers_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_BrinellN_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_RockwellN_C_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_RockwellN_A_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_VickersN_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_BrinellS_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_RockwellS_C_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_RockwellS_A_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Dureza_VickersS_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Impacto_Charpy_min"] . '</td>';
-echo '<td contenteditable="true">' . $row["Camada_Endurecida_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Limite_Resistencia_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Limite_Escoamento_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Alongamento_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Reducao_Area_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_Brinell_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_Rockwell_C_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_Rockwell_A_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_Vickers_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_BrinellN_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_RockwellN_C_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_RockwellN_A_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_VickersN_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_BrinellS_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_RockwellS_C_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_RockwellS_A_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Dureza_VickersS_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Impacto_Charpy_min"] . '</td>';
+    echo '<td contenteditable="true">' . $row["Camada_Endurecida_min"] . '</td>';
 
 
-            echo "</tr>";
-    
-            // Segunda linha para os valores máximos
-            echo "<tr>";
-          
-            echo '<td contenteditable="true">' . $row["C_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Mn_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["P_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["S_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Si_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Cr_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Ni_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Mo_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Cu_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["N_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Al_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["V_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["W_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Co_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Ti_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Pb_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["B_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Ca_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Mg_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Ce_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Zr_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Ta_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Sn_max"] . '</td>';
+                echo "</tr>";
+        
+                // Segunda linha para os valores máximos
+                echo "<tr>";
             
+                echo '<td contenteditable="true">' . $row["C_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Mn_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["P_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["S_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Si_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Cr_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Ni_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Mo_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Cu_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["N_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Al_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["V_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["W_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Co_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Ti_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Pb_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["B_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Ca_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Mg_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Ce_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Zr_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Ta_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Sn_max"] . '</td>';
+                
 
-            echo '<td contenteditable="true">' . $row["Limite_Resistencia_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Limite_Escoamento_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Alongamento_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Reducao_Area_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_Brinell_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_Rockwell_C_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_Rockwell_A_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_Vickers_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_BrinellN_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_RockwellN_C_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_RockwellN_A_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_VickersN_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_BrinellS_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_RockwellS_C_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_RockwellS_A_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Dureza_VickersS_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Impacto_Charpy_max"] . '</td>';
-            echo '<td contenteditable="true">' . $row["Camada_Endurecida_max"] . '</td>';
-            
-            
-            echo "</tr>";
-        }
-    };
+                echo '<td contenteditable="true">' . $row["Limite_Resistencia_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Limite_Escoamento_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Alongamento_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Reducao_Area_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_Brinell_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_Rockwell_C_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_Rockwell_A_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_Vickers_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_BrinellN_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_RockwellN_C_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_RockwellN_A_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_VickersN_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_BrinellS_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_RockwellS_C_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_RockwellS_A_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Dureza_VickersS_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Impacto_Charpy_max"] . '</td>';
+                echo '<td contenteditable="true">' . $row["Camada_Endurecida_max"] . '</td>';
+                
+                
+                echo "</tr>";
+    }};
     ?>
-  
     </table>
 
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-    // Make the table editable blur
-   // Make the table editable
-const cells = document.querySelectorAll('#tabela td[contenteditable="true"]');
-
-cells.forEach(cell => {
-    cell.addEventListener('input', function() {
-        // Save the data to the server using AJAX
-        const conteudoAnterior = $(this).text().trim();
-        $(this).html('<input type="text" value="' + conteudoAnterior + '">');
-        
-        // Capturar a referência para a célula
-        const thisCell = this;
-
-        // Adicionar um manipulador de eventos para quando a tecla "Enter" for pressionada
-        $(this).keypress(function(event) {
-            // Verificar se a tecla pressionada foi "Enter"
-            if (event.keyCode === 13) {
-                // Capturar o novo conteúdo
-                const novoConteudo = $(thisCell).find('input').val().trim();
-                const campo = $(thisCell).closest('td').index();
-                const linha = $(thisCell).closest('tr').index();
-
-                // Enviar os dados para o servidor via AJAX
-                $.ajax({
-                    url: 'salvar_dados.php',
-                    type: 'POST',
-                    data: { linha: linha, campo: campo, novoValor: novoConteudo },
-                    success: function(response) {
-                        console.log('Dados salvos com sucesso!');
-                        // Atualizar a célula com o novo conteúdo
-                        $(thisCell).text(novoConteudo);
-                    },
-                    error: function(jqXHR, textStatus, errorThrown) {
-                        console.error('Erro ao salvar dados:', textStatus, errorThrown);
-                    }
+    <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script> 
+    <script>
+        $(document).ready(function() {
+            $('#tabela td[contenteditable="true"]').blur(function() {
+                var conteudoAnterior = $(this).text().trim();
+                $(this).html('<input type="text" value="' + conteudoAnterior + '">');
+                $(this).children('input').focus();
+                $(this).children('input').blur(function() {
+                    var novoConteudo = $(this).val().trim();
+                    var novoConteudoEscapado = htmlspecialchars(novoConteudo);
+                    var campo = $(this).closest('td').index();
+                    var linha = $(this).closest('tr').index();
+                    $.ajax({
+                        url: 'salvar_metais.php',
+                        type: 'POST',
+                        data: {
+                            linha: linha,
+                            campo: campo,
+                            novoValor: novoConteudoEscapado
+                        },
+                        success: function(response) {
+                            console.log('Dados salvos com sucesso!');
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            console.error('Erro ao salvar dados:', textStatus, errorThrown);
+                        }
+                    });
                 });
-            }
+            });
         });
-    });
-});
-</Script>
-</body>
- </html>
+    </script> 
+</body> 
+</html>
