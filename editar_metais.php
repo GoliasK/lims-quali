@@ -29,7 +29,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     </style>
 </head>
 <body>
-    <table id="tabela"> <!-- Adicionando o identificador 'tabela' -->
+    <h1>Lembre de Apertar ENTER para salvar !!</h1>
+    <table id="tabela"> 
         <tr>
             <th>Amostra</th>
             <th>Fornecedor</th>
@@ -204,41 +205,53 @@ if ($result->num_rows > 0) {
             echo "</tr>";
         }
     };
-     
-
-    $conn->close();
     ?>
-</table>
+  
+    </table>
+
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    // Make the table editable
-    const cells = document.querySelectorAll('#tabela td[contenteditable="true"]');
-    cells.forEach(cell => {
-        cell.addEventListener('input', function() {
-            // Save the data to the server using AJAX
-            const conteudoAnterior = $(this).text().trim();
-            $(this).html('<input type="text" value="' + conteudoAnterior + '">');
+    // Make the table editable blur
+   // Make the table editable
+const cells = document.querySelectorAll('#tabela td[contenteditable="true"]');
 
-            $(this).blur(function() {
-                const novoConteudo = $(this).val().trim();
-                const campo = $(this).closest('td').index();
-                const linha = $(this).closest('tr').index();
+cells.forEach(cell => {
+    cell.addEventListener('input', function() {
+        // Save the data to the server using AJAX
+        const conteudoAnterior = $(this).text().trim();
+        $(this).html('<input type="text" value="' + conteudoAnterior + '">');
+        
+        // Capturar a referência para a célula
+        const thisCell = this;
 
+        // Adicionar um manipulador de eventos para quando a tecla "Enter" for pressionada
+        $(this).keypress(function(event) {
+            // Verificar se a tecla pressionada foi "Enter"
+            if (event.keyCode === 13) {
+                // Capturar o novo conteúdo
+                const novoConteudo = $(thisCell).find('input').val().trim();
+                const campo = $(thisCell).closest('td').index();
+                const linha = $(thisCell).closest('tr').index();
+
+                // Enviar os dados para o servidor via AJAX
                 $.ajax({
                     url: 'salvar_dados.php',
                     type: 'POST',
                     data: { linha: linha, campo: campo, novoValor: novoConteudo },
                     success: function(response) {
                         console.log('Dados salvos com sucesso!');
+                        // Atualizar a célula com o novo conteúdo
+                        $(thisCell).text(novoConteudo);
                     },
                     error: function(jqXHR, textStatus, errorThrown) {
                         console.error('Erro ao salvar dados:', textStatus, errorThrown);
                     }
                 });
-            });
+            }
         });
     });
-</script>
+});
+</Script>
 </body>
  </html>

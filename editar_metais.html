@@ -34,7 +34,7 @@
                 <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
                 <a class="cabecalho__menu__link" href="relatorio.html"> Relatórios</a>
             </nav>
-</header>
+
         <script src="script.js"></script>
     </header>
     <h1>Dados do Formulário - Banco de Dados</h1>
@@ -55,25 +55,7 @@
             };
             xhr.send();
         };
-        // Detectar mudanças e enviar dados atualizados
-$('#tabela').on('blur', 'input', function() {
-    var novoConteudo = $(this).val().trim();
-    var campo = $(this).closest('td').index(); // Índice da coluna
-    var linha = $(this).closest('tr').index(); // Índice da linha
-
-    // Enviar dados atualizados para o servidor usando AJAX
-    $.ajax({
-        url: 'salvar_dados.php', // Arquivo PHP para processar os dados
-        type: 'POST',
-        data: { linha: linha, campo: campo, novoValor: novoConteudo },
-        success: function(response) {
-            console.log('Dados salvos com sucesso!');
-        },
-        error: function(jqXHR, textStatus, errorThrown) {
-            console.error('Erro ao salvar dados:', textStatus, errorThrown);
-        }
-    });
-});
+ 
     </script>
 </body>
 </html>

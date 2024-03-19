@@ -21,7 +21,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             height: 30px;
         }
         th {
-            background-color: #f2f2f2;
+            background-color: #f                                                                                                                                             2f2f2;
             font-size: 20px;
             font-weight: bold;
             color: #333; /* cor do texto */
