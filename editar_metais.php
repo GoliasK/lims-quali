@@ -225,20 +225,21 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                     var campo = $(this).closest('td').index();
                     var linha = $(this).closest('tr').index();
                     $.ajax({
-                        url: 'salvar_metais.php',
-                        type: 'POST',
-                        data: {
-                            linha: linha,
-                            campo: campo,
-                            novoValor: novoConteudoEscapado
-                        },
-                        success: function(response) {
-                            console.log('Dados salvos com sucesso!');
-                        },
-                        error: function(jqXHR, textStatus, errorThrown) {
-                            console.error('Erro ao salvar dados:', textStatus, errorThrown);
-                        }
-                    });
+                    url: 'salvar_metais.php',
+                    type: 'POST',
+                    data: {
+                        linha: linha,
+                        campo: campo,
+                        novoValor: novoConteudoEscapado,
+                        amostra: $('tr').eq(linha).find('td').eq(0).text().trim()
+                    },
+                    success: function(response) {
+                        console.log('Dados salvos com sucesso!');
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        console.error('Erro ao salvar dados:', textStatus, errorThrown);
+                    }
+                });
                 });
             });
         });

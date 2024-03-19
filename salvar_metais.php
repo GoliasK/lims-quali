@@ -1,24 +1,24 @@
 <?php
-// Database connection
+// Conexão com o banco de dados
 $servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "material";
 
-// Create connection
+// Criar a conexão
 $conn = new mysqli($servername, $username, $password, $dbname);
 
-// Check connection
+// Verificar conexão
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    die("Falha na conexão: " . $conn->connect_error);
 }
 
-// Get the data from the AJAX request
+// Obter os dados da requisição AJAX
 $linha = $_POST['linha'];
 $campo = $_POST['campo'];
 $novoValor = $_POST['novoValor'];
 
-// Column names for the table
+// Nomes das colunas da tabela
 $columnNames = [
     'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min', 'Cr_min', 'Ni_min', 'Mo_min', 'Cu_min', 'N_min', 'Al_min', 'V_min', 'W_min',
     'Co_min', 'Ti_min', 'Pb_min', 'B_min', 'Ca_min', 'Mg_min', 'Ce_min', 'Zr_min', 'Ta_min', 'Sn_min',
@@ -36,21 +36,21 @@ $columnNames = [
     'Impacto_Charpy_max', 'Camada_Endurecida_max'
 ];
 
-// Update the database
+// Atualizar o banco de dados
 $sql = "UPDATE especificacao SET " . $columnNames[$campo] . " = ? WHERE amostra = ?";
 $stmt = $conn->prepare($sql);
+$stmt->bind_param("si", $novoValor, $amostra);
 
-// Bind parameters (s for string, i for integer)
-$stmt->bind_param("si", $novoValor, $linha);
+// Obter o valor da amostra da primeira célula na linha
+$amostra = $_POST['amostra'];
 
-// Execute the statement
 if ($stmt->execute()) {
-    echo "New values saved successfully";
+    echo "Novos valores salvos com sucesso";
 } else {
-    echo "Error: " . $sql . "<br>" . $conn->error;
+    echo "Erro: " . $sql . "<br>" . $conn->error;
 }
 
-// Close the prepared statement and the connection
+// Fechar a declaração preparada e a conexão
 $stmt->close();
 $conn->close();
 ?>
