@@ -3,8 +3,13 @@
 require_once 'ConectorM.php';
 
 
-// Obtenha os dados do formulário
-$versao = 1; 
+// Consulta SQL para obter o máximo da coluna 'versao'
+$query_numero_relatorio ="SELECT id FROM especificacao ORDER BY id DESC LIMIT 1;";
+$result = $conn->query($query_numero_relatorio);
+$row = $result->fetch_assoc();
+
+$versao = $row['id']+1;
+
 $amostra = $_POST['amostra'];
 $fornecedor = $_POST['fornecedor'];
 $C_min = $_POST['C_min'];
@@ -114,7 +119,7 @@ if ($stmt->execute()) {
 $stmt->close();
 
 $conn->close();
-$versao= $versao+ 1;
+
 // Redirecione o usuário de volta para o formulário
 header("Location: cadastro_material.html");
 exit();
