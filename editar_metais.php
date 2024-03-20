@@ -1,186 +1,332 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
+// Inclua o arquivo de conexão com o banco de dados
+require_once "conectorM.php";
+echo "<form method='post' action='process_edits_metais.php'>"; // Adicione um formulário e especifique a ação e o método
+// Verifique se o formulário foi enviado
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Verifique se o campo idinput foi enviado
+    if(isset($_POST['idinput'])) {
+        // Receba o valor do campo idinput do formulário
+        $idinput = $_POST['idinput'];
 
-session_start();
+        // Consulta SQL para selecionar os dados com base no numeroversao
 
-// Add this block to validate and sanitize the input
-$requiredFields = ['amostra, Id'];
-foreach ($requiredFields as $field) {
-    if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
-        echo "Error: Required field '$field' is missing.";
-        exit();
+
+
+        $sql = "SELECT * 
+FROM especificacao 
+WHERE Id = (
+    SELECT MAX(Id) 
+    FROM especificacao 
+    WHERE id = '$idinput'
+);";
+
+        // Executar a consulta SQL usando a conexão previamente estabelecida
+        $result = mysqli_query($conn, $sql);
+        $conn->close();
+        // Verificar se a consulta retornou algum resultado
+        if ($result && mysqli_num_rows($result) > 0) {
+            // Iterar sobre os resultados da consulta
+
+
+            while ($row = $result->fetch_assoc()) {
+
+
+            echo " <style>";
+            echo ".tabela-container {";
+            echo "    display: inline-block;";
+            echo "     margin-right: 20px; /* Margem entre as tabelas */";
+            echo "  }";
+            echo ".input-group {";
+            echo "    display: flex;";
+            echo "     align-items: center;";
+            echo " }";
+            echo " </style>";
+            // Iterar sobre os resultados da consulta
+            echo "<div class='tabela-container'>";
+            echo "<h2>Análise ou Ensaios</h2>";
+            echo "<td> OS: </td>";
+            echo "<td><input type='text' name='os' value='" . $row["id"] . "'></td>";
+            echo "<td> Versão: </td>";
+            echo "<td><input type='text' name='versao' value='" . $row["versao"] . "'>  </td>";
+            echo "<table style='float: left;'>";
+            echo "<tbody>";
+
+
+                echo "<tr>";
+                echo "<td><input type='text' name='Id' value='" . $row["Id"] . "'></td>";
+echo "<td>Id: </td>";
+
+echo "<td><input type='text' name='fornecedor' value='" . $row["fornecedor"] . "'></td>";
+echo "<td>fornecedor: </td>";
+
+echo "<td><input type='text' name='C_min' value='" . $row["C_min"] . "'></td>";
+echo "<td>C_min: </td>";
+
+echo "<td><input type='text' name='Mn_min' value='" . $row["Mn_min"] . "'></td>";
+echo "<td>Mn_min: </td>";
+
+echo "<td><input type='text' name='P_min' value='" . $row["P_min"] . "'></td>";
+echo "<td>P_min: </td>";
+
+echo "<td><input type='text' name='S_min' value='" . $row["S_min"] . "'></td>";
+echo "<td>S_min: </td>";
+
+echo "<td><input type='text' name='Si_min' value='" . $row["Si_min"] . "'></td>";
+echo "<td>Si_min: </td>";
+
+echo "<td><input type='text' name='Cr_min' value='" . $row["Cr_min"] . "'></td>";
+echo "<td>Cr_min: </td>";
+
+echo "<td><input type='text' name='Ni_min' value='" . $row["Ni_min"] . "'></td>";
+echo "<td>Ni_min: </td>";
+
+echo "<td><input type='text' name='Mo_min' value='" . $row["Mo_min"] . "'></td>";
+echo "<td>Mo_min: </td>";
+
+echo "<td><input type='text' name='Cu_min' value='" . $row["Cu_min"] . "'></td>";
+echo "<td>Cu_min: </td>";
+
+echo "<td><input type='text' name='N_min' value='" . $row["N_min"] . "'></td>";
+echo "<td>N_min: </td>";
+
+echo "<td><input type='text' name='Al_min' value='" . $row["Al_min"] . "'></td>";
+echo "<td>Al_min: </td>";
+
+echo "<td><input type='text' name='V_min' value='" . $row["V_min"] . "'></td>";
+echo "<td>V_min: </td>";
+
+echo "<td><input type='text' name='W_min' value='" . $row["W_min"] . "'></td>";
+echo "<td>W_min: </td>";
+
+echo "<td><input type='text' name='C_max' value='" . $row["C_max"] . "'></td>";
+echo "<td>C_max: </td>";
+
+echo "<td><input type='text' name='Mn_max' value='" . $row["Mn_max"] . "'></td>";
+echo "<td>Mn_max: </td>";
+
+echo "<td><input type='text' name='P_max' value='" . $row["P_max"] . "'></td>";
+echo "<td>P_max: </td>";
+
+echo "<td><input type='text' name='S_max' value='" . $row["S_max"] . "'></td>";
+echo "<td>S_max: </td>";
+
+echo "<td><input type='text' name='Si_max' value='" . $row["Si_max"] . "'></td>";
+echo "<td>Si_max: </td>";
+
+echo "<td><input type='text' name='Cr_max' value='" . $row["Cr_max"] . "'></td>";
+echo "<td>Cr_max: </td>";
+
+echo "<td><input type='text' name='Ni_max' value='" . $row["Ni_max"] . "'></td>";
+echo "<td>Ni_max: </td>";
+
+echo "<td><input type='text' name='Mo_max' value='" . $row["Mo_max"] . "'></td>";
+echo "<td>Mo_max: </td>";
+
+echo "<td><input type='text' name='Cu_max' value='" . $row["Cu_max"] . "'></td>";
+echo "<td>Cu_max: </td>";
+
+echo "<td><input type='text' name='N_max' value='" . $row["N_max"] . "'></td>";
+echo "<td>N_max: </td>";
+
+echo "<td><input type='text' name='Al_max' value='" . $row["Al_max"] . "'></td>";
+echo "<td>Al_max: </td>";
+
+echo "<td><input type='text' name='V_max' value='" . $row["V_max"] . "'></td>";
+echo "<td>V_max: </td>";
+
+echo "<td><input type='text' name='W_max' value='" . $row["W_max"] . "'></td>";
+echo "<td>W_max: </td>";
+
+echo "<td><input type='text' name='Co_min' value='" . $row["Co_min"] . "'></td>";
+echo "<td>Co_min: </td>";
+
+echo "<td><input type='text' name='Ti_min' value='" . $row["Ti_min"] . "'></td>";
+echo "<td>Ti_min: </td>";
+
+echo "<td><input type='text' name='Pb_min' value='" . $row["Pb_min"] . "'></td>";
+echo "<td>Pb_min: </td>";
+
+echo "<td><input type='text' name='B_min' value='" . $row["B_min"] . "'></td>";
+echo "<td>B_min: </td>";
+
+echo "<td><input type='text' name='Ca_min' value='" . $row["Ca_min"] . "'></td>";
+echo "<td>Ca_min: </td>";
+
+echo "<td><input type='text' name='Mg_min' value='" . $row["Mg_min"] . "'></td>";
+echo "<td>Mg_min: </td>";
+
+echo "<td><input type='text' name='Ce_min' value='" . $row["Ce_min"] . "'></td>";
+echo "<td>Ce_min: </td>";
+
+echo "<td><input type='text' name='Zr_min' value='" . $row["Zr_min"] . "'></td>";
+echo "<td>Zr_min: </td>";
+
+echo "<td><input type='text' name='Ta_min' value='" . $row["Ta_min"] . "'></td>";
+echo "<td>Ta_min: </td>";
+
+echo "<td><input type='text' name= 'Sn_min' value='" . $row["Sn_min"] . "'></td>";
+echo "<td>Sn_min: </td>";
+
+echo "<td><input type='text' name='Co_max' value='" . $row["Co_max"] . "'></td>";
+echo "<td>Co_max: </td>";
+
+echo "<td><input type='text' name='Ti_max' value='" . $row["Ti_max"] . "'></td>";
+echo "<td>Ti_max: </td>";
+
+echo "<td><input type='text' name='Pb_max' value='" . $row["Pb_max"] . "'></td>";
+echo "<td>Pb_max: </td>";
+
+echo "<td><input type='text' name='B_max' value='" . $row["B_max"] . "'></td>";
+echo "<td>B_max: </td>";
+
+echo "<td><input type='text' name='Ca_max' value='" . $row["Ca_max"] . "'></td>";
+echo "<td>Ca_max: </td>";
+
+echo "<td><input type='text' name='Mg_max' value='" . $row["Mg_max"] . "'></td>";
+echo "<td>Mg_max: </td>";
+
+echo "<td><input type='text' name='Ce_max' value='" . $row["Ce_max"] . "'></td>";
+echo "<td>Ce_max: </td>";
+
+echo "<td><input type='text' name='Zr_max' value='" . $row["Zr_max"] . "'></td>";
+echo "<td>Zr_max: </td>";
+
+echo "<td><input type='text' name='Ta_max' value='" . $row["Ta_max"] . "'></td>";
+echo "<td>Ta_max: </td>";
+
+echo "<td><input type='text' name='Sn_max' value='" . $row["Sn_max"] . "'></td>";
+echo "<td>Sn_max: </td>";
+
+// Repita o padrão para os outros itens...
+
+echo "<td><input type='text' name='Impacto_Charpy_min' value='" . $row["Impacto_Charpy_min"] . "'></td>";
+echo "<td>Impacto_Charpy_min: </td>";
+
+echo "<td><input type='text' name='Impacto_Charpy_max' value='" . $row["Impacto_Charpy_max"] . "'></td>";
+echo "<td>Impacto_Charpy_max: </td>";
+
+echo "<td><input type='text' name='Camada_Endurecida_min' value='" . $row["Camada_Endurecida_min"] . "'></td>";
+echo "<td>Camada_Endurecida_min: </td>";
+
+echo "<td><input type='text' name='Camada_Endurecida_max' value='" . $row["Camada_Endurecida_max"] . "'></td>";
+echo "<td>Camada_Endurecida_max: </td>";
+echo "<td><input type='text' name='Limite_Resistencia_min' value='" . $row["Limite_Resistencia_min"] . "'></td>";
+echo "<td>Limite_Resistencia_min: </td>";
+
+echo "<td><input type='text' name='Limite_Escoamento_min' value='" . $row["Limite_Escoamento_min"] . "'></td>";
+echo "<td>Limite_Escoamento_min: </td>";
+
+echo "<td><input type='text' name='Alongamento_min' value='" . $row["Alongamento_min"] . "'></td>";
+echo "<td>Alongamento_min: </td>";
+
+echo "<td><input type='text' name='Reducao_Area_min' value='" . $row["Reducao_Area_min"] . "'></td>";
+echo "<td>Reducao_Area_min: </td>";
+
+echo "<td><input type='text' name='Limite_Resistencia_max' value='" . $row["Limite_Resistencia_max"] . "'></td>";
+echo "<td>Limite_Resistencia_max: </td>";
+
+echo "<td><input type='text' name='Limite_Escoamento_max' value='" . $row["Limite_Escoamento_max"] . "'></td>";
+echo "<td>Limite_Escoamento_max: </td>";
+
+echo "<td><input type='text' name='Alongamento_max' value='" . $row["Alongamento_max"] . "'></td>";
+echo "<td>Alongamento_max: </td>";
+
+echo "<td><input type='text' name='Reducao_Area_max' value='" . $row["Reducao_Area_max"] . "'></td>";
+echo "<td>Reducao_Area_max: </td>";
+
+echo "<td><input type='text' name='Dureza_Brinell_min' value='" . $row["Dureza_Brinell_min"] . "'></td>";
+echo "<td>Dureza_Brinell_min: </td>";
+
+echo "<td><input type='text' name='Dureza_Rockwell_C_min' value='" . $row["Dureza_Rockwell_C_min"] . "'></td>";
+echo "<td>Dureza_Rockwell_C_min: </td>";
+
+echo "<td><input type='text' name='Dureza_Rockwell_A_min' value='" . $row["Dureza_Rockwell_A_min"] . "'></td>";
+echo "<td>Dureza_Rockwell_A_min: </td>";
+
+echo "<td><input type='text' name='Dureza_Vickers_min' value='" . $row["Dureza_Vickers_min"] . "'></td>";
+echo "<td>Dureza_Vickers_min: </td>";
+echo "<td><input type='text' name='Dureza_Brinell_max' value='" . $row["Dureza_Brinell_max"] . "'></td>";
+echo "<td>Dureza_Brinell_max: </td>";
+
+echo "<td><input type='text' name='Dureza_Rockwell_C_max' value='" . $row["Dureza_Rockwell_C_max"] . "'></td>";
+echo "<td>Dureza_Rockwell_C_max: </td>";
+
+echo "<td><input type='text' name='Dureza_Rockwell_A_max' value='" . $row["Dureza_Rockwell_A_max"] . "'></td>";
+echo "<td>Dureza_Rockwell_A_max: </td>";
+
+echo "<td><input type='text' name='Dureza_Vickers_max' value='" . $row["Dureza_Vickers_max"] . "'></td>";
+echo "<td>Dureza_Vickers_max: </td>";
+
+echo "<td><input type='text' name='Dureza_BrinellN_min' value='" . $row["Dureza_BrinellN_min"] . "'></td>";
+echo "<td>Dureza_BrinellN_min: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellN_C_min' value='" . $row["Dureza_RockwellN_C_min"] . "'></td>";
+echo "<td>Dureza_RockwellN_C_min: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellN_A_min' value='" . $row["Dureza_RockwellN_A_min"] . "'></td>";
+echo "<td>Dureza_RockwellN_A_min: </td>";
+
+echo "<td><input type='text' name='Dureza_VickersN_min' value='" . $row["Dureza_VickersN_min"] . "'></td>";
+echo "<td>Dureza_VickersN_min: </td>";
+
+echo "<td><input type='text' name='Dureza_BrinellN_max' value='" . $row["Dureza_BrinellN_max"] . "'></td>";
+echo "<td>Dureza_BrinellN_max: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellN_C_max' value='" . $row["Dureza_RockwellN_C_max"] . "'></td>";
+echo "<td>Dureza_RockwellN_C_max: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellN_A_max' value='" . $row["Dureza_RockwellN_A_max"] . "'></td>";
+echo "<td>Dureza_RockwellN_A_max: </td>";
+
+echo "<td><input type='text' name='Dureza_VickersN_max' value='" . $row["Dureza_VickersN_max"] . "'></td>";
+echo "<td>Dureza_VickersN_max: </td>";
+
+echo "<td><input type='text' name='Dureza_BrinellS_min' value='" . $row["Dureza_BrinellS_min"] . "'></td>";
+echo "<td>Dureza_BrinellS_min: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellS_C_min' value='" . $row["Dureza_RockwellS_C_min"] . "'></td>";
+echo "<td>Dureza_RockwellS_C_min: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellS_A_min' value='" . $row["Dureza_RockwellS_A_min"] . "'></td>";
+echo "<td>Dureza_RockwellS_A_min: </td>";
+
+echo "<td><input type='text' name='Dureza_VickersS_min' value='" . $row["Dureza_VickersS_min"] . "'></td>";
+echo "<td>Dureza_VickersS_min: </td>";
+
+echo "<td><input type='text' name='Dureza_BrinellS_max' value='" . $row["Dureza_BrinellS_max"] . "'></td>";
+echo "<td>Dureza_BrinellS_max: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellS_C_max' value='" . $row["Dureza_RockwellS_C_max"] . "'></td>";
+echo "<td>Dureza_RockwellS_C_max: </td>";
+
+echo "<td><input type='text' name='Dureza_RockwellS_A_max' value='" . $row["Dureza_RockwellS_A_max"] . "'></td>";
+echo "<td>Dureza_RockwellS_A_max: </td>";
+
+echo "<td><input type='text' name='Dureza_VickersS_max' value='" . $row["Dureza_VickersS_max"] . "'></td>";
+echo "<td>Dureza_VickersS_max: </td>";
+
+
+
+                echo "<tr>";
+
+            echo "</tbody>";
+            echo "</table>";
+            echo "</div>";
+
+        }
+    } else {
+        // Se o campo idinput não foi enviado, exiba uma mensagem de erro
+        echo "O campo 'idinput' não foi enviado.";
     }
+} else {
+    // Se o formulário não foi enviado, exiba uma mensagem de erro
+    echo "O formulário não foi enviado.";
 }
-
-$data = [
-
-        'amostra' => null,
-        'fornecedor' => null,
-        'C_min' => null,
-        'Mn_min' => null,
-        'P_min' => null,
-        'S_min' => null,
-        'Si_min' => null,
-        'Cr_min' => null,
-        'Ni_min' => null,
-        'Mo_min' => null,
-        'Cu_min' => null,
-        'N_min' => null,
-        'Al_min' => null,
-        'V_min' => null,
-        'W_min' => null,
-        'C_max' => null,
-        'Mn_max' => null,
-        'P_max' => null,
-        'S_max' => null,
-        'Si_max' => null,
-        'Cr_max' => null,
-        'Ni_max' => null,
-        'Mo_max' => null,
-        'Cu_max' => null,
-        'N_max' => null,
-        'Al_max' => null,
-        'V_max' => null,
-        'W_max' => null,
-        'Co_min' => null,
-        'Ti_min' => null,
-        'Pb_min' => null,
-        'B_min' => null,
-        'Ca_min' => null,
-        'Mg_min' => null,
-        'Ce_min' => null,
-        'Zr_min' => null,
-        'Ta_min' => null,
-        'Sn_min' => null,
-        'Co_max' => null,
-        'Ti_max' => null,
-        'Pb_max' => null,
-        'B_max' => null,
-        'Ca_max' => null,
-        'Mg_max' => null,
-        'Ce_max' => null,
-        'Zr_max' => null,
-        'Ta_max' => null,
-        'Sn_max' => null,
-        'Limite_Resistencia_min' => null,
-        'Limite_Escoamento_min' => null,
-        'Alongamento_min' => null,
-        'Reducao_Area_min' => null,
-        'Limite_Resistencia_max' => null,
-        'Limite_Escoamento_max' => null,
-        'Alongamento_max' => null,
-        'Reducao_Area_max' => null,
-        'Dureza_Brinell_min' => null,
-        'Dureza_Rockwell_C_min' => null,
-        'Dureza_Rockwell_A_min' => null,
-        'Dureza_Vickers_min' => null,
-        'Dureza_Brinell_max' => null,
-        'Dureza_Rockwell_C_max' => null,
-        'Dureza_Rockwell_A_max' => null,
-        'Dureza_Vickers_max' => null,
-        'Dureza_BrinellN_min' => null,
-        'Dureza_RockwellN_C_min' => null,
-        'Dureza_RockwellN_A_min' => null,
-        'Dureza_VickersN_min' => null,
-        'Dureza_BrinellN_max' => null,
-        'Dureza_RockwellN_C_max' => null,
-        'Dureza_RockwellN_A_max' => null,
-        'Dureza_VickersN_max' => null,
-        'Dureza_BrinellS_min' => null,
-        'Dureza_RockwellS_C_min' => null,
-        'Dureza_RockwellS_A_min' => null,
-        'Dureza_VickersS_min' => null,
-        'Dureza_BrinellS_max' => null,
-        'Dureza_RockwellS_C_max' => null,
-        'Dureza_RockwellS_A_max' => null,
-        'Dureza_VickersS_max' => null,
-        'Impacto_Charpy_min' => null,
-        'Impacto_Charpy_max' => null,
-        'Camada_Endurecida_min' => null,
-        'Camada_Endurecida_max' => null    
-   
-];
-
-$allowedFields = [
-    
-];
-
-
-
-
-$versao = isset($_POST['Id']) ? ($_POST['Id'] + 0.01) : ($_POST['Id'] + 0.01);
-
-// Preenche o array $data com os valores dos campos permitidos
-foreach ($_POST as $key => $value) {
-    if (in_array($key, $allowedFields)) {
-        $data[$key] = trim($value);
-    }
+echo "<input type='hidden' name='idinput' value='" . $idinput . "'>"; // Adicione um campo oculto para armazenar a versão atual
+echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
+echo "</form>"; 
 }
-
-require_once "conectorS.php";
-
-// Prepare and bind parameters
-$stmt = $conn->prepare("INSERT INTO amostra ( amostra , Id	,fornecedor	,
-C_min	Mn_min	,P_min	, S_min	,Si_min	, Cr_min	,Ni_min	
-Mo_min	,Cu_min	, N_min	,Al_min	, V_min	,W_min	,C_max	,Mn_max, P_max	,S_max	,Si_max	,
-Cr_max	,Ni_max	,Mo_max	Cu_max	,N_max,	Al_max	,V_max	,W_max	,Co_min, Ti_min	,Pb_min	,
-B_min	,Ca_min	,Mg_min	,Ce_min	, Zr_min	,Ta_min	,Sn_min	,Co_max	,Ti_max	,Pb_max	,B_max	
-Ca_max	,Mg_max	,Ce_max	,,Zr_max ,Ta_max	,Sn_max	,,Limite_Resistencia_min ,
-Limite_Escoamento_min, Alongamento_min	,Reducao_Area_min, Limite_Resistencia_max,
-Limite_Escoamento_max ,Alongamento_max	,Reducao_Area_max	,Dureza_Brinell_min	,
-Dureza_Rockwell_C_min  ,Dureza_Rockwell_A_min	,Dureza_Vickers_min	mDureza_Brinell_max,
- Dureza_Rockwell_C_max	,Dureza_Rockwell_A_max	,Dureza_Vickers_max	,Dureza_BrinellN_min,
- Dureza_RockwellN_C_min	Dureza_RockwellN_A_min	,Dureza_VickersN_min	,Dureza_BrinellN_max,
- Dureza_RockwellN_C_max	,Dureza_RockwellN_A_max	,Dureza_VickersN_max	,Dureza_BrinellS_min, 
- Dureza_RockwellS_C_min	,Dureza_RockwellS_A_min	,Dureza_VickersS_min	,Dureza_BrinellS_max, 
- Dureza_RockwellS_C_max	,Dureza_RockwellS_A_max	,Dureza_VickersS_max	,Impacto_Charpy_min	,
- Impacto_Charpy_max	, Camada_Endurecida_min	,Camada_Endurecida_max)   
-   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
-
-// Debug: Verifica se a preparação da declaração foi bem-sucedida
-if ($stmt === false) {
-    die("Error in preparing the statement: " . $conn->error);
-}
-
-
-
-
-// Bind parameters
-$stmt->bind_param(
-    "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisssss",
-    $versao, $data['C_min'],$data['Mn_min'],$data['P_min'],$data['S_min'],$data['Si_min'],$data['Cr_min'],$data['Ni_min'],
-    $data['Mo_min'],$data['Cu_min'],$data['N_min'],$data['Al_min'],$data['V_min'],$data['W_min'],$data['C_max'],
-    $data['Mn_max'],$data['P_max'],$data['S_max'],$data['Si_max'],$data['Cr_max'],$data['Ni_max'],$data['Mo_max'],
-    $data['Cu_max'],$data['N_max'],$data['Al_max'],$data['V_max'],$data['W_max'],$data['Co_min'],$data['Ti_min'],
-    $data['Pb_min'],$data['B_min'],$data['Ca_min'],$data['Mg_min'],$data['Ce_min'],$data['Zr_min'],$data['Ta_min'],
-    $data['Sn_min'],$data['Co_max'],$data['Ti_max'],$data['Pb_max'],$data['B_max'],$data['Ca_max'],$data['Mg_max'],
-    $data['Ce_max'],$data['Zr_max'],$data['Ta_max'],$data['Sn_max'],$data['Limite_Resistencia_min'],
-    $data['Limite_Escoamento_min'],$data['Alongamento_min'],$data['Reducao_Area_min'],$data['Limite_Resistencia_max'],
-    $data['Limite_Escoamento_max'],$data['Alongamento_max'],$data['Reducao_Area_max'],$data['Dureza_Brinell_min'],
-    $data['Dureza_Rockwell_C_min'],$data['Dureza_Rockwell_A_min'],$data['Dureza_Vickers_min'],$data['Dureza_Brinell_max'],
-    $data['Dureza_Rockwell_C_max'],$data['Dureza_Rockwell_A_max'],$data['Dureza_Vickers_max'],$data['Dureza_BrinellN_min'],
-    $data['Dureza_RockwellN_C_min'],$data['Dureza_RockwellN_A_min'],$data['Dureza_VickersN_min'],$data['Dureza_BrinellN_max'],
-    $data['Dureza_RockwellN_C_max'],$data['Dureza_RockwellN_A_max'],$data['Dureza_VickersN_max'],$data['Dureza_BrinellS_min'],
-    $data['Dureza_RockwellS_C_min'],$data['Dureza_RockwellS_A_min'],$data['Dureza_VickersS_min'],$data['Dureza_BrinellS_max'],
-    $data['Dureza_RockwellS_C_max'],$data['Dureza_RockwellS_A_max'],$data['Dureza_VickersS_max'],$data['Impacto_Charpy_min'],
-    $data['Impacto_Charpy_max'],$data['Camada_Endurecida_min'],$data['Camada_Endurecida_max']
-    
-);
-
-// Execute the statement
-$result = $stmt->execute();
-
-// Debug: Verifica se a execução da declaração foi bem-sucedida
-if ($result === false) {
-    die("Error in executing the statement: " . $stmt->error);
-}
-
-
-
-
-exit();
-$monn->close();
-$stmt->close();
-$conn->close();
 ?>

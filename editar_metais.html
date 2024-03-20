@@ -40,9 +40,10 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <h2> -- </h2>
         <h2>Lembre-se que sera registrado :</h2>
         <form action="editar_metais.php" method="post">
-            <div class="input-group">
-                <label for="numeroversaoInput">Digite o Id do material:</label>
-                <input type="text" id="numeroversaoInput" name="numeroversao" required>
+            
+            <div class="idinput">
+                <label for="IdInput">Digite o Id do material:</label>
+                <input type="text" id="IdInput" name="Id" required>
             </div>
             <!-- <button type="button" id="buscarVersao">Buscar Versão</button> -->
         </form>
@@ -52,17 +53,17 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     $(document).ready(function () {
         // Event listener para o botão de buscar versão
         $("#buscarVersao").click(function () {
-            var os = $("#numeroversaoInput").val();
+            var Id = $("#idinput").val();
             // Faz uma requisição AJAX para buscar a versão
             $.ajax({
                 url: "buscar_versao_material.php", // Arquivo PHP que fará a consulta SQL
                 method: "POST",
-                data: { os: os }, // Envia a OS para o PHP
+                data: { Id: Id }, // Envia a OS para o PHP
                 success: function (response) {
-                    // Atualiza o valor do campo numeroversao com a versão encontrada
-                    $("#numeroversaoInput").val(response);
+                    // Atualiza o valor do campo Id com a versão encontrada
+                    $("#idinput").val(response);
                     
-                    numeroversaoInput = numeroversao;
+                    idinput = Id;
                 },
                 error: function () {
                     alert("Erro ao buscar a versão.");
