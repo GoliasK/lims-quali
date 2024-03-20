@@ -19,7 +19,7 @@ $campo = $_POST['campo'];
 $novoValor = $_POST['novoValor'];
 
 // Nomes das colunas da tabela
-$columnNames = [
+$columnNames = [ 'amostra', 'fornecefor',
     'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min', 'Cr_min', 'Ni_min', 'Mo_min', 'Cu_min', 'N_min', 'Al_min', 'V_min', 'W_min',
     'Co_min', 'Ti_min', 'Pb_min', 'B_min', 'Ca_min', 'Mg_min', 'Ce_min', 'Zr_min', 'Ta_min', 'Sn_min',
     'Limite_Resistencia_min', 'Limite_Escoamento_min', 'Alongamento_min', 'Reducao_Area_min',
@@ -35,16 +35,32 @@ $columnNames = [
     'Dureza_BrinellS_max', 'Dureza_RockwellS_C_max', 'Dureza_RockwellS_A_max', 'Dureza_VickersS_max',
     'Impacto_Charpy_max', 'Camada_Endurecida_max'
 ];
+if ($campo < 0 || $campo >= count($columnNames)) {
+    die("Campo inválido.");
+}
 
 // Atualizar o banco de dados
 $sql = "UPDATE especificacao SET " . $columnNames[$campo] . " = ? WHERE amostra = ?";
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("si", $novoValor, $amostra);
+
+// Handle prepare error
+if (!$stmt) {
+    die("Erro de preparação: " . $conn->error);
+}
 
 // Obter o valor da amostra da primeira célula na linha
 $amostra = $_POST['amostra'];
 
-if ($stmt->execute()) {
+// Bind parameters
+$stmt->bind_param("si", $novoValor, $amostra);
+
+// Handle bind_param error
+if (!$stmt->bind_param("si", $novoValor, $amostra)) {
+    die("Erro de bind_param: " . $stmt->error);
+}
+
+// Execute query
+if ($stmt->execute() === true) {
     echo "Novos valores salvos com sucesso";
 } else {
     echo "Erro: " . $sql . "<br>" . $conn->error;
