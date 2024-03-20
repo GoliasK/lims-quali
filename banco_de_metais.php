@@ -4,29 +4,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <html>
 <head>
     <title>Registro Geral de Material</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: separate;
-        }
-        td, th {
-            text-align: center;
-            padding: 8px;
-            border-bottom: 1px solid #ddd;
-        }
-        th {
-            background-color: #f0f0f0;
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
-        }
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-        tr:hover {
-            background-color: #ddd;
-        }
-    </style>
+
 </head>
 <body>
     <h1>Banco de Materiais</h1>

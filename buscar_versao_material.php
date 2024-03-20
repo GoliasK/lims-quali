@@ -4,15 +4,15 @@
 
 <?php
 // Verifica se foi recebido um número de OS
-if(isset($_POST['os'])) {
+if(isset($_POST['Id'])) {
     // Obtém a OS fornecida
-    $os = $_POST['os'];
+    $os = $_POST['Id'];
     
     // Conexão com o banco de dados
     require_once "conectorM.php";
 
     // Consulta SQL para buscar a última versão registrada para a OS fornecida
-    $sql = "SELECT MAX(versao) AS ultima_versao FROM amostra WHERE id = ?";
+    $sql = "SELECT MAX(versao) AS ultima_versao FROM especificacao WHERE id = ?";
     
     // Preparação da consulta
     $stmt = $conn->prepare($sql);
