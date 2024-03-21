@@ -4,14 +4,14 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
 session_start();
 
-// // Add this block to validate and sanitize the input
-// $requiredFields = [' Id'];
-// foreach ($requiredFields as $field) {
-//     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
-//         echo "Error: Required field '$field' is missing.";
-//         exit();
-//     }
-// }
+// Add this block to validate and sanitize the input
+$requiredFields = ['Id', 'amostra', 'fornecedor','versao'];
+foreach ($requiredFields as $field) {
+    if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
+        echo "Error: Required field '$field' is missing.";
+        exit();
+    }
+}
 
 $data = [
 
@@ -103,7 +103,7 @@ $data = [
 ];
 
 $allowedFields = [
-    'Id', 'fornecedor', 'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min',
+    'amostra', 'Id','versao', 'fornecedor', 'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min',
     'Cr_min', 'Ni_min', 'Mo_min', 'Cu_min', 'N_min', 'Al_min', 'V_min',
     'W_min', 'C_max', 'Mn_max', 'P_max', 'S_max', 'Si_max', 'Cr_max', 
     'Ni_max', 'Mo_max', 'Cu_max', 'N_max', 'Al_max', 'V_max', 'W_max',
@@ -128,13 +128,14 @@ $allowedFields = [
 
 
 
-$versao = isset($_POST['Id']) ? ($_POST['Id'] + 0.01) : ($_POST['Id'] + 0.01);
+$versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
 
 // Preenche o array $data com os valores dos campos permitidos
 foreach ($_POST as $key => $value) {
     if (in_array($key, $allowedFields)) {
         $data[$key] = trim($value);
-    }
+
+        }
 }
 
 require_once "conectorM.php";
@@ -142,7 +143,7 @@ require_once "conectorM.php";
 // Prepare and bind parameters
 $stmt = $conn->prepare(
     "   INSERT INTO especificacao (
-        amostra, Id, fornecedor,
+        amostra,versao, Id, fornecedor,
         C_min, Mn_min, P_min, S_min, Si_min, Cr_min, Ni_min, Mo_min, Cu_min, N_min, Al_min, V_min, W_min,
         C_max, Mn_max, P_max, S_max, Si_max, Cr_max, Ni_max, Mo_max, Cu_max, N_max, Al_max, V_max, W_max,
         Co_min, Ti_min, Pb_min, B_min, Ca_min, Mg_min, Ce_min, Zr_min, Ta_min, Sn_min,
@@ -157,8 +158,10 @@ $stmt = $conn->prepare(
         Dureza_BrinellS_max, Dureza_RockwellS_C_max, Dureza_RockwellS_A_max, Dureza_VickersS_max,
         Impacto_Charpy_min, Impacto_Charpy_max, Camada_Endurecida_min, Camada_Endurecida_max
     )   
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
-
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+ if ($stmt ===true){
+    echo " inserte teoricamente deu certo";
+ }
 // Debug: Verifica se a preparação da declaração foi bem-sucedida
 if ($stmt === false) {
     die("Error in preparing the statement: " . $conn->error);
@@ -170,8 +173,8 @@ if ($stmt === false) {
 // Bind parameters
 
     $stmt->bind_param(
-        str_repeat("s", 85),
-        $data['amostra'], $versao, $data['fornecedor'],
+        str_repeat("s", 86),
+        $data['amostra'], $versao, $data['Id'], $data['fornecedor'],
         $data['C_min'], $data['Mn_min'], $data['P_min'], $data['S_min'], $data['Si_min'], $data['Cr_min'], $data['Ni_min'],
         $data['Mo_min'], $data['Cu_min'], $data['N_min'], $data['Al_min'], $data['V_min'], $data['W_min'], $data['C_max'],
         $data['Mn_max'], $data['P_max'], $data['S_max'], $data['Si_max'], $data['Cr_max'], $data['Ni_max'], $data['Mo_max'],
@@ -192,7 +195,9 @@ if ($stmt === false) {
     
 // Execute the statement
 $result = $stmt->execute();
-
+if( $result===true){
+    echo "bind deu certo ";
+}
 // Debug: Verifica se a execução da declaração foi bem-sucedida
 if ($result === false) {
     die("Error in executing the statement: " . $stmt->error);
@@ -202,7 +207,7 @@ if ($result === false) {
 
 
 exit();
-$monn->close();
+
 $stmt->close();
 $conn->close();
 ?>
