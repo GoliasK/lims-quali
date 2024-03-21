@@ -4,7 +4,7 @@ require_once 'ConectorM.php';
 
 
 // Consulta SQL para obter o máximo da coluna 'versao'
-$query_numero_relatorio ="SELECT Id FROM especificacao ORDER BY Id DESC LIMIT 1;";
+$query_numero_relatorio ="SELECT versao FROM especificacao ORDER BY versao DESC LIMIT 1;";
 $result = $conn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 
