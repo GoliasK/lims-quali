@@ -125,7 +125,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         }
 
         // Consulta SQL para selecionar todos os registros
-        $sql = "SELECT * FROM `especificacao` ORDER BY `Id` DESC;";
+        $sql = "SELECT * FROM `especificacao` ORDER BY `versao` DESC;";
         $result = $conn->query($sql);
 
         if ($result->num_rows> 0) {
