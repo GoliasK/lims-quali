@@ -4,7 +4,51 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <html>
 <head>
     <title>Registro Geral de Material</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: separate;
+            
+        }
+         td {
+            flex box-sizing: 1;
+            text-align:  left;
+            font-size: 20px;
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+            height: 20px;
 
+        }
+        th {
+            background-color: #f                                                                                                                                             2f2f2;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333; /* cor do texto */
+            background-color: #f0f0f0; /* cor de fundo */
+            padding: 5px;
+            text-align: center;
+            height: 20px;
+       
+    min-width: 30px; /* Largura mínima de 30 pixels */
+    width: auto; /* Define a largura como automática para se ajustar ao conteúdo */
+}
+
+            
+            
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+            
+
+        }
+        tr:hover {
+            background-color: #ddd;
+            
+        }
+        
+    </style>
 </head>
 <body>
     <h1>Banco de Materiais</h1>
@@ -13,6 +57,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <th>Amostra</th>
             <th>Fornecedor</th>
             <th>Id</th>
+            <th>Versão</th>
             <th>C_min</th>
             <th>Mn</th>
             <th>P</th>
@@ -90,6 +135,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['amostra'] . '</td>';
         echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['fornecedor'] . '</td>';
         echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['Id'] . '</td>';
+        echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['versao'] . '</td>';
         echo '<td>' . $row['C_min'] . '</td>';
         echo '<td>' . $row["Mn_min"] . '</td>';
         echo '<td>' . $row["P_min"] . '</td>';

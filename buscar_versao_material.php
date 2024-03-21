@@ -4,19 +4,19 @@
 
 <?php
 // Verifica se foi recebido um número de OS
-if(isset($_POST['Id'])) {
+if(isset($_POST['os'])) {
     // Obtém a OS fornecida
-    $Id = $_POST['Id'];
+    $os = $_POST['os'];
     
     // Conexão com o banco de dados
     require_once "conectorM.php";
 
     // Consulta SQL para buscar a última versao registrada para a OS fornecida
-    $sql = "SELECT MAX(Id) AS ultima_versao FROM especificacao WHERE amostra = ?";
+    $sql = "SELECT MAX(versao) AS ultima_versao FROM especificacao WHERE Id = ?";
     
     // Preparação da consulta
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $Id);
+    $stmt->bind_param("i", $os);
     $stmt->execute();
     $result = $stmt->get_result();
     
@@ -29,7 +29,7 @@ if(isset($_POST['Id'])) {
         $conn->close();
         
         // Redireciona para a página de edição com a última versão
-        header("Location: editar_metais.php?Id=$Id" . $row["ultima_versao"]);
+        header("Location: editar_metais.php?os=$os&versao=" . $row["ultima_versao"]);
         exit(); // Certifica-se de que o código posterior não será executado após o redirecionamento
     } else {
         // Caso não haja resultados, retorna uma mensagem de erro

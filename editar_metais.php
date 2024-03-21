@@ -3,35 +3,32 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 // Inclua o arquivo de conexão com o banco de dados
 require_once "conectorM.php";
-echo "<form method='post' action='process_edits_metais.php'>"; // Adicione um formulário e especifique a ação e o método
+
+echo "<form method='post' action='process_edits.php'>"; // Adicione um formulário e especifique a ação e o método
 // Verifique se o formulário foi enviado
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Verifique se o campo idinput foi enviado
-    if(isset($_POST['idinput'])) {
-        // Receba o valor do campo idinput do formulário
-        $idinput = $_POST['idinput'];
-
-        // Consulta SQL para selecionar os dados com base no numeroversao
-
-
+    // Verifique se o campo numeroversao foi enviado
+    if(isset($_POST['numeroversao'])) {
+        // Receba o valor do campo numeroversao do formulário
+        $numeroversao = $_POST['numeroversao'];
 
         $sql = "SELECT * 
-FROM especificacao 
-WHERE Id = (
-    SELECT MAX(Id) 
-    FROM especificacao 
-    WHERE id = '$idinput'
-);";
+        FROM especificacao 
+        WHERE versao = (
+            SELECT MAX(versao) 
+            FROM especificacao 
+            WHERE id = '$numeroversao'
+        );";
 
-        // Executar a consulta SQL usando a conexão previamente estabelecida
-        $result = mysqli_query($conn, $sql);
-        $conn->close();
-        // Verificar se a consulta retornou algum resultado
-        if ($result && mysqli_num_rows($result) > 0) {
-            // Iterar sobre os resultados da consulta
+       // Executar a consulta SQL usando a conexão previamente estabelecida
+       $result = mysqli_query($conn, $sql);
+       $conn->close();
+       // Verificar se a consulta retornou algum resultado
+       if ($result && mysqli_num_rows($result) > 0) {
+           // Iterar sobre os resultados da consulta
 
 
-            while ($row = $result->fetch_assoc()) {
+           while ($row = $result->fetch_assoc()) {
 
 
             echo " <style>";
@@ -200,8 +197,6 @@ echo "<td>Ta_max: </td>";
 echo "<td><input type='text' name='Sn_max' value='" . $row["Sn_max"] . "'></td>";
 echo "<td>Sn_max: </td>";
 
-// Repita o padrão para os outros itens...
-
 echo "<td><input type='text' name='Impacto_Charpy_min' value='" . $row["Impacto_Charpy_min"] . "'></td>";
 echo "<td>Impacto_Charpy_min: </td>";
 
@@ -307,26 +302,26 @@ echo "<td>Dureza_RockwellS_A_max: </td>";
 
 echo "<td><input type='text' name='Dureza_VickersS_max' value='" . $row["Dureza_VickersS_max"] . "'></td>";
 echo "<td>Dureza_VickersS_max: </td>";
+echo "<tr>";
+
+           }
 
 
-
-                echo "<tr>";
-
-            echo "</tbody>";
-            echo "</table>";
-            echo "</div>";
-
-        }
-    } else {
-        // Se o campo idinput não foi enviado, exiba uma mensagem de erro
-        echo "O campo 'idinput' não foi enviado.";
-    }
-} else {
-    // Se o formulário não foi enviado, exiba uma mensagem de erro
-    echo "O formulário não foi enviado.";
+echo "</tbody>";
+echo "</table>";
+echo "</div>";
 }
-echo "<input type='hidden' name='idinput' value='" . $idinput . "'>"; // Adicione um campo oculto para armazenar a versão atual
+
+} else {
+    // Se o campo numeroversao não foi enviado, exiba uma mensagem de erro
+    echo "O campo 'numeroversao' não foi enviado.";
+}
+} else {
+// Se o formulário não foi enviado, exiba uma mensagem de erro
+echo "O formulário não foi enviado.";
+}
+echo "<input type='hidden' name='numeroversao' value='" . $numeroversao . "'>"; // Adicione um campo oculto para armazenar a versão atual
 echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
 echo "</form>"; 
-}
+
 ?>
