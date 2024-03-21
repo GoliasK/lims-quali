@@ -4,12 +4,13 @@ require_once 'ConectorM.php';
 
 
 // Consulta SQL para obter o máximo da coluna 'versao'
-$query_numero_relatorio ="SELECT versao FROM especificacao ORDER BY versao DESC LIMIT 1;";
+$query_numero_relatorio ="SELECT Id FROM especificacao ORDER BY versao DESC LIMIT 1;";
 $result = $conn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 
-$versao = $row['id']+1;
-$id = $row['id']+1;
+
+$versao = $row['Id']+1;
+$Id = $row['Id']+1;
 $amostra = $_POST['amostra'];
 $fornecedor = $_POST['fornecedor'];
 $C_min = $_POST['C_min'];
@@ -123,4 +124,5 @@ $conn->close();
 // Redirecione o usuário de volta para o formulário
 header("Location: cadastro_material.html");
 exit();
+
 ?>
