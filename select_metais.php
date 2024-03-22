@@ -3,17 +3,15 @@
 require_once 'conector.php';
 
 // Verifica se o termo de pesquisa foi recebido da requisição AJAX
-$searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
-
-
+$searchTerm = isset($_GET['material']) ? $_GET['material'] : '';
+echo $searchTerm; // Debug - Mostra o valor do termo
 // Crie a consulta SQL para buscar a amostra pelo nome
 $sql = "SELECT Id, amostra FROM especificacao";
-
 
 // Se houver um termo de pesquisa, ajuste a consulta SQL para filtrar os resultados
 if (!empty($searchTerm)) {
     $searchTerm = '%' . $searchTerm . '%';
-    $sql .= " WHERE amostra LIKE ?";
+    $sql .= " WHERE Id LIKE ?";
 }
 
 // Prepare a consulta SQL
@@ -34,14 +32,10 @@ $result = $stmt->get_result();
 if ($result->num_rows > 0) {
     // Se houver resultados, itere sobre cada linha e retorne os itens formatados
     while ($row = $result->fetch_assoc()) {
-        echo "<option value='" . $row["id"] . "' data-material-id='" . $row["id"] . "'>" . $row["amostra"] . "</option>";
-    }
+        echo "<option value='" . $row["Id"] . "' data-material-id='" . $row["Id"] . "'>" . $row["amostra"] . "</option>"; 
+    } 
 } else {
     // Se não houver resultados, retorne uma mensagem indicando que nenhum resultado foi encontrado
-    echo "<option value=''>Nenhum resultado encontrado</option>";
+    echo "<option value=''>Nenhum resultado encontrado</option>"; 
 }
-
-// Feche o statement preparado e a conexão com o banco de dados para liberar recursos
-$stmt->close();
-$conn->close();
 ?>

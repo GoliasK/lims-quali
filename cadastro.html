@@ -255,7 +255,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                 </tr>
                 <tr>
                     <td><label for="teste_fratura_AWS1Input">Teste de Fratura AWS1.1:</label></td>
-                    <td><input type="number" id="teste_fratura_AWS1 Input" min="0" step="1" name="teste_fratura_AWS1"></td>
+                    <td><input type="number" id="teste_fratura_AWS1Input" min="0" step="1" name="teste_fratura_AWS1"></td>
                 </tr>
                 <tr>
                     <td><label for="tratamento_térmico_CPSInput">Tratamento térmico CPS:</label></td>
@@ -339,8 +339,10 @@ $(document).ready(function() {
     });
     });
 
-    $(document).ready(function() {
-    $('#search').on('input', function() {
+    </script>
+    <script> 
+  $(document).ready(function() {
+    $('#material').on('input', function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
@@ -364,7 +366,6 @@ $(document).ready(function() {
     });
 });
 
-            
 
     </script>
 </body>
