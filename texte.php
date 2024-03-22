@@ -1,43 +1,64 @@
-<?php
-require_once 'ConectorM.php';
-// Verifica se a requisição foi feita via AJAX
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
-    // Recebe os dados enviados via AJAX
-    $dados_json = file_get_contents('php://input');
-    $dados = json_decode($dados_json, true);
-// Construa uma string de marcadores de posição para a consulta SQL
-$placeholders = implode(",", array_fill(0, count($dados), "?"));
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botão com Pop-up</title>
 
-// Monta a instrução SQL
-$sql = "INSERT INTO amostras (".implode(",", array_keys($dados)).") VALUES (".$placeholders.")";
-
-// Prepara a declaração SQL para execução
-$stmt = $conn->prepare($sql);
-
-// Verifica se a preparação foi bem-sucedida
-if ($stmt === false) {
-    die("Erro na preparação da declaração SQL: " . $conn->error);
+<style>
+/* Estilo para o pop-up */
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-// Extrai os valores do array associativo para um array de valores
-$valores = array_values($dados);
+/* Estilo para o botão */
+.button {
+  background-color: #4CAF50; /* Verde */
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+</style>
 
-// Associa os valores aos parâmetros da declaração SQL
-// O tipo de dado 's' significa que é um valor de string
-$stmt->bind_param(str_repeat("s", count($valores)), ...$valores);
+</head>
+<body>
 
-// Executa a declaração
-$resultado = $stmt->execute();
+<!-- Botão -->
+<button class="button" onclick="mostrarPopup()">Mostrar Pop-up</button>
 
-// Verifica se a execução foi bem-sucedida
-if ($resultado === false) {
-    die("Erro na execução da declaração SQL: " . $stmt->error);
-} else {
-    echo "Dados inseridos com sucesso!";
+<!-- Pop-up -->
+<div id="meuPopup" class="popup">
+  <p>Olá! Isso é um pop-up.</p>
+  <button onclick="fecharPopup()">Fechar</button>
+</div>
+
+<script>
+// Função para mostrar o pop-up
+function mostrarPopup() {
+  document.getElementById("meuPopup").style.display = "block";
 }
 
-// Fecha a declaração e a conexão
-$stmt->close();
-$conn->close();
+// Função para fechar o pop-up
+function fecharPopup() {
+  document.getElementById("meuPopup").style.display = "none";
+}
+</script>
 
-?>
+</body>
+</html>

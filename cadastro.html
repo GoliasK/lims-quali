@@ -100,7 +100,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                 <tr>
                                     <td><label for="material">Pesquisar Material:</label></td>
                                     <td class="input-group">
-                                        <input type="text" id="material" placeholder="Selecione o material -->" name="material" >
+                                        <input type="text" id="material" placeholder="Selecione o material -->" >
                                         <select id="materialDropdown" ></select>
                                     </td>
                                 </tr>
@@ -111,6 +111,15 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                     <input type="hidden" id="numOsInput" name="COD_CLIENTE" value="">
                                     <span id="clientCode"></span>
                                 </td>
+                                <tr>
+                                    <td><label for="IdmaterialInput"> Id Material : </label></td>
+                                    <td class="input-group">
+                                        <input type="hidden" id="Idmaterial" name=" Id" value="">
+                                        <span id="idMaterial" ></span>
+                                    </td>
+
+                                    </td>
+                                </tr>
                             </tr>
                         </tbody>
                     </table>
@@ -328,13 +337,10 @@ $(document).ready(function() {
             $('#numOsInput').val(''); // Clear the num_os input field
         }
     });
-    $(document).ready(function() {
-    $('#materialDropdown').on('change', function() {
-        const selectedMaterial = $(this).val();
-        $('#material').val(selectedMaterial);
     });
 
-    $('#material').on('input', function() {
+    $(document).ready(function() {
+    $('#search').on('input', function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
@@ -343,6 +349,10 @@ $(document).ready(function() {
                 data: { search: searchTerm },
                 success: function(response) {
                     $('#materialDropdown').html(response);
+                    const selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
+                    console.log(selectedMaterialId);
+                    $('#idMaterial').text(selectedMaterialId);
+                    $('#IdmaterialInput').val(selectedMaterialId)
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
@@ -355,12 +365,7 @@ $(document).ready(function() {
 });
 
             
-            $('#materialDropdown').on('change', function() {
-                const materialList = $(this).find(":selected").data("list");
-                console.log(materialList);
-                $('#material').val(materialList); // Define o valor do campo de entrada de material com base na opção selecionada
-            });
-        });
+
     </script>
 </body>
 </html>

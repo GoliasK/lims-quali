@@ -1,79 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Example</title>
-    <style>
-        .search-results {
-            border: 1px solid #ccc;
-            display: none;
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-        }
-        .search-result {
-            padding: 5px;
-            background-color: #f9f9f9;
-            cursor: pointer;
-        }
-        .search-result:hover {
-            background-color: #ddd;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botão com Pop-up</title>
+
+<style>
+/* Estilo para o pop-up */
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para o botão */
+.button {
+  background-color: #4CAF50; /* Verde */
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+</style>
+
 </head>
 <body>
-<input type="text" id="search" onkeyup="searchDatabase(event.target.value)">
-<ul id="search-results" class="search-results"></ul>
+
+<!-- Botão -->
+<button class="button" onclick="mostrarPopup()">Mostrar Pop-up</button>
+
+<!-- Pop-up -->
+<div id="meuPopup" class="popup">
+  <p>Olá! Isso é um pop-up.</p>
+  <button onclick="fecharPopup()">Fechar</button>
+</div>
 
 <script>
-    function searchDatabase(query) {
-        if (query.length < 3) {
-            // Hide the results if the query is too short
-            console.log("Search query is too short: " + query);
-            document.getElementById('search-results').style.display = 'none';
-            return;
-        }
+// Função para mostrar o pop-up
+function mostrarPopup() {
+  document.getElementById("meuPopup").style.display = "block";
+}
 
-        // Send an AJAX request to the server
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', `search.php?query=${query}`, true);
-        xhr.onload = function () {
-            if (this.status === 200) {
-                console.log("Received search results: " + this.responseText);
-
-                // Parse the response as JSON
-                const results = JSON.parse(this.responseText);
-                const searchResults = document.getElementById('search-results');
-
-                // Clear the existing results
-                searchResults.innerHTML = '';
-
-                // Add the new results
-                if (results.length > 0) {
-                    document.getElementById('search-results').style.display = 'block';
-                    results.forEach(result => {
-                        const li = document.createElement('li');
-                        li.classList.add('search-result');
-                        li.textContent = result;
-                        li.onclick = function () {
-                            // Set the value of the hidden form field
-                            document.getElementById('selected-value').value = result;
-
-                            // Hide the search results
-                            searchResults.style.display = 'none';
-                        };
-                        searchResults.appendChild(li);
-                    });
-                }
-            }
-        };
-        xhr.onerror = function() {
-            console.log("Error with AJAX request.");
-        };
-        xhr.send();
-    }
+// Função para fechar o pop-up
+function fecharPopup() {
+  document.getElementById("meuPopup").style.display = "none";
+}
 </script>
 
 </body>

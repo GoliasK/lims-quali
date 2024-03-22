@@ -34,7 +34,9 @@ if ($result->num_rows > 0) {
         // echo "<option value='" . $row["COD"] . "' data-client-id='" . $row["COD_CLIENTE"] . "'>" . $row["COD"] . "</option>";
     }
 } 
-$material = $_POST['material'];
+
+$material = isset( $_POST["material"] )?$_POST["material"]:null;
+
 $amostra = $_POST['amostra'];
 $COD_CLIENTE = $_POST['COD_CLIENTE'];
 $analise_falhas = $_POST['analise_falhas'];
