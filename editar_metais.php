@@ -3,7 +3,9 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 // Inclua o arquivo de conexão com o banco de dados
 require_once "conectorM.php";
-
+echo "<header class='cabecalho'>";
+echo     "<nav class='cabecalho__menu'>";
+echo     "<a class='cabecalho__menu__link' href='banco_de_metais.html'> Banco dos Metais</a>";
 echo "<form method='post' action='process_edits_metais.php'>"; // Adicione um formulário e especifique a ação e o método
 // Verifique se o formulário foi enviado
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -70,7 +72,7 @@ echo "</div>";
 
 // Segunda tabela
 echo "<div class='tabela-container'>";
-echo "<h2>Ensaios</h2>";
+echo "<h2>Composição (% peso)</h2>";
 echo "<table style='float: left;'>";
 echo "<tbody>";
 
@@ -114,6 +116,9 @@ while ($row = $result->fetch_assoc()) {
     
     echo "<td>V_min: </td>";
     echo "<td><input type='text' name='V_min' value='" . $row["V_min"] . "'></td>";
+
+    echo "<td>W_min: </td>";
+    echo "<td><input type='text' name='W_min' value='" . $row["W_min"] . "'></td>";
     
    echo "</tr>";
     
@@ -168,7 +173,10 @@ while ($row = $result->fetch_assoc()) {
     echo "<td><input type='text' name='Al_max' value='" . $row["Al_max"] . "'></td>";
     
     echo "<td>V_max: </td>";
-    echo "<td><input type='text' name='V_max' value='" . $row["V_max"] . "'></td>";
+    echo "<td><input type='text' name='V_max' value='" . $row["V_max"] . "'></td>"; 
+
+    echo "<td>W_max: </td>";
+    echo "<td><input type='text' name='W_max' value='" . $row["W_max"] . "'></td>";
     
 
     
@@ -180,7 +188,7 @@ echo "</div>";
 
 // Segunda tabela
 echo "<div class='tabela-container'>";
-echo "<h2>Ensaios</h2>";
+echo "<h2>Composição (% peso)</h2>";
 echo "<table style='float: left;'>";
 echo "<tbody>";
 
@@ -219,8 +227,7 @@ while ($row = $result->fetch_assoc()) {
     echo "<td>Sn_min: </td>";
     echo "<td><input type='text' name='Sn_min' value='" . $row["Sn_min"] . "'></td>";
     
-    echo "<td>W_min: </td>";
-    echo "<td><input type='text' name='W_min' value='" . $row["W_min"] . "'></td>";
+
     
     echo "</tr>";
     
@@ -269,9 +276,7 @@ while ($row = $result->fetch_assoc()) {
     
     echo "<td>Sn_max: </td>";
     echo "<td><input type='text' name='Sn_max' value='" . $row["Sn_max"] . "'></td>";
-    
-    echo "<td>W_max: </td>";
-    echo "<td><input type='text' name='W_max' value='" . $row["W_max"] . "'></td>";
+
     
     echo "</tr>";
     
@@ -283,7 +288,7 @@ echo "</div>";
 
 // Segunda tabela
 echo "<div class='tabela-container'>";
-echo "<h2>Ensaios</h2>";
+echo "<h2>Ensaio de Tração</h2>";
 echo "<table style='float: left;'>";
 echo "<tbody>";
 
@@ -291,12 +296,6 @@ echo "<tbody>";
 mysqli_data_seek($result, 0);
 while ($row = $result->fetch_assoc()) {
     echo "<tr>";
-
-    echo "<td>Impacto_Charpy_min: </td>";
-    echo "<td><input type='text' name='Impacto_Charpy_min' value='" . $row["Impacto_Charpy_min"] . "'></td>";
-    
-    echo "<td>Camada_Endurecida_min: </td>";
-    echo "<td><input type='text' name='Camada_Endurecida_min' value='" . $row["Camada_Endurecida_min"] . "'></td>";
     
     echo "<td>Limite_Resistencia_min: </td>";
     echo "<td><input type='text' name='Limite_Resistencia_min' value='" . $row["Limite_Resistencia_min"] . "'></td>";
@@ -310,8 +309,6 @@ while ($row = $result->fetch_assoc()) {
     echo "<td>Reducao_Area_min: </td>";
     echo "<td><input type='text' name='Reducao_Area_min' value='" . $row["Reducao_Area_min"] . "'></td>";
     
-    echo "<td>Dureza_BrinellN_max: </td>";
-    echo "<td><input type='text' name='Dureza_BrinellN_max' value='" . $row["Dureza_BrinellN_max"] . "'></td>";
 
         
     echo "</tr>";
@@ -332,11 +329,6 @@ mysqli_data_seek($result, 0);
 while ($row = $result->fetch_assoc()) {
     echo "<tr>";
 
-    echo "<td>Impacto_Charpy_max: </td>";
-    echo "<td><input type='text' name='Impacto_Charpy_max' value='" . $row["Impacto_Charpy_max"] . "'></td>";
-    
-    echo "<td>Camada_Endurecida_max: </td>";
-    echo "<td><input type='text' name='Camada_Endurecida_max' value='" . $row["Camada_Endurecida_max"] . "'></td>";
     
     echo "<td>Limite_Resistencia_max: </td>";
     echo "<td><input type='text' name='Limite_Resistencia_max' value='" . $row["Limite_Resistencia_max"] . "'></td>";
@@ -350,8 +342,6 @@ while ($row = $result->fetch_assoc()) {
     echo "<td>Reducao_Area_max: </td>";
     echo "<td><input type='text' name='Reducao_Area_max' value='" . $row["Reducao_Area_max"] . "'></td>";
     
-    echo "<td>Dureza_BrinellN_min: </td>";
-    echo "<td><input type='text' name='Dureza_BrinellN_min' value='" . $row["Dureza_BrinellN_min"] . "'></td>";
     
 
     echo "</tr>";
@@ -364,7 +354,7 @@ echo "</div>";
 
 // Segunda tabela
 echo "<div class='tabela-container'>";
-echo "<h2>Ensaios</h2>";
+echo "<h2>Ensaio de Dureza - Núcleo</h2>";
 echo "<table style='float: left;'>";
 echo "<tbody>";
 
@@ -384,6 +374,26 @@ while ($row = $result->fetch_assoc()) {
     
     echo "<td>Dureza_Vickers_min: </td>";
     echo "<td><input type='text' name='Dureza_Vickers_min' value='" . $row["Dureza_Vickers_min"] . "'></td>";
+    
+}
+
+echo "</tbody>";
+echo "</table>";
+echo "</div>";
+
+// Segunda tabela
+echo "<div class='tabela-container'>";
+echo "<table style='float: left;'>";
+echo "<tbody>";
+
+// Reinicie o resultado e itere novamente para a segunda tabela
+mysqli_data_seek($result, 0);
+while ($row = $result->fetch_assoc()) {
+    echo "<tr>";
+
+
+    echo "<td>Dureza_BrinellN_min: </td>";
+    echo "<td><input type='text' name='Dureza_BrinellN_min' value='" . $row["Dureza_BrinellN_min"] . "'></td>";
     
     echo "<td>Dureza_RockwellN_C_min: </td>";
     echo "<td><input type='text' name='Dureza_RockwellN_C_min' value='" . $row["Dureza_RockwellN_C_min"] . "'></td>";
@@ -405,6 +415,7 @@ echo "</div>";
 
 // Segunda tabela
 echo "<div class='tabela-container'>";
+echo "<h2>Ensaio de Dureza - Núcleo</h2>";
 echo "<table style='float: left;'>";
 echo "<tbody>";
 
@@ -424,6 +435,26 @@ while ($row = $result->fetch_assoc()) {
     
     echo "<td>Dureza_Vickers_max: </td>";
     echo "<td><input type='text' name='Dureza_Vickers_max' value='" . $row["Dureza_Vickers_max"] . "'></td>";
+    
+}
+
+echo "</tbody>";
+echo "</table>";
+echo "</div>";
+
+// Segunda tabela
+echo "<div class='tabela-container'>";
+echo "<table style='float: left;'>";
+echo "<tbody>";
+
+// Reinicie o resultado e itere novamente para a segunda tabela
+mysqli_data_seek($result, 0);
+while ($row = $result->fetch_assoc()) {
+    echo "<tr>";
+
+
+    echo "<td>Dureza_BrinellN_max: </td>";
+    echo "<td><input type='text' name='Dureza_BrinellN_max' value='" . $row["Dureza_BrinellN_max"] . "'></td>";
     
     echo "<td>Dureza_RockwellN_C_max: </td>";
     echo "<td><input type='text' name='Dureza_RockwellN_C_max' value='" . $row["Dureza_RockwellN_C_max"] . "'></td>";
@@ -446,7 +477,7 @@ echo "</div>";
 
 // Segunda tabela
 echo "<div class='tabela-container'>";
-echo "<h2>Ensaios</h2>";
+echo "<h2>Ensaio de Dureza - Superfície</h2>";
 echo "<table style='float: left;'>";
 echo "<tbody>";
 
@@ -466,6 +497,13 @@ while ($row = $result->fetch_assoc()) {
     
     echo "<td>Dureza_VickersS_min: </td>";
     echo "<td><input type='text' name='Dureza_VickersS_min' value='" . $row["Dureza_VickersS_min"] . "'></td>";
+    
+    echo "<td>Impacto_Charpy_min: </td>";
+    echo "<td><input type='text' name='Impacto_Charpy_min' value='" . $row["Impacto_Charpy_min"] . "'></td>";
+    
+    echo "<td>Camada_Endurecida_min: </td>";
+    echo "<td><input type='text' name='Camada_Endurecida_min' value='" . $row["Camada_Endurecida_min"] . "'></td>";
+    
     
     echo "</tr>";
     
@@ -497,6 +535,12 @@ while ($row = $result->fetch_assoc()) {
     
     echo "<td>Dureza_VickersS_max: </td>";
     echo "<td><input type='text' name='Dureza_VickersS_max' value='" . $row["Dureza_VickersS_max"] . "'></td>";
+    
+    echo "<td>Impacto_Charpy_max: </td>";
+    echo "<td><input type='text' name='Impacto_Charpy_max' value='" . $row["Impacto_Charpy_max"] . "'></td>";
+        
+    echo "<td>Camada_Endurecida_max: </td>";
+    echo "<td><input type='text' name='Camada_Endurecida_max' value='" . $row["Camada_Endurecida_max"] . "'></td>";
     
     echo "</tr>";
     
