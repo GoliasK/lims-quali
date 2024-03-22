@@ -1,6 +1,10 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
+
+echo "<header class='cabecalho'>";
+echo     "<nav class='cabecalho__menu'>";
+echo     "<a class='cabecalho__menu__link' href='banco-de-dados.html'> Banco de Dados</a>";
 // Inclua o arquivo de conexão com o banco de dados
 require_once "conectorS.php";
 echo "<form method='post' action='process_edits.php'>"; // Adicione um formulário e especifique a ação e o método
@@ -67,6 +71,23 @@ WHERE versao = (
                 echo "<td> Código do Cliente: </td>";
                 echo "<td><input type='text' name='COD_CLIENTE' value='" . $row["COD_CLIENTE"] . "'></td>";
                 echo "<td> Análise de Falhas: </td>";
+
+            }
+
+            echo "</tbody>";
+            echo "</table>";
+            echo "</div>";
+            
+            // Segunda tabela
+            echo "<div class='tabela-container'>";
+            echo "<h2>Análise ou Ensaios</h2>";
+            echo "<table style='float: left;'>";
+            echo "<tbody>";
+            
+            // Reinicie o resultado e itere novamente para a segunda tabela
+            mysqli_data_seek($result, 0);
+            while ($row = $result->fetch_assoc()) {
+                echo "<tr>";
                 echo "<td><input type='text' name='analise_falhas' value='" . $row["analise_falhas"] . "'></td>";
                 echo "<td> Análise Macrográfica: </td>";
                 echo "<td><input type='text' name='analise_macrografica' value='" . $row["analise_macrografica"] . "'></td>";
@@ -110,7 +131,7 @@ WHERE versao = (
 
             // Segunda tabela
             echo "<div class='tabela-container'>";
-            echo "<h2>Ensaios</h2>";
+            echo "<h2>Análise ou Ensaios</h2>";
             echo "<table style='float: left;'>";
             echo "<tbody>";
 
@@ -157,6 +178,23 @@ WHERE versao = (
                 echo "<td> Especificação: </td>";
                 echo "<td><input type='text' name='especificacao' value='" . $row["especificacao"] . "'></td>";
 
+
+            }
+
+            echo "</tbody>";
+            echo "</table>";
+            echo "</div>";
+            
+            // Segunda tabela
+            echo "<div class='tabela-container'>";
+            echo "<h2>Detalhes :</h2>";
+            echo "<table style='float: left;'>";
+            echo "<tbody>";
+            
+            // Reinicie o resultado e itere novamente para a segunda tabela
+            mysqli_data_seek($result, 0);
+            while ($row = $result->fetch_assoc()) {
+                echo "<tr>";
                 echo "<td> Prioridade: </td>";
                 echo "<td><input type='text' name='prioridade' value='" . $row["prioridade"] . "'></td>";
                 echo "<td> Técnico Responsável: </td>";
