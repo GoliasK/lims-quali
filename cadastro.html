@@ -102,6 +102,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                     <td class="input-group">
                                         <input type="text" id="material" placeholder="Selecione o material...">
                                         <select id="materialDropdown"></select>
+                                        <input type="hidden" id="materialIdInput" name="material_id">
+
                                     </td>
                                     
                                 </tr>
@@ -370,6 +372,12 @@ $(document).ready(function() {
                     // Atualizar o ID do material no formulário
                     $('#idMaterial').text(selectedMaterialId);
                     $('#IdmaterialInput').val(selectedMaterialId);
+                    // Dentro da função de sucesso do AJAX para o dropdown de materiais
+$('#materialDropdown').on('change', function() {
+    const selectedMaterialId = $(this).val();
+    $('#materialIdInput').val(selectedMaterialId);
+});
+
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
