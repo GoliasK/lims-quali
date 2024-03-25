@@ -117,7 +117,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                 <tr>
                                     <td><label for="IdmaterialInput"> Id Material : </label></td>
                                     <td class="input-group">
-                                        <input type="hidden" id="Idmaterial" name=" Id" value="">
+                                        <input type="hidden" id="Idmaterial" name="Id" value="">
                                         <span id="idMaterial" ></span>
                                     </td>
 
@@ -373,10 +373,6 @@ $(document).ready(function() {
                     $('#idMaterial').text(selectedMaterialId);
                     $('#IdmaterialInput').val(selectedMaterialId);
                     // Dentro da função de sucesso do AJAX para o dropdown de materiais
-$('#materialDropdown').on('change', function() {
-    const selectedMaterialId = $(this).val();
-    $('#materialIdInput').val(selectedMaterialId);
-});
 
                 },
                 error: function(jqXHR, textStatus, errorThrown) {

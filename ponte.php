@@ -234,7 +234,7 @@ header( 'Location: cadastro.html?success=1' );
 
  
 exit();
-$monn ->close();
+$monn->close();
 $stmt->close();
 $conn->close();
 
