@@ -1,17 +1,19 @@
 <?php
 // Inclua a lógica de conexão com o banco de dados
-require_once 'conector.php';
+require_once 'conectorM.php';
 
 // Verifica se o termo de pesquisa foi recebido da requisição AJAX
-$searchTerm = isset($_GET['material']) ? $_GET['material'] : '';
-echo $searchTerm; // Debug - Mostra o valor do termo
-// Crie a consulta SQL para buscar a amostra pelo nome
+$searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
+// Debug - Mostra o valor do termo
+echo 'Search Term: ' . $searchTerm;
+
+// Crie a consulta SQL para buscar o material pelo nome
 $sql = "SELECT Id, amostra FROM especificacao";
 
 // Se houver um termo de pesquisa, ajuste a consulta SQL para filtrar os resultados
 if (!empty($searchTerm)) {
     $searchTerm = '%' . $searchTerm . '%';
-    $sql .= " WHERE Id LIKE ?";
+    $sql .= " WHERE amostra LIKE ?";
 }
 
 // Prepare a consulta SQL
@@ -28,14 +30,12 @@ $stmt->execute();
 // Obtenha o resultado da consulta
 $result = $stmt->get_result();
 
-// Verifique se há resultados retornados pela consulta
-if ($result->num_rows > 0) {
-    // Se houver resultados, itere sobre cada linha e retorne os itens formatados
-    while ($row = $result->fetch_assoc()) {
-        echo "<option value='" . $row["Id"] . "' data-material-id='" . $row["Id"] . "'>" . $row["amostra"] . "</option>"; 
-    } 
-} else {
-    // Se não houver resultados, retorne uma mensagem indicando que nenhum resultado foi encontrado
-    echo "<option value=''>Nenhum resultado encontrado</option>"; 
+// Construa a marcação HTML para as opções do dropdown
+$options = '';
+while ($row = $result->fetch_assoc()) {
+    $options .= "<option value='" . $row["Id"] . "' data-material-id='" . $row["Id"] . "'>" . $row["amostra"] . "</option>"; 
 }
+
+// Retorne a marcação HTML para o elemento select
+echo $options;
 ?>

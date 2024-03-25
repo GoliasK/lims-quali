@@ -98,11 +98,12 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                                 <td><label for="amostraInput">Amostra:</label></td>
                                 <td><input type="text" id="amostraInput" name="amostra" required></td>
                                 <tr>
-                                    <td><label for="material">Pesquisar Material:</label></td>
+                                    <td><label for="formaterial">Pesquisar Material:</label></td>
                                     <td class="input-group">
-                                        <input type="text" id="material" placeholder="Selecione o material -->" >
-                                        <select id="materialDropdown" ></select>
+                                        <input type="text" id="material" placeholder="Selecione o material...">
+                                        <select id="materialDropdown"></select>
                                     </td>
+                                    
                                 </tr>
                             
                             <tr>
@@ -340,8 +341,19 @@ $(document).ready(function() {
     });
 
     </script>
-    <script> 
-  $(document).ready(function() {
+   <script>
+$(document).ready(function() {
+    // Quando um item no dropdown de material for selecionado
+    $('#materialDropdown').change(function() {
+        // Obtenha o ID do material selecionado
+        const selectedMaterialId = $(this).find(':selected').data('material-id');
+        
+        // Atualize o ID do material no formulário
+        $('#idMaterial').text(selectedMaterialId);
+        $('#IdmaterialInput').val(selectedMaterialId);
+    });
+
+    // Quando o campo de pesquisa de material é alterado
     $('#material').on('input', function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
@@ -351,22 +363,28 @@ $(document).ready(function() {
                 data: { search: searchTerm },
                 success: function(response) {
                     $('#materialDropdown').html(response);
+                    
+                    // Após atualizar o dropdown, obter o ID do material selecionado, se houver
                     const selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
-                    console.log(selectedMaterialId);
+                    
+                    // Atualizar o ID do material no formulário
                     $('#idMaterial').text(selectedMaterialId);
-                    $('#IdmaterialInput').val(selectedMaterialId)
+                    $('#IdmaterialInput').val(selectedMaterialId);
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
                 }
             });
         } else {
-            $('#materialDropdown').empty(); // Limpa a lista se a barra de pesquisa estiver vazia
+            $('#materialDropdown').empty();
+            $('#idMaterial').text(''); // Limpar o ID do material no formulário quando a pesquisa está vazia
+            $('#IdmaterialInput').val('');
         }
     });
 });
 
 
+    </script>
     </script>
 </body>
 </html>
