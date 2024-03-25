@@ -344,6 +344,12 @@ $(document).ready(function() {
 
     </script>
    <script>
+    // Iniciar a sessão (se ainda não estiver iniciada)
+session_start();
+
+// Armazenar o ID do material na sessão
+
+
 $(document).ready(function() {
     // Quando um item no dropdown de material for selecionado
     $('#materialDropdown').change(function() {
@@ -386,9 +392,7 @@ $(document).ready(function() {
         }
     });
 });
-
-
-    </script>
-    </script>
+$_SESSION['ultimo_material'] = $id_do_material_selecionado;
+        </script>
 </body>
 </html>

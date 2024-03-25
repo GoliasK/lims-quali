@@ -2,7 +2,7 @@
 apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
 
-$material = $_POST['Id'];
+$material = $_POST['material'];
 $amostra = $_POST['amostra'];
 $COD_CLIENTE = $_POST['COD_CLIENTE'];
 $analise_falhas = $_POST['analise_falhas'];
