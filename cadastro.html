@@ -67,69 +67,63 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             
             </nav>
 </header>
-    <main class="apresentacao">
-        <h2>Upload de Arquivo Excel - Clientes</h2>
-        <form action="inserindoTabela.php" method="post" enctype="multipart/form-data">
-            Selecione o arquivo Excel:
-            <input type="file" name="arquivo_excel" id="arquivo_excel">
-            <input  class="bts" type="submit" value="Enviar Arquivo" name="submit">
-        </form>
-
-
-            <div class="tabela-container">
-                <h2>Formulário de Cadastro</h2>
-                <form action="ponte.php" method="post">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Campo</th>
-                                <th>Entrada</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><label for="search">Pesquisar Cliente:</label></td>
+<main class="apresentacao">
+    <h2>Upload de Arquivo Excel - Clientes</h2>
+    <form action="inserindoTabela.php" method="post" enctype="multipart/form-data">
+        Selecione o arquivo Excel:
+        <input type="file" name="arquivo_excel" id="arquivo_excel">
+        <input  class="bts" type="submit" value="Enviar Arquivo" name="submit">
+    </form>
+        <div class="tabela-container">
+            <h2>Formulário de Cadastro</h2>
+            <form action="ponte.php" method="post">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Entrada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><label for="search">Pesquisar Cliente:</label></td>
+                            <td class="input-group">
+                                <input type="text" id="search" placeholder="Digite o nome do cliente..." name="cliente" required>
+                                <select id="clientDropdown"></select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="amostraInput">Amostra:</label></td>
+                            <td><input type="text" id="amostraInput" name="amostra" required></td>
+                        <tr>
+                    
+                                <td><label for="formaterial">Pesquisar Material:</label></td>
                                 <td class="input-group">
-                                    <input type="text" id="search" placeholder="Digite o nome do cliente..." name="cliente" required>
-                                    <select id="clientDropdown"></select>
+                                    <input type="text" id="material" placeholder="Selecione o material...">
+                                    <select id="materialDropdown"></select>
+                                    <input type="hidden" id="materialIdInput" name="material_id">
                                 </td>
-                            </tr>
-                            <tr>
-                                <td><label for="amostraInput">Amostra:</label></td>
-                                <td><input type="text" id="amostraInput" name="amostra" required></td>
-                                <tr>
-                                    <td><label for="formaterial">Pesquisar Material:</label></td>
-                                    <td class="input-group">
-                                        <input type="text" id="material" placeholder="Selecione o material...">
-                                        <select id="materialDropdown"></select>
-                                        <input type="hidden" id="materialIdInput" name="material_id">
-
-                                    </td>
-                                    
-                                </tr>
-                            
-                            <tr>
-                                <td><label for="numOsInput">Código:</label></td>
+                        </tr>
+                        <tr>
+                            <td><label for="numOsInput">Código:</label></td>
+                            <td class="input-group">
+                                <input type="hidden" id="numOsInput" name="COD_CLIENTE" value="">
+                                <span id="clientCode"></span>
+                            </td>
+                        <tr>
+                                <td><label for="IdmaterialInput" > Id Material : </label></td>
                                 <td class="input-group">
-                                    <input type="hidden" id="numOsInput" name="COD_CLIENTE" value="">
-                                    <span id="clientCode"></span>
+                                    <input type="hidden" id="Idmaterial" name="Idmaterial" value="">
+                                    <span id="idMaterial" ></span>
                                 </td>
-                                <tr>
-                                    <td><label for="IdmaterialInput"> Id Material : </label></td>
-                                    <td class="input-group">
-                                        <input type="hidden" id="Idmaterial" name="Id" value="">
-                                        <span id="idMaterial" ></span>
-                                    </td>
-
-                                    </td>
-                                </tr>
-                            </tr>
-                        </tbody>
-                    </table>
-                   
-            </div>
+                            </td>
+                        </tr>
+                        </tr>
+                </tbody>
+            </table>
         </div>
-    </main>
+    </div>
+</main>
     
            
         <div class="tabela-container">
@@ -345,16 +339,18 @@ $(document).ready(function() {
     </script>
    <script>
     // Iniciar a sessão (se ainda não estiver iniciada)
-session_start();
+
 
 // Armazenar o ID do material na sessão
 
 
 $(document).ready(function() {
+    var selectedMaterialId; // Defina a variável fora do escopo das funções
+
     // Quando um item no dropdown de material for selecionado
     $('#materialDropdown').change(function() {
         // Obtenha o ID do material selecionado
-        const selectedMaterialId = $(this).find(':selected').data('material-id');
+        selectedMaterialId = $(this).find(':selected').data('material-id');
         
         // Atualize o ID do material no formulário
         $('#idMaterial').text(selectedMaterialId);
@@ -366,20 +362,21 @@ $(document).ready(function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
-                url: 'select_metais.php',
-                type: 'GET',
-                data: { search: searchTerm },
+    url: 'select_metais.php',
+    type: 'GET',
+    data: {
+        search: searchTerm,
+        materialId: selectedMaterialId
+    },
                 success: function(response) {
                     $('#materialDropdown').html(response);
                     
                     // Após atualizar o dropdown, obter o ID do material selecionado, se houver
-                    const selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
+                    selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
                     
                     // Atualizar o ID do material no formulário
                     $('#idMaterial').text(selectedMaterialId);
                     $('#IdmaterialInput').val(selectedMaterialId);
-                    // Dentro da função de sucesso do AJAX para o dropdown de materiais
-
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
@@ -392,7 +389,8 @@ $(document).ready(function() {
         }
     });
 });
-$_SESSION['ultimo_material'] = $id_do_material_selecionado;
+
+
         </script>
 </body>
 </html>
