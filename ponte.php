@@ -2,121 +2,6 @@
 apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
 
-$config = [
-    'dbhost' => 'localhost',
-    'dbname' => 'material',
-    'dbuser' => 'root',
-    'dbpass' => '',
-  ];
-  $stmt1 = $monn->prepare($sql1);
-  $stmt = $monn->prepare($sql);
-  $monn->setAttribute(MYSQLI_ATTR_INIT_COMMAND, "SET SQL_MODE=ANSI_QUOTES");
-$monn->setAttribute(MYSQLI_ATTR_LOCAL_INFILE, true);
-$stmt1 = $monn->stmt_init();
-$stmt = $monn->stmt_init();
-// Estabelecer conexão com o banco de dados clientes
-
-$conn_material = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME, $port);
-//   return $config;
-// $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $database = "material";
-// $port = 3306;
-define('DB_HOST', $config['dbhost']);
-define('DB_NAME', $config['dbname']);
-define('DB_USER', $config['dbuser']);
-define('DB_PASS', $config['dbpass']);
-
-if(isset(DB_NAME, DB_USER, DB_PASS, DB_HOST)) {
-    // Always a good idea to check if the constants have the expected values
-    echo "Constants are set!";
-}
-// $monn = new mysqli($servername, $username, $password, $database, $port);
-$conn_material->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-// Process GET request for material ID
-if (isset($_GET['materialId'])) {
-    $materialId = $_GET['materialId'];
-    echo "ID do material recebido: " . $materialId;
-  } else {
-    echo "ID do material não recebido.";
-  }
-
-// Verificar se a conexão foi estabelecida com sucesso
-if ($conn_material->connect_error) {
-    die("Connection failed: " . $conn_material->connect_error);
-}
-
-// $monn = new PDO("mysql:host=$dbhost;dbname=$dbname", $dbuser, $dbpass);
-$conn_material->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-// Obtém o código do material enviado via POST
-$material = $_POST['Id'];
-
-// Consulta o banco de dados para obter os detalhes do material selecionado
-$sql1 = "SELECT amostra FROM especificacao WHERE Id = ?";
-$stmt1 = $monn->prepare($sql1);
-$stmt1->bind_param('s', $material);
-$stmt1->execute();
-$result = $stmt1->get_result();
-
-if ($result->num_rows > 0) {
-    // O material foi encontrado, agora você pode salvar os detalhes do cliente no banco de dados conforme necessário
-    $row = $result->fetch_assoc();
-
-    // Atribui o código do material retornado da consulta à variável $cliente
-    $cliente = $row['amostra'];
-    echo 'Amostra: '. $cliente;
-} else {
-    echo "Material não encontrado no banco de dados.";
-}
-// Obtém o código do material enviado via POST
-$material = $_POST['Id'];
-
-// Initialise and prepare the statement
-$result_stmt = $monn->stmt_init();
-
-// Crete the SQL query
-$sql1 = "SELECT amostra FROM especificacao WHERE Id = ?";
-
-// Bind parameters and execute the statement
-$result_stmt->bind_param('s', $material);
-$ok = $result_stmt->execute();
-
-// Make sure the execution was succesful
-if ($ok === TRUE) {
-    // Get the result
-    $res = $result_stmt->get_result();
-
-    if ($res->num_rows > 0) {
-        // O material foi encontrado, agora você pode salvar os detalhes do cliente no banco de dados conforme necessário
-        $row = $res->fetch_assoc();
-
-        // Atribui o código do material retornado da consulta à variável $cliente
-        $cliente = $row['amostra'];
-        echo 'Amostra: '. $cliente;
-    } else {
-        echo "Material não encontrado no banco de dados.";
-    }
-
-    // Limpa resultados
-    $res->free();
-} else {
-    echo "Error while executing query: " . $monn->error;
-    $cliente = '';
-}
-
-// Fecha o statement
-$result_stmt->close();
-
-// Verifique se o ID do material foi recebido
-if(isset($_GET['materialId'])) {
-    $materialId = $_GET['materialId'];
-    // Faça o que você precisa com $materialId, por exemplo, realizar uma consulta no banco de dados com este ID
-    echo "ID do material recebido: " . $materialId;
-} else {
-    echo "ID do material não recebido.";
-}
 
 
 
@@ -201,12 +86,17 @@ $password = "";
 $database = "cadastro";
 $port = 3306;
 
-$conn = new mysqli($servername, $username, $password, $database, $port);
+$fonn = new mysqli($servername, $username, $password, $database, $port);
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    die("Connection failed: " . $fonn->connect_error);
 }
-echo ' esse é o material' ;
+echo ' esse é o material ( aparentemente não vai funcionar' ;
 echo $material;
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "material";
+$port = 3306;
 // if (isset($_POST['Id'])) {
 //     // Obtém o código do material enviado via POST
 //     $material = $_POST['Id'];
@@ -229,6 +119,10 @@ echo $material;
 //         echo "Material não encontrado no banco de dados.";
 //     }
 // }
+$monn = new mysqli($servername, $username, $password, $database, $port);
+if ($conn->connect_error) {
+    die("Connection failed: " . $monn->connect_error);
+}
 
 if (isset($_POST['COD_CLIENTE'])) {
     // Obtém o código do cliente enviado via POST
@@ -258,15 +152,15 @@ else {
 $RQS = 'RQS';
 $EPS = "EPS";
 $query_numero_relatorio = "SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
-$result = $conn->query($query_numero_relatorio);
+$result = $fonn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 $sequencia = $row['id'] + 1;
 $versao = $row['id'] + 1;
 
 $sql = "INSERT INTO amostra (versao, id, cliente, amostra, material, COD_CLIENTE, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_desgaste, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_AWSD1, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista) 
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssssS", $versao, $sequencia, $cliente, $amostra, $material, $COD_CLIENTE, $analise_falhas, $analise_macrografica, $macrografia_ASMED1, $macrografica_ASME_IX, $analise_metalografica, $analise_quimica, $camada_endurecida, $impacto_charpy, $ensaio_achatamento, $ensaio_achatamento_reverso, $ensaio_corrosao_G36, $ensaio_corrosão_G48, $ensaio_desgaste, $ensaio_dobramento_face_raiz_AWSD1, $ensaio_dobramento_face_raiz_ASME, $ensaio_dobramento_lateral_ASME, $ensaio_dobramento_lateral_AWSD1, $ensaio_durezaHRC, $ensaio_durezaHB, $ensaio_durezaHV, $ensaio_dureza_N133_HV, $ensaio_expansao, $ensaio_flangamento, $ensaio_nick_breack, $ensaio_tracao, $ensaio_tracao_solda_AWSD1, $ensaio_tracao_solda_ASME_IX, $teste_de_fratura_ASME_IX, $teste_fratura_AWS1, $tratamento_térmico_CPS, $medicao_camada_endurecimento, $qualificação, $especificacao, $prioridade, $tecnico_responsavel, $mes, $hoje, $tempo_finalizacao);
+$stmt = $fonn->prepare($sql);
+$stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssss", $versao, $sequencia, $cliente, $amostra, $material, $COD_CLIENTE, $analise_falhas, $analise_macrografica, $macrografia_ASMED1, $macrografica_ASME_IX, $analise_metalografica, $analise_quimica, $camada_endurecida, $impacto_charpy, $ensaio_achatamento, $ensaio_achatamento_reverso, $ensaio_corrosao_G36, $ensaio_corrosão_G48, $ensaio_desgaste, $ensaio_dobramento_face_raiz_AWSD1, $ensaio_dobramento_face_raiz_ASME, $ensaio_dobramento_lateral_ASME, $ensaio_dobramento_lateral_AWSD1, $ensaio_durezaHRC, $ensaio_durezaHB, $ensaio_durezaHV, $ensaio_dureza_N133_HV, $ensaio_expansao, $ensaio_flangamento, $ensaio_nick_breack, $ensaio_tracao, $ensaio_tracao_solda_AWSD1, $ensaio_tracao_solda_ASME_IX, $teste_de_fratura_ASME_IX, $teste_fratura_AWS1, $tratamento_térmico_CPS, $medicao_camada_endurecimento, $qualificação, $especificacao, $prioridade, $tecnico_responsavel, $mes, $hoje, $tempo_finalizacao);
 
 // Executar a declaração preparada
 $stmt->execute();
@@ -278,7 +172,7 @@ if ($stmt->affected_rows > 0) {
 }
 
 $query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
-$result = $conn->query($query_numero_relatorio);
+$result = $fonn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 $sequencia = $row['id'];
 
@@ -312,7 +206,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
 header( 'Location: cadastro.html?success=1' );
 
 
-$stmt->close();
+$fonn->close();
 $conn->close();
 $monn->close();
 $donn->close();
