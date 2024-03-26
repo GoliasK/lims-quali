@@ -355,6 +355,7 @@ $(document).ready(function() {
         // Atualize o ID do material no formulário
         $('#idMaterial').text(selectedMaterialId);
         $('#IdmaterialInput').val(selectedMaterialId);
+        
     });
 
     // Quando o campo de pesquisa de material é alterado
@@ -362,12 +363,12 @@ $(document).ready(function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
-    url: 'select_metais.php',
-    type: 'GET',
-    data: {
-        search: searchTerm,
-        materialId: selectedMaterialId
-    },
+                url: 'select_metais.php',
+                type: 'GET',
+                data: {
+                    search: searchTerm,
+                    materialId: selectedMaterialId
+                },
                 success: function(response) {
                     $('#materialDropdown').html(response);
                     
@@ -377,6 +378,7 @@ $(document).ready(function() {
                     // Atualizar o ID do material no formulário
                     $('#idMaterial').text(selectedMaterialId);
                     $('#IdmaterialInput').val(selectedMaterialId);
+                   
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
@@ -388,8 +390,18 @@ $(document).ready(function() {
             $('#IdmaterialInput').val('');
         }
     });
-});
+    $('#material').keypress(function(event) {
+        if (event.which === 13) { // Verifica se a tecla pressionada foi Enter
+            // Atualizar o valor do campo de pesquisa de material com o ID selecionado
+            $(this).text(selectedMaterialId);
+        }
+    });
 
+    $('#material').blur(function() {
+        // Atualizar o valor do campo de pesquisa de material com o ID selecionado
+        $(this).text(selectedMaterialId);
+    });
+});
 
         </script>
 </body>
