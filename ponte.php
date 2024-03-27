@@ -4,7 +4,7 @@ apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 
 
 
-
+$secreto = $_POST['secreto'];
 $amostra = $_POST['amostra'];
 $COD_CLIENTE = $_POST['COD_CLIENTE'];
 $analise_falhas = $_POST['analise_falhas'];
@@ -90,35 +90,13 @@ $fonn = new mysqli($servername, $username, $password, $database, $port);
 if ($conn->connect_error) {
     die("Connection failed: " . $fonn->connect_error);
 }
-echo ' esse é o material ( aparentemente não vai funcionar' ;
-echo $material;
+
 $servername = "localhost";
 $username = "root";
 $password = "";
 $database = "material";
 $port = 3306;
-// if (isset($_POST['Id'])) {
-//     // Obtém o código do material enviado via POST
-//     $material = $_POST['Id'];
 
-//     // Consulta o banco de dados para obter os detalhes do material selecionado
-//     $sql1 = "SELECT amostra FROM especificacao WHERE Id = ?";
-//     $stmt1 = $monn->prepare($sql1);
-//     $stmt1->bind_param('s', $material);
-//     $stmt1->execute();
-//     $result = $stmt1->get_result();
-
-//     if ($result->num_rows > 0) {
-//         // O material foi encontrado, agora você pode salvar os detalhes do cliente no banco de dados conforme necessário
-//         $row = $result->fetch_assoc();
-
-//         // Atribui o código do material retornado da consulta à variável $cliente
-//         $material = $row['amostra'];
-//         echo 'Amostra: '. $material;
-//     } else {
-//         echo "Material não encontrado no banco de dados.";
-//     }
-// }
 $monn = new mysqli($servername, $username, $password, $database, $port);
 if ($conn->connect_error) {
     die("Connection failed: " . $monn->connect_error);
@@ -143,11 +121,32 @@ if (isset($_POST['COD_CLIENTE'])) {
         $cliente = $row['COD'];
     }
 }
-
-// Fechamento do bloco if(isset($_POST['material']))
-else {
+echo $secreto;
+if (isset($_POST['secreto'])){
+    $material = $_POST['secreto'];
+    
+    // Consulta SQL para selecionar a última versão da amostra para o código de material dado
+    $sql = "SELECT amostra FROM especificacao WHERE CODM = ? ORDER BY versao DESC LIMIT 1";
+    
+    $stmt = $monn->prepare($sql);
+    $stmt->bind_param('s', $material);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    if ($result->num_rows > 0) {
+        // A amostra foi encontrada, agora você pode fazer o que precisar com ela
+        $row = $result->fetch_assoc();
+        $material = $row['amostra']; // Renomeando a variável para $material
+        
+        // Agora você pode usar $material conforme necessário
+        echo "Última amostra para o material $material: $material";
+    } else {
+        echo "Nenhuma amostra encontrada para o material $material.";
+    }
+} else {
     echo "O código do material não foi enviado.";
 }
+
 
 $RQS = 'RQS';
 $EPS = "EPS";

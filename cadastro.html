@@ -81,7 +81,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                     <thead>
                         <tr>
                             <th>Campo</th>
-                            <th>Entrada</th>
+                            <th>Entrada</th><input type="hidden" id="secreto" name="secreto" >
                         </tr>
                     </thead>
                     <tbody>
@@ -378,6 +378,7 @@ $(document).ready(function() {
                     // Atualizar o ID do material no formulário
                     $('#idMaterial').text(selectedMaterialId);
                     $('#IdmaterialInput').val(selectedMaterialId);
+                    $('#secreto').val(selectedMaterialId);
                    
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
@@ -388,6 +389,7 @@ $(document).ready(function() {
             $('#materialDropdown').empty();
             $('#idMaterial').text(''); // Limpar o ID do material no formulário quando a pesquisa está vazia
             $('#IdmaterialInput').val('');
+            
         }
     });
     $('#material').keypress(function(event) {

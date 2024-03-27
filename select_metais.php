@@ -8,7 +8,7 @@ $searchTerm = isset($_GET['search']) ? $_GET['search'] : '';
 echo 'Search Term: ' . $searchTerm;
 
 // Crie a consulta SQL para buscar o material pelo nome
-$sql = "SELECT Id, amostra FROM especificacao";
+$sql = "SELECT CODM, amostra FROM especificacao";
 
 // Se houver um termo de pesquisa, ajuste a consulta SQL para filtrar os resultados
 if (!empty($searchTerm)) {
@@ -33,7 +33,7 @@ $result = $stmt->get_result();
 // Construa a marcação HTML para as opções do dropdown
 $options = '';
 while ($row = $result->fetch_assoc()) {
-    $options .= "<option value='" . $row["Id"] . "' data-material-id='" . $row["Id"] . "'>" . $row["amostra"] . "</option>"; 
+    $options .= "<option value='" . $row["CODM"] . "' data-material-id='" . $row["CODM"] . "'>" . $row["amostra"] . "</option>"; 
 }
 
 // Retorne a marcação HTML para o elemento select
