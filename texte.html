@@ -9,18 +9,228 @@
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
-
     <h1>Gerar PDF</h1>
   </div>
 
-  <input type="file" id="imagem_usuario" onchange="converterImagem()">
+  <table>
+    <tr>
+      //reservando qual a ordem de serviço
+      <td><label for="ordenservicoinput">Digite a OS:</label></td>
+      <td><input type="text" id="ordenservicoinput" name="ordenservico" required></td>
+    </tr>
 
+  
+
+
+    <tr>
+      //comentário sobre a conclusão do trabalho 
+      <td><label for="conclusaoinput">Conclusão:</label></td>
+      <td><input type="text" id="conclusaoinput" name="conclusao" required></td>
+    </tr>
+    <tr>
+      //Observação sobre o material caso tenha 
+      <td><label for="observacaoinput">Observação:</label></td>
+      <td><input type="text" id="observacaoinput" name="observacao" required></td>
+    </tr>
+    <tr>
+      // comentários para complementar o caso 
+      <td><label for="comentariosinput">Comentários:</label></td>
+      <td><input type="text" id="comentariosinput" name="comentarios" required></td>
+    </tr>
+  </table>
+
+
+
+
+
+
+ // inserir imagem de  exemplo para tornar o relatório mais interativo 
+  <input type="file" id="imagem_usuario" onchange="converterImagem()">
   <div id="apresentar-imagem"></div>
 
-  <!-- biblioteca para gerar pdf  -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
-
+  //incrementando a biblioteca  JsPDF que é responsavel por fazer a criação de cada pdf 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
   <script>
+    // inicia a função de em que acontecerá a entrada de dados do banco de dados 
+        document.addEventListener('DOMContentLoaded', () => {
+      // Função pra coletar a OS.
+      function puxardados() {
+        const ordemInput = document.getElementById('ordenservicoinput');
+        const orderValue = ordemInput.value;
+
+        if (!orderValue) {
+          console.log('Número da OS is missing.');
+          return;
+        }
+
+        fetchData(orderValue);
+      }
+      // função para conectar com o BD e buscar os dados do cadastro 
+      function fetchData(ordemServico) {
+        const connection = mysql.createConnection({
+          host: 'localhost',
+          user: 'root',
+          database: 'amostra',
+        });
+        connection.connect((err) => {
+          if (err) {
+            console.log('Error connecting to the database', err);
+            return;
+          }
+          // seleciona do campo que tiver a versão mais nova e apartir dela seleciona os demais campos de
+          const selectDataQuery = `SELECT * FROM \`versao\` WHERE NumeroOS = ${ordemServico}`;
+
+          connection.query(selectDataQuery, (err, result) => {
+            if (err) {
+              console.log('Error fetching data:', err);
+              return;
+            }
+            if (result.length) {
+                         document.getElementById('id').value=result[0].OrdemServico;
+                         document.getElementById('cliente').value=result[0].Cliente;
+                         document.getElementById('COD_CLIENTE').value=result[0].COD_CLIENTE;
+                    
+                         document.getElementById('amostra').value=result[0].Amostra;
+                         document.getElementById('material').value=result[0].Material; 
+                         document.getElementById('tecnico_responsavel').value=result[0].Tecnico;
+                         document.getElementById('data_entrada').value=result[0].DataEntrada; 
+                         document.getElementById('hora_entrada').value=result[0].HoraEntrada; 
+                         document.getElementById('data_saida').value=result[0].DataSaida; 
+                        } else {
+              alert('Nenhum dado encontrado.');
+            }
+            connection.end();
+          });
+        });
+      }
+
+      function populateFormData(data) {
+        // Set form values based on the `data` object.
+        Object.keys(data).forEach((key) => {
+          const inputElement = document.getElementById(key);
+
+          if (inputElement) {
+            inputElement.value = data[key];
+          }
+        });
+      }
+      // puchando dados do banco de dados 
+    var  connectionm =mysql.createConnection({host:localhost ,user :root , database: amostra});               
+      connection .connect(function(err) {
+        if (!!err){
+          console.log("Error connecting to Db");
+           return false;
+         }else{
+          console.log("Connected!");
+             var CaracteristicaM = 'SELECT * FROM `versao` WHERE NumeroOS='+ordem+'' ;
+              connection.query(OrdemServico, function (err, result) {
+                       if (err) throw err;
+                       else{
+                        //organizando os proximos 400 linhas de pegar e dar conecção ao banco de dados 
+                        document.getElementById('amostra').value=result[0].AmostraM;
+                        document.getElementById('CODM').value=result[0].CODM;
+                        
+                        document.getElementById('fornecedor').value=result[0].Fornecedor;
+                        document.getElementById('C_min').value=result[0].C_min;
+                        document.getElementById('Mn_min').value=result[0].Mn_min;
+                        document.getElementById('P_min').value=result[0].P_min;
+                        document.getElementById('S_min').value=result[0].S_min;
+                        document.getElementById('Si_min').value=result[0].Si_min;
+                        document.getElementById('Cr_min').value=result[0].Cr_min;
+                        document.getElementById('Ni_min').value=result[0].Ni_min;
+                        document.getElementById('Mo_min').value=result[0].Mo_min;
+                        document.getElementById('Cu_min').value=result[0].Cu_min;
+                        document.getElementById('N_min').value=result[0].N_min;
+                        document.getElementById('Al_min').value=result[0].Al_min;
+                        document.getElementById('V_min').value=result[0].V_min;
+                        document.getElementById('W_min').value=result[0].W_min;
+                        document.getElementById('C_max').value=result[0].C_max;
+                        document.getElementById('Mn_max').value=result[0].Mn_max;
+                        document.getElementById('P_max').value=result[0].P_max;
+                        document.getElementById('S_max').value=result[0].S_max;
+                        document.getElementById('Si_max').value=result[0].Si_max;
+                        document.getElementById('Cr_max').value=result[0].Cr_max;
+                        document.getElementById('Ni_max').value=result[0].Ni_max;
+                        document.getElementById('Mo_max').value=result[0].Mo_max;
+                        document.getElementById('N_max').value=result[0].N_max;
+                        document.getElementById('Al_max').value=result[0].Al_max;
+                        document.getElementById('V_max').value=result[0].V_max;
+                        document.getElementById('W_max').value=result[0].W_max;
+                        document.getElementById('Co_min').value=result[0].Co_min;
+                        document.getElementById('Ti_min').value=result[0].Ti_min;
+                        document.getElementById('Pb_min').value=result[0].Pb_min;
+                        document.getElementById('B_min').value=result[0].B_min;
+                        document.getElementById('Ca_min').value=result[0].Ca_min;
+                        document.getElementById('Mg_min').value=result[0].Mg_min;
+                        document.getElementById('Ce_min').value=result[0].Ce_min;
+                        document.getElementById('Zr_min').value=result[0].Zr_min;
+                        document.getElementById('Ta_min').value=result[0].Ta_min;
+                        document.getElementById('Sn_min').value=result[0].Sn_min;
+                        document.getElementById('Co_max').value=result[0].Co_max;
+                        document.getElementById('Ti_max').value=result[0].Ti_max;
+                        document.getElementById('Pb_max').value=result[0].Pb_max;
+                        document.getElementById('B_max').value=result[0].B_max;
+                        document.getElementById('Ca_max').value=result[0].Ca_max;
+                        document.getElementById('Mg_max').value=result[0].Mg_max;
+                        document.getElementById('Ce_max').value=result[0].Ce_max;
+                        document.getElementById('Zr_max').value=result[0].Zr_max;
+                        document.getElementById('Ta_max').value=result[0].Ta_max;
+                        document.getElementById('Sn_max').value=result[0].Sn_max;
+                        document.getElementById('Limite_Resistencia_min').value=result[0].Limite_Resistencia_min;
+                        document.getElementById('Limite_Escoamento_min').value=result[0].Limite_Escoamento_min;
+                        document.getElementById('Alongamento_min').value=result[0].Alongamento_min;
+                        document.getElementById('Reducao_Area_min').value=result[0].Reducao_Area_min;
+                        document.getElementById('Limite_Resistencia_max').value=result[0].Limite_Resistencia_max;
+                        document.getElementById('Limite_Escoamento_max').value=result[0].Limite_Escoamento_max;
+                        document.getElementById('Alongamento_max').value=result[0].Alongamento_max;
+                        document.getElementById('Reducao_Area_max').value=result[0].Reducao_Area_max;
+                        document.getElementById('Dureza_Brinell_min').value=result[0].Dureza_Brinell_min;
+                        document.getElementById('Dureza_Rockwell_C_min').value=result[0].Dureza_Rockwell_C_min;
+                        document.getElementById('Dureza_Rockwell_A_min').value=result[0].Dureza_Rockwell_A_min;
+                        document.getElementById('Dureza_Vickers_min').value=result[0].Dureza_Vickers_min;
+                        document.getElementById('Dureza_Brinell_max').value=result[0].Dureza_Brinell_max;
+                        document.getElementById('Dureza_Rockwell_C_max').value=result[0].Dureza_Rockwell_C_max;
+                        document.getElementById('Dureza_Rockwell_A_max').value=result[0].Dureza_Rockwell_A_max;
+                        document.getElementById('Dureza_Vickers_max').value=result[0].Dureza_Vickers_max;
+                        document.getElementById('Dureza_BrinellN_min').value=result[0].Dureza_BrinellN_min;
+                        document.getElementById('Dureza_RockwellN_C_min').value=result[0].Dureza_RockwellN_C_min;
+                        document.getElementById('Dureza_RockwellN_A_min').value=result[0].Dureza_RockwellN_A_min;
+                        document.getElementById('Dureza_VickersN_min').value=result[0].Dureza_VickersN_min;
+                        document.getElementById('Dureza_BrinellN_max').value=result[0].Dureza_BrinellN_max;
+                        document.getElementById('Dureza_RockwellN_C_max').value=result[0].Dureza_RockwellN_C_max;
+                        document.getElementById('Dureza_RockwellN_A_max').value=result[0].Dureza_RockwellN_A_max;
+                        document.getElementById('Dureza_VickersN_max').value=result[0].Dureza_VickersN_max;
+                        document.getElementById('Dureza_BrinellS_min').value=result[0].Dureza_BrinellS_min;
+                        document.getElementById('Dureza_RockwellS_C_min').value=result[0].Dureza_RockwellS_C_min;
+                        document.getElementById('Dureza_RockwellS_A_min').value=result[0].Dureza_RockwellS_A_min;
+                        document.getElementById('Dureza_VickersS_min').value=result[0].Dureza_VickersS_min;
+                        document.getElementById('Dureza_BrinellS_max').value=result[0].Dureza_BrinellS_max;
+                        document.getElementById('Dureza_RockwellS_C_max').value=result[0].Dureza_RockwellS_C_max;
+                        document.getElementById('Dureza_RockwellS_A_max').value=result[0].Dureza_RockwellS_A_max;
+                        document.getElementById('Dureza_VickersS_max').value=result[0].Dureza_VickersS_max;
+                        document.getElementById('Impacto_Charpy_min').value=result[0].Impacto_Charpy_min;
+                        document.getElementById('Impacto_Charpy_max').value=result[0].Impacto_Charpy_max;
+                        document.getElementById('Camada_Endurecida_min').value=result[0].Camada_Endurecida_min;
+                        document.getElementById('Camada_Endurecida_max').value=result[0].Camada_Endurecida_max;
+                        }else{
+                            alert("Erro ao buscar os dados!"); 
+                        }    
+                });    
+    };
+                      
+
+
+                        
+        }
+
+
+
+    }
+
+
+
+
+
     // função para converter imagem para base64
     function converterImagem(){
       var receberArquivo = document.getElementById("imagem_usuario").files;
@@ -28,7 +238,7 @@
       if (receberArquivo.length > 0) {
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
-
+        
         lerArquivo.onloadend = function(arquivoCarregado){
           var imagemBase64 = arquivoCarregado.target.result;
 
@@ -36,13 +246,36 @@
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
 
+          
+
+
+
+
+
+
+
+          
           var doc = new jsPDF();
+          
           // Texto do cabeçalho
+
           doc.setFontSize(8);  // Definindo o tamanho da fonte
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
+          var cabeçalhoOS ="         Relatório de Análise(s) / Ensaio(s) n° ";24;".";382;".";0022;".";001";
           // Adicionar cabeçalho
           doc.text(cabecalhoTexto, 69, 12);
-          doc.setFontSize(7);  // Definindo o tamanho da fonte
+          
+
+          
+
+
+
+
+
+
+
+
+
 
           // Adicionar imagens
           var imagem_logo = document.getElementById('imagem_logo');

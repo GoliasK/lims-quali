@@ -29,13 +29,40 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
 <script>
   function generatePDF() {
-    const pdfContent = document.getElementById('pdfContent').value;
-    
-    // Use uma biblioteca como jsPDF para gerar PDF
-    const doc = new jsPDF();
-    doc.text(pdfContent, 10, 10);
-    doc.save('documento.pdf');
+   // Criando um novo documento PDF
+const doc = new jsPDF();
+
+// Adicionando texto ao documento
+doc.text("Meu primeiro PDF com jsPDF", 10, 10);
+
+// Salvando o documento como "meu_pdf.pdf"
+doc.save("meu_pdf.pdf");
+// Adicionando uma imagem ao documento
+const imgData = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQE...";
+doc.addImage(imgData, "JPEG", 10, 10, 80, 80);
+
+doc.save("pdf_com_imagem.pdf");
   }
+  // Importando o plugin
+import autoTable from 'jspdf-autotable';
+
+const doc = new jsPDF();
+
+// Dados da tabela
+const data = [
+  ["Nome", "Idade", "Cidade"],
+  ["João", 30, "São Paulo"],
+  ["Maria", 25, "Rio de Janeiro"],
+  ["Pedro", 35, "Belo Horizonte"]
+];
+
+// Criando a tabela
+doc.autoTable({
+  head: [data[0]],
+  body: data.slice(1)
+});
+
+doc.save("tabela.pdf");
 </script>
 
 <!-- Adicione a biblioteca jsPDF -->
