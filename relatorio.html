@@ -21,13 +21,25 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             <!-- <a class="cabecalho__menu__link" href=".html"> </a> -->
         
         </nav>
-</header>
-<main class="apresentacao">
+</header> 
+<label for="pdfContent">Conteúdo do PDF:</label><br>
+<textarea id="pdfContent" rows="10" cols="50"></textarea><br>
 
+<button onclick="generatePDF()">Gerar PDF</button>
 
-
-
-
+<script>
+  function generatePDF() {
+    const pdfContent = document.getElementById('pdfContent').value;
     
-</main>
+    // Use uma biblioteca como jsPDF para gerar PDF
+    const doc = new jsPDF();
+    doc.text(pdfContent, 10, 10);
+    doc.save('documento.pdf');
+  }
+</script>
+
+<!-- Adicione a biblioteca jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.3/jspdf.umd.min.js"></script>
+</body>
+</html>
 

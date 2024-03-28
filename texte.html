@@ -1,64 +1,63 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Botão com Pop-up</title>
-
-<style>
-/* Estilo para o pop-up */
-.popup {
-  display: none;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: #ffffff;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-/* Estilo para o botão */
-.button {
-  background-color: #4CAF50; /* Verde */
-  border: none;
-  color: white;
-  padding: 15px 32px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  margin: 4px 2px;
-  cursor: pointer;
-  border-radius: 5px;
-}
-</style>
-
+  <meta charset="UTF-8">
+  <title>Gerar PDF com imagem</title>
 </head>
 <body>
 
-<!-- Botão -->
-<button class="button" onclick="mostrarPopup()">Mostrar Pop-up</button>
+  <div id="header">
+    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
-<!-- Pop-up -->
-<div id="meuPopup" class="popup">
-  <p>Olá! Isso é um pop-up.</p>
-  <button onclick="fecharPopup()">Fechar</button>
-</div>
+    <h1>Gerar PDF</h1>
+  </div>
 
-<script>
-// Função para mostrar o pop-up
-function mostrarPopup() {
-  document.getElementById("meuPopup").style.display = "block";
-}
+  <input type="file" id="imagem_usuario" onchange="converterImagem()">
 
-// Função para fechar o pop-up
-function fecharPopup() {
-  document.getElementById("meuPopup").style.display = "none";
-}
-</script>
+  <div id="apresentar-imagem"></div>
+
+  <!-- biblioteca para gerar pdf  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
+
+  <script>
+    // função para converter imagem para base64
+    function converterImagem(){
+      var receberArquivo = document.getElementById("imagem_usuario").files;
+
+      if (receberArquivo.length > 0) {
+        var carregarImagem = receberArquivo[0];
+        var lerArquivo = new FileReader();
+
+        lerArquivo.onloadend = function(arquivoCarregado){
+          var imagemBase64 = arquivoCarregado.target.result;
+
+          var novaImagem = document.createElement('img');
+          novaImagem.src = imagemBase64;
+          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
+
+          var doc = new jsPDF();
+          // Texto do cabeçalho
+          doc.setFontSize(8);  // Definindo o tamanho da fonte
+          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
+          // Adicionar cabeçalho
+          doc.text(cabecalhoTexto, 69, 12);
+          doc.setFontSize(7);  // Definindo o tamanho da fonte
+
+          // Adicionar imagens
+          var imagem_logo = document.getElementById('imagem_logo');
+          var imagem_QRcode = document.getElementById('imagem_QRcode');
+          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
+          doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
+
+          // É aqui que finaliza o arquivo 
+          doc.save('a4.pdf');
+        }
+
+        lerArquivo.readAsDataURL(carregarImagem);  
+      }
+    }
+  </script>
 
 </body>
 </html>
