@@ -2,38 +2,45 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>Gerar PDF com imagem</title>
+  <title>Selecionar OS</title>
 </head>
 <body>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="http://localhost/img/logo.png" alt="Logo_da_Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
-    <h1>Gerar PDF</h1>
+    <h1>Selecionar OS</h1>
   </div>
 
   <table>
+    <form action="enviarOS">
     <tr>
-      //reservando qual a ordem de serviço
+      <!-- reservando qual a ordem de serviço -->
       <td><label for="ordenservicoinput">Digite a OS:</label></td>
       <td><input type="text" id="ordenservicoinput" name="ordenservico" required></td>
     </tr>
-
+  </form>
   
+
+  <script>
+    //   Aqui é onde uma função vai ser chamada para pegar o valor da OS, e posteriormente mostrar na tela 
+    //  todos os dados relacionadas aquela OS  
+      </script>
+
 
 
     <tr>
-      //comentário sobre a conclusão do trabalho 
+      <!-- comentário sobre a conclusão do trabalho  -->
       <td><label for="conclusaoinput">Conclusão:</label></td>
       <td><input type="text" id="conclusaoinput" name="conclusao" required></td>
     </tr>
     <tr>
-      //Observação sobre o material caso tenha 
+      <!-- Observação sobre o material caso tenha  -->
       <td><label for="observacaoinput">Observação:</label></td>
       <td><input type="text" id="observacaoinput" name="observacao" required></td>
     </tr>
     <tr>
-      // comentários para complementar o caso 
+       <!-- comentários para complementar o caso  -->
       <td><label for="comentariosinput">Comentários:</label></td>
       <td><input type="text" id="comentariosinput" name="comentarios" required></td>
     </tr>
@@ -44,11 +51,14 @@
 
 
 
- // inserir imagem de  exemplo para tornar o relatório mais interativo 
+  <!-- inserir imagem de  exemplo para tornar o relatório mais interativo  -->
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
   <div id="apresentar-imagem"></div>
 
-  //incrementando a biblioteca  JsPDF que é responsavel por fazer a criação de cada pdf 
+  <script>
+
+  </script>
+  <!-- incrementando a biblioteca  JsPDF que é responsavel por fazer a criação de cada pdf  -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
   <script>
     // inicia a função de em que acontecerá a entrada de dados do banco de dados 
@@ -223,9 +233,10 @@
                         
         }
 
+ 
 
-
-    }
+    ,}
+        )
 
 
 
@@ -246,15 +257,6 @@
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
 
-          
-
-
-
-
-
-
-
-          
           var doc = new jsPDF();
           
           // Texto do cabeçalho
@@ -266,17 +268,7 @@
           doc.text(cabecalhoTexto, 69, 12);
           
 
-          
-
-
-
-
-
-
-
-
-
-
+        
           // Adicionar imagens
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');

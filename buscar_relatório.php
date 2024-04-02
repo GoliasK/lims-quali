@@ -4,19 +4,16 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
 <?php
 // Função para obter a quantidade de cada tipo de processo para uma determinada OS
-function obterQuantidadesProcessos($nomeOS) {
-    if(isset($_POST['os'])) {
+function obterQuantidadesProcessos($ordenservico) {
+    if(isset($_POST['ordenservico'])) {
         // Obtém a OS fornecida
-        $os = $_POST['os'];
-        
-        // Conexão com o banco de dados
-        require_once "conectorS.php";
+        $os = $_POST['ordenservico'];
     
         // Consulta SQL para buscar a última versão registrada para a OS fornecida
         $sql = "SELECT MAX(versao) AS ultima_versao FROM amostra WHERE id = ?";
         
         // Preparação da consulta
-        $stmt = $conn->prepare($sql);
+        $stmt = $fonn->prepare($sql);
         $stmt->bind_param("i", $os);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -27,7 +24,7 @@ function obterQuantidadesProcessos($nomeOS) {
             $row = $result->fetch_assoc();
             // Fecha a conexão e libera os recursos
             $stmt->close();
-            $conn->close();
+            $fonn->close();
         }}
     // Consulta SQL para obter as quantidades de cada tipo de processo para a OS especificada
     $sql = "SELECT analise_macrografica, analise_metalografica, analise_quimica, 
@@ -38,7 +35,7 @@ function obterQuantidadesProcessos($nomeOS) {
             ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_asme_ix, 
             ensaio_tracao_solda_awsd1, impacto_charpy, macrografia_asmed1, macrografica_asme_ix, 
             medicao_camada_endurecimento, teste_de_fratura_asme_ix, teste_fratura_aws1, tratamento_termico_cps 
-            FROM id WHERE nome = '$nomeOS'";
+            FROM id WHERE nome = '$ordenservico'";
 
     // Executa a consulta
     $result = $conn->query($sql);
