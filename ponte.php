@@ -102,6 +102,17 @@ if ($conn->connect_error) {
     die("Connection failed: " . $monn->connect_error);
 }
 
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "relatorios";
+$port = 3306;
+
+$ronn = new mysqli($servername, $username, $password, $database, $port);
+if ($conn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
 if (isset($_POST['COD_CLIENTE'])) {
     // Obtém o código do cliente enviado via POST
     $cliente = $_POST['COD_CLIENTE'];
@@ -205,9 +216,28 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
 header( 'Location: cadastro.html?success=1' );
 
 
+// Um adendo especial para a Macrografia, dobramento, dureza, tração, Metalografia, Quimica e o RQS
+// vamos fazer o seguinte, aqui eu vou salvar já o registro de cada um já nos relatórios, então sempre que for cadastrado alguem eu ja salvo
+// Diferente do que eu ia  fazer de criar o arquivo quando fosse fazer, mas é melhor já fazer aqui pq já separa as info pra ele ká deixar semi pronta a ideia
+$sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
+        // Executa a consulta
+        $result = $conn->query($sql);
+
+        // Verifica se há resultados da consulta
+        if ($result->num_rows > 0) {
+            // Exibe cada tipo de teste com seu estado
+            while($row = $result->fetch_assoc()) {
+                $tipoTeste = $row['COLUMN_NAME'];
+                ECHO 'tenta ahcar aqui ';  
+                
+                echo 'COLUMN_NAME';
+            }}
+
+
 $fonn->close();
 $conn->close();
 $monn->close();
 $donn->close();
+$ronn->close();
 ?>
 
