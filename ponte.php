@@ -132,7 +132,7 @@ if (isset($_POST['COD_CLIENTE'])) {
         $cliente = $row['COD'];
     }
 }
-echo $secreto;
+
 if (isset($_POST['secreto'])){
     $material = $_POST['secreto'];
     
@@ -149,14 +149,23 @@ if (isset($_POST['secreto'])){
         $row = $result->fetch_assoc();
         $material = $row['amostra']; // Renomeando a variável para $material
         
-        // Agora você pode usar $material conforme necessário
-        echo "Última amostra para o material $material: $material";
-    } else {
-        echo "Nenhuma amostra encontrada para o material $material.";
-    }
-} else {
-    echo "O código do material não foi enviado.";
+//         // Agora você pode usar $material conforme necessário
+//         echo "Última amostra para o material $material: $material";
+//     } else {
+//         echo "Nenhuma amostra encontrada para o material $material.";
+//     }
+// } else {
+//     echo "O código do material não foi enviado.";
+ }
 }
+
+
+
+
+
+
+
+
 
 
 $RQS = 'RQS';
@@ -187,8 +196,14 @@ $row = $result->fetch_assoc();
 $sequencia = $row['id'];
 
 
+
+
+
+
 $qualificacao_soldador =$_POST['qualificacao_soldador'];
+
 $especificacao_procedimento = $_POST['especificacao_procedimento'];
+
 if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
     // Se ambos tiverem valor
     if (!empty($qualificacao_soldador) && !empty($especificacao_procedimento)) {
@@ -213,31 +228,60 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
         echo "não foi ";
     }
 }
-header( 'Location: cadastro.html?success=1' );
-
+// header( 'Location: cadastro.html?success=1' );
 
 // Um adendo especial para a Macrografia, dobramento, dureza, tração, Metalografia, Quimica e o RQS
 // vamos fazer o seguinte, aqui eu vou salvar já o registro de cada um já nos relatórios, então sempre que for cadastrado alguem eu ja salvo
 // Diferente do que eu ia  fazer de criar o arquivo quando fosse fazer, mas é melhor já fazer aqui pq já separa as info pra ele ká deixar semi pronta a ideia
-$sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
-        // Executa a consulta
-        $result = $conn->query($sql);
+// nesse caso eu preciso salvar apenas nas tabelas do relatórios que tiverem alguem campo que ele preemcheu, alem dele ter algumas correntes 
+    // Insere dados nas tabelas de relatórios
+    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
 
-        // Verifica se há resultados da consulta
-        if ($result->num_rows > 0) {
-            // Exibe cada tipo de teste com seu estado
-            while($row = $result->fetch_assoc()) {
-                $tipoTeste = $row['COLUMN_NAME'];
-                ECHO 'tenta ahcar aqui ';  
-                
-                echo 'COLUMN_NAME';
-            }}
+    // Executa a consulta
+    $result = $conn->query($sql);
 
+    if ($result->num_rows > 0) {
+        while($row = $result->fetch_assoc()) {
+            $tipoTeste = $row['COLUMN_NAME'];
+            echo $tipoTeste;
+            // Verifica se o tipo de teste tem algum valor preenchido
+            $valorTeste = $_POST[$tipoTeste];
+            if (!empty($valorTeste)) {
+                // Se houver valor preenchido, insira-o na tabela de relatórios correspondente
+
+                // Nome da tabela de relatórios para o tipo de teste atual
+                $tabelaRelatorio = strtolower($tipoTeste);
+
+                // Monta a query SQL para inserir os dados na tabela de relatórios
+                $sqlInsert = "INSERT INTO relatorios.$tabelaRelatorio (estadoSql, COD, COD_CLIENTE, id, versao, $tipoTeste) VALUES (?,?,?,?,?,?)";
+
+                // Prepara a declaração SQL
+             
+                $estadoSql = 0;
+                // lembrar que depois eu ainda preciso arrumar essa parte ja que mesmo modificando o msql, ele ainda não interpreta essa parte da qualificação e do outro 
+                $stmt2 = $ronn->prepare($sqlInsert);
+                // Vincula os parâmetros à declaração preparada
+                $stmt2->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $valorTeste);
+                $stmt2->execute();
+                // Executa a declara ->execute();
+
+                if ($stmt2->affected_rows > 0) {
+                    echo "Dados inseridos com sucesso na tabela $tabelaRelatorio.";
+                } else {
+                    echo "Erro ao inserir dados na tabela $tabelaRelatorio: ". $stmt2->error;
+                }
+
+                // Fecha a declaração preparada
+                $stmt2->close();
+            }
+        }
+    }
 
 $fonn->close();
 $conn->close();
 $monn->close();
 $donn->close();
 $ronn->close();
+$stmt->close();
 ?>
 
