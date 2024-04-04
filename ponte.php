@@ -61,6 +61,8 @@ if ($prioridade == 0) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
 
+$estadoSql = 0;
+
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -212,30 +214,50 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("iiiisssss",$versao, $Ano, $COD_CLIENTE, $sequencia, $RQS, $EPS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
+        $sqlInsert1 = "INSERT INTO relatorios.qualificação (estadoSql, COD, COD_CLIENTE, id, versao,qualificação)  VALUES (?,?,?,?,?,?)";
+        $stmt3 = $ronn->prepare($sqlInsert1);
+                // Vincula os parâmetros à declaração preparada
+            $stmt3->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $qualificação);
+            $stmt3->execute();
+            $sqlInsert2 = "INSERT INTO relatorios.especificacao (estadoSql, COD, COD_CLIENTE, id, versao,especificacao)  VALUES (?,?,?,?,?,?)";
+            $stmt4 = $ronn->prepare($sqlInsert2);
+            // Vincula os parâmetros à declaração preparada
+            $stmt4->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $especificacao);
+            $stmt4->execute();
     } elseif (!empty($especificacao_procedimento)) { // Se apenas especificacao_procedimento tiver valor                
         $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("iiiissss",$versao, $Ano, $COD_CLIENTE, $sequencia, $EPS,  $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
+        $sqlInsert1 = "INSERT INTO relatorios.qualificação (estadoSql, COD, COD_CLIENTE, id, versao,qualificação)  VALUES (?,?,?,?,?,?)";
+        $stmt3 = $ronn->prepare($sqlInsert1);
+                // Vincula os parâmetros à declaração preparada
+                $stmt3->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $qualificação);
+                $stmt3->execute();
     } elseif (!empty($qualificacao_soldador)) { // Se apenas qualificacao_soldador tiver valor
         $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("iiiissss",$versao, $Ano, $COD_CLIENTE, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
+        $sqlInsert1 = "INSERT INTO relatorios.especificacao (estadoSql, COD, COD_CLIENTE, id, versao,especificacao)  VALUES (?,?,?,?,?,?)";
+        $stmt3 = $ronn->prepare($sqlInsert1);
+                // Vincula os parâmetros à declaração preparada
+                $stmt3->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $especificacao);
+                $stmt3->execute();
     } else {
         echo "não foi ";
     }
 }
-// header( 'Location: cadastro.html?success=1' );
+
 
 // Um adendo especial para a Macrografia, dobramento, dureza, tração, Metalografia, Quimica e o RQS
 // vamos fazer o seguinte, aqui eu vou salvar já o registro de cada um já nos relatórios, então sempre que for cadastrado alguem eu ja salvo
 // Diferente do que eu ia  fazer de criar o arquivo quando fosse fazer, mas é melhor já fazer aqui pq já separa as info pra ele ká deixar semi pronta a ideia
 // nesse caso eu preciso salvar apenas nas tabelas do relatórios que tiverem alguem campo que ele preemcheu, alem dele ter algumas correntes 
     // Insere dados nas tabelas de relatórios
-    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
+    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade','qualificação','especificacao', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
 
     // Executa a consulta
     $result = $conn->query($sql);
@@ -254,10 +276,10 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
 
                 // Monta a query SQL para inserir os dados na tabela de relatórios
                 $sqlInsert = "INSERT INTO relatorios.$tabelaRelatorio (estadoSql, COD, COD_CLIENTE, id, versao, $tipoTeste) VALUES (?,?,?,?,?,?)";
-
+                
                 // Prepara a declaração SQL
              
-                $estadoSql = 0;
+                
                 // lembrar que depois eu ainda preciso arrumar essa parte ja que mesmo modificando o msql, ele ainda não interpreta essa parte da qualificação e do outro 
                 $stmt2 = $ronn->prepare($sqlInsert);
                 // Vincula os parâmetros à declaração preparada
@@ -276,12 +298,14 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
             }
         }
     }
-
+    header( 'Location: cadastro.html?success=1' );
 $fonn->close();
 $conn->close();
 $monn->close();
 $donn->close();
 $ronn->close();
 $stmt->close();
+$stmt3->close();
+$stmt4->close();
 ?>
 
