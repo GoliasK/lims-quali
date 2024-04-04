@@ -23,14 +23,13 @@
 
 <div id="content">
     <?php
-     $sql = "SELECT versao FROM amostra WHERE id = '$ordemServico'ORDER BY versao DESC LIMIT 1";
-     $result = $conn->query($sql);
+    
 
     // Verifica se os parâmetros da URL foram passados
-    if(isset($_GET['ordem_servico']) && isset($_GET[' $result '])) {
+    if(isset($_GET['ordem_servico']) && isset($_GET['tipo_teste'])) {
         // Obtém os valores dos parâmetros da URL
         $ordemServico = $_GET['ordem_servico'];
-        $tipoTeste = $_GET[' $result '];
+        $tipoTeste = $_GET['tipo_teste'];
         
         // Verifica o tipo de teste e personaliza o comportamento da página com base nele
         switch ($tipoTeste) {
