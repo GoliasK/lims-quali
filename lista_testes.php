@@ -103,7 +103,10 @@
                     }
                     // Exibe o tipo de teste com seu estado na página
                     echo "<a class='tipo-teste $class' href='relatorio_teste.php?ordem_servico=$ordemServico&tipo_teste=$tipoTeste'>$tipoTeste ($estado)</a>";
-                }
+                   //agora eu tinha que ter um link tipo isso 
+                   // echo "<a href='nova_pagina.php?ordem_servico=203&tipo_teste=analise_falhas'>Link para nova página</a>";
+
+                }                           
             }
         } else {
             echo "Não há tipos de teste disponíveis para esta OS.";
