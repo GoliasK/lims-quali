@@ -81,7 +81,7 @@
             while($row = $result->fetch_assoc()) {
                 $tipoTeste = $row['COLUMN_NAME'];
                 // Consulta SQL para verificar o estado do tipo de teste
-                $estadoSql = "SELECT estadoSql FROM $tipoTeste WHERE id = '$ordemServico'";
+                $estadoSql = "SELECT estadoSql FROM $tipoTeste WHERE id = '$ordemServico'  ";
                 $estadoResult = $ronn->query($estadoSql);
                 if ($estadoResult->num_rows > 0) {
                     $rowEstado = $estadoResult->fetch_assoc();

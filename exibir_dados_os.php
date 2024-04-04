@@ -21,9 +21,8 @@ if(isset($_POST['ordenservico'])) {
     if ($conn->connect_error) {
         die("Falha na conexão com o banco de dados: " . $conn->connect_error);
     }
-
-    // Consulta SQL para verificar se a OS existe na tabela amostra
-    $sql = "SELECT versao FROM amostra WHERE id = '$ordemServico'ORDER BY versao DESC LIMIT 1";
+ // Consulta SQL para verificar se a OS existe na tabela amostra
+ $sql = "SELECT versao FROM amostra WHERE id = '$ordemServico'ORDER BY versao DESC LIMIT 1";
 
     // Executa a consulta
     $result = $conn->query($sql);
