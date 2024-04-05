@@ -166,6 +166,31 @@ if (!empty($data['qualificação']) || !empty($data['especificacao'])) {
         echo "não foi ";
     }
 }
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "relatorios";
+$port = 3306;
+$ronn = new mysqli($servername, $username, $password, $database);
+
+// Verifica se a conexão foi estabelecida com sucesso
+if ($ronn->connect_error) {
+    die("Falha na conexão com o banco de dados: " . $ronn->connect_error);
+}
+
+$sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
+// Executa a consulta
+$result = $conn->query($sql);
+if ($smtm->errno) {
+    echo "Error: " . $smtm->error;
+}
+while($row = $result->fetch_assoc()) {
+$tipoTeste = $row['COLUMN_NAME'];
+$atualizarv = "INSERT INTO $tipoTeste (versao,id) VALUES (?,?)";
+$smtm = $ronn->prepare($atualizarv);
+$smtm->bind_param("si", $versao, $data['os']); 
+$smtm->execute();
+}
 
 
 header( 'Location: cadastro.html?success=1' );

@@ -1,8 +1,8 @@
 <?php
 // Verifica se os dados da OS foram enviados pelo formulário
-if(isset($_POST['ordenservico'])) {
+if(isset($_POST['ordem_servico'])) {
     // Obtém o número da OS enviado pelo formulário
-    $ordemServico = $_POST['ordenservico'];
+    $ordem_servico = $_POST['ordem_servico'];
     
     // Aqui você irá se conectar ao banco de dados para recuperar os dados da OS com base no número da OS fornecido
     // Substitua os valores de conexão abaixo com suas próprias credenciais de banco de dados
@@ -13,7 +13,7 @@ if(isset($_POST['ordenservico'])) {
     $password = "";
     $database = "cadastro";
     $port = 3306;
-
+    
     // Crie a conexão com o banco de dados
     $conn = new mysqli($servername, $username, $password, $database);
 
@@ -22,20 +22,14 @@ if(isset($_POST['ordenservico'])) {
         die("Falha na conexão com o banco de dados: " . $conn->connect_error);
     }
  // Consulta SQL para verificar se a OS existe na tabela amostra
+ $sql = "SELECT versao FROM amostra WHERE id = '$ordem_servico'ORDER BY versao DESC LIMIT 1";
 
- $sql = "SELECT versao 
- FROM amostra 
- WHERE versao = (
-     SELECT MAX(versao) 
-     FROM amostra 
-     WHERE id = '$ordemServico'
- );";
     // Executa a consulta
     $result = $conn->query($sql);
 
     // Verifica se há resultados da consulta
     if ($result->num_rows > 0) {
-        header("Location: lista_testes.php?ordem_servico=$ordemServico");
+        header("Location: lista_testes.php?ordem_servico=$ordem_servico");
         exit();
     } else {
         // Caso não haja resultados, exibe uma mensagem informando que a OS não foi encontrada
@@ -43,7 +37,7 @@ if(isset($_POST['ordenservico'])) {
     }
 
     // Fecha a conexão com o banco de dados
-    $conn->close();
+ 
 } else {
     // Se os dados da OS não foram enviados, exibe uma mensagem de erro
     echo "Erro: Nenhum número de OS fornecido.";
