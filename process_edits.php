@@ -173,6 +173,8 @@ $database = "relatorios";
 $port = 3306;
 $ronn = new mysqli($servername, $username, $password, $database);
 
+
+
 if ($data['analise_falhas'] > 0) {
     $sql = "INSERT INTO analise_falhas (COD_CLIENTE, COD, versao, id, analise_falhas) VALUES (?, ?, ?, ?, ?)";
     $stmt = $ronn->prepare($sql);
@@ -234,7 +236,7 @@ if ($data['analise_quimica'] > 0) {
 }
   
 if ($data['camada_endurecida'] > 0) {
-    $sql = "INSERT INTO camada_endurecida (COD_CLIENTE, COD, versao, id, analise_qcamada_endurecidauimica) VALUES (?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO camada_endurecida (COD_CLIENTE, COD, versao, id, analise_camada_endurecidauimica) VALUES (?, ?, ?, ?, ?)";
     $stmt = $ronn->prepare($sql);
     $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['camada_endurecida']);
     $stmt->execute();
