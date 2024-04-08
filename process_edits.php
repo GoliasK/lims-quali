@@ -181,39 +181,60 @@ if ($ronn->connect_error) {
 // Consulta para obter os tipos de teste disponíveis na tabela 'amostra'
 $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
 // Executa a consulta
-$result = $conn->query($sql);
+$result = $ronn->query($sql);
 
 // Verifica se a consulta foi bem-sucedida
 if (!$result) {
     die("Erro ao executar a consulta: " . $ronn->error);
 }
 
-// Verifica se há colunas retornadas na consulta
-if ($result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
-        $tipoTeste = $row['COLUMN_NAME'];
+// Loop através das colunas da tabela 'amostra' para determinar os tipos de teste
+while ($row = $result->fetch_assoc()) {
+    // ok está funcionando 1 por 1
+    $tipoTeste = $row['COLUMN_NAME'];
+    
+    echo "Tipo de teste: $tipoTeste<br>";
+    $sqlValor = " SELECT $tipoTeste WHERE versao = '$versao'";
+    $resultado = $conn->query($sqlValor);
+    echo $sqlValor;
+    
+    // Consulta para obter o valor do tipo de teste na versão atual
+    $sqlTeste = "SELECT $tipoTeste FROM $tipoTeste WHERE versao = '$versao'";
+    $resultTeste = $ronn->query($sqlTeste);
  
-            // Se existir um valor para $tipoTeste na versão atual, então inserimos no banco de dados
-            $atualizarv = "INSERT INTO $tipoTeste (COD_CLIENTE, COD, versao, id, $tipoTeste) VALUES (?, ?, ?, ?, ?)";
-            $smtm = $ronn->prepare($atualizarv);
-            
-            // Verifica se a preparação da instrução SQL foi bem-sucedida
-            if (!$smtm) {
-                die("Erro ao preparar a instrução SQL: " . $ronn->error);
-            }
-            
-            // Você precisa substituir 'os' pelo nome correto da variável que contém o ID da OS
-            $smtm->bind_param("sssss", $data['COD_CLIENTE'],$data['cliente'], $versao, $data['os'], $tipoTeste); 
-            $smtm->execute();
-            echo  "Inserido registro em $tipoTeste<br>";
+    // Verifica se a consulta foi bem-sucedida
+    if (!$resultTeste) {
+        die("Erro ao executar a consulta: " . $ronn->error);
+    }
 
+    // Verifica se há registros retornados na consulta
+    if ($resultTeste > 0) {
+        $rowTeste = $resultTeste->fetch_assoc();
+        $valorTeste = $rowTeste[$tipoTeste];
+        echo "Valor do teste $tipoTeste encontrado: $valorTeste<br>";
 
-        }}
+        // Insere o valor do teste na tabela correspondente ao tipo de teste
+        $atualizarv = "INSERT INTO $tipoTeste (COD_CLIENTE, COD, versao, id, $tipoTeste) VALUES (?,?,?,?,?)";
+        $stmt = $ronn->prepare($atualizarv);
 
-// header( 'Location: cadastro.html?success=1' );
-// exit();
+        // Verifica se a preparação da instrução SQL foi bem-sucedida
+        if (!$stmt) {
+            die("Erro ao preparar a instrução SQL: " . $ronn->error);
+        }
 
+        // Você precisa substituir 'os' pelo nome correto da variável que contém o ID da OS
+        $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['$COLUMN_NAME']);
+        $stmt->execute();
+        echo "Inserido registro em $tipoTeste<br>";
+    } else {
+        echo "Nenhum resultado encontrado para $tipoTeste na versão atual<br>";
+    }
+}
+
+// Fechar a declaração preparada
+$stmt->close();
 $ronn->close();
 $stmt->close();
 $conn->close();
+
 ?>
