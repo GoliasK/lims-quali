@@ -76,8 +76,6 @@ $allowedFields = [
 ];
 
 
-
-
 $versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
 
 // Preenche o array $data com os valores dos campos permitidos
@@ -126,8 +124,6 @@ $stmt->bind_param(
     $data['tratamento_térmico_CPS'], $data['medicao_camada_endurecimento'], $data['qualificação'],
     $data['especificacao'], $data['prioridade'], $data['tecnico_responsavel'], $data['mes'], $data['data_entrada'] , $data['data_prevista'],$data['data_saida']
 );
-
-// Execute the statement
 $result = $stmt->execute();
 
 // Debug: Verifica se a execução da declaração foi bem-sucedida
@@ -173,394 +169,93 @@ $database = "relatorios";
 $port = 3306;
 $ronn = new mysqli($servername, $username, $password, $database);
 
-
-
-if ($data['analise_falhas'] > 0) {
-    $sql = "INSERT INTO analise_falhas (COD_CLIENTE, COD, versao, id, analise_falhas) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['analise_falhas']);
-    $stmt->execute();
-    echo "Inserido registro em análise de falhas.";
-} else {
-    echo "Não foi realizada análise de falhas.";
+function registrar($tabela, $data, $versao, $ronn) {
+    // Verifica se há dados para inserir na tabela
+    if (!empty($data)) {
+        // Lista de colunas disponíveis na tabela
+        $colunas = array('COD_CLIENTE', 'COD', 'versao', 'id', $tabela);
+        
+        // Lista de valores a serem inseridos
+        $valores = array($data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data[$tabela]);
+        
+        // Monta a consulta SQL dinamicamente
+        $sql = "INSERT INTO $tabela (";
+        $sql .= implode(", ", $colunas);
+        $sql .= ") VALUES (";
+        $sql .= rtrim(str_repeat("?, ", count($colunas)), ", ");
+        $sql .= ")";
+        
+        // Prepara a consulta SQL
+        $stmt = $ronn->prepare($sql);
+        
+        // Verifica se a preparação da consulta foi bem-sucedida
+        if ($stmt) {
+            // Liga os parâmetros da consulta
+            $tipos = str_repeat("s", count($colunas)); // Supondo que todos os valores sejam strings
+            $stmt->bind_param($tipos, ...$valores);
+            
+            // Executa a consulta
+            $stmt->execute();
+            
+            // Verifica se a inserção foi bem-sucedida
+            if ($stmt->affected_rows > 0) {
+                echo "Inserido registro em $tabela.";
+            } else {
+                echo "Não foi realizada a inserção em $tabela.";
+            }
+        } else {
+            echo "Erro ao preparar a consulta.";
+        }
+    } else {
+        echo "Não há dados para inserir em $tabela.";
+    }
 }
 
-if ($data['analise_macrografica'] > 0) {
-    $sql = "INSERT INTO analise_macrografica (COD_CLIENTE, COD, versao, id, analise_macrografica) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['analise_macrografica']);
-    $stmt->execute();
-    echo "Inserido registro em análise macrográfica.";
-} else {
-    echo "Não foi realizada análise macrográfica.";
-}
-
-if ($data['macrografia_ASMED1'] > 0) {
-    $sql = "INSERT INTO macrografia_ASMED1 (COD_CLIENTE, COD, versao, id, macrografia_ASMED1) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['macrografia_ASMED1']);
-    $stmt->execute();
-    echo "Inserido registro em macrografia_ASMED1.";
-} else {
-    echo "Não foi realizada macrografia_ASMED1.";
-}
-
-if ($data['macrografica_ASME_IX'] > 0) {
-    $sql = "INSERT INTO macrografica_ASME_IX (COD_CLIENTE, COD, versao, id, macrografica_ASME_IX) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['macrografica_ASME_IX']);
-    $stmt->execute();
-    echo "Inserido registro em macrografica_ASME_IX.";
-} else {
-    echo "Não foi realizada macrografia_ASME_IX.";
-}
-
-if ($data['analise_metalografica'] > 0) {
-    $sql = "INSERT INTO analise_metalografica (COD_CLIENTE, COD, versao, id, analise_metalografica) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['analise_metalografica']);
-    $stmt->execute();
-    echo "Inserido registro em analise_metalografica.";
-} else {
-    echo "Não foi realizada analise_metalografica.";
-}
-
-if ($data['analise_quimica'] > 0) {
-    $sql = "INSERT INTO analise_quimica (COD_CLIENTE, COD, versao, id, analise_quimica) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['analise_quimica']);
-    $stmt->execute();
-    echo "Inserido registro em analise_quimica.";
-} else {
-    echo "Não foi realizada analise_quimica.";
-}
-  
-if ($data['camada_endurecida'] > 0) {
-    $sql = "INSERT INTO camada_endurecida (COD_CLIENTE, COD, versao, id, camada_endurecida) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['camada_endurecida']);
-    $stmt->execute();
-    echo "Inserido registro em camada_endurecida.";
-} else {
-    echo "Não foi realizada camada_endurecida.";
-}
-if ($data['ensaio_achatamento_reverso'] > 0) {
-
-    $sql = "INSERT INTO ensaio_achatamento_reverso (COD_CLIENTE, COD, versao, id, ensaio_achatamento_reverso) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_achatamento_reverso']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_achatamento_reverso.";
-} else {
-    echo "Não foi realizada ensaio_achatamento_reverso.";
-}
-
-  if ($data['ensaio_achatamento'] > 0) {
-    $sql = "INSERT INTO ensaio_achatamento (COD_CLIENTE, COD, versao, id, ensaio_achatamento) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_achatamento']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_achatamento.";
-} else {
-    echo "Não foi realizada ensaio_achatamento.";
-}
-if ($data['ensaio_corrosao_G36'] > 0) {
-    $sql = "INSERT INTO ensaio_corrosao_G36 (COD_CLIENTE, COD, versao, id, ensaio_corrosao_G36) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_corrosao_G36']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_corrosao_G36.";
-} else {
-    echo "Não foi realizada ensaio_corrosao_G36.";
-}
-
-if ($data['ensaio_corrosão_G48'] > 0) {
-    $sql = "INSERT INTO ensaio_corrosão_G48 (COD_CLIENTE, COD, versao, id, ensaio_corrosão_G48) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_corrosão_G48']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_corrosão_G48.";
-} else {
-    echo "Não foi realizada ensaio_corrosão_G48.";
-}
-
-if ($data['ensaio_desgaste'] > 0) {
-    $sql = "INSERT INTO ensaio_desgaste (COD_CLIENTE, COD, versao, id, ensaio_desgaste) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_desgaste']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_desgaste.";
-} else {
-    echo "Não foi realizada ensaio_desgaste.";
-}
-
-if ($data['ensaio_dobramento_face_raiz_AWSD1'] > 0) {
-    $sql = "INSERT INTO ensaio_dobramento_face_raiz_AWSD1 (COD_CLIENTE, COD, versao, id, ensaio_dobramento_face_raiz_AWSD1) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_dobramento_face_raiz_AWSD1']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_dobramento_face_raiz_AWSD1.";
-} else {
-    echo "Não foi realizada ensaio_dobramento_face_raiz_AWSD1.";
-}
-if ($data['ensaio_dobramento_face_raiz_ASME'] > 0) {
-    $sql = "INSERT INTO ensaio_dobramento_face_raiz_ASME (COD_CLIENTE, COD, versao, id, ensaio_dobramento_face_raiz_ASME) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_dobramento_face_raiz_ASME']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_dobramento_face_raiz_ASME.";
-} else {
-    echo "Não foi realizada ensaio_dobramento_face_raiz_ASME.";
-}
-if ($data['ensaio_dobramento_lateral_AWSD1'] > 0) {
-    $sql = "INSERT INTO ensaio_dobramento_lateral_AWSD1 (COD_CLIENTE, COD, versao, id, ensaio_dobramento_lateral_AWSD1) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_dobramento_lateral_AWSD1']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_dobramento_lateral_AWSD1.";
-} else {
-    echo "Não foi realizado ensaio_dobramento_lateral_AWSD1.";
-}
-
-if ($data['ensaio_durezaHRC'] > 0) {
-    $sql = "INSERT INTO ensaio_durezaHRC (COD_CLIENTE, COD, versao, id, ensaio_durezaHRC) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_durezaHRC']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_durezaHRC.";
-} else {
-    echo "Não foi realizado ensaio_durezaHRC.";
-}
-if ($data['ensaio_dobramento_lateral_ASME'] > 0) {
-    $sql = "INSERT INTO ensaio_dobramento_lateral_ASME (COD_CLIENTE, COD, versao, id, ensaio_dobramento_lateral_ASME) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_dobramento_lateral_ASME']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_dobramento_lateral_ASME.";
-} else {
-    echo "Não foi realizado ensaio_dobramento_lateral_ASME.";
-}
-
-if ($data['ensaio_durezaHB'] > 0) {
-    $sql = "INSERT INTO ensaio_durezaHB (COD_CLIENTE, COD, versao, id, ensaio_durezaHB) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_durezaHB']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_durezaHB.";
-} else {
-    echo "Não foi realizado ensaio_durezaHB.";
-}
-
-if ($data['ensaio_durezaHV'] > 0) {
-    $sql = "INSERT INTO ensaio_durezaHV (COD_CLIENTE, COD, versao, id, ensaio_durezaHV) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_durezaHV']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_durezaHV.";
-} else {
-    echo "Não foi realizado ensaio_durezaHV.";
-}
-
-if ($data['ensaio_dureza_N133_HV'] > 0) {
-    $sql = "INSERT INTO ensaio_dureza_N133_HV (COD_CLIENTE, COD, versao, id, ensaio_dureza_N133_HV) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_dureza_N133_HV']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_dureza_N133_HV.";
-} else {
-    echo "Não foi realizado ensaio_dureza_N133_HV.";
-}
-
-if ($data['ensaio_expansao'] > 0) {
-    $sql = "INSERT INTO ensaio_expansao (COD_CLIENTE, COD, versao, id, ensaio_expansao) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_expansao']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_expansao.";
-} else {
-    echo "Não foi realizado ensaio_expansao.";
-}
-if ($data['ensaio_flangamento'] > 0) {
-    $sql = "INSERT INTO ensaio_flangamento (COD_CLIENTE, COD, versao, id, ensaio_flangamento) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_flangamento']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_flangamento.";
-} else {
-    echo "Não foi realizado ensaio_flangamento.";
-}
-
-if ($data['ensaio_nick_breack'] > 0) {
-    $sql = "INSERT INTO ensaio_nick_breack (COD_CLIENTE, COD, versao, id, ensaio_nick_breack) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_nick_breack']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_nick_breack.";
-} else {
-    echo "Não foi realizado ensaio_nick_breack.";
-}
-
-if ($data['ensaio_tracao'] > 0) {
-    $sql = "INSERT INTO ensaio_tracao (COD_CLIENTE, COD, versao, id, ensaio_tracao) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_tracao']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_tracao.";
-} else {
-    echo "Não foi realizado ensaio_tracao.";
-}
-
-if ($data['ensaio_tracao_solda_AWSD1'] > 0) {
-    $sql = "INSERT INTO ensaio_tracao_solda_AWSD1 (COD_CLIENTE, COD, versao, id, ensaio_tracao_solda_AWSD1) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_tracao_solda_AWSD1']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_tracao_solda_AWSD1.";
-} else {
-    echo "Não foi realizado ensaio_tracao_solda_AWSD1.";
-}
-if ($data['ensaio_tracao_solda_ASME_IX'] > 0) {
-    $sql = "INSERT INTO ensaio_tracao_solda_ASME_IX (COD_CLIENTE, COD, versao, id, ensaio_tracao_solda_ASME_IX) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['ensaio_tracao_solda_ASME_IX']);
-    $stmt->execute();
-    echo "Inserido registro em ensaio_tracao_solda_ASME_IX.";
-} else {
-    echo "Não foi realizado ensaio_tracao_solda_ASME_IX.";
-}
-
-if ($data['teste_de_fratura_ASME_IX'] > 0) {
-    $sql = "INSERT INTO teste_de_fratura_ASME_IX (COD_CLIENTE, COD, versao, id, teste_de_fratura_ASME_IX) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['teste_de_fratura_ASME_IX']);
-    $stmt->execute();
-    echo "Inserido registro em teste_de_fratura_ASME_IX.";
-} else {
-    echo "Não foi realizado teste_de_fratura_ASME_IX.";
-}
-
-if ($data['teste_fratura_AWS1'] > 0) {
-    $sql = "INSERT INTO teste_fratura_AWS1 (COD_CLIENTE, COD, versao, id, teste_fratura_AWS1) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['teste_fratura_AWS1']);
-    $stmt->execute();
-    echo "Inserido registro em teste_fratura_AWS1.";
-} else {
-    echo "Não foi realizado teste_fratura_AWS1.";
-}
-if ($data['tratamento_térmico_CPS'] > 0) {
-    $sql = "INSERT INTO tratamento_térmico_CPS (COD_CLIENTE, COD, versao, id, tratamento_térmico_CPS) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['tratamento_térmico_CPS']);
-    $stmt->execute();
-    echo "Inserido registro em tratamento_térmico_CPS.";
-} else {
-    echo "Não foi realizado tratamento_térmico_CPS.";
-}
-
-if ($data['medicao_camada_endurecimento'] > 0) {
-    $sql = "INSERT INTO medicao_camada_endurecimento (COD_CLIENTE, COD, versao, id, medicao_camada_endurecimento) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['medicao_camada_endurecimento']);
-    $stmt->execute();
-    echo "Inserido registro em medicao_camada_endurecimento.";
-} else {
-    echo "Não foi realizada medição de camada de endurecimento.";
-}
-
-if (!empty($data['qualificação'])) {
-    $sql = "INSERT INTO qualificação (COD_CLIENTE, COD, versao, id, qualificação) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['qualificação']);
-    $stmt->execute();
-    echo "Inserido registro em qualificação.";
-} else {
-    echo "Não foi realizada qualificação.";
-}
-
-if (!empty($data['especificacao'])) {
-    $sql = "INSERT INTO especificacao (COD_CLIENTE, COD, versao, id, especificacao) VALUES (?, ?, ?, ?, ?)";
-    $stmt = $ronn->prepare($sql);
-    $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data['especificacao']);
-    $stmt->execute();
-    echo "Inserido registro em especificacao.";
-} else {
-    echo "Não foi realizada especificação.";
-}
+// Exemplo de chamada da função para inserir dados em "analise_metalografica"
+registrar('analise_falhas', $data, $versao, $ronn);
 
 
+// Execute the statement
+registrar('analise_macrografica', $data,$versao, $ronn);
+registrar('analise_metalografica', $data,$versao, $ronn);
+registrar('analise_quimica', $data,$versao, $ronn);
+registrar('camada_endurecida', $data, $versao, $ronn);
+
+registrar('ensaio_achatamento', $data,$versao, $ronn);
+registrar('ensaio_achatamento_reverso', $data,$versao, $ronn);
+registrar('ensaio_corrosao_G36', $data,$versao, $ronn);
+registrar('ensaio_corrosão_G48', $data, $versao, $ronn);
+
+registrar('ensaio_desgaste', $data,$versao, $ronn);
+registrar('ensaio_dobramento_face_raiz_ASME', $data,$versao, $ronn);
+registrar('ensaio_dobramento_face_raiz_AWSD1', $data,$versao, $ronn);
+registrar('ensaio_dobramento_lateral_ASME', $data, $versao, $ronn);
+
+registrar('ensaio_dobramento_lateral_AWSD1', $data,$versao, $ronn);
+registrar('ensaio_durezaHB', $data,$versao, $ronn);
+registrar('ensaio_durezaHRC', $data,$versao, $ronn);
+registrar('ensaio_durezaHV', $data, $versao, $ronn);
+
+registrar('ensaio_dureza_N133_HV', $data,$versao, $ronn);
+registrar('ensaio_expansao', $data,$versao, $ronn);
+registrar('ensaio_flangamento', $data,$versao, $ronn);
+registrar('ensaio_nick_breack', $data, $versao, $ronn);
+
+registrar('ensaio_tracao', $data,$versao, $ronn);
+registrar('ensaio_tracao_solda_ASME_IX', $data,$versao, $ronn);
+registrar('ensaio_tracao_solda_AWSD1', $data,$versao, $ronn);
+registrar('especificacao', $data, $versao, $ronn);
+
+registrar('impacto_charpy', $data,$versao, $ronn);
+registrar('macrografia_ASMED1', $data,$versao, $ronn);
+registrar('macrografica_ASME_IX', $data,$versao, $ronn);
+registrar('medicao_camada_endurecimento', $data, $versao, $ronn);
+
+registrar('qualificação', $data,$versao, $ronn);
+registrar('teste_de_fratura_ASME_IX', $data,$versao, $ronn);
+registrar('teste_fratura_AWS1', $data,$versao, $ronn);
+registrar('tratamento_térmico_CPS', $data, $versao, $ronn);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-// // Verifica se a conexão foi estabelecida com sucesso
-// if ($ronn->connect_error) {
-//     die("Falha na conexão com o banco de dados: " . $ronn->connect_error);
-// }
-
-// // Consulta para obter os tipos de teste disponíveis na tabela 'amostra'
-// $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
-// // Executa a consulta
-// $result = $ronn->query($sql);
-
-// // Verifica se a consulta foi bem-sucedida
-// if (!$result) {
-//     die("Erro ao executar a consulta: " . $ronn->error);
-// }
-
-// // Loop através das colunas da tabela 'amostra' para determinar os tipos de teste
-// while ($row = $result->fetch_assoc()) {
-//     // ok está funcionando 1 por 1
-//     $tipoTeste = $row['COLUMN_NAME'];
-    
-//     echo "Tipo de teste: $tipoTeste<br>";
-    
-//     // Consulta para obter o valor do tipo de teste na versão atual
-//     $sqlTeste = "SELECT $tipoTeste FROM $tipoTeste WHERE versao = '$versao'";
-//     $resultTeste = $ronn->query($sqlTeste);
- 
-//     // Verifica se a consulta foi bem-sucedida
-//     if (!$resultTeste) {
-//         die("Erro ao executar a consulta: " . $ronn->error);
-//     }
-
-//     // Verifica se há registros retornados na consulta
-//     if ($resultTeste->num_rows > 0) {
-//         $rowTeste = $resultTeste->fetch_assoc();
-//         $valorTeste = $rowTeste[$tipoTeste];
-//         echo "Valor do teste $tipoTeste encontrado: $valorTeste<br>";
-
-//         // Insere o valor do teste na tabela correspondente ao tipo de teste
-//         $atualizarv = "INSERT INTO $tipoTeste (COD_CLIENTE, COD, versao, id,'$tipoTeste') VALUES (?,?,?,?,?)";
-//         $stmt = $ronn->prepare($atualizarv);
-
-//         // Verifica se a preparação da instrução SQL foi bem-sucedida
-//         if (!$stmt) {
-//             die("Erro ao preparar a instrução SQL: " . $ronn->error);
-//         }
-
-//         // Você precisa substituir 'os' pelo nome correto da variável que contém o ID da OS
-//         $stmt->bind_param("sssss", $data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $valorTeste);
-//         $stmt->execute();
-//         echo "Inserido registro em $tipoTeste<br>";
-//     } else {
-//         echo "Nenhum resultado encontrado para $tipoTeste na versão atual<br>";
-//     }
-// }
-
-// Fechar a declaração preparada
-$stmt->close();
-$ronn->close();
-$conn->close();
 
 ?>

@@ -30,7 +30,7 @@ $result3 = $conn->query($sql3);
 $row3 = $result3->fetch_assoc();
 $versao = $row3["versao"];
 echo $versao;
-
+echo "<br>";
 // Definir os tipos de teste em um array
 $tiposTeste = [
     'analise_falhas',

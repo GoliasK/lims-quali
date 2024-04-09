@@ -34,7 +34,14 @@
         switch ($tipoTeste) {
             case 'analise_falhas':
                 echo "<h2>Relatório do Teste de Análise Falhas</h2>";
-                // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+            require_once('AnaliseFalhas.php');
+            
+            $anf = new AnaliseFalhas();
+            $resultadoAnf = $anf->getResultado($ordemServico);
+            $totalAnf = count($resultadoAnf);
+                
+            echo "Total de falhas encontradas: {$totalAnf}";
+            break;
                 break;
             case 'analise_macrografica':
                 echo "<h2>Relatório do Teste de Análise Macrográfica</h2>";
