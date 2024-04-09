@@ -25,7 +25,6 @@
     <?php
     
 
-    // Verifica se os parâmetros da URL foram passados
     if(isset($_GET['ordem_servico']) && isset($_GET['tipo_teste'])) {
         // Obtém os valores dos parâmetros da URL
         $ordemServico = $_GET['ordem_servico'];
@@ -173,6 +172,8 @@
     } else {
         // Se os parâmetros não foram passados na URL, exiba uma mensagem de erro
         echo "<h2>Erro: Parâmetros não foram passados na URL.</h2>";
+        echo $ordem_servico;
+        echo $tipo_teste;
     }
     ?>
 </div>

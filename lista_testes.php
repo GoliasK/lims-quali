@@ -66,10 +66,15 @@ $tiposTeste = [
     'medicao_camada_endurecimento',
     'qualificação',
     'especificacao',
+
 ];
 
 // Inicializar o array de dados
+
 $data = array_fill_keys($tiposTeste, null);
+
+// Definir explicitamente a chave 'versao'
+$data['versao'] = $versao;
 
 // Loop para obter os valores de cada teste
 foreach ($tiposTeste as $tipoTeste) {
@@ -99,7 +104,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     // Verificar se o teste foi realizado
     if ($valorTeste !== null) {
         // Obter o estado do teste
-        $sql = "SELECT estadoSql FROM {$tipoTeste} WHERE versao = '{$data['versao']}' ORDER BY versao DESC LIMIT 1";
+        $sql = "SELECT estadoSql FROM {$tipoTeste} WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1";
         $result = $ronn->query($sql);
         
         // Verifica se a consulta foi bem-sucedida
@@ -110,7 +115,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
             // Define a classe com base no estado
             switch ($estado) {
                 case 0:
-                    $class = "estado-inalterada";
+                    $class = "recem-gerado";
                     break;
                 case 1:
                     $class = "estado-pendente";
@@ -122,9 +127,8 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     $class = "";
                     break;
             }
-            
             // Exibir o teste com o estado e a classe correspondente
-            echo "<a class='tipo-teste $class' href='relatorio_teste.php?ordem_servico={$ordem_servico}&{$tipoTeste}={$valorTeste}'>{$tipoTeste} ({$estado})</a><br>";
+            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
         } 
     } 
 }
