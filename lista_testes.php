@@ -1,6 +1,7 @@
 <?php
 
-$ordem_servico = $_GET['ordem_servico'];
+$ordem_servico = $_POST['ordem_servico'];
+
 
 // Estabelecer a conexão com o banco de dados 'cadastro'
 $servername = "localhost";

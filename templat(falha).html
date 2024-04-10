@@ -30,13 +30,13 @@
     </style>
 </head>
 <body>
-    <h1>Failure Analysis Test Report</h1>
+    <h1>Ensaio de Tração</h1>
 
     <h2>Informações do Cliente</h2>
-    <p>Nome do Cliente: <?php echo $client_name;?></p>
+    <p>Nome do Cliente: <?= $client_name ?></p>
 
     <h2>Teste Solicitado</h2>
-    <p>Teste(s)/Análise(s) Solicitado(a): [Insira o Teste(s)/Análise(s)]</p>
+    <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Tração</p>
 
     <h2>Resultados</h2>
     <table>
@@ -48,14 +48,21 @@
             <th>Redução da Área (%)</th>
         </tr>
         <tr>
-            <td>Especificado</td>
+            <td>Min.</td>
             <td><?php echo $minimum; ?></td>
             <td><?php echo $maximum; ?></td>
             <td></td>
             <td></td>
         </tr>
         <tr>
-            <td>Obtido</td>
+            <td>Max.</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Obtido.</td>
             <td></td>
             <td></td>
             <td></td>
@@ -63,9 +70,15 @@
         </tr>
     </table>
 
+    
     <h2>Conclusão/Observação</h2>
-    <p>Conclusão: [Insira a Conclusão]</p>
-    <p>Comentários: [Insira Comentários]</p>
+<form action="processar_dados" method="post">
+    <label for="conclusao">Conclusão:</label><br>
+    <input type="text" id="conclusao" name="conclusao" value="<?= isset($_POST['conclusao']) ? $_POST['conclusao'] : '' ?>"><br>
+    <label for="comentarios">Comentários:</label><br>
+    <input type="text" id="comentarios" name="comentarios" value="<?= isset($_POST['comentarios']) ? $_POST['comentarios'] : '' ?>"><br><br>
+    
+
 
     <h2>Equipamentos Utilizados para Teste</h2>
     <ul>
@@ -81,8 +94,10 @@
     <p>ASTM E751</p>
 
     <h2>Data de Recebimento & Responsabilidade Técnica</h2>
-    <p>Data de Recebimento: <?php echo $reception_date; ?></p>
-    <p>Data de Conclusão: <?php echo $conclusion_date; ?></p>
-    <p>Pessoal Técnico: <?php echo $technical_personnel; ?></p>
+    <p>Data de Recebimento: <?= $reception_date ?></p>
+    <p>Data de Conclusão: <?= $conclusion_date ?></p>
+    <p>Pessoal Técnico: <?= $technical_personnel ?></p>
+    <input type="submit" value="Salvar">
+</form>
 </body>
 </html>

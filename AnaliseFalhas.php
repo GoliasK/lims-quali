@@ -18,7 +18,7 @@ try {
 }
 
 // Prepare and bind
-$stmt = $conn->prepare($sql = "SELECT COD_CLIENT FROM analise_falhas WHERE id = $ordem_servico ORDER BY version DESC LIMIT 1");
+$stmt = $conn->prepare($sql = "SELECT COD_CLIENTE FROM analise_falhas WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1");
 $result =  $conn;
 
 

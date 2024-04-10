@@ -24,7 +24,6 @@
 <div id="content">
     <?php
     
-
     if(isset($_GET['ordem_servico']) && isset($_GET['tipo_teste'])) {
         // Obtém os valores dos parâmetros da URL
         $ordemServico = $_GET['ordem_servico'];
@@ -125,7 +124,9 @@
                 break;
             case 'ensaio_tracao':
                 echo "<h2>Relatório do Teste de Ensaio de Tração</h2>";
-                // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header( 'Location: templat(falha).html?success=1' );
+               
+               
                 break;
             case 'ensaio_tracao_solda_ASME_IX':
                 echo "<h2>Relatório do Teste de Ensaio de Tração de Solda ASME IX</h2>";
@@ -177,10 +178,11 @@
                 break;
         }
     } else {
+    
         // Se os parâmetros não foram passados na URL, exiba uma mensagem de erro
         echo "<h2>Erro: Parâmetros não foram passados na URL.</h2>";
-        echo $ordem_servico;
-        echo $tipo_teste;
+        // Não há necessidade de exibir $ordem_servico e $tipo_teste aqui, pois eles são undefined nesta condição
+    
     }
     ?>
 </div>
