@@ -41,11 +41,11 @@
             $totalAnf = count($resultadoAnf);
                 
             echo "Total de falhas encontradas: {$totalAnf}";
-            break;
                 break;
             case 'analise_macrografica':
                 echo "<h2>Relatório do Teste de Análise Macrográfica</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                
                 break;
             case 'analise_metalografica':
                 echo "<h2>Relatório do Teste de Análise Metalográfica</h2>";

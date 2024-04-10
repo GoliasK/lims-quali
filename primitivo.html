@@ -1,0 +1,122 @@
+<?php
+// Conexão com o banco de dados (substitua com suas credenciais)
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "records";
+
+$conn = new mysqli($servername, $username, $password, $database);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Consulta SQL para obter os dados do cliente
+$sql = "SELECT COD_CLIENT FROM analise_falhas WHERE id = $ordem_servico ORDER BY version DESC LIMIT 1";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // Loop através dos resultados da consulta
+    while($row = $result->fetch_assoc()) {
+        $client_name = $row["COD_CLIENT"];
+    }
+} else {
+    $client_name = "Cliente não encontrado";
+}
+
+// Outras variáveis ​​definidas dinamicamente
+$minimum = "Insira o valor mínimo";
+$maximum = "Insira o valor máximo";
+$reception_date = "Insira a data de recebimento"; // Este valor deve ser obtido do banco de dados
+$conclusion_date = date("d/m/Y"); // Data atual
+$technical_personnel = "Usuário atual"; // Este valor deve ser obtido do sistema
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Failure Analysis Test Report</title>
+    <style>
+        /* Add your CSS styles here */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Failure Analysis Test Report</h1>
+
+    <h2>Informações do Cliente</h2>
+    <p>Nome do Cliente: <?php echo $client_name; ?></p>
+
+    <h2>Teste Solicitado</h2>
+    <p>Teste(s)/Análise(s) Solicitado(a): [Insira o Teste(s)/Análise(s)]</p>
+
+    <h2>Resultados</h2>
+    <table>
+        <tr>
+            <th>Propriedade</th>
+            <th>Resistência à Tração (MPa)</th>
+            <th>Limite de Escoamento (MPa)</th>
+            <th>Elongação (%)</th>
+            <th>Redução da Área (%)</th>
+        </tr>
+        <tr>
+            <td>Especificado</td>
+            <td><?php echo $minimum; ?></td>
+            <td><?php echo $maximum; ?></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Obtido</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+
+    <h2>Conclusão/Observação</h2>
+    <p>Conclusão: [Insira a Conclusão]</p>
+    <p>Comentários: [Insira Comentários]</p>
+
+    <h2>Equipamentos Utilizados para Teste</h2>
+    <ul>
+        <li>Máquina de Teste Universal EQ-QS: 006 Modelo: UPB-20</li>
+        <li>Paquímetro Universal: EQ-QS: 008</li>
+        <li>Termo-higrômetro EQ-QS: 012</li>
+    </ul>
+
+    <h2>Procedimentos/Métodos</h2>
+    <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p>
+
+    <h2>Padrões de Referência</h2>
+    <p>ASTM E751</p>
+
+    <h2>Data de Recebimento & Responsabilidade Técnica</h2>
+    <p>Data de Recebimento: <?php echo $reception_date; ?></p>
+    <p>Data de Conclusão: <?php echo $conclusion_date; ?></p>
+    <p>Pessoal Técnico: <?php echo $technical_personnel; ?></p>
+</body>
+</html>
