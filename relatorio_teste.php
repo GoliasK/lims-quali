@@ -124,7 +124,7 @@
                 break;
             case 'ensaio_tracao':
                 echo "<h2>Relatório do Teste de Ensaio de Tração</h2>";
-                header( 'Location: templat(falha).html?success=1' );
+                header( 'Location: templat(tracao).html?success=1' );
                
                
                 break;

@@ -19,7 +19,7 @@ if (isset($_POST['ordem_servico'])) {
     }
 
     // Query SQL para obter os dados do cliente
-    $sql = "SELECT COD FROM analise_falhas WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1";
+    $sql = "SELECT COD FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1";
 
     // Executa a consulta SQL
     $result = $conn->query($sql);
@@ -45,7 +45,7 @@ if (isset($_POST['ordem_servico'])) {
     $technical_personnel = "Usuário atual"; // Nome do usuário atual
 
     // Inclui o template do relatório
-    require_once 'templat(falha).html';
+    require_once 'templat(tracao).html';
 } else {
     echo "Ordem de serviço não especificada.";
 }
