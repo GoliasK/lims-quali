@@ -23,23 +23,21 @@
 
 <div id="content">
     <?php
-    
-    if(isset($_GET['ordem_servico']) && isset($_GET['tipo_teste'])) {
+session_start();
+$versao = $_SESSION['versao'];
+$cliente = $_SESSION['cliente'];
+
+
+
+     if(isset($_GET['ordem_servico']) && isset($_GET['tipo_teste'])) {
         // Obtém os valores dos parâmetros da URL
         $ordemServico = $_GET['ordem_servico'];
         $tipoTeste = $_GET['tipo_teste'];
-        
         // Verifica o tipo de teste e personaliza o comportamento da página com base nele
         switch ($tipoTeste) {
             case 'analise_falhas':
                 echo "<h2>Relatório do Teste de Análise Falhas</h2>";
-            require_once('AnaliseFalhas.php');
-            
-            $anf = new AnaliseFalhas();
-            $resultadoAnf = $anf->getResultado($ordemServico);
-            $totalAnf = count($resultadoAnf);
-                
-            echo "Total de falhas encontradas: {$totalAnf}";
+    
                 break;
             case 'analise_macrografica':
                 echo "<h2>Relatório do Teste de Análise Macrográfica</h2>";
@@ -125,6 +123,10 @@
             case 'ensaio_tracao':
                 echo "<h2>Relatório do Teste de Ensaio de Tração</h2>";
                 header("Location: templat(tracao).html");
+
+
+
+
                
                 break;
             case 'ensaio_tracao_solda_ASME_IX':

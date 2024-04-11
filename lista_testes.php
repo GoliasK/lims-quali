@@ -1,5 +1,6 @@
 <?php
-session_start();
+
+$ordem_servico = $_POST['ordem_servico'];
 
 $servername = "localhost";
 $username = "root";
@@ -12,7 +13,7 @@ $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
+$sql= "SELECT versao from cadastro ";
 // Conexão com o banco de dados 'relatorios'
 $database = "relatorios";
 $ronn = new mysqli($servername, $username, $password, $database);
@@ -31,15 +32,26 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 
-$ordem_servico = isset($_GET['ordem_servico']) ? $_GET['ordem_servico'] : null; // Verifica se 'ordem_servico' está definido
-echo $ordem_servico;
+
+$sql3 = "SELECT versao FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1";
+$result3 = $conn->query($sql3);
+
+if ($result3) {
+    $row3 = $result3->fetch_assoc();
+    $versao = isset($row3["versao"]) ? $row3["versao"] : null;
+    echo "Versão:".$versao. "<br> " ;
+    
+} else {
+    echo "Error fetching version: " . $conn->error;
+}
+
+
 $stmtc = $conn->prepare("SELECT versao, id, cliente, amostra, material, COD_CLIENTE, ensaio_tracao FROM amostra WHERE id=?");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
 $stmtc->bind_result($versao, $id, $cliente, $amostra, $material, $COD_CLIENTE, $ensaio_tracao);
-echo $versao;
-echo $id;
-echo $cliente;
+
+
 if ($stmtc->fetch()) {
     // Se a consulta foi bem-sucedida, defina 'versao' e outras variáveis de sessão
     $_SESSION['versao'] = $versao;
@@ -54,10 +66,10 @@ if ($stmtc->fetch()) {
     echo "Error: Não foi possível encontrar os dados da amostra.";
 }
 // Verifique se 'versao' está definido e, em seguida, defina $versao
-$versao = isset($_SESSION['versao']) ? $_SESSION['versao'] : null;
+
 
 // Imprima $versao apenas para fins de depuração
-echo "Versão: " . $versao . "<br>";
+
 
 // Uso da função
 $tipoTeste = 'analise_falhas';
@@ -85,19 +97,14 @@ if ($stmtm->fetch()) {
 
 $stmtm->close();
 
-$sql3 = "SELECT versao FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1";
-$result3 = $conn->query($sql3);
-
-if ($result3) {
-    $row3 = $result3->fetch_assoc();
-    $versao = isset($row3["versao"]) ? $row3["versao"] : null;
-    echo $versao;
-} else {
-    echo "Error fetching version: " . $conn->error;
-}
 
 $conn->close();
 echo "<br>";
+
+session_start();
+$_SESSION['versao'] = $versao;
+$_SESSION['cliente'] = $cliente;
+
 
 // Definir os tipos de teste em um array
 $tiposTeste = [
@@ -154,12 +161,14 @@ foreach ($tiposTeste as $tipoTeste) {
         // Verifica se a coluna está presente no resultado da consulta antes de atribuir o valor
         if (isset($row[$tipoTeste])) {
             $data[$tipoTeste] = $row[$tipoTeste];
+            
         } 
     }
 }
 
 if (array_key_exists('versao', $data)) {
     $versao = $data['versao'];
+    echo  $tipoTeste;
 } 
 
 // Função para exibir o estado do teste
@@ -194,7 +203,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            // echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
+            //echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
         } 
     } 
 }

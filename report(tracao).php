@@ -28,23 +28,34 @@ if (isset($_POST['ordem_servico'])) {
     if ($result->num_rows > 0) {
         // Extrai os dados do cliente
         while ($row = $result->fetch_assoc()) {
-            $client_name = $row["COD"];
+            $cliente = $row["COD"];
         }
     } else {
-        $client_name = "Cliente não encontrado";
+        $cliente = "Cliente não encontrado";
     }
 
     // Fecha a conexão com o banco de dados
     $conn->close();
-    
-    // Agora, você pode criar o relatório utilizando os dados obtidos
-    $minimum = "Insira o valor mínimo"; // Exemplo de valor mínimo
-    $maximum = "Insira o valor máximo"; // Exemplo de valor máximo
-    $reception_date = "Insira a data de recebimento"; // Exemplo de data de recebimento
-    $conclusion_date = date("d/m/Y"); // Data de conclusão atual
-    $technical_personnel = "Usuário atual"; // Nome do usuário atual
+
+    // Atualiza as variáveis de sessão com os dados da ordem de serviço
+    $_SESSION['versao'] = $data['versao'];
+    $_SESSION['id'] = $data['id'];
+    $_SESSION['cliente'] = $cliente;
+    $_SESSION['amostra'] = $data['amostra'];
+    $_SESSION['material'] = $data['material'];
+    $_SESSION['COD_CLIENTE'] = $data['COD_CLIENTE'];
+    $_SESSION['ensaio_tracao'] = $data['ensaio_tracao'];
+    $_SESSION['Limite_Resistencia_min'] = $data['Limite_Resistencia_min'];
+    $_SESSION['Limite_Escoamento_min'] = $data['Limite_Escoamento_min'];
+    $_SESSION['Alongamento_min'] = $data['Alongamento_min'];
+    $_SESSION['Reducao_Area_min'] = $data['Reducao_Area_min'];
+    $_SESSION['Limite_Resistencia_max'] = $data['Limite_Resistencia_max'];
+    $_SESSION['Limite_Escoamento_max'] = $data['Limite_Escoamento_max'];
+    $_SESSION['Alongamento_max'] = $data['Alongamento_max'];
+    $_SESSION['Reducao_Area_max'] = $data['Reducao_Area_max'];
 
     // Inclui o template do relatório
+    extract($data);
     require_once 'templat(tracao).html';
 } else {
     echo "Ordem de serviço não especificada.";

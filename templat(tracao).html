@@ -1,11 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="en">
-    session_start();
+   
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Failure Analysis Test Report</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <!--  <script src="https://code.jquery.com/jquery-3.6.0.js"></script> -->
+   <script src="report(tracao).php"></script>
     <style>
         /* Add your CSS styles here */
         body {
@@ -31,14 +35,15 @@
     </style>
 </head>
 <body>
+    <form action="processar_dados" method="post">
     <h1>Ensaio de Tração</h1>
-
     <h2>Informações do Cliente</h2>
-    <p> <?= $versao ?> </p>
-    <p>Nome do Cliente: <?php echo $_SESSION['client_name'];?></p>
+    <p>Versão: <?= htmlspecialchars($versao) ?></p>
+    <p>Nome do Cliente: <?= htmlspecialchars($cliente) ?></p>
+    <h1><?php echo Titulo() ?></h1>
 
 
-    <h2>Teste Solicitado</h2>
+    <h2>Teste Solicitado</h2>  
     <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Tração</p>
 
     <h2>Resultados</h2>
@@ -52,30 +57,30 @@
         </tr>
         <tr>
             <td>Min.</td>
-            <td><?php echo $minimum; ?></td>
-            <td><?php echo $maximum; ?></td>
-            <td></td>
-            <td></td>
+            <td><?php echo $Limite_Resistencia_min; ?></td>
+            <td><?php echo $Limite_Escoamento_min; ?></td>
+            <td><?php echo $Alongamento_min; ?></td>
+            <td><?php echo $Reducao_Area_min; ?></td>
         </tr>
         <tr>
             <td>Max.</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td><?php echo $Limite_Resistencia_max; ?></td>
+            <td><?php echo $Limite_Escoamento_max; ?></td>
+            <td><?php echo $Alongamento_max; ?></td>
+            <td><?php echo $Reducao_Area_max; ?></td>
         </tr>
         <tr>
             <td>Obtido.</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001"></td>
+            <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001"></td>
+            <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001"></td>
+            <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001"></td>
         </tr>
     </table>
 
     
     <h2>Conclusão/Observação</h2>
-<form action="processar_dados" method="post">
+
     <label for="conclusao">Conclusão:</label><br>
     <input type="text" id="conclusao" name="conclusao" value="  "><br>
     <label for="comentarios">Comentários:</label><br>
@@ -89,7 +94,7 @@
         <li>Paquímetro Universal: EQ-QS: 008</li>
         <li>Termo-higrômetro EQ-QS: 012</li>
     </ul>
-
+ 
     <h2>Procedimentos/Métodos</h2>
     <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p>
 
