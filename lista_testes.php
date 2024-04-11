@@ -1,37 +1,104 @@
 <?php
+session_start();
 
-$ordem_servico = $_POST['ordem_servico'];
-
-
-// Estabelecer a conexão com o banco de dados 'cadastro'
 $servername = "localhost";
 $username = "root";
 $password = "";
 $database = "cadastro";
 
-// Crie a conexão com o banco de dados 'cadastro'
+// Conexão com o banco de dados 'cadastro'
 $conn = new mysqli($servername, $username, $password, $database);
 
-// Verifica se a conexão foi estabelecida com sucesso
 if ($conn->connect_error) {
-    die("Falha na conexão com o banco de dados: " . $conn->connect_error);
+    die("Connection failed: " . $conn->connect_error);
 }
 
-// Estabelecer a conexão com o banco de dados 'relatorios'
+// Conexão com o banco de dados 'relatorios'
 $database = "relatorios";
 $ronn = new mysqli($servername, $username, $password, $database);
 
-// Verifica se a conexão foi estabelecida com sucesso
 if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados: " . $ronn->connect_error);
+    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
 }
+
+// Conexão com o banco de dados 'material'
+$database = "material";
+$port = 3306;
+
+$monn = new mysqli($servername, $username, $password, $database, $port);
+
+if ($monn->connect_error) {
+    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
+}
+
+$ordem_servico = isset($_GET['ordem_servico']) ? $_GET['ordem_servico'] : null; // Verifica se 'ordem_servico' está definido
+echo $ordem_servico;
+$stmtc = $conn->prepare("SELECT versao, id, cliente, amostra, material, COD_CLIENTE, ensaio_tracao FROM amostra WHERE id=?");
+$stmtc->bind_param("i", $ordem_servico);
+$stmtc->execute();
+$stmtc->bind_result($versao, $id, $cliente, $amostra, $material, $COD_CLIENTE, $ensaio_tracao);
+echo $versao;
+echo $id;
+echo $cliente;
+if ($stmtc->fetch()) {
+    // Se a consulta foi bem-sucedida, defina 'versao' e outras variáveis de sessão
+    $_SESSION['versao'] = $versao;
+    $_SESSION['id'] = $id;
+    $_SESSION['cliente'] = $cliente;
+    $_SESSION['amostra'] = $amostra;
+    $_SESSION['material'] = $material;
+    $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
+    $_SESSION['ensaio_tracao'] = $ensaio_tracao;
+} else {
+    // Se houver um erro, imprima a mensagem de erro
+    echo "Error: Não foi possível encontrar os dados da amostra.";
+}
+// Verifique se 'versao' está definido e, em seguida, defina $versao
+$versao = isset($_SESSION['versao']) ? $_SESSION['versao'] : null;
+
+// Imprima $versao apenas para fins de depuração
+echo "Versão: " . $versao . "<br>";
+
+// Uso da função
+$tipoTeste = 'analise_falhas';
+
+
+$stmtc->close();
+
+$stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra=?");
+$stmtm->bind_param("i", $material);
+$stmtm->execute();
+$stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
+
+if ($stmtm->fetch()) {
+    $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
+    $_SESSION['Limite_Escoamento_min'] = $Limite_Escoamento_min;
+    $_SESSION['Alongamento_min'] = $Alongamento_min;
+    $_SESSION['Reducao_Area_min'] = $Reducao_Area_min;
+    $_SESSION['Limite_Resistencia_max'] = $Limite_Resistencia_max;
+    $_SESSION['Limite_Escoamento_max'] = $Limite_Escoamento_max;
+    $_SESSION['Alongamento_max'] = $Alongamento_max;
+    $_SESSION['Reducao_Area_max'] = $Reducao_Area_max;
+} else {
+    echo "Error: " . $stmtm->error;
+}
+
+$stmtm->close();
 
 $sql3 = "SELECT versao FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1";
 $result3 = $conn->query($sql3);
-$row3 = $result3->fetch_assoc();
-$versao = $row3["versao"];
-echo $versao;
+
+if ($result3) {
+    $row3 = $result3->fetch_assoc();
+    $versao = isset($row3["versao"]) ? $row3["versao"] : null;
+    echo $versao;
+} else {
+    echo "Error fetching version: " . $conn->error;
+}
+
+$conn->close();
 echo "<br>";
+
 // Definir os tipos de teste em um array
 $tiposTeste = [
     'analise_falhas',
@@ -67,11 +134,9 @@ $tiposTeste = [
     'medicao_camada_endurecimento',
     'qualificação',
     'especificacao',
-
 ];
 
 // Inicializar o array de dados
-
 $data = array_fill_keys($tiposTeste, null);
 
 // Definir explicitamente a chave 'versao'
@@ -100,7 +165,7 @@ if (array_key_exists('versao', $data)) {
 // Função para exibir o estado do teste
 function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     // Obter o valor do teste
-    $valorTeste = $data[$tipoTeste];
+    $valorTeste = isset($data[$tipoTeste]) ? $data[$tipoTeste] : null;
 
     // Verificar se o teste foi realizado
     if ($valorTeste !== null) {
@@ -111,7 +176,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
         // Verifica se a consulta foi bem-sucedida
         if ($result) {
             $rowEstado = $result->fetch_assoc();
-            $estado = $rowEstado['estadoSql'];
+            $estado = isset($rowEstado['estadoSql']) ? $rowEstado['estadoSql'] : null;
             
             // Define a classe com base no estado
             switch ($estado) {
@@ -129,10 +194,13 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
+            // echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
         } 
     } 
 }
+
+
+
 
 
 // Uso da função
@@ -262,70 +330,4 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 $tipoTeste = 'especificacao';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 
-
-
-
-
-
-
-
-
-
-
-
-
-//         $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'COD_CLIENTE', 'Técnico Responsável','tecnico_responsavel','data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
-//         $result = $conn->query($sql);
-
-//         if ($result->num_rows > 0) {
-//             while($row = $result->fetch_assoc()) {
-//                 $tipoTeste = $row['COLUMN_NAME'];
-
-//                 $estadoSql = "SELECT estadoSql FROM $tipoTeste WHERE versao = '$versao' ORDER BY versao DESC LIMIT 1";
-                
-
-//                 $estadoResult = $ronn->query($estadoSql);
-
-//                 if ($estadoResult === false) {
-//                     echo "Erro na consulta: " . $ronn->error . "<br>";
-//                 }
-
-//                 if ($estadoResult->num_rows > 0) {
-//                     $rowEstado = $estadoResult->fetch_assoc();
-//                     $estado = $rowEstado['estadoSql'];
-//                     echo "Estado: " . $estado . "<br>";
-
-//                     switch ($estado) {
-//                         case 0:
-//                             $class = "estado-inalterada";
-//                             break;
-//                         case 1:
-//                             $class = "estado-pendente";
-//                             break;
-//                         case 2:
-//                             $class = "estado-finalizada";
-//                             break;
-//                         default:
-//                             $class = "";
-//                             break;
-//                     }
-
-//                     echo "<a class='tipo-teste $class' href='relatorio_teste.php?ordem_servico=$ordem_servico&tipo_teste=$tipoTeste'>$tipoTeste ($estado)</a><br>";
-//                 } else {
-//                     // echo "Nenhum resultado encontrado para $tipoTeste<br>";
-//                 }
-//             }
-//         } else {
-//             echo "Nenhum tipo de teste encontrado<br>";
-//         }
-//     } else {
-//         echo "Nenhuma OS encontrada para o ID fornecido<br>";
-//     }
-
-//     // Fecha a conexão com o banco de dados
-//     $conn->close();
-//     $ronn->close();
-// } else {
-//     echo "Nenhuma ordem de serviço fornecida via URL";
-// }
-// ?>
+ ?>

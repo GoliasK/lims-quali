@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+    session_start();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,7 +34,9 @@
     <h1>Ensaio de Tração</h1>
 
     <h2>Informações do Cliente</h2>
-    <p>Nome do Cliente: <?= $client_name ?></p>
+    <p> <?= $versao ?> </p>
+    <p>Nome do Cliente: <?php echo $_SESSION['client_name'];?></p>
+
 
     <h2>Teste Solicitado</h2>
     <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Tração</p>
