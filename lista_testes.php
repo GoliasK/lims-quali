@@ -62,22 +62,7 @@ if ($stmtc->fetch()) {
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
-    echo $_SESSION['versao'] ;
-    echo "<br>";
-    $_SESSION['id'];
-    echo "<br>";
-    echo $_SESSION['cliente'] ;
-    echo "<br>";
-    echo $_SESSION['amostra'] ;
-    echo "<br>";
-    echo $_SESSION['material'] ;
-    echo "<br>";
-    echo $_SESSION['COD_CLIENTE'] ;
-    echo "<br>";
-    echo $_SESSION['data_entrada'] ;
-    echo "<br>";
-    echo $_SESSION['data_entrada'] ;
-    echo "<br>";
+
 } else {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
@@ -322,5 +307,5 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 
 $stmtc->close(); // Fecha a conexão com o banco de dados
 $conn->close(); // Fecha a conexão com o banco de dados
- $stmtm->close();
+
  ?>

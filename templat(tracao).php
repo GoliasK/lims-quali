@@ -30,7 +30,7 @@
     </style>
 </head>
 <body>
-    <form action="processar_dados.php" method="post">
+  
         <?php
         session_start(); // Inicie a sessão
 
@@ -68,11 +68,21 @@
             $stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
 
             if ($stmtm->fetch()) {
+                $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
+                $_SESSION['Limite_Escoamento_min'] = $Limite_Escoamento_min;
+                $_SESSION['Alongamento_min'] = $Alongamento_min;
+                $_SESSION['Reducao_Area_min'] = $Reducao_Area_min;
+                $_SESSION['Limite_Resistencia_max'] = $Limite_Resistencia_min;
+                $_SESSION['Limite_Escoamento_max '] = $Limite_Resistencia_min;
+                $_SESSION['Alongamento_max'] = $Alongamento_max;
+                $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
+
 
             } else {
                 echo "Error: " . $stmtm->error;
             }
             ?>
+            <form action="ensaio_traçâo.php">
             <h1>Ensaio de Tração</h1>
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
@@ -140,7 +150,7 @@
             <h2>Data de Recebimento & Responsabilidade Técnica</h2>
             <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
             <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
-            <p>Pessoal Técnico: <? ?></p>
+            <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p>
             <input type="submit" value="Salvar">
         </form>
     </body>
