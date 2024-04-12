@@ -76,34 +76,7 @@ if ($stmtc->fetch()) {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
 }
-// Verifique se 'versao' está definido e, em seguida, defina $versao
 
-
-
-
-$stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
-$stmtm->bind_param("s", $material);
-$stmtm->execute();
-$stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
-
-
-if ($stmtm->fetch()) {
-    echo $Limite_Resistencia_min;
-    echo $Limite_Escoamento_min;
-    echo $Alongamento_min;
-    echo $Reducao_Area_min;
-    echo $Limite_Resistencia_max;
-    echo $Limite_Escoamento_max;
-    echo $Alongamento_max;
-    echo $Reducao_Area_max;
-} else {
-    echo "Error: " . $stmtm->error;
-}
-
-echo "<br>";
-
-$_SESSION['versao'] = $versao;
-$_SESSION['cliente'] = $cliente;
 
 
 // Definir os tipos de teste em um array
@@ -181,8 +154,6 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
         // Obter o estado do teste
         $sql = "SELECT estadoSql FROM {$tipoTeste} WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1";
         $result = $ronn->query($sql);
-        // echo  $tipoTeste ;
-        // echo "<br>";
 
         // Verifica se a consulta foi bem-sucedida
         if ($result) {

@@ -23,9 +23,7 @@
 
 <div id="content">
     <?php
-session_start();
-$versao = $_SESSION['versao'];
-$cliente = $_SESSION['cliente'];
+
 
 
 

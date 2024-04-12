@@ -33,12 +33,7 @@
     <form action="processar_dados.php" method="post">
         <?php
         session_start(); // Inicie a sessão
-        
-        // Verifica se o formulário foi enviado
-       
-            // Evite injeção de SQL usando prepared statements
-            $ordem_servico = $_POST['ordem_servico'] ;
-            $_SESSION['ordem_servico'] = $ordem_servico;
+
             $servername = "localhost";
             $username = "root";
             $password = "";
@@ -70,27 +65,8 @@
                 die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
             }
 
-            // Evite injeção de SQL usando prepared statements
-            $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, versao FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
-            $stmtc->bind_param("i", $ordem_servico);
-            $stmtc->execute();
-            $stmtc->bind_result($id, $cliente, $amostra, $material, $COD_CLIENTE, $versao);
-
-            if ($stmtc->fetch()) {
-                $_SESSION['versao'] = $versao;
-                $_SESSION['id'] = $id;
-                $_SESSION['cliente'] = $cliente;
-                $_SESSION['amostra'] = $amostra;
-                $_SESSION['material'] = $material;
-                $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
-                
-            } else {
-                echo "Error: Não foi possível encontrar os dados da amostra.";
-            }
-            echo $versao;
-            // Evite injeção de SQL usando prepared statements
             $stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
-            $stmtm->bind_param("s", $material);
+            $stmtm->bind_param("s", $_SESSION['material'] );
             $stmtm->execute();
             $stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
             
