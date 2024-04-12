@@ -46,10 +46,10 @@ if ($result3) {
 }
 
 
-$stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
+$stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
-$stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE);
+$stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE, $data_entrada, $data_prevista);
 
 
 if ($stmtc->fetch()) {
@@ -60,6 +60,8 @@ if ($stmtc->fetch()) {
     $_SESSION['amostra'] = $amostra;
     $_SESSION['material'] = $material;
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
+    $_SESSION['data_entrada'] = $data_entrada;
+    $_SESSION['data_prevista'] = $data_prevista;
     echo $_SESSION['versao'] ;
     echo "<br>";
     $_SESSION['id'];
@@ -71,6 +73,10 @@ if ($stmtc->fetch()) {
     echo $_SESSION['material'] ;
     echo "<br>";
     echo $_SESSION['COD_CLIENTE'] ;
+    echo "<br>";
+    echo $_SESSION['data_entrada'] ;
+    echo "<br>";
+    echo $_SESSION['data_entrada'] ;
     echo "<br>";
 } else {
     // Se houver um erro, imprima a mensagem de erro

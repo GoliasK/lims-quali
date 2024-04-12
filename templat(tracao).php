@@ -69,27 +69,7 @@
             $stmtm->bind_param("s", $_SESSION['material'] );
             $stmtm->execute();
             $stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
-            
-            
-            if ($stmtm->fetch()) {
-                echo $Limite_Resistencia_min;
-                echo $Limite_Escoamento_min;
-                echo $Alongamento_min;
-                echo $Reducao_Area_min;
-                echo $Limite_Resistencia_max;
-                echo $Limite_Escoamento_max;
-                echo $Alongamento_max;
-                echo $Reducao_Area_max;
-            } else {
-                echo "Error: " . $stmtm->error;
-            }
-          
 
-        
-        $reception_date = "12/04/2024";
-$conclusion_date = "14/04/2024";
-$technical_personnel = "Nome do Técnico";
-    
         ?>
         <h1>Ensaio de Tração</h1>
         <h2>Informações do Cliente</h2>    
@@ -101,7 +81,13 @@ $technical_personnel = "Nome do Técnico";
 
         <h2>Resultados</h2>
         <table>
-            <tr>
+        <th></th>
+            <th>Limite de Resistência (MPa)</th>
+                <th>Limite de Escoamento (MPa)</th>
+                <th>Alongamento (%)</th>
+                <th>Redução de Área (%)</th>
+            </tr>
+        <tr>
                 <td>Min.</td>
                 <td><?php echo $Limite_Resistencia_min ?></td>
                 <td><?php echo $Limite_Escoamento_min ; ?></td>
@@ -146,13 +132,13 @@ $technical_personnel = "Nome do Técnico";
         <h2>Procedimentos/Métodos</h2>
         <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p>
 
-        <h2>Padrões de Referência</h2>
+        <h2>Padrões de Referência</h2> 
         <p>ASTM E751</p>
 
         <h2>Data de Recebimento & Responsabilidade Técnica</h2>
-        <p>Data de Recebimento: <?= $reception_date ; ?></p>
-        <p>Data de Conclusão: <?= $conclusion_date ; ?></p>
-        <p>Pessoal Técnico: <?= $technical_personnel; ?></p>
+        <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
+        <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
+        <p>Pessoal Técnico: <? ?></p>
         <input type="submit" value="Salvar">
     </form>
 </body>
