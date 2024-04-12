@@ -122,7 +122,7 @@ $cliente = $_SESSION['cliente'];
                 break;
             case 'ensaio_tracao':
                 echo "<h2>Relatório do Teste de Ensaio de Tração</h2>";
-                header("Location: templat(tracao).html");
+                header("Location: templat(tracao).php");
 
 
 

@@ -1,7 +1,7 @@
 <?php
-
+ session_start(); // Inicie a sessão
 $ordem_servico = $_POST['ordem_servico'];
-
+$_SESSION['ordem_servico'] = $ordem_servico;
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -46,10 +46,10 @@ if ($result3) {
 }
 
 
-$stmtc = $conn->prepare("SELECT versao, id, cliente, amostra, material, COD_CLIENTE, ensaio_tracao FROM amostra WHERE id=?");
+$stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
-$stmtc->bind_result($versao, $id, $cliente, $amostra, $material, $COD_CLIENTE, $ensaio_tracao);
+$stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE);
 
 
 if ($stmtc->fetch()) {
@@ -60,7 +60,18 @@ if ($stmtc->fetch()) {
     $_SESSION['amostra'] = $amostra;
     $_SESSION['material'] = $material;
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
-    $_SESSION['ensaio_tracao'] = $ensaio_tracao;
+    echo $_SESSION['versao'] ;
+    echo "<br>";
+    $_SESSION['id'];
+    echo "<br>";
+    echo $_SESSION['cliente'] ;
+    echo "<br>";
+    echo $_SESSION['amostra'] ;
+    echo "<br>";
+    echo $_SESSION['material'] ;
+    echo "<br>";
+    echo $_SESSION['COD_CLIENTE'] ;
+    echo "<br>";
 } else {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
@@ -68,40 +79,29 @@ if ($stmtc->fetch()) {
 // Verifique se 'versao' está definido e, em seguida, defina $versao
 
 
-// Imprima $versao apenas para fins de depuração
 
 
-// Uso da função
-$tipoTeste = 'analise_falhas';
-
-
-$stmtc->close();
-
-$stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra=?");
-$stmtm->bind_param("i", $material);
+$stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
+$stmtm->bind_param("s", $material);
 $stmtm->execute();
 $stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
 
+
 if ($stmtm->fetch()) {
-    $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
-    $_SESSION['Limite_Escoamento_min'] = $Limite_Escoamento_min;
-    $_SESSION['Alongamento_min'] = $Alongamento_min;
-    $_SESSION['Reducao_Area_min'] = $Reducao_Area_min;
-    $_SESSION['Limite_Resistencia_max'] = $Limite_Resistencia_max;
-    $_SESSION['Limite_Escoamento_max'] = $Limite_Escoamento_max;
-    $_SESSION['Alongamento_max'] = $Alongamento_max;
-    $_SESSION['Reducao_Area_max'] = $Reducao_Area_max;
+    echo $Limite_Resistencia_min;
+    echo $Limite_Escoamento_min;
+    echo $Alongamento_min;
+    echo $Reducao_Area_min;
+    echo $Limite_Resistencia_max;
+    echo $Limite_Escoamento_max;
+    echo $Alongamento_max;
+    echo $Reducao_Area_max;
 } else {
     echo "Error: " . $stmtm->error;
 }
 
-$stmtm->close();
-
-
-$conn->close();
 echo "<br>";
 
-session_start();
 $_SESSION['versao'] = $versao;
 $_SESSION['cliente'] = $cliente;
 
@@ -168,7 +168,7 @@ foreach ($tiposTeste as $tipoTeste) {
 
 if (array_key_exists('versao', $data)) {
     $versao = $data['versao'];
-    echo  $tipoTeste;
+   
 } 
 
 // Função para exibir o estado do teste
@@ -176,12 +176,14 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     // Obter o valor do teste
     $valorTeste = isset($data[$tipoTeste]) ? $data[$tipoTeste] : null;
 
-    // Verificar se o teste foi realizado
-    if ($valorTeste !== null) {
+    // Verificar se o teste foi realizado e o valor é maior que 1
+    if ($valorTeste !== null && $valorTeste > 0) {
         // Obter o estado do teste
         $sql = "SELECT estadoSql FROM {$tipoTeste} WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1";
         $result = $ronn->query($sql);
-        
+        // echo  $tipoTeste ;
+        // echo "<br>";
+
         // Verifica se a consulta foi bem-sucedida
         if ($result) {
             $rowEstado = $result->fetch_assoc();
@@ -203,10 +205,11 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            //echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
+            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
         } 
     } 
 }
+
 
 
 
@@ -339,4 +342,8 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 $tipoTeste = 'especificacao';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 
+
+$stmtc->close(); // Fecha a conexão com o banco de dados
+$conn->close(); // Fecha a conexão com o banco de dados
+ $stmtm->close();
  ?>

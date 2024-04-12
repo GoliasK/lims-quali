@@ -134,7 +134,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         echo "<tr>";
         echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['amostra'] . '</td>';
         echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['fornecedor'] . '</td>';
-        echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['Id'] . '</td>';
+        echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['CODM'] . '</td>';
         echo '<td rowspan="2" style="vertical-align: middle; text-align: center;">' . $row['versao'] . '</td>';
         echo '<td>' . $row['C_min'] . '</td>';
         echo '<td>' . $row["Mn_min"] . '</td>';
