@@ -6,27 +6,114 @@
     <title>Ensaio de Tração</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
-        /* Add your CSS styles here */
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-        }
-        h1, h2, h3 {
-            margin-top: 0;
-        }
         table {
             width: 100%;
             border-collapse: collapse;
         }
         th, td {
-            padding: 8px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
+            border: 1px solid #dddddd;
+            text-align: center;
+            padding: 10px;
+            height: 30px;
+
+        
         }
-        th {
-            background-color: #f2f2f2;
+
+        
+        .table-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            margin-left: 250px;
+            margin-right: 250px;
+            max-width: 1000px; 
         }
+        .table-container table {
+            width: 100%;
+        }
+        
+            input[type="number"] {
+    width: 55px; /* Define a largura desejada */
+    height: 22px; /* Define a altura desejada */
+    border: none; /* Remove a borda */
+   
+    text-align: center; /* Centraliza o texto horizontalmente */
+    padding: 0; /* Remove o preenchimento interno */
+
+
+    background-color: #221d1d; /* Define a cor de fundo */
+    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+}
+
+
+        body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f0f0; /* Defina a cor de fundo da página */
+    }
+    table {
+        width: 100%;
+        max-width: 1920px; /* Defina o tamanho máximo da tabela */
+        margin: 0 auto; /* Centraliza a tabela na página */
+        border-collapse: collapse;
+    }
+    table td {
+        padding: 10px; /* Espaçamento entre as células */
+        border: 1px solid #ccc; /* Borda entre as células */
+    }
+    
+
+    input[type="text"] {
+        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+        text-align: center; /* Alinha o texto centralmente */
+    }
+    .titulo-destaque{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .left-column, .right-column {
+        width: 50%;
+        text-align: center; /* Centraliza o conteúdo na coluna */
+    }
+    .bts{
+  background-color: transparent;
+  border: 1px solid #ccc;
+  color: #555;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.escolha_titulo{
+    font-size: 32px;
+}
+.table-container {
+    display: flex;
+    width: 800;
+    margin: 10px;
+    }
+.tabela_maquina{
+    border-collapse: collapse;
+    
+    width: 800; /* Ajuste conforme necessário */
+        margin-right: 10px; /* Espaço entre as tabelas */
+        display: inline-block;
+}
+th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+    .ativa{
+        border: 0px;
+    }
     </style>
 </head>
 <body>
@@ -133,25 +220,159 @@
             <input type="text" id="comentarios" name="comentarios" value="  "><br><br>
             
     
-    
-            <h2>Equipamentos Utilizados para Teste</h2>
-            <ul>
-                <li>Máquina de Teste Universal EQ-QS: 006 Modelo: UPB-20</li>
-                <li>Paquímetro Universal: EQ-QS: 008</li>
-                <li>Termo-higrômetro EQ-QS: 012</li>
-            </ul>
-        
-            <h2>Procedimentos/Métodos</h2>
-            <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p>
-    
-            <h2>Padrões de Referência</h2> 
-            <p>ASTM E751</p>
-    
-            <h2>Data de Recebimento & Responsabilidade Técnica</h2>
+            <div class="table-container">
+    <!-- Tabela de Equipamentos -->
+    <table class="tabela_maquina">
+        <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
+        <tbody>
+            <tr>
+                <td>§ Máquina de Ensaio Universal</td>
+                <td>EQ-QS: 006</td>
+                <td>Modelo: UPB-20</td>
+            </tr>
+            <tr>
+                <td>Certificado de Calibração n°</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Paquímetro Universal</td>
+                <td>EQ-QS: 008</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Certificado de Calibração n°</td>
+                <td></td>
+                <td>35929</td>
+            </tr>
+            <tr>
+                <td>§ Termohigrômetro</td>
+                <td>EQ-QS: 012</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Certificado de Calibração n°</td>
+                <td></td>
+                <td>C/0535/19</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Tabela de Condições Ambientais -->
+    <table class="tabela_maquina">
+        <td class="ativa">Condições Ambientais dos Ensaios</td>
+        <tbody>
+            <tr>
+                <td>Temperatura de realização do ensaio/análise</td>
+                <td>22°C</td>
+            </tr>
+            <tr>
+                <td>Condições Ambientais</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Temperatura</td>
+                <td>22°C</td>
+            </tr>
+            <tr>
+                <td>Umidade</td>
+                <td>50%</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+            <tbody>
+                <tr>
+            <!-- <h2>Procedimentos/Métodos</h2>
+            <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
+            <td><label class="escolha_titulo" for="prioridadeInput">Procedimentos/Métodos:</label></td><br>
+                   <td> <select id="prioridadeInput" name="prioridade" required>
+                        <option value="">Select a priority</option>
+                        <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
+                        <option value="2">2024</option>
+                        <option value="3">3</option>
+                      </select></td><br>
+                      </tr>
+                <tr>
+
+            <!-- <h2>Padrões de Referência</h2> 
+            <p>ASTM E751</p> -->
+            <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
+                   <td> <select id="prioridadeInput" name="prioridade" required>
+                        <option value="">Select a priority</option>
+                        <option value="2">ASTM E751</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                      </select></td>
+
+                      </tr>
+            </tbody>
+
+
+
+            <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
             <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
             <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
-            <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p>
+            <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
+            <table>
+            <thead>
+            <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+  
+        <tr>
+            <th>Data de Recepção</th>
+            <th>Data de Conclusão</th>
+            <th>Responsáveis Técnicos</th>
+            <th>Responsáveis Técnicos</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></td>
+            <td> <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></td>
+            <td>"Leonardo Martins T.<br>Técnico de Laboratório"
+            <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
+        </tr>
+    </tbody>
+</table>
             <input type="submit" value="Salvar">
         </form>
+        <script>
+    // função para converter imagem para base64
+    function converterImagem(){
+      var receberArquivo = document.getElementById("imagem_usuario").files;
+
+      if (receberArquivo.length > 0) {
+        var carregarImagem = receberArquivo[0];
+        var lerArquivo = new FileReader();
+
+        lerArquivo.onloadend = function(arquivoCarregado){
+          var imagemBase64 = arquivoCarregado.target.result;
+
+          var novaImagem = document.createElement('img');
+          novaImagem.src = imagemBase64;
+          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
+
+          var doc = new jsPDF();
+          // Texto do cabeçalho
+          doc.setFontSize(10);  // Definindo o tamanho da fonte
+          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua:Barão do Rio Branco,2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
+          // Adicionar cabeçalho
+          doc.text(cabecalhoTexto, 65, 12);
+          doc.setFontSize(7);  // Definindo o tamanho da fonte
+
+          // Adicionar imagens
+          var imagem_logo = document.getElementById('imagem_logo');
+          var imagem_QRcode = document.getElementById('imagem_QRcode');
+          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
+          doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
+
+          // É aqui que finaliza o arquivo 
+          doc.save('a4.pdf');
+        }
+
+        lerArquivo.readAsDataURL(carregarImagem);  
+      }
+    }
+  </script>
     </body>
     </html>
