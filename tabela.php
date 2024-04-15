@@ -339,7 +339,10 @@ if ($stmtm->fetch()) {
 
 <script>
 function generatePDF() {
-  const doc = new jsPDF();
+    
+  var doc = new jsPDF();
+  doc.fromHTML('<td>"Leonardo Martins T.<br>Técnico de Laboratório"
+               ' <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td> r)'
 
   const formData = new FormData(document.getElementById("pdfForm"));
   const jsonData = {pdfForm};
@@ -360,6 +363,9 @@ function generatePDF() {
 
   doc.save('documento.pdf');
 
+
+
+  
   const imageFile = document.getElementById("imagem_usuario").files;
 
   if (imageFile.length > 0) {
