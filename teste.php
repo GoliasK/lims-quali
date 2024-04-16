@@ -86,8 +86,8 @@ if ($stmtm->fetch()) {
 }
 ?>
 
-<form id="pdfForm" action="ensaio_traçâo.php"></form>
-<form action="ensaio_traçâo.php">
+<form id="pdfForm" action="ensaio_traçâo.php">
+
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
@@ -204,7 +204,7 @@ if ($stmtm->fetch()) {
                 <!-- <h2>Procedimentos/Métodos</h2>
                 <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-                    <td> <select id="procedimentInput" name="procediment" required>
+                    <td> <select id="procedimentInput" name="procediment" >
                             <option value="">Select a priority</option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">2024</option>
@@ -216,7 +216,7 @@ if ($stmtm->fetch()) {
                 <!-- <h2>Padrões de Referência</h2> 
                 <p>ASTM E751</p> -->
                 <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
-                    <td> <select id="prioridadeInput" name="prioridade" required>
+                    <td> <select id="prioridadeInput" name="prioridade" >
                             <option value="">Select a priority</option>
                             <option value="2">ASTM E751</option>
                             <option value="2">2</option>
@@ -255,60 +255,38 @@ if ($stmtm->fetch()) {
     <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
 </h4>
 
-    </div>
-
-    <div id="rodape"></div>
 
 
 
-
-
-
-
-
-
-
-
-
-
+    </form>
 
     <button onclick="generatePDF()">Converter para PDF</button>
 
-    novaImagem
+    <script>
+    var valor_js = "<?php echo $valor_php; ?>";
+    console.log(valor_js); // Isso irá imprimir "Olá do PHP!" no console do navegador.
+    </script>
 
-     <!-- area de teste  -->
+    <!-- funciona perfeitamente no codigo principal  -->
 <?php
+    // Variáveis do PHP
+    $ano = date("y"); // Obtém o ano atual
+    $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+    $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+    $cod_teste = "01"; // Código do teste (fixo neste caso)
+    $revisoes = 0; // Inicializa a quantidade de revisões
 
-    $valor_php = "Olá do PHP!";
+    // Número de relatório
+    $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
 ?>
 
-<script>
-var valor_js = "<?php echo $valor_php; ?>";
-console.log(valor_js); // Isso irá imprimir "Olá do PHP!" no console do navegador.
-</script>
-
-<!-- funciona perfeitamente no codigo principal  -->
-<?php
-// Variáveis do PHP
-$ano = date("y"); // Obtém o ano atual
-$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = "01"; // Código do teste (fixo neste caso)
-$revisoes = 0; // Inicializa a quantidade de revisões
-
-// Número de relatório
-$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
-?>
-
-<h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>
+    <h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>
 
 <\form>
     <!-- Incluir a biblioteca para gerar PDF-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"
         integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/"
         crossorigin="anonymous"></script>
-
-
 
     <script>
     function generatePDF() {
@@ -327,20 +305,20 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
     startY: 20
   });
 
-  doc.save('documento.pdf');
+ // ok, vamos fazer o seguinte ela vai cuidada dela at´this point 
 
-  const imageFile = document.getElementById("imagem_usuario").files;
+//   const imageFile = document.getElementById("imagem_usuario").files;
 
-  if (imageFile.length > 0) {
-    const image = imageFile[0];
-    const reader = new FileReader();
+//   if (imageFile.length > 0) {
+//     const image = imageFile[0];
+//     const reader = new FileReader();
 
-    reader.onloadend = function(event) {
-      const base64Image = event.target.result;
+//     reader.onloadend = function(event) {
+//       const base64Image = event.target.result;
 
-      const newImage = document.createElement('img');
-      newImage.src = base64Image;
-      document.getElementById("apresentar-imagem").innerHTML = newImage.outerHTML;
+//       const newImage = document.createElement('img');
+//       newImage.src = base64Image;
+//       document.getElementById("apresentar-imagem").innerHTML = newImage.outerHTML;
 
       const logoImage = document.getElementById('imagem_logo');
       const logoImageData = logoImage.getImageData(0, 0, logoImage.width, logoImage.height);
@@ -348,19 +326,16 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
       const qrCodeImageData = qrCodeImage.getImageData(0, 0, qrCodeImage.width, qrCodeImage.height);
 
       doc.setFontSize(10);
-      const headerText = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua:Barão do Rio Branco,2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
+      const headerText = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua:Barão do Rio Branco,2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\n <?php echo $num_relatorio; ?>';
       doc.text(headerText, 65, 12);
-      doc.setFontSize(7);
-
+      doc.setFontSize(10);
       doc.addImage(logoImageData, 'JPEG', 10, 10, 54, 18);
       doc.addImage(qrCodeImageData, 'JPEG', 180, 8, 18, 18);
 
       doc.save('a4.pdf');
     }
 
-    reader.readAsDataURL(image);
-  }
-}
+ 
     </script>
 </body>
 

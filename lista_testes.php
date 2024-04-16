@@ -13,6 +13,29 @@ $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+
+$ordem_servico = $_POST['ordem_servico'];
+$_SESSION['ordem_servico'] = $ordem_servico;
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "cliente";
+
+// Conexão com o banco de dados 'cadastro'
+$ccnn = new mysqli($servername, $username, $password, $database);
+
+if ($ccnn->connect_error) {
+    die("Connection failed: " . $ccnn->connect_error);
+};
+
+$csql= "SELECT Endereco from clientes";
+$resultc = $ccnn->query($csql);
+if ($resultc) {
+    $rowc = $resultc->fetch_assoc();
+    $endereço = isset($rowc["Endereco"]) ? $rowc["Endereco"] : null;
+    echo "Endereco:".$endereço. "<br> " ;
+    
+};
 $sql= "SELECT versao from cadastro ";
 // Conexão com o banco de dados 'relatorios'
 $database = "relatorios";
@@ -62,7 +85,7 @@ if ($stmtc->fetch()) {
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
-
+    $_SESSION['endereço'] = $endereço;
 } else {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
