@@ -164,7 +164,7 @@ if ($stmtm->fetch()) {
 }
 ?>
 
-<form id="pdfForm" action="ensaio_traçâo.php">
+<form id="pdfForm" action="ensaio_traçâo.php"></form>
 <form action="ensaio_traçâo.php">
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    
@@ -281,8 +281,8 @@ if ($stmtm->fetch()) {
                     <tr>
                 <!-- <h2>Procedimentos/Métodos</h2>
                 <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
-                <td><label class="escolha_titulo" for="prioridadeInput">Procedimentos/Métodos:</label></td><br>
-                    <td> <select id="prioridadeInput" name="prioridade" required>
+                <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+                    <td> <select id="procedimentInput" name="procediment" required>
                             <option value="">Select a priority</option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">2024</option>
@@ -290,7 +290,7 @@ if ($stmtm->fetch()) {
                         </select></td><br>
                         </tr>
                     <tr>
-
+                    
                 <!-- <h2>Padrões de Referência</h2> 
                 <p>ASTM E751</p> -->
                 <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
@@ -330,76 +330,83 @@ if ($stmtm->fetch()) {
             </tr>
         </tbody>
     </table>
-    
-</form>
+    <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+</h4>
+<?php
+// Variáveis do PHP
+$ano = date("y"); // Obtém o ano atual
+$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+$cod_teste = 1; // Código do teste (fixo neste caso)
+$revisoes = 0; // Inicializa a quantidade de revisões
 
+// Número de relatório
+$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
+?>
+<!-- ainda preciso ver oque disso realmente é importante  -->
+<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisoes?>'</h5>
+</form>
+ <!-- bem eu posso gerar pdf, ou salvar no banco de dados de alguma forma  -->
 <button onclick="generatePDF()">Salvar PDF</button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js" integrity="sha512-b6wr+9qfF4AypaYV+eYn++v12tLwF2I73jjzN/x9rxlqYR+gRXK3bgyuI6Cv1rYqY5ecTn3IetGL+IUi19MyjA==" crossorigin="anonymous"></script>
 
+
+
+<h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>
+
+<div id="header">
+     <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
+    bem com isso agora o cabeçalho ta quase pronto, só falta o N° de Relatório aparecer  -->
+    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+
+
+     <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
+
+    <h1>Gerar PDF</h1>
+  </div>
+
+  <input type="file" id="image" onchange="cabecalho()">
 <script>
-function generatePDF() {
-    
-  var doc = new jsPDF();
-  doc.fromHTML('<td>"Leonardo Martins T.<br>Técnico de Laboratório"
-               ' <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td> r)'
+function cabecalho(){
+      var receberArquivo = document.getElementById("image").files;
 
-  const formData = new FormData(document.getElementById("pdfForm"));
-  const jsonData = {pdfForm};
-  formData.forEach(function(value, key) {
-    jsonData[key] = value;
-  });
+      if (receberArquivo.length > 0) {
+        var carregarImagem = receberArquivo[0];
+        var lerArquivo = new FileReader();
 
-  const tableData = [pdfForm];
-  for (const key in jsonData) {
-    tableData.push({ 'key': key, 'value': jsonData[key] });
-  }
+        lerArquivo.onloadend = function(arquivoCarregado){
+          var imagemBase64 = arquivoCarregado.target.result;
 
-  doc.autoTable({
-    head: [['Campo', 'Valor']],
-    body: tableData,
-    startY: 20
-  });
+          var novaImagem = document.createElement('img');
+          novaImagem.src = imagemBase64;
+          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
 
-  doc.save('documento.pdf');
+          var doc = new jsPDF();
+          // Texto do cabeçalho
+          doc.setFontSize(9);  // Definindo o tamanho da fonte
+          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\nNúmero de Relatório: <?php echo $num_relatorio; ?>';
+          // Adicionar cabeçalho
+          doc.text(cabecalhoTexto, 69, 12);
+          doc.setFontSize(7);  // Definindo o tamanho da fonte
 
+          // Adicionar imagens
+          var imagem_logo = document.getElementById('imagem_logo');
+          var imagem_QRcode = document.getElementById('imagem_QRcode');
+          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
+          doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
 
+          // É aqui que finaliza o arquivo 
+          doc.save('a4.pdf');
+        }
 
-  
-  const imageFile = document.getElementById("imagem_usuario").files;
-
-  if (imageFile.length > 0) {
-    const image = imageFile[0];
-    const reader = new FileReader();
-
-    reader.onloadend = function(event) {
-      const base64Image = event.target.result;
-
-      const newImage = document.createElement('img');
-      newImage.src = base64Image;
-      document.getElementById("apresentar-imagem").innerHTML = newImage.outerHTML;
-
-      const logoImage = document.getElementById('imagem_logo');
-      const qrCodeImage = document.getElementById('imagem_QRcode');
-
-      doc.setFontSize(10);
-      const headerText = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua:Barão do Rio Branco,2.para Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
-      doc.text(headerText, 65, 12);
-      doc.setFontSize(7);
-
-      doc.addImage(logoImage, 'JPEG', 10, 10, 54, 18);
-      doc.addImage(qrCodeImage, 'JPEG', 180, 8, 18, 18);
-
-      doc.save('a4.pdf');
+        lerArquivo.readAsDataURL(carregarImagem);  
+      }
     }
-
-    reader.readAsDataURL(image);
-  }
-}
+    </script>
 
 
 
-    
-</script>
+
 </body>
 </html>
