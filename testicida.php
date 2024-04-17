@@ -17,6 +17,21 @@
     
     // Número de relatório
     $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
+
+    $Limite_Resistencia = $_POST['Limite_Resistencia']  ;
+    $Limite_Escoamento= $_POST['Limite_Escoamento'];
+    $Alongamento = $_POST['Alongamento'] ;
+    $Reducao_Area = $_POST['Reducao_Area'] ;
+    $prioridade = $_POST['prioridade'];
+    $procediment = $_POST['procediment'];
+    $conclusao = $_POST['conclusao'];
+    $comentarios = $_POST['comentarios'];
+    echo '<br>';
+    echo $procediment;
+   echo $prioridade;
+  
+   
+    
 ?>
 
   <div id="header">
@@ -57,14 +72,181 @@
           doc.text(cabecalhoTexto, 69, 12);
           doc.setFontSize(12);  // Definindo o tamanho da fonte
           var texto = 'Solicitante: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?>';
-          doc.text(texto, 10, 40);
-          var Endereço = 'Endereço: <?php echo htmlspecialchars($_SESSION['endereço'] ); ?>';
-          doc.text(texto, 10, 52);
-          var Identificação Fornecida Pelo Solicitante = 'Identificação Fornecida Pelo Solicitante';
-          doc.text(texto, 10, 64);
+          doc.text(texto, 10,34);
+          var Endereço = 'Endereço: ';
+          doc.text(Endereço, 10, 40);
+          var Identificação_Fornecida_Pelo_Solicitante = 'Identificação Fornecida Pelo Solicitante';
+          doc.text(Identificação_Fornecida_Pelo_Solicitante, 10, 46);
+          var Amostra = 'Amostra:<?php echo htmlspecialchars( $_SESSION['amostra']  ); ?>';
+          doc.text(Amostra, 10, 52);
+          var Material = 'Material: <?php echo htmlspecialchars( $_SESSION['material']  ); ?>';
+          doc.text(Material, 10, 58);
+          var Fornecedor = 'Fornecedor: ';
+          doc.text(Fornecedor, 10, 64);
+          var ensaio = 'Ensaio(s) / Análise(s) Solicitado(s): Ensaio de Tração';
+          doc.text(ensaio, 10, 70);
+          doc.setFontSize(15); 
+          var Resultado = 'Resultados obtidos '	;		 
+          doc.text(Resultado,80, 87);	
+          doc.setFontSize(10); 
+          var propriedade = 'Propiedades Mecanicas	   Limite de Resistência    Limite de Escoamento    Alongamento    Redução de Área 	'												
+          doc.text(propriedade,17, 96);
+          var propriedade2 = '     (MPa)                              (MPa)                        (%)                       (%)		'	
+          doc.text(propriedade2,72, 102);
+          var especificacao = 'Especificado ';
+          doc.text(especificacao,10, 115);
+          
+// Define as coordenadas iniciais para a tabela
+// var linha = '_________________________________________________________________________________________________'
+// doc.text(linha, 9, 92);
+// var coluna = '|';
+// doc.text(coluna, 9, 93);
+// Adiciona linhas horizontais
+doc.line(9, 92, 200, 92); // Linha superior
+doc.line(9, 103, 200, 103); // Linha meio cima
+doc.line(60, 113, 200, 113); // Linha meio cima
+doc.line(9, 122, 200, 122); // Linha inferior
+doc.line(9, 130, 200, 130); // Linha inferior
 
 
-          // Adicionar imagens
+// Adiciona linhas verticais
+doc.line(9, 92, 9, 130); // Linha esquerda
+doc.line(60, 92, 60, 130); // Primeira linha vertical
+doc.line(100, 92, 100, 130); // Segunda linha vertical
+doc.line(140, 92, 140, 130); // Terceira linha vertical
+doc.line(165, 92, 165, 130); // Quarta linha vertical
+doc.line(200, 92, 200, 130); // Linha direita
+
+var x = 40;
+var y = 108;
+
+// Adiciona o cabeçalho da tabela
+doc.setFontSize(10);
+
+// Adiciona os valores mínimos
+doc.text("Min.", 45, 108);
+doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x+40, 108);
+doc.text((<?php echo $_SESSION['Limite_Escoamento_min'] ?>).toString(), x + 78, y);
+doc.text((<?php echo $_SESSION['Alongamento_min'] ?>).toString(), x + 110, y);
+doc.text((<?php echo $_SESSION['Reducao_Area_min'] ?>).toString(), x + 138, y); 
+
+// Adiciona os valores máximos
+y += 10; // Ajusta a posição vertical para a próxima linha
+doc.text("Max.", 45, y);
+doc.text((<?php echo $_SESSION['Limite_Resistencia_max'] ?>).toString(), x + 40, y);
+doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(),x + 78, y);
+doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(),x + 110, y);
+doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);
+
+y += 10; // Ajusta a posição vertical para a próxima linha
+doc.text("Obtido.", 25, y);
+doc.text((<?php echo $Limite_Resistencia ?>).toString(), x + 40, y);
+doc.text((<?php echo $Limite_Escoamento?>).toString(),x + 78, y);
+doc.text((<?php echo $Alongamento?>).toString(),x + 110, y);
+doc.text((<?php echo $Reducao_Area?>).toString(), x + 138, y);
+
+doc.setFontSize(15); 
+var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
+doc.text(conclu,70, 140);
+doc.setFontSize(10);
+// Texto de conclusão
+var conclusao = 'Conclusão: <?php echo $conclusao ?>';
+
+// Largura máxima permitida para o texto
+var maxWidth = 180; // Ajuste conforme necessário
+
+// Divide o texto em várias linhas
+var lines = doc.splitTextToSize(conclusao, maxWidth);
+
+// Define a posição inicial para o texto de conclusão
+var xConclusao = 9;
+var yConclusao = 150;
+
+// Adiciona o texto de conclusão linha por linha
+for (var i = 0; i < lines.length; i++) {
+    doc.text(lines[i], xConclusao, yConclusao);
+    yConclusao += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
+}
+
+var comentarios = 'Comentarios: <?php echo $comentarios ?>';
+
+// Largura máxima permitida para o texto
+var maxWidth = 180; // Ajuste conforme necessário
+
+// Divide o texto em várias linhas
+var lines = doc.splitTextToSize(comentarios, maxWidth);
+
+// Define a posição inicial para o texto de conclusão
+var xcomentarios = 9;
+var ycomentarios = 162;
+
+// Adiciona o texto de conclusão linha por linha
+for (var i = 0; i < lines.length; i++) {
+    doc.text(lines[i], xcomentarios, ycomentarios);
+    ycomentarios += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
+}
+
+var equip ='Equipamentos utilizados na realização dos ensaios'; // titulo de equipamento
+doc.text(equip,9, 179);
+var cond = 'Condições ambientais dos ensaios'; // titulo de equipamento meta
+doc.text(cond,118, 179);
+var maqui = '§ Máquina de Ensaio Universal EQ-QS: 006 Modelo: UPB-20 ';// 1° linha
+doc.text(maqui,9, 185);
+var temp = 'Temperatura de realização do ensaio/análise';// metade 1° linha
+doc.text(temp,118, 185);
+var certificado ='Certificado Calibração n° ';// 2° linha
+doc.text(certificado,9, 191);
+var condicao = 'Condições Ambientais';//metade 2° linha 
+doc.text(condicao,118, 191);
+var paqui ='Paquímetro Universal: EQ-QS: 008 '//3° linhas 
+doc.text(paqui,9, 197);
+var tempo = 'Temperatura  22°C';//metade 3° linhas
+doc.text(tempo,118, 197);
+var cert = 'Certificado Calibração n°	35929.';//4° linhas
+doc.text(cert,9, 203);
+var umid = 'Umidade		50%';
+doc.text(umid,118, 203);
+
+var term = '§ Termohigrômetro EQ-QS: 012';
+doc.text(umid,9, 209);
+var cert ='Certificado Calibração n°	 C/0535/19';
+doc.text(cert,9, 215);
+doc.setFontSize(11);
+var proc ='Procedimentos / Métodos:';
+doc.text(proc,9, 221);
+doc.setFontSize(10);
+
+var priorid = 'Prioridade: ';
+doc.text(priorid,9, 236);
+var prioridade = '<?php $prioridade?> ';
+doc.text(prioridade,9, 236);
+
+var procediment = ' <?php echo $procediment ?>';
+
+// Largura máxima permitida para o texto
+var maxWidth = 180; // Ajuste conforme necessário
+
+// Divide o texto em várias linhas
+var lines = doc.splitTextToSize(procediment, maxWidth);
+
+// Define a posição inicial para o texto de conclusão
+var xprocediment = 9;
+var yprocediment = 230;
+
+// Adiciona o texto de conclusão linha por linha
+for (var i = 0; i < lines.length; i++) {
+    doc.text(lines[i], xprocediment, yprocediment);
+    yprocediment += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
+}
+
+
+
+
+
+
+
+
+          // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);

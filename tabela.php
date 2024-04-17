@@ -165,7 +165,7 @@ if ($stmtm->fetch()) {
 ?>
 
 <form id="pdfForm" action="ensaio_traçâo.php"></form>
-<form action="ensaio_traçâo.php">
+<form id="pdfForm" method="POST" action="testicida.php">
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
@@ -284,8 +284,8 @@ if ($stmtm->fetch()) {
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" required>
                             <option value="">Select a priority</option>
-                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2">2024</option>
+                            <option value="As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
+                            <option value="2024">2024</option>
                             <option value="3">3</option>
                         </select></td><br>
                         </tr>
@@ -296,7 +296,7 @@ if ($stmtm->fetch()) {
                 <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
                     <td> <select id="prioridadeInput" name="prioridade" required>
                             <option value="">Select a priority</option>
-                            <option value="2">ASTM E751</option>
+                            <option value="ASTM E751">ASTM E751</option>
                             <option value="2">2</option>
                             <option value="3">3</option>
                         </select></td>
@@ -345,11 +345,11 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
 ?>
 <!-- ainda preciso ver oque disso realmente é importante  -->
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisoes?>'</h5>
-</form>
+
  <!-- bem eu posso gerar pdf, ou salvar no banco de dados de alguma forma  -->
 <button onclick="generatePDF()">Salvar PDF</button>
 
-
+</form>
 
 
 <h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>
