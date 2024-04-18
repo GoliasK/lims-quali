@@ -38,14 +38,14 @@ try {
     $versao = htmlspecialchars($_SESSION['versao']);
 
     // Consulta SQL
-    $sql = "SELECT Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade FROM ensaio_tracao WHERE ordem_servico = :ordem_servico AND versao = :versao ORDER BY versao DESC LIMIT 1";
+    $sql = "SELECT Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade FROM ensaio_tracao WHERE ordem_servico = id ORDER BY versao DESC LIMIT 1";
 
     // Preparar a consulta
     $stmt = $pdo->prepare($sql);
 
     // Bind dos parâmetros
-    $stmt->bindParam(':ordem_servico', $ordem_servico);
-    $stmt->bindParam(':versao', $versao);
+    $stmt->bindParam('ordem_servico', $ordem_servico);
+    $stmt->bindParam('versao', $versao);
 
     // Executa a consulta
     $stmt->execute();

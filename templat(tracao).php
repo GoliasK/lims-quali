@@ -43,7 +43,6 @@
     color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
     }
 
-
         body {
         font-family: Arial, sans-serif;
         margin: 0;
@@ -60,7 +59,6 @@
         padding: 10px; /* Espaçamento entre as células */
         border: 1px solid #ccc; /* Borda entre as células */
     }
-
 
     input[type="text"] {
         width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
