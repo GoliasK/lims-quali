@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ensaio de Tração</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
+<meta charset="UTF-8">
+<title>Gerar PDF com imagem</title>
+<style>
         table {
             width: 100%;
             border-collapse: collapse;
@@ -36,14 +34,14 @@
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
-   
+
     text-align: center; /* Centraliza o texto horizontalmente */
     padding: 0; /* Remove o preenchimento interno */
 
 
     background-color: #221d1d; /* Define a cor de fundo */
     color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
-}
+    }
 
 
         body {
@@ -62,7 +60,7 @@
         padding: 10px; /* Espaçamento entre as células */
         border: 1px solid #ccc; /* Borda entre as células */
     }
-    
+
 
     input[type="text"] {
         width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
@@ -79,34 +77,34 @@
         text-align: center; /* Centraliza o conteúdo na coluna */
     }
     .bts{
-  background-color: transparent;
-  border: 1px solid #ccc;
-  color: #555;
-  padding: 10px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
-.escolha_titulo{
+    background-color: transparent;
+    border: 1px solid #ccc;
+    color: #555;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .escolha_titulo{
     font-size: 32px;
-}
-.table-container {
+    }
+    .table-container {
     display: flex;
     width: 800;
     margin: 10px;
     }
-.tabela_maquina{
+    .tabela_maquina{
     border-collapse: collapse;
-    
+
     width: 800; /* Ajuste conforme necessário */
         margin-right: 10px; /* Espaço entre as tabelas */
         display: inline-block;
-}
-th, td {
+    }
+    th, td {
         border: 1px solid black;
         padding: 8px;
         text-align: left;
@@ -117,229 +115,257 @@ th, td {
     </style>
 </head>
 <body>
-  
-        <?php
-        session_start(); // Inicie a sessão
 
-            $servername = "localhost";
-            $username = "root";
-            $password = "";
-            $database = "cadastro";
+<?php
+session_start();
 
-            // Conexão com o banco de dados 'cadastro'
-            $conn = new mysqli($servername, $username, $password, $database);
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "cadastro";
 
-            if ($conn->connect_error) {
-                die("Connection failed: " . $conn->connect_error);
-            }
+$conn = new mysqli($servername, $username, $password, $database);
 
-            $database_relatorios = "relatorios";
-            $ronn = new mysqli($servername, $username, $password, $database_relatorios);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
 
-            if ($ronn->connect_error) {
-                die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-            }
+$database_relatorios = "relatorios";
+$ronn = new mysqli($servername, $username, $password, $database_relatorios);
 
-            // Evite a redefinição da variável $database
-            $database_material = "material";
-            $port = 3306;
-            $monn = new mysqli($servername, $username, $password, $database_material, $port);
+if ($ronn->connect_error) {
+    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
+}
 
-            if ($monn->connect_error) {
-                die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
-            }
+$database_material = "material";
+$port = 3306;
+$monn = new mysqli($servername, $username, $password, $database_material, $port);
 
-            $stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
-            $stmtm->bind_param("s", $_SESSION['material'] );
-            $stmtm->execute();
-            $stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
+if ($monn->connect_error) {
+    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
+}
 
-            if ($stmtm->fetch()) {
-                $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
-                $_SESSION['Limite_Escoamento_min'] = $Limite_Escoamento_min;
-                $_SESSION['Alongamento_min'] = $Alongamento_min;
-                $_SESSION['Reducao_Area_min'] = $Reducao_Area_min;
-                $_SESSION['Limite_Resistencia_max'] = $Limite_Resistencia_min;
-                $_SESSION['Limite_Escoamento_max '] = $Limite_Resistencia_min;
-                $_SESSION['Alongamento_max'] = $Alongamento_max;
-                $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
+$stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
+$stmtm->bind_param("s", $_SESSION['material']);
+$stmtm->execute();
+$stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
+
+if ($stmtm->fetch()) {
+    $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
+    $_SESSION['Limite_Escoamento_min'] = $Limite_Escoamento_min;
+    $_SESSION['Alongamento_min'] = $Alongamento_min;
+    $_SESSION['Reducao_Area_min'] = $Reducao_Area_min;
+    $_SESSION['Limite_Resistencia_max'] = $Limite_Resistencia_max;
+    $_SESSION['Limite_Escoamento_max'] = $Limite_Escoamento_max; // Corrigido o nome da variável
+    $_SESSION['Alongamento_max'] = $Alongamento_max;
+    $_SESSION['Reducao_Area_max'] = $Reducao_Area_max; // Corrigido o nome da variável
+} else {
+    echo "Error: " . $stmtm->error;
+}
+// Variáveis do PHP
+$ano = date("y"); // Obtém o ano atual
+$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+$cod_teste = 1; // Código do teste (fixo neste caso)
+$revisoes = 0; // Inicializa a quantidade de revisões
+
+// Número de relatório
+$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
+
+?>
+
+<form id="pdfForm" method="POST" action="testicida.php">
 
 
-            } else {
-                echo "Error: " . $stmtm->error;
-            }
-            ?>
-            <form action="ensaio_traçâo.php">
-            <h1>Ensaio de Tração</h1>
-            <h2>Informações do Cliente</h2>    
-            <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
-            <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-            
-            <h2>Teste Solicitado</h2>  
-            <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>
-    
-            <h2>Resultados</h2>
-            <table>
-            <th></th>
-                <th>Limite de Resistência (MPa)</th>
-                    <th>Limite de Escoamento (MPa)</th>
-                    <th>Alongamento (%)</th>
-                    <th>Redução de Área (%)</th>
-                </tr>
-            <tr>
-                    <td>Min.</td>
-                    <td><?php echo $Limite_Resistencia_min ?></td>
-                    <td><?php echo $Limite_Escoamento_min ; ?></td>
-                    <td><?php echo $Alongamento_min ; ?></td>
-                    <td><?php echo $Reducao_Area_min  ?></td>
-                </tr>
+                <h1>Ensaio de Tração</h1>
+                <h2>Informações do Cliente</h2>    
+                <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
+                <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
+                <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
+                <h2>Teste Solicitado</h2>  
+                <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>
+        
+                <h2>Resultados</h2>
+                <table>
+                <th></th>
+                    <th>Limite de Resistência (MPa)</th>
+                        <th>Limite de Escoamento (MPa)</th>
+                        <th>Alongamento (%)</th>
+                        <th>Redução de Área (%)</th>
+                    </tr>
                 <tr>
-                    <td>Max.</td>
-                    <td><?php echo $Limite_Resistencia_max ; ?></td>
-                    <td><?php echo $Limite_Escoamento_max ; ?></td>
-                    <td><?php echo $Alongamento_max ; ?></td>
-                    <td><?php echo $Reducao_Area_max ; ?></td>
-                </tr>
+                        <td>Min.</td>
+                        <td><?php echo $Limite_Resistencia_min ?></td>
+                        <td><?php echo $Limite_Escoamento_min ; ?></td>
+                        <td><?php echo $Alongamento_min ; ?></td>
+                        <td><?php echo $Reducao_Area_min  ?></td>
+                    </tr>
+                    <tr>
+                        <td>Max.</td>
+                        <td><?php echo $Limite_Resistencia_max ; ?></td>
+                        <td><?php echo $Limite_Escoamento_max ; ?></td>
+                        <td><?php echo $Alongamento_max ; ?></td>
+                        <td><?php echo $Reducao_Area_max ; ?></td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td>Obtido.</td>
+                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001" required    ></td>
+                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001" required></td>
+                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001" required></td>
+                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001" required></td>
+                    </tr>
+                </table>
+        
                 
+                <h2>Conclusão/Observação</h2>
+        
+                <label for="conclusao">Conclusão:</label><br>
+                <input type="text" id="conclusao" name="conclusao" value="  " required><br>
+                <label for="comentarios">Comentários:</label><br>
+                <input type="text" id="comentarios" name="comentarios" value="  " required><br><br>
                 
-                <tr>
-                    <td>Obtido.</td>
-                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001"></td>
-                    <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001"></td>
-                    <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001"></td>
-                    <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001"></td>
-                </tr>
-            </table>
-    
-            
-            <h2>Conclusão/Observação</h2>
-    
-            <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao" name="conclusao" value="  "><br>
-            <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="  "><br><br>
-            
-    
-            <div class="table-container">
-    <!-- Tabela de Equipamentos -->
-    <table class="tabela_maquina">
-        <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
-        <tbody>
-            <tr>
-                <td>§ Máquina de Ensaio Universal</td>
-                <td>EQ-QS: 006</td>
-                <td>Modelo: UPB-20</td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração n°</td>
-                <td></td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Paquímetro Universal</td>
-                <td>EQ-QS: 008</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração n°</td>
-                <td></td>
-                <td>35929</td>
-            </tr>
-            <tr>
-                <td>§ Termohigrômetro</td>
-                <td>EQ-QS: 012</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração n°</td>
-                <td></td>
-                <td>C/0535/19</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <!-- Tabela de Condições Ambientais -->
-    <table class="tabela_maquina">
-        <td class="ativa">Condições Ambientais dos Ensaios</td>
-        <tbody>
-            <tr>
-                <td>Temperatura de realização do ensaio/análise</td>
-                <td>22°C</td>
-            </tr>
-            <tr>
-                <td>Condições Ambientais</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Temperatura</td>
-                <td>22°C</td>
-            </tr>
-            <tr>
-                <td>Umidade</td>
-                <td>50%</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+        
+                <div class="table-container">
+        <!-- Tabela de Equipamentos -->
+        <table class="tabela_maquina">
+            <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
             <tbody>
                 <tr>
-            <!-- <h2>Procedimentos/Métodos</h2>
-            <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
-            <td><label class="escolha_titulo" for="prioridadeInput">Procedimentos/Métodos:</label></td><br>
-                   <td> <select id="prioridadeInput" name="prioridade" required>
-                        <option value="">Select a priority</option>
-                        <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                        <option value="2">2024</option>
-                        <option value="3">3</option>
-                      </select></td><br>
-                      </tr>
+                    <td>§ Máquina de Ensaio Universal</td>
+                    <td>EQ-QS: 006</td>
+                    <td>Modelo: UPB-20</td>
+                </tr>
                 <tr>
-
-            <!-- <h2>Padrões de Referência</h2> 
-            <p>ASTM E751</p> -->
-            <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
-                   <td> <select id="prioridadeInput" name="prioridade" required>
-                        <option value="">Select a priority</option>
-                        <option value="2">ASTM E751</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                      </select></td>
-
-                      </tr>
+                    <td>Certificado de Calibração n°</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Paquímetro Universal</td>
+                    <td>EQ-QS: 008</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Certificado de Calibração n°</td>
+                    <td></td>
+                    <td>35929</td>
+                </tr>
+                <tr>
+                    <td>§ Termohigrômetro</td>
+                    <td>EQ-QS: 012</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Certificado de Calibração n°</td>
+                    <td></td>
+                    <td>C/0535/19</td>
+                </tr>
             </tbody>
+        </table>
+
+        <!-- Tabela de Condições Ambientais -->
+        <table class="tabela_maquina">
+            <td class="ativa">Condições Ambientais dos Ensaios</td>
+            <tbody>
+                <tr>
+                    <td>Temperatura de realização do ensaio/análise</td>
+                    <td>22°C</td>
+                </tr>
+                <tr>
+                    <td>Condições Ambientais</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Temperatura</td>
+                    <td>22°C</td>
+                </tr>
+                <tr>
+                    <td>Umidade</td>
+                    <td>50%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+                <tbody>
+                    <tr>
+                <!-- <h2>Procedimentos/Métodos</h2>
+                <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
+                <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+                    <td> <select id="procedimentInput" name="procediment" required>
+                            <option value="">Select a priority</option>
+                            <option value="As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
+                            <option value="2024">2024</option>
+                            <option value="3">3</option>
+                        </select></td><br>
+                        </tr>
+                    <tr>
+                    
+                <!-- <h2>Padrões de Referência</h2> 
+                <p>ASTM E751</p> -->
+                <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
+                    <td> <select id="prioridadeInput" name="prioridade" required>
+                            <option value="">Select a priority</option>
+                            <option value="ASTM E751">ASTM E751</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select></td>
+
+                        </tr>
+                </tbody>
 
 
 
-            <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
-            <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
-            <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
-            <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
-            <table>
-            <thead>
-            <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-  
-        <tr>
-            <th>Data de Recepção</th>
-            <th>Data de Conclusão</th>
-            <th>Responsáveis Técnicos</th>
-            <th>Responsáveis Técnicos</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></td>
-            <td> <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></td>
-            <td>"Leonardo Martins T.<br>Técnico de Laboratório"
-            <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
-        </tr>
-    </tbody>
-</table>
-            <input type="submit" value="Salvar">
-        </form>
-        <script>
-    // função para converter imagem para base64
-    function converterImagem(){
-      var receberArquivo = document.getElementById("imagem_usuario").files;
+                <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
+                <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
+                <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
+                <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
+                <table>
+                <thead>
+                <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+    
+            <tr>
+                <th>Data de Recepção</th>
+                <th>Data de Conclusão</th>
+                <th>Responsáveis Técnicos</th>
+                <th>Responsáveis Técnicos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
+                <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
+                <td>"Leonardo Martins T.<br>Técnico de Laboratório"
+                <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
+            </tr>
+        </tbody>
+    </table>
+    <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+
+    </h4>
+
+<!-- ainda preciso ver oque disso realmente é importante  -->
+<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisoes?>'</h5>
+
+ <!-- bem eu posso gerar pdf, ou salvar no banco de dados de alguma forma  -->
+<button onclick="generatePDF()">Salvar PDF</button>
+
+</form>
+
+
+<div id="header">
+     <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
+    bem com isso agora o cabeçalho ta quase pronto, só falta o N° de Relatório aparecer  -->
+    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+
+
+     <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
+
+<script>
+function cabecalho(){
+      var receberArquivo = document.getElementById("image").files;
 
       if (receberArquivo.length > 0) {
         var carregarImagem = receberArquivo[0];
@@ -354,10 +380,10 @@ th, td {
 
           var doc = new jsPDF();
           // Texto do cabeçalho
-          doc.setFontSize(10);  // Definindo o tamanho da fonte
-          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua:Barão do Rio Branco,2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
+          doc.setFontSize(9);  // Definindo o tamanho da fonte
+          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\nNúmero de Relatório: <?php echo $num_relatorio; ?>';
           // Adicionar cabeçalho
-          doc.text(cabecalhoTexto, 65, 12);
+          doc.text(cabecalhoTexto, 69, 12);
           doc.setFontSize(7);  // Definindo o tamanho da fonte
 
           // Adicionar imagens
@@ -373,6 +399,10 @@ th, td {
         lerArquivo.readAsDataURL(carregarImagem);  
       }
     }
-  </script>
-    </body>
-    </html>
+    </script>
+
+
+
+
+</body>
+</html>

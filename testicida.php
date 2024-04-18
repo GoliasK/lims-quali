@@ -138,7 +138,7 @@ doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);
 
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.text("Obtido.", 25, y);
-doc.text((<?php echo $Limite_Resistencia ?>).toString(), x + 40, y);
+doc.text((<?php echo $Limite_Resistencia?>).toString(), x + 40, y);
 doc.text((<?php echo $Limite_Escoamento?>).toString(),x + 78, y);
 doc.text((<?php echo $Alongamento?>).toString(),x + 110, y);
 doc.text((<?php echo $Reducao_Area?>).toString(), x + 138, y);
