@@ -38,14 +38,13 @@ try {
     $versao = htmlspecialchars($_SESSION['versao']);
 
     // Consulta SQL
-    $sql = "SELECT Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade FROM ensaio_tracao WHERE ordem_servico = id ORDER BY versao DESC LIMIT 1";
+    $sql = "SELECT Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade FROM ensaio_tracao WHERE ordem_servico = :ordem_servico ORDER BY versao DESC LIMIT 1";
 
     // Preparar a consulta
     $stmt = $pdo->prepare($sql);
 
     // Bind dos parâmetros
-    $stmt->bindParam('ordem_servico', $ordem_servico);
-    $stmt->bindParam('versao', $versao);
+    $stmt->bindParam(':ordem_servico', $ordem_servico);
 
     // Executa a consulta
     $stmt->execute();
@@ -65,7 +64,7 @@ try {
 }
 
 echo $versao;
-// o probla agora está sendo definido como nessa lunh, porpvavlenre se vc não =
+
 // Seção de saída dos resultados
 if ($resultado) {
     foreach ($resultado as $row) {

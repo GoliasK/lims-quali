@@ -357,7 +357,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
     <?php
 try {
     // Conexão com o banco de dados
-    $pdo = new PDO('mysql:host=localhost;dbname=relatorios', 'root', '');
+    $pdo = new PDO('mysql:host=localhost;dbname=relatorios','root', '');
 
     // Configura para lançar uma exceção em caso de erro
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
