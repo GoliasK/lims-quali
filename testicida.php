@@ -1,3 +1,7 @@
+<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -77,7 +81,7 @@
           doc.text(Endereço, 10, 40);
           var Identificação_Fornecida_Pelo_Solicitante = 'Identificação Fornecida Pelo Solicitante';
           doc.text(Identificação_Fornecida_Pelo_Solicitante, 10, 46);
-          var Amostra = 'Amostra:<?php echo htmlspecialchars( $_SESSION['amostra']  ); ?>';
+          var Amostra = 'Amostra: <?php echo htmlspecialchars( $_SESSION['amostra']  ); ?>';
           doc.text(Amostra, 10, 52);
           var Material = 'Material: <?php echo htmlspecialchars( $_SESSION['material']  ); ?>';
           doc.text(Material, 10, 58);
@@ -95,19 +99,13 @@
           doc.text(propriedade2,72, 102);
           var especificacao = 'Especificado ';
           doc.text(especificacao,10, 115);
-          
-// Define as coordenadas iniciais para a tabela
-// var linha = '_________________________________________________________________________________________________'
-// doc.text(linha, 9, 92);
-// var coluna = '|';
-// doc.text(coluna, 9, 93);
+
 // Adiciona linhas horizontais
 doc.line(9, 92, 200, 92); // Linha superior
 doc.line(9, 103, 200, 103); // Linha meio cima
 doc.line(60, 113, 200, 113); // Linha meio cima
 doc.line(9, 122, 200, 122); // Linha inferior
 doc.line(9, 130, 200, 130); // Linha inferior
-
 
 // Adiciona linhas verticais
 doc.line(9, 92, 9, 130); // Linha esquerda
@@ -186,6 +184,7 @@ for (var i = 0; i < lines.length; i++) {
     ycomentarios += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
 }
 
+// Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 var equip ='Equipamentos utilizados na realização dos ensaios'; // titulo de equipamento
 doc.text(equip,9, 179);
 var cond = 'Condições ambientais dos ensaios'; // titulo de equipamento meta
@@ -198,28 +197,24 @@ var certificado ='Certificado Calibração n° ';// 2° linha
 doc.text(certificado,9, 191);
 var condicao = 'Condições Ambientais';//metade 2° linha 
 doc.text(condicao,118, 191);
-var paqui ='Paquímetro Universal: EQ-QS: 008 '//3° linhas 
+var paqui ='§ Paquímetro Universal: EQ-QS: 008 '//3° linhas 
 doc.text(paqui,9, 197);
-var tempo = 'Temperatura  22°C';//metade 3° linhas
+var tempo = 'Temperatura          22°C';//metade 3° linhas
 doc.text(tempo,118, 197);
 var cert = 'Certificado Calibração n°	35929.';//4° linhas
 doc.text(cert,9, 203);
 var umid = 'Umidade		50%';
 doc.text(umid,118, 203);
-
 var term = '§ Termohigrômetro EQ-QS: 012';
-doc.text(umid,9, 209);
+doc.text(term,9, 209);
 var cert ='Certificado Calibração n°	 C/0535/19';
 doc.text(cert,9, 215);
+
+//-----------------
 doc.setFontSize(11);
 var proc ='Procedimentos / Métodos:';
-doc.text(proc,9, 221);
+doc.text(proc,9, 225);
 doc.setFontSize(10);
-
-var priorid = 'Prioridade: ';
-doc.text(priorid,9, 236);
-var prioridade = '<?php $prioridade?> ';
-doc.text(prioridade,9, 236);
 
 var procediment = ' <?php echo $procediment ?>';
 
@@ -238,6 +233,79 @@ for (var i = 0; i < lines.length; i++) {
     doc.text(lines[i], xprocediment, yprocediment);
     yprocediment += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
 }
+
+//-----------------
+doc.setFontSize(11);
+var norma = 'Normas de referêcias ';
+doc.text(norma,9, 242);
+doc.setFontSize(10);
+var prioridade = ' <?php echo $prioridade ?>';
+
+// Largura máxima permitida para o texto
+var maxWidth = 180; // Ajuste conforme necessário
+
+// Divide o texto em várias linhas
+var lines = doc.splitTextToSize(prioridade, maxWidth);
+
+// Define a posição inicial para o texto de conclusão
+var xprioridade = 9;
+var yprioridade = 248;
+
+// Adiciona o texto de conclusão linha por linha
+for (var i = 0; i < lines.length; i++) {
+    doc.text(lines[i], xprioridade, yprioridade);
+    yprioridade += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
+}
+
+//Datas finalização
+doc.setFontSize(11);
+var dataR = 'Data de Recepção';
+doc.text(dataR,9, 270);
+var dataC = 'Data de Conclusão';
+doc.text(dataC,60, 270);
+var resp = 'Responsáveis Técnicos';
+doc.text(resp,130, 270);
+//variaveis para datas
+doc.setFontSize(10);
+
+// Obter a data de hoje
+var hoje = new Date();
+// Extrair o dia, mês e ano
+var dia = hoje.getDate();
+var mes = hoje.getMonth() + 1; // Adiciona 1 porque os meses são indexados de 0 a 11
+var ano = hoje.getFullYear();
+
+// Formatar a data no formato "dd/mm/aaaa"
+var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + mes + '/' + ano;
+
+// Exibir a data formatada
+console.log(dataFormatada); // Por exemplo, "18/04/2024"
+doc.text(dataFormatada,67,276);
+var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
+// Supondo que dataRe seja a string '2024-04-12'
+var dataReFormatada = dataRe.split('-').reverse().join('/');
+doc.text(dataReFormatada, 14, 276);
+
+// tecnicos responsaveis
+var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
+doc.text(tecnicos,110, 276);
+var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009411'	;
+doc.text(assinatura,150, 276);	
+doc.setFontSize(8);
+var finali = 'Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.';
+doc.text(finali,22,290);
+var form = 'Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisoes ?>;';
+doc.text(form,150,296);
+				
+				
+
+
+
+
+
+
+
+
 
 
 
