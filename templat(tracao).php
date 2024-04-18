@@ -266,6 +266,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
         </table>
 
         <!-- Tabela de Condições Ambientais -->
+
         <table class="tabela_maquina">
             <td class="ativa">Condições Ambientais dos Ensaios</td>
             <tbody>
@@ -361,7 +362,38 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
 
-     <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
+    
+    <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
+    <?php
+try {
+    // Conexão com o banco de dados
+    $pdo = new PDO('mysql:host=localhost;dbname=relatorios', 'root', '');
+
+    // Configura para lançar uma exceção em caso de erro
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    // Variável para armazenar a versão atual
+    $versao = htmlspecialchars($_SESSION['versao']);
+
+    // Consulta SQL
+    $estadoSql = "UPDATE ensaio_tracao SET estadoSql = 1 WHERE versao = :versao";
+
+    // Preparar a consulta
+    $stmt = $pdo->prepare($estadoSql);
+
+    // Bind os parâmetros
+    $stmt->bindParam(':versao', $versao);
+
+    // Executa a consulta
+    $stmt->execute();
+
+    echo "Atualização realizada com sucesso.";
+} catch(PDOException $e) {
+    echo "Erro ao executar a consulta: " . $e->getMessage();
+}
+?>
+
+
 
 <script>
 function cabecalho(){
