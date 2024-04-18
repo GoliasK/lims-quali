@@ -176,7 +176,6 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
 
 <form id="pdfForm" method="POST" action="testicida.php">
 
-
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
@@ -208,7 +207,6 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                         <td><?php echo $Reducao_Area_max ; ?></td>
                     </tr>
                     
-                    
                     <tr>
                         <td>Obtido.</td>
                         <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001" required    ></td>
@@ -218,7 +216,6 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                     </tr>
                 </table>
         
-                
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
@@ -316,8 +313,6 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                         </tr>
                 </tbody>
 
-
-
                 <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
                 <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
                 <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
@@ -354,15 +349,12 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
 
 </form>
 
-
 <div id="header">
      <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
     bem com isso agora o cabeçalho ta quase pronto, só falta o N° de Relatório aparecer  -->
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
-
-    
     <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
     <?php
 try {
@@ -392,8 +384,6 @@ try {
     echo "Erro ao executar a consulta: " . $e->getMessage();
 }
 ?>
-
-
 
 <script>
 function cabecalho(){
@@ -432,9 +422,6 @@ function cabecalho(){
       }
     }
     </script>
-
-
-
 
 </body>
 </html>

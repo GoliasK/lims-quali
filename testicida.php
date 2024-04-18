@@ -1,7 +1,6 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
 
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -33,9 +32,7 @@ já que considerando que esse site está funcionando, e ainda recebendo variavel
     echo '<br>';
     echo $procediment;
    echo $prioridade;
-  
    
-    
 ?>
 
   <div id="header">
@@ -297,23 +294,6 @@ doc.text(finali,22,290);
 var form = 'Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisoes ?>;';
 doc.text(form,150,296);
 				
-				
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
           // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');

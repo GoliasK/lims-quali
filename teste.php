@@ -13,29 +13,17 @@
     <!-- Receber e apresentar a imagem para o usuario apos converte para Base64 -->
     <div id="apresentar-imagem"></div>
 
-
-
-
-
-
   <div id="conteudo">
      <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
     bem com isso agora o cabeçalho ta quase pronto, só falta o N° de Relatório aparecer  -->
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
-
      <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
 
     <h1>Gerar PDF</h1>
   
-
-
-
   <div id="apresentar-imagem"></div>
-
-
-
 
 <!--     <div id="conteudo"> -->
     <?php
@@ -255,9 +243,6 @@ if ($stmtm->fetch()) {
     <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
 </h4>
 
-
-
-
     </form>
 
     <button onclick="generatePDF()">Converter para PDF</button>
@@ -335,7 +320,6 @@ if ($stmtm->fetch()) {
       doc.save('a4.pdf');
     }
 
- 
     </script>
 </body>
 

@@ -24,9 +24,6 @@
 <div id="content">
     <?php
 
-
-
-
      if(isset($_GET['ordem_servico']) && isset($_GET['tipo_teste'])) {
         // Obtém os valores dos parâmetros da URL
         $ordemServico = $_GET['ordem_servico'];
@@ -122,10 +119,6 @@
                 echo "<h2>Relatório do Teste de Ensaio de Tração</h2>";
                 header("Location: templat(tracao).php");
 
-
-
-
-               
                 break;
             case 'ensaio_tracao_solda_ASME_IX':
                 echo "<h2>Relatório do Teste de Ensaio de Tração de Solda ASME IX</h2>";

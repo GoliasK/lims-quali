@@ -21,7 +21,6 @@ try {
 $stmt = $conn->prepare($sql = "SELECT COD_CLIENTE FROM analise_falhas WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1");
 $result =  $conn;
 
-
  $result->prepare("SELECT * FROM analise_falhas WHERE versao=?");
 $result->bindParam(1, $_GET['id']);
 
@@ -34,7 +33,6 @@ echo $stmt;
 
 // Set parameters
 $id = $_GET['ordem_servico'];                                                                                                         
-
 
 echo $id;
 // Execute query
@@ -64,7 +62,6 @@ if ($stmt->rowCount() > 0) {
 $conn = null;
 }
 ?>
-
 
 <!-- Title: Generating a Report Page for Fault Analysis Testing
 

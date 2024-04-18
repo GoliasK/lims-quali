@@ -103,7 +103,6 @@ if ($stmtm->fetch()) {
                         <td><?php echo $Reducao_Area_max ; ?></td>
                     </tr>
                     
-                    
                     <tr>
                         <td>Obtido.</td>
                         <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001"></td>
@@ -113,7 +112,6 @@ if ($stmtm->fetch()) {
                     </tr>
                 </table>
         
-                
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
@@ -121,7 +119,6 @@ if ($stmtm->fetch()) {
                 <label for="comentarios">Comentários:</label><br>
                 <input type="text" id="comentarios" name="comentarios" value="  "><br><br>
                 
-        
                 <div class="table-container">
         <!-- Tabela de Equipamentos -->
         <table class="tabela_maquina">
@@ -210,8 +207,6 @@ if ($stmtm->fetch()) {
                         </tr>
                 </tbody>
 
-
-
                 <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
                 <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
                 <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
@@ -264,7 +259,6 @@ if ($stmtm->fetch()) {
 
     <h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>
 
-    
     <!-- Seu código JavaScript -->
     <script>
         // Sua função para gerar PDF
