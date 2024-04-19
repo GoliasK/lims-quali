@@ -1,6 +1,6 @@
 <?php
 session_start();
-$ordem_servico = $_POST['ordem_servico'];
+$ordem_servico = $_SESSION['ordem_servico'];
 
 $servername = "localhost";
 $username = "root";

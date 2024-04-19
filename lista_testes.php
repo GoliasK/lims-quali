@@ -67,6 +67,20 @@ if ($result3) {
     echo "Error fetching version: " . $conn->error;
 }
 
+$sqlm = "SELECT material FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1"; 
+$result4 = $conn -> query($sqlm);
+if ($result4){
+    $row4 = $result4 ->fetch_assoc();
+    $material = isset($row4["amostra"]) ? $row4["amostra"] : null;
+    
+
+} else {
+    echo "Error fetching version: " . $conn->error;
+}
+$_SESSION['material'] = $material;
+
+
+
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
@@ -185,7 +199,8 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
+            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a> echo $class;<br>";
+            
         } 
     } 
 }

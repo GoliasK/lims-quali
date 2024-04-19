@@ -184,7 +184,9 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
         
                 <h2>Resultados</h2>
                 <table>
+                    <tr> <?php echo $_SESSION['material']; ?> <tr>
                 <th></th>
+
                     <th>Limite de Resistência (MPa)</th>
                         <th>Limite de Escoamento (MPa)</th>
                         <th>Alongamento (%)</th>
@@ -192,7 +194,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                     </tr>
                 <tr>
                         <td>Min.</td>
-                        <td><?php echo $Limite_Resistencia_min ?></td>
+                        <td><?php echo $Limite_Resistencia_min; ?></td>
                         <td><?php echo $Limite_Escoamento_min ; ?></td>
                         <td><?php echo $Alongamento_min ; ?></td>
                         <td><?php echo $Reducao_Area_min  ?></td>

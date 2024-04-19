@@ -173,33 +173,27 @@ function registrar($tabela, $data, $versao, $ronn) {
     // Verifica se há dados para inserir na tabela
     if (!empty($data)) {
         // Lista de colunas disponíveis na tabela
-        $colunas = array('COD_CLIENTE', 'COD', 'versao', 'id', $tabela);
-        
+        $colunas = array('COD_CLIENTE', 'COD', 'versao', 'id', $tabela, 'estadoSQL');
         // Lista de valores a serem inseridos
-        $valores = array($data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data[$tabela]);
-        
+        $valores = array($data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data[$tabela], '1'); // Assumindo que o estadoSQL seja '1' inicialmente
         // Monta a consulta SQL dinamicamente
         $sql = "INSERT INTO $tabela (";
         $sql .= implode(", ", $colunas);
         $sql .= ") VALUES (";
         $sql .= rtrim(str_repeat("?, ", count($colunas)), ", ");
         $sql .= ")";
-        
         // Prepara a consulta SQL
         $stmt = $ronn->prepare($sql);
-        
         // Verifica se a preparação da consulta foi bem-sucedida
         if ($stmt) {
             // Liga os parâmetros da consulta
             $tipos = str_repeat("s", count($colunas)); // Supondo que todos os valores sejam strings
             $stmt->bind_param($tipos, ...$valores);
-            
             // Executa a consulta
             $stmt->execute();
-            
             // Verifica se a inserção foi bem-sucedida
             if ($stmt->affected_rows > 0) {
-                echo "Inserido registro em $tabela.";
+                echo "Inserção em $tabela realizada com sucesso.";
             } else {
                 echo "Não foi realizada a inserção em $tabela.";
             }
@@ -210,6 +204,7 @@ function registrar($tabela, $data, $versao, $ronn) {
         echo "Não há dados para inserir em $tabela.";
     }
 }
+
 
 // Exemplo de chamada da função para inserir dados em "analise_metalografica"
 registrar('analise_falhas', $data, $versao, $ronn);

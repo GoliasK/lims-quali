@@ -70,7 +70,7 @@ WHERE versao = (
                 echo "<td><input type='text' name='material' value='" . $row["material"] . "'></td>";
                 echo "<td> Código do Cliente: </td>";
                 echo "<td><input type='text' name='COD_CLIENTE' value='" . $row["COD_CLIENTE"] . "'></td>";
-                echo "<td> Análise de Falhas: </td>";
+                
 
             }
 
@@ -88,42 +88,70 @@ WHERE versao = (
             mysqli_data_seek($result, 0);
             while ($row = $result->fetch_assoc()) {
                 echo "<tr>";
+                echo "<td>Análise Macrográfica:</td>";
                 echo "<td><input type='text' name='analise_falhas' value='" . $row["analise_falhas"] . "'></td>";
-                echo "<td> Análise Macrográfica: </td>";
+                echo "<td>Analise Macrografica:</td>";
                 echo "<td><input type='text' name='analise_macrografica' value='" . $row["analise_macrografica"] . "'></td>";
-                echo "<td> Macrografia ASMED1: </td>";
+                echo "<td>Macrografia ASMED1:</td>";
                 echo "<td><input type='text' name='macrografia_ASMED1' value='" . $row["macrografia_ASMED1"] . "'></td>";
-                echo "<td> Macrografia ASME IX: </td>";
+                echo "</tr>";
+            
+                echo "<tr>";
+                echo "<td>Macrografia ASME IX:</td>";
                 echo "<td><input type='text' name='macrografica_ASME_IX' value='" . $row["macrografica_ASME_IX"] . "'></td>";
-                echo "<td> Análise Metalográfica: </td>";
+                echo "<td>Análise Metalográfica:</td>";
                 echo "<td><input type='text' name='analise_metalografica' value='" . $row["analise_metalografica"] . "'></td>";
-                echo "<td> Análise Química: </td>";
+                echo "<td>Análise Química:</td>";
                 echo "<td><input type='text' name='analise_quimica' value='" . $row["analise_quimica"] . "'></td>";
-
-                echo "<td> Camada Endurecida: </td>";
+                echo "</tr>";
+            
+                echo "<tr>";
+                echo "<td>Camada Endurecida:</td>";
                 echo "<td><input type='text' name='camada_endurecida' value='" . $row["camada_endurecida"] . "'></td>";
-                echo "<td> Impacto Charpy: </td>";
+                echo "<td>Impacto Charpy:</td>";
                 echo "<td><input type='text' name='impacto_charpy' value='" . $row["impacto_charpy"] . "'></td>";
+                // Adicione mais campos aqui, se necessário
+                echo "</tr>";
+            }
+            
 
-                echo "<td> Ensaio de Achatamento: </td>";
+            echo "</tbody>";
+            echo "</table>";
+            echo "</div>";
+
+            // Segunda tabela
+            echo "<div class='tabela-container'>";
+            echo "<h2>Análise ou Ensaios</h2>";
+            echo "<table style='float: left;'>";
+            echo "<tbody>";
+
+            // Reinicie o resultado e itere novamente para a segunda tabela
+            mysqli_data_seek($result, 0);
+            while ($row = $result->fetch_assoc()) {
+                echo "<tr>";
+                echo "<td>Ensaio de Achatamento:</td>";
                 echo "<td><input type='text' name='ensaio_achatamento' value='" . $row["ensaio_achatamento"] . "'></td>";
-                echo "<td> Ensaio de Achatamento Reverso: </td>";
+                echo "<td>Ensaio de Achatamento Reverso:</td>";
                 echo "<td><input type='text' name='ensaio_achatamento_reverso' value='" . $row["ensaio_achatamento_reverso"] . "'></td>";
-                echo "<td> Ensaio de Corrosão G36: </td>";
+                echo "<td>Ensaio de Corrosão G36:</td>";
                 echo "<td><input type='text' name='ensaio_corrosao_G36' value='" . $row["ensaio_corrosao_G36"] . "'></td>";
-                echo "<td> Ensaio de Corrosão G48: </td>";
+                echo "<td>Ensaio de Corrosão G48:</td>";
                 echo "<td><input type='text' name='ensaio_corrosão_G48' value='" . $row["ensaio_corrosão_G48"] . "'></td>";
-
-                echo "<td> Ensaio de Dobramento Face Raiz AWSD1: </td>";
+                echo "</tr>";
+            
+                echo "<tr>";
+                echo "<td>Ensaio de Dobramento Face Raiz AWSD1:</td>";
                 echo "<td><input type='text' name='ensaio_dobramento_face_raiz_AWSD1' value='" . $row["ensaio_dobramento_face_raiz_AWSD1"] . "'></td>";
-                echo "<td> Ensaio de Dobramento Face Raiz ASME: </td>";
+                echo "<td>Ensaio de Dobramento Face Raiz ASME:</td>";
                 echo "<td><input type='text' name='ensaio_dobramento_face_raiz_ASME' value='" . $row["ensaio_dobramento_face_raiz_ASME"] . "'></td>";
-                echo "<td> Ensaio de Dobramento Lateral ASME: </td>";
+                echo "<td>Ensaio de Dobramento Lateral ASME:</td>";
                 echo "<td><input type='text' name='ensaio_dobramento_lateral_ASME' value='" . $row["ensaio_dobramento_lateral_ASME"] . "'></td>";
-                echo "<td> Ensaio de Dobramento Lateral AWSD1: </td>";
+                echo "<td>Ensaio de Dobramento Lateral AWSD1:</td>";
                 echo "<td><input type='text' name='ensaio_dobramento_lateral_AWSD1' value='" . $row["ensaio_dobramento_lateral_AWSD1"] . "'></td>";
                 echo "</tr>";
             }
+            
+            
 
             echo "</tbody>";
             echo "</table>";
@@ -139,47 +167,70 @@ WHERE versao = (
             mysqli_data_seek($result, 0);
             while ($row = $result->fetch_assoc()) {
                 echo "<tr>";
-
-                echo "<td> Ensaio de Desgaste: </td>";
+                echo "<td>Ensaio de Desgaste:</td>";
                 echo "<td><input type='text' name='ensaio_desgaste' value='" . $row["ensaio_desgaste"] . "'></td>";
-                echo "<td> Ensaio de Dureza HRC: </td>";
+                echo "<td>Ensaio de Dureza HRC:</td>";
                 echo "<td><input type='text' name='ensaio_durezaHRC' value='" . $row["ensaio_durezaHRC"] . "'></td>";
-                echo "<td> Ensaio de Dureza HB: </td>";
+                echo "<td>Ensaio de Dureza HB:</td>";
                 echo "<td><input type='text' name='ensaio_durezaHB' value='" . $row["ensaio_durezaHB"] . "'></td>";
-                echo "<td> Ensaio de Dureza HV: </td>";
+                echo "<td>Ensaio de Dureza HV:</td>";
                 echo "<td><input type='text' name='ensaio_durezaHV' value='" . $row["ensaio_durezaHV"] . "'></td>";
-                echo "<td> Ensaio de Dureza N133 HV: </td>";
+                echo "<td>Ensaio de Dureza N133 HV:</td>";
                 echo "<td><input type='text' name='ensaio_dureza_N133_HV' value='" . $row["ensaio_dureza_N133_HV"] . "'></td>";
-
-                echo "<td> Ensaio de Expansão: </td>";
+                echo "</tr>";
+            
+                echo "<tr>";
+                echo "<td>Ensaio de Expansão:</td>";
                 echo "<td><input type='text' name='ensaio_expansao' value='" . $row["ensaio_expansao"] . "'></td>";
-                echo "<td> Ensaio de Flangamento: </td>";
+                echo "<td>Ensaio de Flangamento:</td>";
                 echo "<td><input type='text' name='ensaio_flangamento' value='" . $row["ensaio_flangamento"] . "'></td>";
-                echo "<td> Ensaio de Nick Breack: </td>";
+                echo "<td>Ensaio de Nick Breack:</td>";
                 echo "<td><input type='text' name='ensaio_nick_breack' value='" . $row["ensaio_nick_breack"] . "'></td>";
-                echo "<td> Ensaio de Tração: </td>";
+                echo "<td>Ensaio de Tração:</td>";
                 echo "<td><input type='text' name='ensaio_tracao' value='" . $row["ensaio_tracao"] . "'></td>";
-
-                echo "<td> Ensaio de Tração Solda AWSD1: </td>";
-                echo "<td><input type='text' name='ensaio_tracao_solda_AWSD1' value='" . $row["ensaio_tracao_solda_AWSD1"] . "'></td>";
-                echo "<td> Ensaio de Tração Solda ASME IX: </td>";
-                echo "<td><input type='text' name='ensaio_tracao_solda_ASME_IX' value='" . $row["ensaio_tracao_solda_ASME_IX"] . "'></td>";
-                echo "<td> Teste de Fratura ASME IX: </td>";
-                echo "<td><input type='text' name='teste_de_fratura_ASME_IX' value='" . $row["teste_de_fratura_ASME_IX"] . "'></td>";
-                echo "<td> Teste de Fratura AWS1: </td>";
-                echo "<td><input type='text' name='teste_fratura_AWS1' value='" . $row["teste_fratura_AWS1"] . "'></td>";
-
-                echo "<td> Tratamento Térmico CPS: </td>";
-                echo "<td><input type='text' name='tratamento_térmico_CPS' value='" . $row["tratamento_térmico_CPS"] . "'></td>";
-                echo "<td> Medição de Camada de Endurecimento: </td>";
-                echo "<td><input type='text' name='medicao_camada_endurecimento' value='" . $row["medicao_camada_endurecimento"] . "'></td>";
-                echo "<td> Qualificação: </td>";
-                echo "<td><input type='text' name='qualificação' value='" . $row["qualificação"] . "'></td>";
-                echo "<td> Especificação: </td>";
-                echo "<td><input type='text' name='especificacao' value='" . $row["especificacao"] . "'></td>";
-
-
+                echo "</tr>";
             }
+            
+            
+
+            echo "</tbody>";
+            echo "</table>";
+            echo "</div>";
+
+            // Segunda tabela
+            echo "<div class='tabela-container'>";
+            echo "<h2>Análise ou Ensaios</h2>";
+            echo "<table style='float: left;'>";
+            echo "<tbody>";
+
+            // Reinicie o resultado e itere novamente para a segunda tabela
+            mysqli_data_seek($result, 0);
+            while ($row = $result->fetch_assoc()) {
+                echo "<tr>";
+            
+                echo "<td>Ensaio de Tração Solda AWSD1:</td>";
+                echo "<td><input type='text' name='ensaio_tracao_solda_AWSD1' value='" . $row["ensaio_tracao_solda_AWSD1"] . "'></td>";
+                echo "<td>Ensaio de Tração Solda ASME IX:</td>";
+                echo "<td><input type='text' name='ensaio_tracao_solda_ASME_IX' value='" . $row["ensaio_tracao_solda_ASME_IX"] . "'></td>";
+                echo "<td>Teste de Fratura ASME IX:</td>";
+                echo "<td><input type='text' name='teste_de_fratura_ASME_IX' value='" . $row["teste_de_fratura_ASME_IX"] . "'></td>";
+                echo "<td>Teste de Fratura AWS1:</td>";
+                echo "<td><input type='text' name='teste_fratura_AWS1' value='" . $row["teste_fratura_AWS1"] . "'></td>";
+                echo "</tr>";
+            
+                echo "<tr>";
+                echo "<td>Tratamento Térmico CPS:</td>";
+                echo "<td><input type='text' name='tratamento_térmico_CPS' value='" . $row["tratamento_térmico_CPS"] . "'></td>";
+                echo "<td>Medição de Camada de Endurecimento:</td>";
+                echo "<td><input type='text' name='medicao_camada_endurecimento' value='" . $row["medicao_camada_endurecimento"] . "'></td>";
+                echo "<td>Qualificação:</td>";
+                echo "<td><input type='text' name='qualificação' value='" . $row["qualificação"] . "'></td>";
+                echo "<td>Especificação:</td>";
+                echo "<td><input type='text' name='especificacao' value='" . $row["especificacao"] . "'></td>";
+            
+                echo "</tr>";
+            }
+            
 
             echo "</tbody>";
             echo "</table>";
