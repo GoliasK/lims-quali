@@ -78,8 +78,13 @@ if ($result4){
     echo "Error fetching version: " . $conn->error;
 }
 $_SESSION['material'] = $material;
-$_SESSION['ordem_servico'] = $ordem_servico;
-
+// Consulta SQL para obter o valor de ensaio_tracao
+// $stmt = $conn->prepare("SELECT ensaio_tracao FROM ensaio_tracao WHERE versao = :versao ORDER BY versao DESC LIMIT 1");
+// $stmt->bindParam(':versao', $_SESSION['versao']);
+// $stmt->execute();
+// $ensaio_tracao = $stmt->fetchColumn();
+// $_SESSION['ordem_servico'] = $ordem_servico;
+// echo $ordem_servico;
 
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);

@@ -8,31 +8,67 @@ já que considerando que esse site está funcionando, e ainda recebendo variavel
   <title>Gerar PDF com imagem</title>
 </head>
 <body>
-    <?php
-    session_start();
-    // Variáveis do PHP
-    $ano = date("y"); // Obtém o ano atual
-    $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
-    $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-    $cod_teste = "01"; // Código do teste (fixo neste caso)
-    $revisoes = 0; // Inicializa a quantidade de revisões
-     echo htmlspecialchars($_SESSION['cliente'] );
-    
-    // Número de relatório
-    $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
+<?php
+session_start();
 
-    $Limite_Resistencia = $_POST['Limite_Resistencia']  ;
-    $Limite_Escoamento= $_POST['Limite_Escoamento'];
-    $Alongamento = $_POST['Alongamento'] ;
-    $Reducao_Area = $_POST['Reducao_Area'] ;
-    $prioridade = $_POST['prioridade'];
-    $procediment = $_POST['procediment'];
-    $conclusao = $_POST['conclusao'];
-    $comentarios = $_POST['comentarios'];
-    echo '<br>';
-    echo $procediment;
-   echo $prioridade;
-   
+// Configuração do banco de dados (substitua pelas suas credenciais)
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "relatorios";
+
+// Conexão com o banco de dados
+$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+// Configura o modo de erro do PDO para exceção
+$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+// Variáveis do PHP
+$ano = date("y"); // Obtém o ano atual
+$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+$cod_teste = "01"; // Código do teste (fixo neste caso)
+$revisoes = 0; // Inicializa a quantidade de revisões
+echo htmlspecialchars($_SESSION['cliente']);
+
+// Número de relatório
+$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
+
+
+
+// Dados a serem inseridos
+$data = [
+    'ensaio_tracao' => $_SESSION['ensaio_tracao'],
+    'num_relatorio' => $num_relatorio,
+    'Limite_Resistencia' => $_POST['Limite_Resistencia'],
+    'Limite_Escoamento' => $_POST['Limite_Escoamento'],
+    'Alongamento' => $_POST['Alongamento'],
+    'Reducao_Area' => $_POST['Reducao_Area'],
+    'prioridade' => $_POST['prioridade'],
+    'procediment' => $_POST['procediment'],
+    'conclusao' => $_POST['conclusao'],
+    'comentarios' => $_POST['comentarios']
+];
+
+
+
+// Preparar e executar a consulta SQL
+$sql = "INSERT INTO ensaio_tracao (ensaio_tracao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, prioridade, procediment, conclusao, comentarios) VALUES (:ensaio_tracao, :num_relatorio, :Limite_Resistencia, :Limite_Escoamento, :Alongamento, :Reducao_Area, :prioridade, :procediment, :conclusao, :comentarios)";
+
+$stmt = $conn->prepare($sql);
+$stmt->execute($data);
+
+echo "Dados inseridos com sucesso!";
+
+
+
+
+
+
+
+
+
+
+
+
 ?>
 
   <div id="header">

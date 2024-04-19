@@ -11,7 +11,7 @@ $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
+echo '1';
 $database_relatorios = "relatorios";
 $ronn = new mysqli($servername, $username, $password, $database_relatorios);
 
@@ -26,7 +26,7 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-
+echo '2';
 try {
     // Conexão com o banco de dados
     $pdo = new PDO('mysql:host=localhost;dbname=relatorios', 'root', '');
@@ -36,22 +36,30 @@ try {
 
     // Variável para armazenar a versão atual
     $versao = htmlspecialchars($_SESSION['versao']);
+echo '3';
 
-    // Consulta SQL
-    $sql = "SELECT Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade FROM ensaio_tracao WHERE ordem_servico = :ordem_servico ORDER BY versao DESC LIMIT 1";
+// Consulta SQL
+$sql = "SELECT Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade 
+FROM ensaio_tracao 
+WHERE ordem_servico = id 
+ORDER BY versao DESC 
+LIMIT 1";
 
-    // Preparar a consulta
-    $stmt = $pdo->prepare($sql);
+// Preparar a consulta
+$stmt = $pdo->prepare($sql);
+// Bind do parâmetro
+// Bind do parâmetro
+$stmt->bindParam(':ordem_servico', $ordem_servico, PDO::PARAM_INT); // Corrigido o nome do parâmetro e adicionado ':' antes do nome do placeholder
 
-    // Bind dos parâmetros
-    $stmt->bindParam(':ordem_servico', $ordem_servico);
 
-    // Executa a consulta
-    $stmt->execute();
+
+
+// Executa a consulta
+$stmt->execute();
 
     // Armazena o resultado da consulta em uma variável
     $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+    echo '4';
     // Verifica se há resultados
     if ($resultado) {
         // Armazena o resultado na variável de sessão
@@ -59,25 +67,28 @@ try {
     } else {
         echo "Nenhum resultado encontrado.";
     }
+    echo '4';
 } catch(PDOException $e) {
     echo "Erro ao executar a consulta: " . $e->getMessage();
+    // Encerra a conexão
+    $pdo = null;
 }
 
 echo $versao;
 
-// Seção de saída dos resultados
-if ($resultado) {
-    foreach ($resultado as $row) {
-        echo $row['Limite_Resistencia'];
-        echo $row['Limite_Escoamento'];
-        echo $row['Alongamento'];
-        echo $row['Reducao_Area'];
-        echo $row['conclusao'];
-        echo $row['comentarios'];
-        echo $row['procediment'];
-        echo $row['prioridade'];
-    }
-} else {
-    echo "Nenhum resultado encontrado.";
-}
+// // Seção de saída dos resultados
+// if ($resultado) {
+//     foreach ($resultado as $row) {
+//         echo $row['Limite_Resistencia'];
+//         echo $row['Limite_Escoamento'];
+//         echo $row['Alongamento'];
+//         echo $row['Reducao_Area'];
+//         echo $row['conclusao'];
+//         echo $row['comentarios'];
+//         echo $row['procediment'];
+//         echo $row['prioridade'];
+//     }
+// } else {
+//     echo "Nenhum resultado encontrado.";
+// }
 ?>

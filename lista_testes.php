@@ -77,7 +77,30 @@ if ($result4){
 } else {
     echo "Error fetching version: " . $conn->error;
 }
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "relatorios";
+
+// Conexão com o banco de dados
+$ronn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+// Configura o modo de erro do PDO para exceção
+$ronn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+// Variável de ordem de serviço
+$ordem_servico = $_SESSION['id'];
+
+// Consulta SQL para obter o valor de ensaio_tracao
+$stmt = $ronn->prepare("SELECT ensaio_tracao FROM ensaio_tracao WHERE id = :ordem_servico ORDER BY versao DESC LIMIT 1");
+$stmt->bindParam(':ordem_servico', $ordem_servico);
+$stmt->execute();
+$ensaio_tracao = $stmt->fetchColumn();
+
+// Salvar valor de ensaio_tracao na sessão
+$_SESSION['ensaio_tracao'] = $ensaio_tracao;
 $_SESSION['material'] = $material;
+
+
 
 
 
@@ -332,7 +355,7 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 $tipoTeste = 'especificacao';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 
-
+$stmt ->close();
 $stmtc->close(); // Fecha a conexão com o banco de dados
 $conn->close(); // Fecha a conexão com o banco de dados
 
