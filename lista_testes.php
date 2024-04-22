@@ -13,29 +13,6 @@ $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
-$ordem_servico = $_POST['ordem_servico'];
-$_SESSION['ordem_servico'] = $ordem_servico;
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cliente";
-
-// Conexão com o banco de dados 'cadastro'
-$ccnn = new mysqli($servername, $username, $password, $database);
-
-if ($ccnn->connect_error) {
-    die("Connection failed: " . $ccnn->connect_error);
-};
-
-$csql= "SELECT Endereco from clientes";
-$resultc = $ccnn->query($csql);
-if ($resultc) {
-    $rowc = $resultc->fetch_assoc();
-    $endereço = isset($rowc["Endereco"]) ? $rowc["Endereco"] : null;
-    echo "Endereco:".$endereço. "<br> " ;
-    
-};
 $sql= "SELECT versao from cadastro ";
 // Conexão com o banco de dados 'relatorios'
 $database = "relatorios";
@@ -55,6 +32,7 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 
+
 $sql3 = "SELECT versao FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1";
 $result3 = $conn->query($sql3);
 
@@ -67,47 +45,12 @@ if ($result3) {
     echo "Error fetching version: " . $conn->error;
 }
 
-$sqlm = "SELECT material FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1"; 
-$result4 = $conn -> query($sqlm);
-if ($result4){
-    $row4 = $result4 ->fetch_assoc();
-    $material = isset($row4["amostra"]) ? $row4["amostra"] : null;
-    
-
-} else {
-    echo "Error fetching version: " . $conn->error;
-}
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-
-// Conexão com o banco de dados
-$ronn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-// Configura o modo de erro do PDO para exceção
-$ronn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-// Variável de ordem de serviço
-$ordem_servico = $_SESSION['id'];
-
-// Consulta SQL para obter o valor de ensaio_tracao
-$stmt = $ronn->prepare("SELECT ensaio_tracao FROM ensaio_tracao WHERE id = :ordem_servico ORDER BY versao DESC LIMIT 1");
-$stmt->bindParam(':ordem_servico', $ordem_servico);
-$stmt->execute();
-$ensaio_tracao = $stmt->fetchColumn();
-
-// Salvar valor de ensaio_tracao na sessão
-$_SESSION['ensaio_tracao'] = $ensaio_tracao;
-$_SESSION['material'] = $material;
-
-
-
-
 
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
 $stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE, $data_entrada, $data_prevista);
+
 
 if ($stmtc->fetch()) {
     // Se a consulta foi bem-sucedida, defina 'versao' e outras variáveis de sessão
@@ -119,11 +62,28 @@ if ($stmtc->fetch()) {
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
-    $_SESSION['endereço'] = $endereço;
+    echo $_SESSION['versao'] ;
+    echo "<br>";
+    $_SESSION['id'];
+    echo "<br>";
+    echo $_SESSION['cliente'] ;
+    echo "<br>";
+    echo $_SESSION['amostra'] ;
+    echo "<br>";
+    echo $_SESSION['material'] ;
+    echo "<br>";
+    echo $_SESSION['COD_CLIENTE'] ;
+    echo "<br>";
+    echo $_SESSION['data_entrada'] ;
+    echo "<br>";
+    echo $_SESSION['data_entrada'] ;
+    echo "<br>";
 } else {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
 }
+
+
 
 // Definir os tipos de teste em um array
 $tiposTeste = [
@@ -222,11 +182,15 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a> echo $class;<br>";
-            
+            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
         } 
     } 
 }
+
+
+
+
+
 
 // Uso da função
 $tipoTeste = 'analise_falhas';
@@ -355,7 +319,7 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 $tipoTeste = 'especificacao';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 
-$stmt ->close();
+
 $stmtc->close(); // Fecha a conexão com o banco de dados
 $conn->close(); // Fecha a conexão com o banco de dados
 

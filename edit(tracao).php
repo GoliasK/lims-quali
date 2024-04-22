@@ -27,7 +27,7 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 echo '2';
-try {
+
     // Conexão com o banco de dados
     $pdo = new PDO('mysql:host=localhost;dbname=relatorios', 'root', '');
 
@@ -51,28 +51,35 @@ $stmt = $pdo->prepare($sql);
 // Bind do parâmetro
 $stmt->bindParam(':ordem_servico', $ordem_servico, PDO::PARAM_INT); // Corrigido o nome do parâmetro e adicionado ':' antes do nome do placeholder
 
+echo '4';
+// ta seguinte pra dar continuidade nisso eu vou precisar antes terminar de organizer o relatório em si, então é necessário terminar e finalizar o relatório inicial 
 
 
 
-// Executa a consulta
-$stmt->execute();
 
-    // Armazena o resultado da consulta em uma variável
-    $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    echo '4';
-    // Verifica se há resultados
-    if ($resultado) {
-        // Armazena o resultado na variável de sessão
-        $_SESSION['resultados_ensaio_tracao'] = $resultado;
-    } else {
-        echo "Nenhum resultado encontrado.";
-    }
-    echo '4';
-} catch(PDOException $e) {
-    echo "Erro ao executar a consulta: " . $e->getMessage();
-    // Encerra a conexão
-    $pdo = null;
-}
+
+
+
+
+// // Executa a consulta
+// $stmt->execute();
+
+//     // Armazena o resultado da consulta em uma variável
+//     $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+//     echo '4';
+//     // Verifica se há resultados
+//     if ($resultado) {
+//         // Armazena o resultado na variável de sessão
+//         $_SESSION['resultados_ensaio_tracao'] = $resultado;
+//     } else {
+//         echo "Nenhum resultado encontrado.";
+//     }
+//     echo '4';
+// } catch(PDOException $e) {
+//     echo "Erro ao executar a consulta: " . $e->getMessage();
+//     // Encerra a conexão
+//     $pdo = null;
+// }
 
 echo $versao;
 
