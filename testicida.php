@@ -21,42 +21,114 @@ $dbname = "relatorios";
 $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
 // Configura o modo de erro do PDO para exceção
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+// Preparar e executar a consulta
+$stmt = $conn->prepare("SELECT revisao FROM ensaio_tracao WHERE versao = ?");
+$stmt->bindParam(1, $_SESSION['versao']); // Supondo que 'versao' é uma variável de sessão que você deseja usar na consulta
+$stmt->execute();
+
+// Ligação das variáveis de resultado
+$stmt->bindColumn('revisao', $revisao);
+
+// Loop através dos resultados, se houver
+while ($stmt->fetch()) {
+    $revisao += 1; // Incrementa o valor de revisao
+    echo "Revisão: $revisao<br>";
+    echo '<br>';
+}
+
 // Variáveis do PHP
 $ano = date("y"); // Obtém o ano atual
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = "01"; // Código do teste (fixo neste caso)
-$revisoes = 0; // Inicializa a quantidade de revisões
+
 echo htmlspecialchars($_SESSION['cliente']);
-
+$versao = $_SESSION['versao'];
 // Número de relatório
-$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
+echo '<br>';
+$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
 
+$Limite_Resistencia = $_POST['Limite_Resistencia'];
+$Limite_Escoamento = $_POST['Limite_Escoamento'];
+$Alongamento = $_POST['Alongamento'];
+$Reducao_Area = $_POST['Reducao_Area'];
+$conclusao = $_POST['conclusao'];
+$comentarios = $_POST['comentarios'];
+$procediment = $_POST['procediment'];
+$prioridade = $_POST['prioridade'];
+echo '<br>';
+echo $num_relatorio;
+echo '<br>';
+echo $versao;
+echo '<br>';
+echo $Limite_Resistencia;
+echo '<br>';
+echo $Limite_Escoamento;echo '<br>';
+echo $Alongamento;echo '<br>';
+echo $Reducao_Area;echo '<br>';
+echo $conclusao;echo '<br>';
+echo $comentarios;echo '<br>';
+echo $procediment;echo '<br>';
+echo $prioridade;echo '<br>';
 
+// ok essa vai ser a tentativa de salvar os dados no banco de dados, 
+//considerando que a maior parte dos dados ainda vai estar na sessão talvez não seja tão problematico 
+// SQL para inserir os dados
 
-// Dados a serem inseridos
-$data = [
-    'ensaio_tracao' => $_SESSION['ensaio_tracao'],
-    'num_relatorio' => $num_relatorio,
-    'Limite_Resistencia' => $_POST['Limite_Resistencia'],
-    'Limite_Escoamento' => $_POST['Limite_Escoamento'],
-    'Alongamento' => $_POST['Alongamento'],
-    'Reducao_Area' => $_POST['Reducao_Area'],
-    'prioridade' => $_POST['prioridade'],
-    'procediment' => $_POST['procediment'],
-    'conclusao' => $_POST['conclusao'],
-    'comentarios' => $_POST['comentarios']
-];
-
-
-
-// Preparar e executar a consulta SQL
-$sql = "INSERT INTO ensaio_tracao (ensaio_tracao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, prioridade, procediment, conclusao, comentarios) VALUES (:ensaio_tracao, :num_relatorio, :Limite_Resistencia, :Limite_Escoamento, :Alongamento, :Reducao_Area, :prioridade, :procediment, :conclusao, :comentarios)";
-
+$sql = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+// Preparar a declaração
 $stmt = $conn->prepare($sql);
-$stmt->execute($data);
 
-echo "Dados inseridos com sucesso!";
+// Verificar se a preparação teve sucesso
+if ($stmt === false) {
+    die("Erro ao preparar a declaração: " . $conn->errorInfo()[2]);
+}
+
+// Executar a declaração com os valores associados
+if ($stmt->execute([$num_relatorio, $Limite_Resistencia, $Limite_Escoamento, $Alongamento, $Reducao_Area, $conclusao, $comentarios, $procediment, $prioridade])) {
+    echo "Dados inseridos com sucesso!";
+} else {
+    echo "Erro ao inserir dados: " . $stmt->errorInfo()[2];
+}
+
+// Fechar a declaração e a conexão
+$stmt->closeCursor();
+
+
+
+
+
+
+switch ($prioridade) {
+  case 1:
+      $prioridade = "ASTM E751";
+      break;
+  case 2:
+      $prioridade = "estado-pendente";
+      break;
+  case 3:
+      $prioridade = "estado-finalizada";
+      break;
+  default:
+      echo " prioridade não definida";
+      break;
+}
+switch ($procediment) {
+  case 1:
+      $procediment = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+      break;
+  case 2:
+      $procediment = "estado-pendente";
+      break;
+  case 3:
+      $procediment = "estado-finalizada";
+      break;
+  default:
+      echo " procediment não definida";
+      break;
+}
+
 
 
 
@@ -70,6 +142,7 @@ echo "Dados inseridos com sucesso!";
 
 
 ?>
+
 
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
@@ -345,5 +418,48 @@ doc.text(form,150,296);
     }
   </script>
 
+
+
+
+
+<!-- 
+  Primeira tentativa de cabeçalho 
+<script>
+function cabecalho(){
+      var receberArquivo = document.getElementById("image").files;
+
+      if (receberArquivo.length > 0) {
+        var carregarImagem = receberArquivo[0];
+        var lerArquivo = new FileReader();
+
+        lerArquivo.onloadend = function(arquivoCarregado){
+          var imagemBase64 = arquivoCarregado.target.result;
+
+          var novaImagem = document.createElement('img');
+          novaImagem.src = imagemBase64;
+          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
+
+          var doc = new jsPDF();
+          // Texto do cabeçalho
+          doc.setFontSize(9);  // Definindo o tamanho da fonte
+          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\nNúmero de Relatório: <?php echo $num_relatorio; ?>';
+          // Adicionar cabeçalho
+          doc.text(cabecalhoTexto, 69, 12);
+          doc.setFontSize(7);  // Definindo o tamanho da fonte
+
+          // Adicionar imagens
+          var imagem_logo = document.getElementById('imagem_logo');
+          var imagem_QRcode = document.getElementById('imagem_QRcode');
+          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
+          doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
+
+          // É aqui que finaliza o arquivo 
+          doc.save('a4.pdf');
+        }
+
+        lerArquivo.readAsDataURL(carregarImagem);  
+      }
+    }
+    </script> -->
 </body>
 </html>

@@ -293,8 +293,8 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" required>
                             <option value="">Select a priority</option>
-                            <option value="As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2024">2024</option>
+                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
+                            <option value="2">2024</option>
                             <option value="3">3</option>
                         </select></td><br>
                         </tr>
@@ -305,7 +305,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                 <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
                     <td> <select id="prioridadeInput" name="prioridade" required>
                             <option value="">Select a priority</option>
-                            <option value="ASTM E751">ASTM E751</option>
+                            <option value="1">ASTM E751</option>
                             <option value="2">2</option>
                             <option value="3">3</option>
                         </select></td>
@@ -344,84 +344,22 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
 <!-- ainda preciso ver oque disso realmente é importante  -->
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisoes?>'</h5>
 
- <!-- bem eu posso gerar pdf, ou salvar no banco de dados de alguma forma  -->
-<button onclick="generatePDF()">Salvar PDF</button>
+<button class="bts" type="submit" name="submit">Cadastrar</button>
+    </form>
+</div>
 
-</form>
 
-<div id="header">
-     <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
-    bem com isso agora o cabeçalho ta quase pronto, só falta o N° de Relatório aparecer  -->
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
-    <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
-    <?php
-try {
-    // Conexão com o banco de dados
-    $pdo = new PDO('mysql:host=localhost;dbname=relatorios','root', '');
 
-    // Configura para lançar uma exceção em caso de erro
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Variável para armazenar a versão atual
-    $versao = htmlspecialchars($_SESSION['versao']);
 
-    // Consulta SQL
-    $estadoSql = "UPDATE ensaio_tracao SET estadoSql = 1 WHERE versao = :versao";
 
-    // Preparar a consulta
-    $stmt = $pdo->prepare($estadoSql);
 
-    // Bind os parâmetros
-    $stmt->bindParam(':versao', $versao);
 
-    // Executa a consulta
-    $stmt->execute();
 
-    echo "Atualização realizada com sucesso.";
-} catch(PDOException $e) {
-    echo "Erro ao executar a consulta: " . $e->getMessage();
-}
-?>
 
-<script>
-function cabecalho(){
-      var receberArquivo = document.getElementById("image").files;
 
-      if (receberArquivo.length > 0) {
-        var carregarImagem = receberArquivo[0];
-        var lerArquivo = new FileReader();
 
-        lerArquivo.onloadend = function(arquivoCarregado){
-          var imagemBase64 = arquivoCarregado.target.result;
-
-          var novaImagem = document.createElement('img');
-          novaImagem.src = imagemBase64;
-          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-
-          var doc = new jsPDF();
-          // Texto do cabeçalho
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\nNúmero de Relatório: <?php echo $num_relatorio; ?>';
-          // Adicionar cabeçalho
-          doc.text(cabecalhoTexto, 69, 12);
-          doc.setFontSize(7);  // Definindo o tamanho da fonte
-
-          // Adicionar imagens
-          var imagem_logo = document.getElementById('imagem_logo');
-          var imagem_QRcode = document.getElementById('imagem_QRcode');
-          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
-          doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
-
-          // É aqui que finaliza o arquivo 
-          doc.save('a4.pdf');
-        }
-
-        lerArquivo.readAsDataURL(carregarImagem);  
-      }
-    }
-    </script>
 
 </body>
 </html>
