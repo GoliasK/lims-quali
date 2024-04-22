@@ -1,15 +1,9 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Gerar PDF com imagem</title>
-</head>
-<body>
 <?php
 session_start();
+
 
 // Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
@@ -18,35 +12,25 @@ $password = "";
 $dbname = "relatorios";
 
 // Conexão com o banco de dados
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-// Configura o modo de erro do PDO para exceção
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = new mysqli($servername, $username, $password, $dbname);
 
-// Preparar e executar a consulta
-$stmt = $conn->prepare("SELECT revisao FROM ensaio_tracao WHERE versao = ?");
-$stmt->bindParam(1, $_SESSION['versao']); // Supondo que 'versao' é uma variável de sessão que você deseja usar na consulta
-$stmt->execute();
-
-// Ligação das variáveis de resultado
-$stmt->bindColumn('revisao', $revisao);
-
-// Loop através dos resultados, se houver
-while ($stmt->fetch()) {
-    $revisao += 1; // Incrementa o valor de revisao
-    echo "Revisão: $revisao<br>";
-    echo '<br>';
+if ($conn->connect_error) {
+    die("Conexão falhou: " . $conn->connect_error);
 }
 
-// Variáveis do PHP
-$ano = date("y"); // Obtém o ano atual
-$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = "01"; // Código do teste (fixo neste caso)
+// Incremento da revisão
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao FROM ensaio_tracao";
+$result_revisao = $conn->query($sql_revisao);
+$max_revisao = $result_revisao->fetch_assoc()['max_revisao'];
+$revisao = $max_revisao + 1;
 
-echo htmlspecialchars($_SESSION['cliente']);
-$versao = $_SESSION['versao'];
+// Variáveis do PHP
+$ano = date("y");
+$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cod_teste = "01";
+
 // Número de relatório
-echo '<br>';
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
 
 $Limite_Resistencia = $_POST['Limite_Resistencia'];
@@ -57,43 +41,46 @@ $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade = $_POST['prioridade'];
-echo '<br>';
-echo $num_relatorio;
-echo '<br>';
-echo $versao;
-echo '<br>';
-echo $Limite_Resistencia;
-echo '<br>';
-echo $Limite_Escoamento;echo '<br>';
-echo $Alongamento;echo '<br>';
-echo $Reducao_Area;echo '<br>';
-echo $conclusao;echo '<br>';
-echo $comentarios;echo '<br>';
-echo $procediment;echo '<br>';
-echo $prioridade;echo '<br>';
+echo "Limite_Resistencia_min: " . $Limite_Resistencia . "<br>";
+echo "Limite_Escoamento_min: " . $Limite_Escoamento . "<br>";
+echo "Alongamento_min: " . $Alongamento . "<br>";
+echo "Reducao_Area_min: " . $Reducao_Area . "<br>";
 
-// ok essa vai ser a tentativa de salvar os dados no banco de dados, 
-//considerando que a maior parte dos dados ainda vai estar na sessão talvez não seja tão problematico 
+
+$stmtr = $conn->prepare("SELECT  revisao, COD, estadoSql FROM ensaio_tracao WHERE versao = ?");
+$stmtr->bind_param("s", $_SESSION['versao']);
+$stmtr->execute();
+$stmtr->bind_result( $revisao, $COD, $estadoSql);
+$stmtr->fetch(); // Recupera os resultados
+
+$_SESSION['estadoSql'] = $estadoSql;
+$_SESSION['COD'] = $COD;
+$_SESSION['revisao'] = $revisao;
+
+echo 'estado: ' . $_SESSION['estadoSql'] . '<br>';
+echo 'COD: ' . $_SESSION['COD'] . '<br>';
+echo 'revisao: ' . $_SESSION['revisao'] . '<br>';
+
+
 // SQL para inserir os dados
+$sql_insert = "INSERT INTO ensaio_tracao (estadoSql, COD, COD_CLIENTE, versao, revisao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade) 
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-$sql = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 // Preparar a declaração
-$stmt = $conn->prepare($sql);
+$stmt_insert = $conn->prepare($sql_insert);
 
-// Verificar se a preparação teve sucesso
-if ($stmt === false) {
-    die("Erro ao preparar a declaração: " . $conn->errorInfo()[2]);
+if ($stmt_insert === false) {
+    die("Erro ao preparar a declaração: " . $conn->error);
 }
 
-// Executar a declaração com os valores associados
-if ($stmt->execute([$num_relatorio, $Limite_Resistencia, $Limite_Escoamento, $Alongamento, $Reducao_Area, $conclusao, $comentarios, $procediment, $prioridade])) {
+// Use $_SESSION em vez de $SESSION
+if ($stmt_insert->bind_param("iisiiiiiisssss", $_SESSION['estadoSql'], $_SESSION['COD'], $_SESSION['COD_CLIENTE'], $_SESSION['versao'], $_SESSION['revisao'],$_SESSION['num_relatorio'], $Limite_Resistencia, $Limite_Escoamento,  $Alongamento,  $Reducao_Area,  $conclusao,  $comentarios,  $procediment, $prioridade) &&
+    $stmt_insert->execute()) {
     echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $stmt->errorInfo()[2];
+    echo "Erro ao inserir dados: " . $stmt_insert->error;
 }
 
-// Fechar a declaração e a conexão
-$stmt->closeCursor();
 
 
 
@@ -129,17 +116,13 @@ switch ($procediment) {
       break;
 }
 
+$conn->close();
 
 
+$stmt_insert->close();
 
 
-
-
-
-
-
-
-
+$stmtr->close(); // Fechar o cursor para evitar "Commands out of sync"
 
 ?>
 

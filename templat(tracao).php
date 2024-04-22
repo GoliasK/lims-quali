@@ -143,10 +143,10 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 
-$stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
+$stmtm = $monn->prepare("SELECT  Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
 $stmtm->bind_param("s", $_SESSION['material']);
 $stmtm->execute();
-$stmtm->bind_result($Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
+$stmtm->bind_result( $Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
 
 if ($stmtm->fetch()) {
     $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
@@ -157,6 +157,9 @@ if ($stmtm->fetch()) {
     $_SESSION['Limite_Escoamento_max'] = $Limite_Escoamento_max; // Corrigido o nome da variável
     $_SESSION['Alongamento_max'] = $Alongamento_max;
     $_SESSION['Reducao_Area_max'] = $Reducao_Area_max; // Corrigido o nome da variável
+ 
+
+
 } else {
     echo "Error: " . $stmtm->error;
 }
