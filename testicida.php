@@ -32,7 +32,7 @@ $cod_teste = "01";
 
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
-
+echo $num_relatorio . '<br>';
 $Limite_Resistencia = $_POST['Limite_Resistencia'];
 $Limite_Escoamento = $_POST['Limite_Escoamento'];
 $Alongamento = $_POST['Alongamento'];
@@ -48,8 +48,9 @@ echo "Reducao_Area_min: " . $Reducao_Area . "<br>";
 
 
 
-$stmtr = $conn->prepare("SELECT  revisao, COD, estadoSql FROM ensaio_tracao WHERE versao = ?");
-$stmtr->bind_param("s", $_SESSION['versao']);
+$stmtr = $conn->prepare("SELECT revisao, COD, estadoSql FROM ensaio_tracao WHERE versao = ? AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE versao = ?)");
+$stmtr->bind_param("ss", $_SESSION['versao'], $_SESSION['versao']);
+
 $stmtr->execute();
 $stmtr->bind_result($revisao, $COD, $estadoSql);
 $stmtr->fetch(); // Recupera os resultados
@@ -61,26 +62,83 @@ $_SESSION['revisao'] = $revisao;
 echo 'estado: ' . $_SESSION['estadoSql'] . '<br>';
 echo 'COD: ' . $_SESSION['COD'] . '<br>';
 echo 'revisao: ' . $_SESSION['revisao'] . '<br>';
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "relatorios";
 
+try {
+  // Estabelecendo a conexão PDO
+  $pdo = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+  
+  // Definindo o modo de erro do PDO como exceção
+  $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
+  // Definindo o modo de erro do PDO como exceção
 // SQL para inserir os dados
 $sql_insert = "INSERT INTO ensaio_tracao (estadoSql, COD, COD_CLIENTE, versao, revisao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade) 
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-// Preparar a declaração
-$stmt_insert = $conn->prepare($sql_insert);
+// Preparando a declaração SQL
+$stmt = $pdo->prepare($sql_insert);
+$versao =$_SESSION['versao'];
+$versao = $versao + 0.01;
+$_SESSION['versao'] = $versao;
 
-if ($stmt_insert === false) {
-    die("Erro ao preparar a declaração: " . $conn->error);
-}
+$estadoSql = 2;// editado.
+$_SESSION['estadoSql'] = $estadoSql;
 
-// Use $_SESSION em vez de $SESSION
-if ($stmt_insert->bind_param("issiiiiiisssss", $_SESSION['estadoSql'], $_SESSION['COD'], $_SESSION['COD_CLIENTE'], $_SESSION['versao'], $_SESSION['revisao'], $_SESSION['num_relatorio'], $Limite_Resistencia, $Limite_Escoamento,  $Alongamento,  $Reducao_Area,  $conclusao,  $comentarios,  $procediment, $prioridade) &&
-    $stmt_insert->execute()) {
-    echo "Dados inseridos com sucesso!";
+
+// Ligando os parâmetros
+$stmt->bindParam(1, $_SESSION['estadoSql']);
+$stmt->bindParam(2, $_SESSION['COD']);
+$stmt->bindParam(3, $_SESSION['COD_CLIENTE']);
+$stmt->bindParam(4, $_SESSION['versao']);
+$stmt->bindParam(5, $_SESSION['revisao']);
+$stmt->bindParam(6, $num_relatorio);
+$stmt->bindParam(7, $Limite_Resistencia);
+$stmt->bindParam(8, $Limite_Escoamento);
+$stmt->bindParam(9, $Alongamento);
+$stmt->bindParam(10, $Reducao_Area);
+$stmt->bindParam(11, $conclusao);
+$stmt->bindParam(12, $comentarios);
+$stmt->bindParam(13, $procediment);
+$stmt->bindParam(14, $prioridade);
+
+// Executando a declaração preparada
+$stmt->execute();
+
+// Verificando se a inserção foi bem-sucedida
+if ($stmt->rowCount() > 0) {
+    echo "Inserção bem-sucedida!";
 } else {
-    echo "Erro ao inserir dados: " . $stmt_insert->error;
+    echo "Erro na inserção.";
 }
+
+} catch (PDOException $e) {
+  // Em caso de erro na conexão, exiba uma mensagem de erro
+  echo "Erro na conexão: " . $e->getMessage();
+}
+
+
+
+
+
+
+// // Preparar a declaração
+// $stmt_insert = $conn->prepare($sql_insert);
+
+// if ($stmt_insert === false) {
+//     die("Erro ao preparar a declaração: " . $conn->error);
+// }
+
+// // Use $_SESSION em vez de $SESSION
+// if ($stmt_insert->bind_param("issiiiiiisssss", $_SESSION['estadoSql'], $_SESSION['COD'], $_SESSION['COD_CLIENTE'], $_SESSION['versao'], $_SESSION['revisao'], $_SESSION['num_relatorio'], $Limite_Resistencia, $Limite_Escoamento,  $Alongamento,  $Reducao_Area,  $conclusao,  $comentarios,  $procediment, $prioridade) &&
+//     $stmt_insert->execute()) {
+//     echo "Dados inseridos com sucesso!";
+// } else {
+//     echo "Erro ao inserir dados: " . $stmt_insert->error;
+// }
 
 
 
@@ -122,13 +180,11 @@ switch ($procediment) {
 
 $stmtr->close(); // Fechar o cursor para evitar "Commands out of sync"
 $conn->close();
-$stmt_insert->close();
-$conn->close();
-
-$stmt_insert->close();
 
 
-$stmtr->close(); // Fechar o cursor para evitar "Commands out of sync"
+
+
+
 
 ?>
 

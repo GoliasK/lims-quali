@@ -5,7 +5,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 session_start();
 
 // Add this block to validate and sanitize the input
-$requiredFields = ['Id', 'amostra', 'fornecedor','versao'];
+$requiredFields = ['CODM', 'amostra', 'fornecedor','versao'];
 foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
         echo "Error: Required field '$field' is missing.";
@@ -103,7 +103,7 @@ $data = [
 ];
 
 $allowedFields = [
-    'amostra', 'Id','versao', 'fornecedor', 'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min',
+    'amostra', 'CODM','versao', 'fornecedor', 'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min',
     'Cr_min', 'Ni_min', 'Mo_min', 'Cu_min', 'N_min', 'Al_min', 'V_min',
     'W_min', 'C_max', 'Mn_max', 'P_max', 'S_max', 'Si_max', 'Cr_max', 
     'Ni_max', 'Mo_max', 'Cu_max', 'N_max', 'Al_max', 'V_max', 'W_max',
@@ -143,7 +143,7 @@ require_once "conectorM.php";
 // Prepare and bind parameters
 $stmt = $conn->prepare(
     "   INSERT INTO especificacao (
-        amostra,versao, Id, fornecedor,
+        amostra,versao, CODM, fornecedor,
         C_min, Mn_min, P_min, S_min, Si_min, Cr_min, Ni_min, Mo_min, Cu_min, N_min, Al_min, V_min, W_min,
         C_max, Mn_max, P_max, S_max, Si_max, Cr_max, Ni_max, Mo_max, Cu_max, N_max, Al_max, V_max, W_max,
         Co_min, Ti_min, Pb_min, B_min, Ca_min, Mg_min, Ce_min, Zr_min, Ta_min, Sn_min,
@@ -174,7 +174,7 @@ if ($stmt === false) {
 
     $stmt->bind_param(
         str_repeat("s", 86),
-        $data['amostra'], $versao, $data['Id'], $data['fornecedor'],
+        $data['amostra'], $versao, $data['CODM'], $data['fornecedor'],
         $data['C_min'], $data['Mn_min'], $data['P_min'], $data['S_min'], $data['Si_min'], $data['Cr_min'], $data['Ni_min'],
         $data['Mo_min'], $data['Cu_min'], $data['N_min'], $data['Al_min'], $data['V_min'], $data['W_min'], $data['C_max'],
         $data['Mn_max'], $data['P_max'], $data['S_max'], $data['Si_max'], $data['Cr_max'], $data['Ni_max'], $data['Mo_max'],

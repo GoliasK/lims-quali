@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         WHERE versao = (
             SELECT MAX(versao) 
             FROM especificacao 
-            WHERE id = '$numeroversao'
+            WHERE CODM = '$numeroversao'
         );";
 
        // Executar a consulta SQL usando a conexão previamente estabelecida
@@ -48,8 +48,8 @@ echo "<div class='tabela-container'>";
 echo "<h2>Análise ou Ensaios</h2>";
 
 echo "<tr>";
-echo "<td>Id: </td>";
-echo "<td><input type='text' name='Id' value='" . $row["Id"] . "'></td>";
+echo "<td>CODM: </td>";
+echo "<td><input type='text' name='CODM' value='" . $row["CODM"] . "'></td>";
 
 echo "<tr>";
 echo "<td> Versão: </td>";
