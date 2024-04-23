@@ -47,10 +47,11 @@ echo "Alongamento_min: " . $Alongamento . "<br>";
 echo "Reducao_Area_min: " . $Reducao_Area . "<br>";
 
 
+
 $stmtr = $conn->prepare("SELECT  revisao, COD, estadoSql FROM ensaio_tracao WHERE versao = ?");
 $stmtr->bind_param("s", $_SESSION['versao']);
 $stmtr->execute();
-$stmtr->bind_result( $revisao, $COD, $estadoSql);
+$stmtr->bind_result($revisao, $COD, $estadoSql);
 $stmtr->fetch(); // Recupera os resultados
 
 $_SESSION['estadoSql'] = $estadoSql;
@@ -74,12 +75,15 @@ if ($stmt_insert === false) {
 }
 
 // Use $_SESSION em vez de $SESSION
-if ($stmt_insert->bind_param("iisiiiiiisssss", $_SESSION['estadoSql'], $_SESSION['COD'], $_SESSION['COD_CLIENTE'], $_SESSION['versao'], $_SESSION['revisao'],$_SESSION['num_relatorio'], $Limite_Resistencia, $Limite_Escoamento,  $Alongamento,  $Reducao_Area,  $conclusao,  $comentarios,  $procediment, $prioridade) &&
+if ($stmt_insert->bind_param("issiiiiiisssss", $_SESSION['estadoSql'], $_SESSION['COD'], $_SESSION['COD_CLIENTE'], $_SESSION['versao'], $_SESSION['revisao'], $_SESSION['num_relatorio'], $Limite_Resistencia, $Limite_Escoamento,  $Alongamento,  $Reducao_Area,  $conclusao,  $comentarios,  $procediment, $prioridade) &&
     $stmt_insert->execute()) {
     echo "Dados inseridos com sucesso!";
 } else {
     echo "Erro ao inserir dados: " . $stmt_insert->error;
 }
+
+
+
 
 
 
@@ -116,8 +120,10 @@ switch ($procediment) {
       break;
 }
 
+$stmtr->close(); // Fechar o cursor para evitar "Commands out of sync"
 $conn->close();
-
+$stmt_insert->close();
+$conn->close();
 
 $stmt_insert->close();
 
