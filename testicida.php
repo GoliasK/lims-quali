@@ -24,6 +24,8 @@ $result_revisao = $conn->query($sql_revisao);
 $max_revisao = $result_revisao->fetch_assoc()['max_revisao'];
 $revisao = $max_revisao + 1;
 
+
+// ta faltando id, ensaio_tracao, revisao e arrumar a
 // Variáveis do PHP
 $ano = date("y");
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
@@ -41,18 +43,18 @@ $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade = $_POST['prioridade'];
-echo "Limite_Resistencia_min: " . $Limite_Resistencia . "<br>";
-echo "Limite_Escoamento_min: " . $Limite_Escoamento . "<br>";
-echo "Alongamento_min: " . $Alongamento . "<br>";
-echo "Reducao_Area_min: " . $Reducao_Area . "<br>";
+echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
+echo "Limite_Escoamento: " . $Limite_Escoamento . "<br>";
+echo "Alongamento: " . $Alongamento . "<br>";
+echo "Reducao_Area: " . $Reducao_Area . "<br>";
 
 
 
-$stmtr = $conn->prepare("SELECT revisao, COD, estadoSql FROM ensaio_tracao WHERE versao = ? AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE versao = ?)");
+$stmtr = $conn->prepare("SELECT revisao, COD, estadoSql,  id, ensaio_tracao, revisao e  versao FROM ensaio_tracao WHERE versao = ? AND versao = (SELECT MAX(versao) FROM ensaio_tracao WHERE versao = ?)");
 $stmtr->bind_param("ss", $_SESSION['versao'], $_SESSION['versao']);
 
 $stmtr->execute();
-$stmtr->bind_result($revisao, $COD, $estadoSql);
+$stmtr->bind_result($revisao, $COD, $estadoSql, $id, $ensaio_tracao, $versao);
 $stmtr->fetch(); // Recupera os resultados
 
 $_SESSION['estadoSql'] = $estadoSql;
@@ -76,15 +78,16 @@ try {
 
   // Definindo o modo de erro do PDO como exceção
 // SQL para inserir os dados
-$sql_insert = "INSERT INTO ensaio_tracao (estadoSql, COD, COD_CLIENTE, versao, revisao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade) 
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+$sql_insert = "INSERT INTO ensaio_tracao (estadoSql, COD, COD_CLIENTE, versao, revisao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade,  id, ensaio_tracao, revisao) 
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
 
 // Preparando a declaração SQL
 $stmt = $pdo->prepare($sql_insert);
-$versao =$_SESSION['versao'];
-$versao = $versao + 0.01;
-$_SESSION['versao'] = $versao;
 
+$versao = isset($versao) ? ($versao + 0.01) : ($versao + 0.01);
+$_SESSION['versao'] = $versao;
+echo $_SESSION['versao'];
 $estadoSql = 2;// editado.
 $_SESSION['estadoSql'] = $estadoSql;
 
@@ -104,6 +107,9 @@ $stmt->bindParam(11, $conclusao);
 $stmt->bindParam(12, $comentarios);
 $stmt->bindParam(13, $procediment);
 $stmt->bindParam(14, $prioridade);
+$stmt->bindParam(15, $id);
+$stmt->bindParam(16, $ensaio_tracao);
+$stmt->bindParam(17, $revisao);
 
 // Executando a declaração preparada
 $stmt->execute();
