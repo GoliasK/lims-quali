@@ -62,10 +62,10 @@ $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade = $_POST['prioridade'];
 echo $num_relatorio . '<br>';
-echo "Limite_Resistencia_min: " . $Limite_Resistencia . "<br>";
-echo "Limite_Escoamento_min: " . $Limite_Escoamento . "<br>";
-echo "Alongamento_min: " . $Alongamento . "<br>";
-echo "Reducao_Area_min: " . $Reducao_Area . "<br>";
+echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
+echo "Limite_Escoamento: ". $Limite_Escoamento . "<br>";
+echo "Alongamento: " . $Alongamento . "<br>";
+echo "Reducao_Area: " . $Reducao_Area . "<br>";
 echo "conclusao: " . $conclusao . "<br>";
 echo "comentarios: " . $comentarios . "<br>";
 echo "procedimento: " . $procediment . "<br>";
@@ -388,7 +388,7 @@ doc.text(assinatura,150, 276);
 doc.setFontSize(8);
 var finali = 'Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.';
 doc.text(finali,22,290);
-var form = 'Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisoes ?>;';
+var form = 'Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;';
 doc.text(form,150,296);
 				
           // Adicionar imagens  
