@@ -67,7 +67,7 @@ if ($stmtc->fetch()) {
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
     $_SESSION['ordem_servico'] = $ordem_servico;
-    $_SESSION['estadoSql'] = $estadoSql;
+   
     echo $_SESSION['versao'] ;
     echo "<br>";
     $_SESSION['id'];
@@ -168,12 +168,14 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
         $result = $ronn->query($sql);
 
         // Verifica se a consulta foi bem-sucedida
+        $estadoSql = null; // Define a variável fora do bloco if
+
         if ($result) {
             $rowEstado = $result->fetch_assoc();
-            $estado = isset($rowEstado['estadoSql']) ? $rowEstado['estadoSql'] : null;
-            
+            $estadoSql = isset($rowEstado['estadoSql']) ? $rowEstado['estadoSql'] : null;
+        
             // Define a classe com base no estado
-            switch ($estado) {
+            switch ($estadoSql) {
                 case 0:
                     $class = "recem-gerado";
                     break;
@@ -188,12 +190,11 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a><br>";
-        } 
-    } 
+            echo "<a href='relatorio_teste.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estadoSql})</a><br>";
+        }
+    }
 }
-
-
+        
 
 
 

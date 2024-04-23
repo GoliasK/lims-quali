@@ -4,7 +4,7 @@ já que considerando que esse site está funcionando, e ainda recebendo variavel
 <?php
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'] ;
-echo $ordem_servico . '<br>';
+
 $COD =$_SESSION['COD']; 
 echo $_SESSION['COD'] . '<br>';
 $versao = $_SESSION['versao'];
@@ -407,47 +407,5 @@ doc.text(form,150,296);
   </script>
 
 
-
-
-
-<!-- 
-  Primeira tentativa de cabeçalho 
-<script>
-function cabecalho(){
-      var receberArquivo = document.getElementById("image").files;
-
-      if (receberArquivo.length > 0) {
-        var carregarImagem = receberArquivo[0];
-        var lerArquivo = new FileReader();
-
-        lerArquivo.onloadend = function(arquivoCarregado){
-          var imagemBase64 = arquivoCarregado.target.result;
-
-          var novaImagem = document.createElement('img');
-          novaImagem.src = imagemBase64;
-          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-
-          var doc = new jsPDF();
-          // Texto do cabeçalho
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\nNúmero de Relatório: <?php echo $num_relatorio; ?>';
-          // Adicionar cabeçalho
-          doc.text(cabecalhoTexto, 69, 12);
-          doc.setFontSize(7);  // Definindo o tamanho da fonte
-
-          // Adicionar imagens
-          var imagem_logo = document.getElementById('imagem_logo');
-          var imagem_QRcode = document.getElementById('imagem_QRcode');
-          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
-          doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
-
-          // É aqui que finaliza o arquivo 
-          doc.save('a4.pdf');
-        }
-
-        lerArquivo.readAsDataURL(carregarImagem);  
-      }
-    }
-    </script> -->
 </body>
 </html>
