@@ -3,7 +3,12 @@ já que considerando que esse site está funcionando, e ainda recebendo variavel
 
 <?php
 session_start();
-
+$ordem_servico = $_SESSION['ordem_servico'] ;
+echo $ordem_servico . '<br>';
+$COD =$_SESSION['COD']; 
+echo $_SESSION['COD'] . '<br>';
+$versao = $_SESSION['versao'];
+echo $versao . '<br>';
 
 // Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
@@ -17,15 +22,29 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-
-// Incremento da revisão
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao FROM ensaio_tracao";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
-$max_revisao = $result_revisao->fetch_assoc()['max_revisao'];
-$revisao = $max_revisao + 1;
+
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    // Verifica se a consulta retornou algum resultado
+    if ($row['max_revisao'] !== null) {
+        // Incrementa o valor máximo da revisão em 1
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        // Se não houver registros correspondentes, define a revisão como 1
+        $max_revisao = 1;
+    }
+    // Armazena também o valor de ensaio_tracao
+    $ensaio_tracao = $row['ensaio_tracao'];
+    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
+    $revisao = $max_revisao;
+} else {
+    // Se houver um erro na consulta
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
 
 
-// ta faltando id, ensaio_tracao, revisao e arrumar a
 // Variáveis do PHP
 $ano = date("y");
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
@@ -34,7 +53,6 @@ $cod_teste = "01";
 
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
-echo $num_relatorio . '<br>';
 $Limite_Resistencia = $_POST['Limite_Resistencia'];
 $Limite_Escoamento = $_POST['Limite_Escoamento'];
 $Alongamento = $_POST['Alongamento'];
@@ -43,108 +61,28 @@ $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade = $_POST['prioridade'];
-echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
-echo "Limite_Escoamento: " . $Limite_Escoamento . "<br>";
-echo "Alongamento: " . $Alongamento . "<br>";
-echo "Reducao_Area: " . $Reducao_Area . "<br>";
+echo $num_relatorio . '<br>';
+echo "Limite_Resistencia_min: " . $Limite_Resistencia . "<br>";
+echo "Limite_Escoamento_min: " . $Limite_Escoamento . "<br>";
+echo "Alongamento_min: " . $Alongamento . "<br>";
+echo "Reducao_Area_min: " . $Reducao_Area . "<br>";
+echo "conclusao: " . $conclusao . "<br>";
+echo "comentarios: " . $comentarios . "<br>";
+echo "procedimento: " . $procediment . "<br>";
+echo "prioridade: " . $prioridade . "<br>";
+echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
+$estadoSql =1;
+// Construa a consulta SQL de inserção
+$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$prioridade', '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao')";
 
-
-$stmtr = $conn->prepare("SELECT revisao, COD, estadoSql,  id, ensaio_tracao, revisao e  versao FROM ensaio_tracao WHERE versao = ? AND versao = (SELECT MAX(versao) FROM ensaio_tracao WHERE versao = ?)");
-$stmtr->bind_param("ss", $_SESSION['versao'], $_SESSION['versao']);
-
-$stmtr->execute();
-$stmtr->bind_result($revisao, $COD, $estadoSql, $id, $ensaio_tracao, $versao);
-$stmtr->fetch(); // Recupera os resultados
-
-$_SESSION['estadoSql'] = $estadoSql;
-$_SESSION['COD'] = $COD;
-$_SESSION['revisao'] = $revisao;
-
-echo 'estado: ' . $_SESSION['estadoSql'] . '<br>';
-echo 'COD: ' . $_SESSION['COD'] . '<br>';
-echo 'revisao: ' . $_SESSION['revisao'] . '<br>';
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-
-try {
-  // Estabelecendo a conexão PDO
-  $pdo = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-  
-  // Definindo o modo de erro do PDO como exceção
-  $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-  // Definindo o modo de erro do PDO como exceção
-// SQL para inserir os dados
-$sql_insert = "INSERT INTO ensaio_tracao (estadoSql, COD, COD_CLIENTE, versao, revisao, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade,  id, ensaio_tracao, revisao) 
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-
-// Preparando a declaração SQL
-$stmt = $pdo->prepare($sql_insert);
-
-$versao = isset($versao) ? ($versao + 0.01) : ($versao + 0.01);
-$_SESSION['versao'] = $versao;
-echo $_SESSION['versao'];
-$estadoSql = 2;// editado.
-$_SESSION['estadoSql'] = $estadoSql;
-
-
-// Ligando os parâmetros
-$stmt->bindParam(1, $_SESSION['estadoSql']);
-$stmt->bindParam(2, $_SESSION['COD']);
-$stmt->bindParam(3, $_SESSION['COD_CLIENTE']);
-$stmt->bindParam(4, $_SESSION['versao']);
-$stmt->bindParam(5, $_SESSION['revisao']);
-$stmt->bindParam(6, $num_relatorio);
-$stmt->bindParam(7, $Limite_Resistencia);
-$stmt->bindParam(8, $Limite_Escoamento);
-$stmt->bindParam(9, $Alongamento);
-$stmt->bindParam(10, $Reducao_Area);
-$stmt->bindParam(11, $conclusao);
-$stmt->bindParam(12, $comentarios);
-$stmt->bindParam(13, $procediment);
-$stmt->bindParam(14, $prioridade);
-$stmt->bindParam(15, $id);
-$stmt->bindParam(16, $ensaio_tracao);
-$stmt->bindParam(17, $revisao);
-
-// Executando a declaração preparada
-$stmt->execute();
-
-// Verificando se a inserção foi bem-sucedida
-if ($stmt->rowCount() > 0) {
-    echo "Inserção bem-sucedida!";
+// Executar a consulta de inserção
+if ($conn->query($sql_insert) === TRUE) {
+    echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro na inserção.";
+    echo "Erro ao inserir dados: " . $conn->error;
 }
 
-} catch (PDOException $e) {
-  // Em caso de erro na conexão, exiba uma mensagem de erro
-  echo "Erro na conexão: " . $e->getMessage();
-}
-
-
-
-
-
-
-// // Preparar a declaração
-// $stmt_insert = $conn->prepare($sql_insert);
-
-// if ($stmt_insert === false) {
-//     die("Erro ao preparar a declaração: " . $conn->error);
-// }
-
-// // Use $_SESSION em vez de $SESSION
-// if ($stmt_insert->bind_param("issiiiiiisssss", $_SESSION['estadoSql'], $_SESSION['COD'], $_SESSION['COD_CLIENTE'], $_SESSION['versao'], $_SESSION['revisao'], $_SESSION['num_relatorio'], $Limite_Resistencia, $Limite_Escoamento,  $Alongamento,  $Reducao_Area,  $conclusao,  $comentarios,  $procediment, $prioridade) &&
-//     $stmt_insert->execute()) {
-//     echo "Dados inseridos com sucesso!";
-// } else {
-//     echo "Erro ao inserir dados: " . $stmt_insert->error;
-// }
 
 
 
@@ -184,7 +122,6 @@ switch ($procediment) {
       break;
 }
 
-$stmtr->close(); // Fechar o cursor para evitar "Commands out of sync"
 $conn->close();
 
 

@@ -1,5 +1,7 @@
 <?php
+
  session_start(); // Inicie a sessão
+
 $ordem_servico = $_POST['ordem_servico'];
 $_SESSION['ordem_servico'] = $ordem_servico;
 $servername = "localhost";
@@ -64,6 +66,8 @@ if ($stmtc->fetch()) {
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
+    $_SESSION['ordem_servico'] = $ordem_servico;
+    $_SESSION['estadoSql'] = $estadoSql;
     echo $_SESSION['versao'] ;
     echo "<br>";
     $_SESSION['id'];
