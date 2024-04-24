@@ -116,7 +116,7 @@
 
 <?php
 session_start();
-
+$ordem_servico = $_SESSION['ordem_servico'];
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -169,10 +169,30 @@ $ano = date("y"); // Obtém o ano atual
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
-$revisoes = 0; // Inicializa a quantidade de revisões
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
+$result_revisao = $ronn->query($sql_revisao);
+
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    // Verifica se a consulta retornou algum resultado
+    if ($row['max_revisao'] !== null) {
+        // Incrementa o valor máximo da revisão em 1
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        // Se não houver registros correspondentes, define a revisão como 1
+        $max_revisao = 1;
+    }
+    // Armazena também o valor de ensaio_tracao
+    $ensaio_tracao = $row['ensaio_tracao'];
+    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
+    $revisao = $max_revisao;
+} else {
+    // Se houver um erro na consulta
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
 
 // Número de relatório
-$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
+$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
  
 ?>
 
@@ -182,6 +202,8 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" name="endereco" value="  " required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
                 <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>
@@ -346,7 +368,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisoes";
     </h4>
 
 <!-- ainda preciso ver oque disso realmente é importante  -->
-<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisoes?>'</h5>
+<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
 
 <button class="bts" type="submit" name="submit">Cadastrar</button>
     </form>

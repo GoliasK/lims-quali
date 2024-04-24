@@ -61,6 +61,7 @@ $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade = $_POST['prioridade'];
+$endereco = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
 echo "Limite_Escoamento: ". $Limite_Escoamento . "<br>";
@@ -149,6 +150,8 @@ $conn->close();
   <script>
     // função para converter imagem para base64
     function converterImagem(){
+        var ypagina =34;
+        var maxWidth = 180;
       var receberArquivo = document.getElementById("imagem_usuario").files;
 
       if (receberArquivo.length > 0) {
@@ -163,61 +166,78 @@ $conn->close();
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
 
           var doc = new jsPDF();
-          // Texto do cabeçalho
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\n Número de Relatório: <?php echo $num_relatorio; ?>';
-          // Adicionar cabeçalho
-          doc.text(cabecalhoTexto, 69, 12);
-          doc.setFontSize(12);  // Definindo o tamanho da fonte
-          var texto = 'Solicitante: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?>';
-          doc.text(texto, 10,34);
-          var Endereço = 'Endereço: ';
-          doc.text(Endereço, 10, 40);
-          var Identificação_Fornecida_Pelo_Solicitante = 'Identificação Fornecida Pelo Solicitante';
-          doc.text(Identificação_Fornecida_Pelo_Solicitante, 10, 46);
-          var Amostra = 'Amostra: <?php echo htmlspecialchars( $_SESSION['amostra']  ); ?>';
-          doc.text(Amostra, 10, 52);
-          var Material = 'Material: <?php echo htmlspecialchars( $_SESSION['material']  ); ?>';
-          doc.text(Material, 10, 58);
-          var Fornecedor = 'Fornecedor: ';
-          doc.text(Fornecedor, 10, 64);
-          var ensaio = 'Ensaio(s) / Análise(s) Solicitado(s): Ensaio de Tração';
-          doc.text(ensaio, 10, 70);
-          doc.setFontSize(15); 
-          var Resultado = 'Resultados obtidos '	;		 
-          doc.text(Resultado,80, 87);	
-          doc.setFontSize(10); 
-          var propriedade = 'Propiedades Mecanicas	   Limite de Resistência    Limite de Escoamento    Alongamento    Redução de Área 	'												
-          doc.text(propriedade,17, 96);
-          var propriedade2 = '     (MPa)                              (MPa)                        (%)                       (%)		'	
-          doc.text(propriedade2,72, 102);
-          var especificacao = 'Especificado ';
-          doc.text(especificacao,10, 115);
+
+
+
+
+ // Introdução dos dados 
+// Introdução dos dados 
+ypagina = 34;
+doc.setFontSize(12);  // Definindo o tamanho da fonte
+
+var maxWidth = 180; // Largura máxima permitida para o texto
+
+// Função para adicionar texto com quebra de linha
+function addTextWithLineBreak(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 6; // Aumenta a posição y para a próxima linha
+    }
+}
+
+addTextWithLineBreak('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreak('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina,maxWidth);
+
+addTextWithLineBreak('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreak('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreak('Fornecedor: ', 10, ypagina, maxWidth);
+addTextWithLineBreak('Ensaio(s) / Análise(s) Solicitado(s): Ensaio de Tração', 10, ypagina, maxWidth);
+
+
+if (ypagina < 87) {
+    ypagina = 87;
+}
+
+// Resultados 
+doc.setFontSize(15); 
+addTextWithLineBreak('Resultados obtidos', 80, ypagina, maxWidth);	
+doc.setFontSize(10); 
+ypagina += 5;
+ytabela = 130;
+doc.line(9, ypagina, 200, ypagina); // Linha superior
+yTcima = ypagina;
+ypagina -= 2;
+addTextWithLineBreak('Propiedades Mecanicas      Limite de Resistência    Limite de Escoamento    Alongamento    Redução de Área 	', 17, ypagina, maxWidth);
+addTextWithLineBreak('     (MPa)                              (MPa)                        (%)                       (%)		', 72, ypagina, maxWidth);
+ypagina += 1;
+doc.line(9, ypagina, 200, ypagina); // Linha meio cima
+ypagina += 6;
+doc.line(60, ypagina, 200, ypagina); // Linha meio cima
+ypagina += 2;
+addTextWithLineBreak('Especificado ', 10, ypagina, maxWidth);
+
 
 // Adiciona linhas horizontais
-doc.line(9, 92, 200, 92); // Linha superior
-doc.line(9, 103, 200, 103); // Linha meio cima
-doc.line(60, 113, 200, 113); // Linha meio cima
-doc.line(9, 122, 200, 122); // Linha inferior
-doc.line(9, 130, 200, 130); // Linha inferior
+// doc.line(9, 92, 200, 92); // Linha superior
+// doc.line(9, 103, 200, 103); // Linha meio cima
+// doc.line(60, 113, 200, 113); // Linha meio cima
+// doc.line(9, 122, 200, 122); // Linha inferior
+// doc.line(9, 130, 200, 130); // Linha inferior
 
-// Adiciona linhas verticais
-doc.line(9, 92, 9, 130); // Linha esquerda
-doc.line(60, 92, 60, 130); // Primeira linha vertical
-doc.line(100, 92, 100, 130); // Segunda linha vertical
-doc.line(140, 92, 140, 130); // Terceira linha vertical
-doc.line(165, 92, 165, 130); // Quarta linha vertical
-doc.line(200, 92, 200, 130); // Linha direita
+// // Adiciona linhas verticais
+
 
 var x = 40;
-var y = 108;
+var y = ypagina-9;
 
 // Adiciona o cabeçalho da tabela
 doc.setFontSize(10);
 
 // Adiciona os valores mínimos
-doc.text("Min.", 45, 108);
-doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x+40, 108);
+doc.text("Min.", 45, y);
+doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x+40, y);
 doc.text((<?php echo $_SESSION['Limite_Escoamento_min'] ?>).toString(), x + 78, y);
 doc.text((<?php echo $_SESSION['Alongamento_min'] ?>).toString(), x + 110, y);
 doc.text((<?php echo $_SESSION['Reducao_Area_min'] ?>).toString(), x + 138, y); 
@@ -229,7 +249,8 @@ doc.text((<?php echo $_SESSION['Limite_Resistencia_max'] ?>).toString(), x + 40,
 doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(),x + 78, y);
 doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(),x + 110, y);
 doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);
-
+ yLinha = y+4
+doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.text("Obtido.", 25, y);
 doc.text((<?php echo $Limite_Resistencia?>).toString(), x + 40, y);
@@ -237,11 +258,31 @@ doc.text((<?php echo $Limite_Escoamento?>).toString(),x + 78, y);
 doc.text((<?php echo $Alongamento?>).toString(),x + 110, y);
 doc.text((<?php echo $Reducao_Area?>).toString(), x + 138, y);
 
+yTbaixo = y+2;
+// // Adiciona linhas verticais
+doc.line(9, yTcima, 9, yTbaixo); // Linha esquerda
+doc.line(60, yTcima, 60, yTbaixo); // Primeira linha vertical
+doc.line(100, yTcima, 100, yTbaixo); // Segunda linha vertical
+doc.line(140, yTcima, 140, yTbaixo); // Terceira linha vertical
+doc.line(165, yTcima, 165, yTbaixo); // Quarta linha vertical
+doc.line(200, yTcima, 200, yTbaixo); // Linha direita
+//linhas
+doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
+
+
 doc.setFontSize(15); 
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, 140);
 doc.setFontSize(10);
-// Texto de conclusão
+
+
+
+
+
+
+// Texto de conclusão 
+
+ypagina = 150;
 var conclusao = 'Conclusão: <?php echo $conclusao ?>';
 
 // Largura máxima permitida para o texto
@@ -252,14 +293,17 @@ var lines = doc.splitTextToSize(conclusao, maxWidth);
 
 // Define a posição inicial para o texto de conclusão
 var xConclusao = 9;
-var yConclusao = 150;
+var yConclusao = ypagina;
 
 // Adiciona o texto de conclusão linha por linha
 for (var i = 0; i < lines.length; i++) {
     doc.text(lines[i], xConclusao, yConclusao);
-    yConclusao += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
+    yConclusao += 4; // Ajuste conforme necessário para o espaçamento entre as linhas
 }
-
+ypagina = yConclusao;
+if(ypagina<162){
+    ypagina = 162;
+}
 var comentarios = 'Comentarios: <?php echo $comentarios ?>';
 
 // Largura máxima permitida para o texto
@@ -270,13 +314,19 @@ var lines = doc.splitTextToSize(comentarios, maxWidth);
 
 // Define a posição inicial para o texto de conclusão
 var xcomentarios = 9;
-var ycomentarios = 162;
+var ycomentarios = ypagina;
 
 // Adiciona o texto de conclusão linha por linha
 for (var i = 0; i < lines.length; i++) {
     doc.text(lines[i], xcomentarios, ycomentarios);
-    ycomentarios += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
+    ycomentarios += 4; // Ajuste conforme necessário para o espaçamento entre as linhas
 }
+ypagina = ycomentarios;
+
+if(ypagina < 179){
+    ypagina = 179;
+}
+
 
 // Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 var equip ='Equipamentos utilizados na realização dos ensaios'; // titulo de equipamento
@@ -351,6 +401,9 @@ for (var i = 0; i < lines.length; i++) {
     yprioridade += 5; // Ajuste conforme necessário para o espaçamento entre as linhas
 }
 
+
+
+
 //Datas finalização
 doc.setFontSize(11);
 var dataR = 'Data de Recepção';
@@ -391,12 +444,21 @@ doc.text(finali,22,290);
 var form = 'Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;';
 doc.text(form,150,296);
 				
-          // Adicionar imagens  
+
+
+
+
+
+          // Texto do cabeçalho
+          doc.setFontSize(9);  // Definindo o tamanho da fonte
+          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br\n Número de Relatório: <?php echo $num_relatorio; ?>';
+          // Adicionar cabeçalho
+          doc.text(cabecalhoTexto, 69, 12);
+                  // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
           doc.addImage(imagem_QRcode, 'JPEG', 180, 8, 18, 18);
-
           // É aqui que finaliza o arquivo 
           doc.save('a4.pdf');
         }
