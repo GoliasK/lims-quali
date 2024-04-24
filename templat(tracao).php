@@ -256,7 +256,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
             <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
             <tbody>
                 <tr>
-                    <td>§ Máquina de Ensaio Universal</td>
+                    <td>▪ Máquina de Ensaio Universal</td>
                     <td>EQ-QS: 006</td>
                     <td>Modelo: UPB-20</td>
                 </tr>
@@ -266,7 +266,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                     <td></td>
                 </tr>
                 <tr>
-                    <td>Paquímetro Universal</td>
+                    <td>▪ Paquímetro Universal</td>
                     <td>EQ-QS: 008</td>
                     <td></td>
                 </tr>
@@ -276,7 +276,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                     <td>35929</td>
                 </tr>
                 <tr>
-                    <td>§ Termohigrômetro</td>
+                    <td>▪ Termohigrômetro</td>
                     <td>EQ-QS: 012</td>
                     <td></td>
                 </tr>
