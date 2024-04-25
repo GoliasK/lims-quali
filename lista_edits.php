@@ -209,22 +209,19 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
         } 
     } 
 }
-$endereço= NULL;
 
-$sql = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id DESC LIMIT 1";
-$result = $ronn->query($sql);
+
+$endereço = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
+$result = $ronn->query($endereço);
 
 if ($result->num_rows > 0) {
-    // Exibe o endereço
-    while($row = $result->fetch_assoc()) {
-        $endereço = $row["endereço"];
-        echo "O endereço é: " . $endereço;
-    }
+    // Extrai o resultado da consulta
+    $row = $result->fetch_assoc();
+    $endereço = $row["endereço"];
+    echo "O endereço é: " . $endereço;
 } else {
     echo "Nenhum resultado encontrado.";
 }
-echo $endereço . '<br>';
-
 
 // Uso da função
 $tipoTeste = 'analise_falhas';

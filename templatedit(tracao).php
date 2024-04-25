@@ -191,10 +191,10 @@ if ($result_revisao) {
 
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
- $endereço= NULL;
 
- $sql = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
- $result = $ronn->query($sql);
+
+ $endereço = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
+ $result = $ronn->query($endereço);
  
  if ($result->num_rows > 0) {
      // Extrai o resultado da consulta
@@ -204,7 +204,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
  } else {
      echo "Nenhum resultado encontrado.";
  }
- 
+ // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
 ?>
 
 <form id="pdfForm" method="POST" action="testicida.php">

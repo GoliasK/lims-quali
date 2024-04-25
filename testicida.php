@@ -63,6 +63,7 @@ $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
+$prioridade4 = $_POST['prioridade4'];
 $endereço = $_POST['endereço'];
 echo $num_relatorio . '<br>';
 echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
@@ -76,7 +77,7 @@ echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
 $estadoSql =1;
 // Construa a consulta SQL de inserção
-$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3, endereço) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3', '$endereço')";
+$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3,prioridade4, endereço) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3','$prioridade4', '$endereço')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -161,7 +162,38 @@ switch ($prioridade1) {
         echo " procediment não definida";
         break;
   }
+  switch ($prioridade4) {
+    case 1:
+        $prioridade4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        break;
+    case 2:
+        $prioridade4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        break;
+    case 3:
+        $prioridade4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        break;
+    case 4:
+        $prioridade4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        break;
+    case 5:
+        $prioridade4 = "Procedimento interno IT 001.";
+    default:
+        echo " procediment não definida";
+        break;
+  }
 
+  $endereco = null;
+  $sql = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id DESC LIMIT 1";
+  $result = $conn->query($sql);
+  
+  if ($result->num_rows > 0) {
+      // Extrai o resultado da consulta
+      $row = $result->fetch_assoc();
+      $endereco = $row["endereço"];
+      echo "O endereço é: " . $endereco;
+  } else {
+      echo "Nenhum resultado encontrado.";
+  }
 
 $conn->close();
 
@@ -422,8 +454,8 @@ addTextWithLineBreak1('    Termohigrômetro EQ-QS: 012',9, ypagina, maxWidth);
 addTextWithLineBreak1('Certificado Calibração n°	 C/0535/19',9,  ypagina, maxWidth);
 
 //-----------------
-if(ypagina+6<230){
-    ypagina=230;
+if(ypagina+6<220){
+    ypagina=220;
 }
 ypagina +=4;
 doc.setFontSize(10);
@@ -435,8 +467,9 @@ addTextWithLineBreak1('<?php echo $procediment;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade1;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade2;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade3;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade4;?>', 9,ypagina, maxWidth);
 
-
+doc.line(9, ypagina, 200, ypagina); // Linha inferior
 if(ypagina+6 <270){
     ypagina = 270;
 }
@@ -449,13 +482,14 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
 //Datas finalização
 doc.setFontSize(10);
-addNTextWithLineBreak('Data de Recepção',9,  ypagina, maxWidth);
+doc.setFontStyle('bold');
+addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
 doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
 //variaveis para datas
 doc.setFontSize(9);
-
+doc.setFontStyle('normal');
 // Obter a data de hoje
 var hoje = new Date();
 // Extrair o dia, mês e ano
@@ -468,11 +502,11 @@ var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + 
 ypagina +=6;
 // Exibir a data formatada
 console.log(dataFormatada); // Por exemplo, "18/04/2024"
-doc.text(dataFormatada,67,ypagina);
+doc.text(dataFormatada,67,ypagina+3);
 var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
 // Supondo que dataRe seja a string '2024-04-12'
 var dataReFormatada = dataRe.split('-').reverse().join('/');
-doc.text(dataReFormatada, 14, ypagina);
+doc.text(dataReFormatada, 20, ypagina+3);
 
 // tecnicos responsaveis
 var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
@@ -484,7 +518,7 @@ doc.setFontSize(8);
 ypagina +=14;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
+// doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
 
           
 
