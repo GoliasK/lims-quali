@@ -323,20 +323,26 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="2">2024</option>
                             <option value="3">3</option>
                         </select></td><br>
-                        </tr>
-                    <tr>
-                    
-                <!-- <h2>Padrões de Referência</h2> 
-                <p>ASTM E751</p> -->
-                <td><label class="escolha_titulo"  for="prioridadeInput">Padrões de Referência:</label></td><br>
-                    <td> <select id="prioridadeInput" name="prioridade" required>
+                        <td> <select id="prioridadeInput" name="prioridade1" required>
                             <option value="">Select a priority</option>
                             <option value="1">ASTM E751</option>
                             <option value="2">2</option>
                             <option value="3">3</option>
+                        </select></td><br>
+                        <td> <select id="prioridadeInput" name="prioridade2" required>
+                            <option value="">Select a priority</option>
+                            <option value="1">	Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select></td><br>
+                        <td> <select id="prioridadeInput" name="prioridade3" required>
+                            <option value="">Select a priority</option>
+                            <option value="1">	Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
                         </select></td>
-
                         </tr>
+                  
                 </tbody>
 
                 <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
