@@ -76,7 +76,7 @@ echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
 $estadoSql =1;
 // Construa a consulta SQL de inserção
-$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao')";
+$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -90,41 +90,56 @@ switch ($procediment) {
       $procediment = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
       break;
   case 2:
-      $procediment = "estado-pendente";
+      $procediment = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
       break;
   case 3:
-      $procediment = "estado-finalizada";
+      $procediment = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
       break;
+  case 4:
+    $procediment ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+      break;
+    case 5:
+      $procediment="Procedimento interno IT 001.";
   default:
-      echo " procediment não definida";
+      echo  "procediment não definida";
       break;
 }
 switch ($prioridade1) {
     case 1:
-        $prioridade1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade1 = "estado-pendente";
+        $prioridade1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade1 = "estado-finalizada";
+        $prioridade1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
+    case 4:
+        $prioridade1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        break;
+    case 5:
+        $prioridade1 = "Procedimento interno IT 001.";
     default:
-        echo " prioridade1 não definida";
+        echo " procediment não definida";
         break;
   }
   switch ($prioridade2) {
     case 1:
-        $prioridade2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade2 = "estado-pendente";
+        $prioridade2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade2 = "estado-finalizada";
+        $prioridade2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
+    case 4:
+      $prioridade2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        break;
+    case 5:
+        $prioridade2 = "Procedimento interno IT 001.";
     default:
-        echo " prioridade2 não definida";
+        echo " procediment não definida";
         break;
   }
   switch ($prioridade3) {
@@ -132,13 +147,18 @@ switch ($prioridade1) {
         $prioridade3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade3 = "estado-pendente";
+        $prioridade3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade3 = "estado-finalizada";
+        $prioridade3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
+    case 4:
+        $prioridade3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        break;
+    case 5:
+        $prioridade3 = "Procedimento interno IT 001.";
     default:
-        echo " prioridade3 não definida";
+        echo " procediment não definida";
         break;
   }
 
@@ -319,7 +339,7 @@ doc.setFontSize(9);
 doc.setFontStyle('bold');
 doc.text("Min.", 45, y+2);
 doc.setFontStyle('normal');
-doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x+40, y+2);
+doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x + 40, y+2);
 doc.text((<?php echo $_SESSION['Limite_Escoamento_min'] ?>).toString(), x + 78, y+2);
 doc.text((<?php echo $_SESSION['Alongamento_min'] ?>).toString(), x + 110, y+2);
 doc.text((<?php echo $_SESSION['Reducao_Area_min'] ?>).toString(), x + 138, y+2); 
@@ -330,8 +350,8 @@ doc.setFontStyle('bold');
 doc.text("Max.", 45, y);
 doc.setFontStyle('normal');
 doc.text((<?php echo $_SESSION['Limite_Resistencia_max'] ?>).toString(), x + 40, y);
-doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(),x + 78, y);
-doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(),x + 110, y);
+doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(), x + 78, y);
+doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(), x + 110, y);
 doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);
  yLinha = y+4
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
@@ -345,13 +365,7 @@ doc.text((<?php echo $Alongamento?>).toString(),x + 110, y);
 doc.text((<?php echo $Reducao_Area?>).toString(), x + 138, y);
 
 yTbaixo = y+2;
-// // Adiciona linhas verticais
-// doc.line(9, yTcima, 9, yTbaixo); // Linha esquerda
-// doc.line(58, yTcima, 58, yTbaixo); // Primeira linha vertical
-// doc.line(97, yTcima, 97, yTbaixo); // Segunda linha vertical
-// doc.line(135, yTcima, 135, yTbaixo); // Terceira linha vertical
-// doc.line(160, yTcima, 160, yTbaixo); // Quarta linha vertical
-// doc.line(200, yTcima, 200, yTbaixo); // Linha direita
+
 //linhas
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
@@ -502,7 +516,7 @@ doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
         }
 
         lerArquivo.readAsDataURL(carregarImagem);  
-      }
+      }  
     }
     
   </script>
