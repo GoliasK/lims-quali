@@ -194,6 +194,9 @@ if ($result_revisao) {
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
  
+
+
+
 ?>
 
 <form id="pdfForm" method="POST" action="testicida.php">
@@ -202,8 +205,8 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-                <label for="endereco">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value="  " required><br>
+                <label for="endereço">Endereço:</label>
+                <input type="text" id="endereço" name="endereço" value="  " required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
                 <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>
