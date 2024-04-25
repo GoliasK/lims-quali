@@ -204,7 +204,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     break;
             }
             // Exibir o teste com o estado e a classe correspondente
-            echo "<a href='relatorioedit.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a> echo $class;<br>";
+            echo "<a href='relatorio_edits.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a> echo $class;<br>";
             
         } 
     } 
@@ -304,6 +304,7 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 // Uso da função para 'ensaio_tracao'
 $tipoTeste = 'ensaio_tracao';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
+
 
 // Uso da função para 'ensaio_tracao_solda_AWSD1'
 $tipoTeste = 'ensaio_tracao_solda_AWSD1';

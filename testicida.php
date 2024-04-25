@@ -395,7 +395,7 @@ if(ypagina+6 < 179){
     ypagina = 179;
 }
 
-const tamanhoQuadradinho = 2;
+const tamanhoQuadradinho = 1;
 
 // Adicionar o texto após o quadradinho
 ypagina +=6
@@ -422,8 +422,8 @@ addTextWithLineBreak1('    Termohigrômetro EQ-QS: 012',9, ypagina, maxWidth);
 addTextWithLineBreak1('Certificado Calibração n°	 C/0535/19',9,  ypagina, maxWidth);
 
 //-----------------
-if(ypagina+6<225){
-    ypagina=225;
+if(ypagina+6<230){
+    ypagina=230;
 }
 ypagina +=4;
 doc.setFontSize(10);
