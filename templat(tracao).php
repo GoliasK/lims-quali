@@ -17,7 +17,6 @@
         
         }
 
-        
         .table-container {
             display: flex;
             justify-content: space-between;
@@ -158,8 +157,6 @@ if ($stmtm->fetch()) {
     $_SESSION['Limite_Escoamento_max'] = $Limite_Escoamento_max; // Corrigido o nome da variável
     $_SESSION['Alongamento_max'] = $Alongamento_max;
     $_SESSION['Reducao_Area_max'] = $Reducao_Area_max; // Corrigido o nome da variável
- 
-
 
 } else {
     echo "Error: " . $stmtm->error;
@@ -193,12 +190,8 @@ if ($result_revisao) {
 
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
- 
-
-
 
 ?>
-
 <form id="pdfForm" method="POST" action="testicida.php">
 
                 <h1>Ensaio de Tração</h1>
@@ -325,40 +318,40 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade1" >
+                        <td> <select id="prioridade1Input" name="prioridade1" >
                         <option value="">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade2" >
+                        <td> <select id="prioridade2Input" name="prioridade2" >
                         <option value="">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade3" >
+                        <td> <select id="prioridade3Input" name="prioridade3" >
                         <option value="">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade4" >
+                        <td> <select id="prioridade4Input" name="prioridade4" >
                         <option value="">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td>
                         </tr>
                   

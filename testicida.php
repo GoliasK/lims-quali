@@ -44,7 +44,6 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
-
 // Variáveis do PHP
 $ano = date("y");
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
@@ -159,7 +158,7 @@ switch ($prioridade1) {
     case 5:
         $prioridade3 = "Procedimento interno IT 001.";
     default:
-        echo " procediment não definida";
+        echo "procediment não definida";
         break;
   }
   switch ($prioridade4) {
@@ -197,13 +196,7 @@ switch ($prioridade1) {
 
 $conn->close();
 
-
-
-
-
-
 ?>
-
 
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
@@ -239,9 +232,6 @@ $conn->close();
 
           var doc = new jsPDF();
 
-
-
-
  // Introdução dos dados 
 // Introdução dos dados 
 
@@ -265,9 +255,6 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     
     ypagina += 4; // Aumenta a posição y para a próxima linha
 }
-
-
-
 
 function addTextWithLineBreak1(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
@@ -295,9 +282,6 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     ypagina += 6; // Aumenta a posição y para a próxima linha
 }
 
-
-
-
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
@@ -305,7 +289,6 @@ function addTextWithLineBreak(text, x, y, maxWidth) {
         ypagina += 6; // Aumenta a posição y para a próxima linha
     }
 }
-
 
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
@@ -474,7 +457,6 @@ if(ypagina+6 <270){
     ypagina = 270;
 }
 
-
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -519,9 +501,6 @@ ypagina +=14;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
-
-          
-
 
 // Texto do cabeçalho
           doc.setFontSize(11);  // Definindo o tamanho da fonte

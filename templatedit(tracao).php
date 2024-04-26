@@ -160,14 +160,17 @@ if ($stmtm->fetch()) {
     $_SESSION['Reducao_Area_max'] = $Reducao_Area_max; // Corrigido o nome da variável
  
 } else {
-    echo "Error: " . $stmtm->error;
+    echo "Error: 1" . $stmtm->error;
 }
 // Variáveis do PHP
 $ano = date("y"); // Obtém o ano atual
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao, endereço, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
+                FROM ensaio_tracao 
+                WHERE id = '$ordem_servico' 
+                AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -182,6 +185,20 @@ if ($result_revisao) {
     }
     // Armazena também o valor de ensaio_tracao
     $ensaio_tracao = $row['ensaio_tracao'];
+    $endereço =  $row['endereço'];
+     $Limite_Resistencia =$row['Limite_Resistencia'];
+     $Limite_Escoamento =  $row['Limite_Escoamento'];
+      $Alongamento=  $row['Alongamento'];
+       $Reducao_Area=  $row['Reducao_Area'];
+        $conclusao=  $row['conclusao'];
+         $comentarios=  $row['comentarios'];
+          $procediment=  $row['procediment'];
+           $prioridade=  $row['prioridade'];
+            $prioridade1=  $row['prioridade1'];
+             $prioridade2=  $row['prioridade2'];
+              $prioridade3=  $row['prioridade3'];
+              $prioridade4=  $row['prioridade4'];
+
     // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
     $revisao = $max_revisao;
 } else {
@@ -189,25 +206,132 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
+$_SESSION['revisao'] = $max_revisao;
+echo $_SESSION['revisao']  .  '<br>';
+echo  $_SESSION['ordem_servico'];
+
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
 
 
- $endereço = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
- $result = $ronn->query($endereço);
- 
- if ($result->num_rows > 0) {
-     // Extrai o resultado da consulta
-     $row = $result->fetch_assoc();
-     $endereço = $row["endereço"];
-     echo "O endereço é: " . $endereço;
- } else {
-     echo "Nenhum resultado encontrado.";
- }
+ echo ' Esse fulano mora na ' . $endereço . '<br>';
+ echo ' o ensaio de tração :' . $ensaio_tracao . '<br>';
+ echo ' o Limite de Resistência :' . $Limite_Resistencia . '<br>';
+ echo ' o Limite_Escoamento :' . $Limite_Escoamento . '<br>';
+ echo ' o Alongamento :' . $Alongamento . '<br>';
+ echo ' a Reducao_Area :' . $Reducao_Area . '<br>';
+ echo ' a conclusão foi: '  . $conclusao . '<br>';
+ echo ' o comentarios :' . $comentarios . '<br>';
+ echo ' a prioridade: ' . $prioridade . '<br>';
+
+ $escolha = "Selecione o procedimento: ";
+ $escolha1 = "Selecione o procedimento: ";
+ $escolha2 = "Selecione o procedimento: ";
+ $escolha3 = "Selecione o procedimento: ";
+ $escolha4 = "Selecione o procedimento: ";
+ switch ($procediment) {
+    case 1:
+        $escolha = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        break;
+    case 2:
+        $escolha = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        break;
+    case 3:
+        $escolha = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        break;
+    case 4:
+      $escolha ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        break;
+      case 5:
+        $escolha="Procedimento interno IT 001.";
+    default:
+        echo  "procediment não definida";
+        break;
+  }
+  switch ($prioridade1) {
+      case 1:
+          $escolha1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $escolha1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha1 = "Procedimento interno IT 001.";
+      default:
+          echo " procediment não definida";
+          break;
+    }
+    switch ($prioridade2) {
+      case 1:
+          $escolha2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+        $escolha2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha2 = "Procedimento interno IT 001.";
+      default:
+          echo " procediment não definida";
+          break;
+    }
+    switch ($prioridade3) {
+      case 1:
+          $escolha3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $escolha3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha3 = "Procedimento interno IT 001.";
+      default:
+          echo " procediment não definida";
+          break;
+    }
+    switch ($prioridade4) {
+      case 1:
+          $escolha4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $escolha4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha4 = "Procedimento interno IT 001.";
+      default:
+          echo " procediment não definida";
+          break;
+    }
+  
+
+
+
  // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
 ?>
 
-<form id="pdfForm" method="POST" action="testicida.php">
+<form id="pdfForm" method="POST" action="testicidaedit.php">
 
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    
@@ -246,19 +370,19 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                     
                     <tr>
                         <td>Obtido.</td>
-                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder=" " step="0.001" required    ></td>
-                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001" required></td>
-                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001" required></td>
-                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001" required></td>
+                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder=" <?php echo $Limite_Resistencia; ?> " step="0.001" required    ></td>
+                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder=" <?php echo $Limite_Escoamento; ?>" step="0.001" required></td>
+                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder=" <?php echo $Alongamento; ?>" step="0.001" required></td>
+                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder=" <?php echo $Reducao_Area; ?>" step="0.001" required></td>
                     </tr>
                 </table>
         
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao" name="conclusao" value="  " required><br>
+                <input type="text" id="conclusao" name="conclusao" value="   <?php echo $conclusao; ?>" required><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  " required><br><br>
+                <input type="text" id="comentarios" name="comentarios" value="  <?php echo $comentarios; ?> " required><br><br>
                 
         
                 <div class="table-container">
@@ -329,36 +453,44 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                 <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" >
-                            <option value="">Selecione o procedimento: </option>
+                            <option value="<?php echo $procediment; ?>"> <?php echo $escolha; ?> </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
                             <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
                             <option vauleu="5">"Procedimento interno IT 001.";</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade1" >
-                        <option value="">Selecione o procedimento: </option>
+                        <td> <select id="prioridade1Input" name="prioridade1" >
+                        <option value="<?php echo $prioridade1; ?>"><?php echo $escolha1; ?></option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade2" >
-                        <option value="">Selecione o procedimento: </option>
+                        <td> <select id="prioridade2Input" name="prioridade2" >
+                        <option value="<?php echo $prioridade2; ?>"><?php echo $escolha2; ?> </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td><br>
-                        <td> <select id="prioridadeInput" name="prioridade3" >
-                        <option value="">Selecione o procedimento: </option>
+                        <td> <select id="prioridade3Input" name="prioridade3" >
+                        <option value="<?php echo $prioridade3; ?>"><?php echo $escolha3; ?> </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">"O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">"Procedimento interno IT 001.";</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
+                        </select></td><br>
+                        <td> <select id="prioridade4Input" name="prioridade4" >
+                        <option value="<?php echo $prioridade4; ?>"><?php echo $escolha4; ?> </option>
+                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
+                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option vauleu="5">Procedimento interno IT 001.;</option>
                         </select></td>
                         </tr>
                   
