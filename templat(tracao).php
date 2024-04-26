@@ -141,6 +141,43 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
+$result_revisao = $ronn->query($sql_revisao);
+
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    // Verifica se a consulta retornou algum resultado
+    if ($row['max_revisao'] !== null) {
+        // Incrementa o valor máximo da revisão em 1
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        // Se não houver registros correspondentes, define a revisão como 1
+        $max_revisao = 1;
+    }
+    // Armazena também o valor de ensaio_tracao
+    $ensaio_tracao = $row['ensaio_tracao'];
+    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
+    $revisao = $max_revisao;
+} else {
+    // Se houver um erro na consulta
+    echo "Erro ao executar a consulta: " . $ronn->error;
+}
+
+if ($max_revisao > 2) {
+      // Mensagem de notificação com link para o index.php
+      $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
+      // Define a mensagem na sessão
+      $_SESSION['mensagem'] = $mensagem;
+    
+   // Verifica se há uma mensagem na sessão
+if(isset($_SESSION['mensagem'])){
+    // Exibe a mensagem
+    echo '<div>' . $_SESSION['mensagem'] . '</div>';
+    // Remove a mensagem da sessão para que ela não seja exibida novamente
+    unset($_SESSION['mensagem']);
+}
+    exit;
+}
 
 $stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");
 $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
@@ -319,7 +356,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">Procedimento interno IT 001.;</option>
+                            <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade1Input" name="prioridade1" >
                         <option value="">Selecione o procedimento: </option>
@@ -327,7 +364,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">Procedimento interno IT 001.;</option>
+                            <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade2Input" name="prioridade2" >
                         <option value="">Selecione o procedimento: </option>
@@ -335,7 +372,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">Procedimento interno IT 001.;</option>
+                            <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade3Input" name="prioridade3" >
                         <option value="">Selecione o procedimento: </option>
@@ -343,7 +380,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">Procedimento interno IT 001.;</option>
+                            <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade4Input" name="prioridade4" >
                         <option value="">Selecione o procedimento: </option>
@@ -351,7 +388,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option vauleu="5">Procedimento interno IT 001.;</option>
+                            <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td>
                         </tr>
                   

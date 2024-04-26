@@ -74,6 +74,8 @@ echo "comentarios: " . $comentarios . "<br>";
 echo "procedimento: " . $procediment . "<br>";
 echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
+
+
 $estadoSql =1;
 // Construa a consulta SQL de inserção
 $sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3,prioridade4, endereço) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3','$prioridade4', '$endereço')";
@@ -194,6 +196,10 @@ switch ($prioridade1) {
       echo "Nenhum resultado encontrado.";
   }
 
+
+
+
+  
 $conn->close();
 
 ?>
