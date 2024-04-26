@@ -103,7 +103,7 @@ switch ($procediment) {
     case 5:
       $procediment="Procedimento interno IT 001.";
   default:
-      echo  "procediment não definida";
+      echo  " ";
       break;
 }
 switch ($prioridade1) {
@@ -122,7 +122,7 @@ switch ($prioridade1) {
     case 5:
         $prioridade1 = "Procedimento interno IT 001.";
     default:
-        echo " procediment não definida";
+        echo " ";
         break;
   }
   switch ($prioridade2) {
@@ -141,7 +141,7 @@ switch ($prioridade1) {
     case 5:
         $prioridade2 = "Procedimento interno IT 001.";
     default:
-        echo " procediment não definida";
+        echo " ";
         break;
   }
   switch ($prioridade3) {
@@ -160,7 +160,7 @@ switch ($prioridade1) {
     case 5:
         $prioridade3 = "Procedimento interno IT 001.";
     default:
-        echo "procediment não definida";
+        echo "";
         break;
   }
   switch ($prioridade4) {
@@ -179,26 +179,14 @@ switch ($prioridade1) {
     case 5:
         $prioridade4 = "Procedimento interno IT 001.";
     default:
-        echo " procediment não definida";
+        echo " ";
         break;
   }
 
-  $endereco = null;
-  $sql = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id DESC LIMIT 1";
-  $result = $conn->query($sql);
-  
-  if ($result->num_rows > 0) {
-      // Extrai o resultado da consulta
-      $row = $result->fetch_assoc();
-      $endereco = $row["endereço"];
-      echo "O endereço é: " . $endereco;
-  } else {
-      echo "Nenhum resultado encontrado.";
-  }
+$Limite_Resistencia_max = $_SESSION['Limite_Resistencia_max'];
 
-
-
-
+echo $_SESSION['Limite_Resistencia_max'] . '<br>';
+echo $Limite_Resistencia_max;
   
 $conn->close();
 
@@ -221,6 +209,7 @@ $conn->close();
   <script>
     // função para converter imagem para base64
     function converterImagem(){
+        
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
@@ -310,13 +299,16 @@ addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecia
 addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereço)); ?>, 10, ypagina, maxWidth);
 
 ypagina += marginTop; // Adiciona o espaço entre as linhas
+doc.setFontStyle('bold');
 addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
+doc.setFontStyle('normal');
 addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
 
 ypagina += marginTop; // Adiciona o espaço entre as linhas
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
-addTextWithLineBreak('Ensaio(s) / Análise(s) Solicitado(s): Ensaio de Tração', 10, ypagina, maxWidth);
+
+addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                             Ensaio de Tração', 10, ypagina, maxWidth);
 
 if (ypagina < 87) {
     ypagina = 87;
@@ -370,7 +362,7 @@ y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Max.", 45, y);
 doc.setFontStyle('normal');
-doc.text((<?php echo $_SESSION['Limite_Resistencia_max'] ?>).toString(), x + 40, y);
+doc.text((<?php echo $Limite_Resistencia_max ?>).toString(), x + 40, y);
 doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(), x + 78, y);
 doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(), x + 110, y);
 doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);

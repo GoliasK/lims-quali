@@ -245,7 +245,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
       case 5:
         $escolha="Procedimento interno IT 001.";
     default:
-        echo  "procediment não definida";
+        echo  " ";
         break;
   }
   switch ($prioridade1) {
@@ -264,7 +264,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
       case 5:
           $escolha1 = "Procedimento interno IT 001.";
       default:
-          echo " procediment não definida";
+          echo " ";
           break;
     }
     switch ($prioridade2) {
@@ -283,7 +283,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
       case 5:
           $escolha2 = "Procedimento interno IT 001.";
       default:
-          echo " procediment não definida";
+          echo "";
           break;
     }
     switch ($prioridade3) {
@@ -302,7 +302,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
       case 5:
           $escolha3 = "Procedimento interno IT 001.";
       default:
-          echo " procediment não definida";
+          echo "";
           break;
     }
     switch ($prioridade4) {
@@ -321,7 +321,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
       case 5:
           $escolha4 = "Procedimento interno IT 001.";
       default:
-          echo " procediment não definida";
+          echo "";
           break;
     }
   

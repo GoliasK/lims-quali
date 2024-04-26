@@ -176,7 +176,7 @@ if(isset($_SESSION['mensagem'])){
     // Remove a mensagem da sessão para que ela não seja exibida novamente
     unset($_SESSION['mensagem']);
 }
-    exit;
+
 }
 
 $stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");

@@ -86,113 +86,100 @@ if ($conn->query($sql_insert) === TRUE) {
 }
 
 switch ($procediment) {
-  case 1:
-      $procediment = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-      break;
-  case 2:
-      $procediment = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-      break;
-  case 3:
-      $procediment = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-      break;
-  case 4:
-    $procediment ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-      break;
-    case 5:
-      $procediment="Procedimento interno IT 001.";
-  default:
-      echo  "procediment não definida";
-      break;
-}
-switch ($prioridade1) {
     case 1:
-        $prioridade1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $escolha = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $escolha = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $escolha = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-        $prioridade1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+      $escolha ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
-    case 5:
-        $prioridade1 = "Procedimento interno IT 001.";
+      case 5:
+        $escolha ="Procedimento interno IT 001.";
     default:
-        echo " procediment não definida";
+    $escolha= " ";
         break;
   }
-  switch ($prioridade2) {
-    case 1:
-        $prioridade2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-        break;
-    case 4:
-      $prioridade2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade2 = "Procedimento interno IT 001.";
-    default:
-        echo " procediment não definida";
-        break;
-  }
-  switch ($prioridade3) {
-    case 1:
-        $prioridade3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-        break;
-    case 4:
-        $prioridade3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade3 = "Procedimento interno IT 001.";
-    default:
-        echo "procediment não definida";
-        break;
-  }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-        break;
-    case 4:
-        $prioridade4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade4 = "Procedimento interno IT 001.";
-    default:
-        echo " procediment não definida";
-        break;
-  }
-
-  $endereco = null;
-  $sql = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id DESC LIMIT 1";
-  $result = $conn->query($sql);
+  switch ($prioridade1) {
+      case 1:
+          $escolha1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $escolha1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+        $escolha1 =" ";
+          break;
+    }
+    switch ($prioridade2) {
+      case 1:
+          $escolha2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+        $escolha2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha2 = "Procedimento interno IT 001.";
+      default:
+      $escolha2 = "";
+          break;
+    }
+    switch ($prioridade3) {
+      case 1:
+          $escolha3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $escolha3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha3 = "Procedimento interno IT 001.";
+      default:
+      $escolha3 = "";
+          break;
+    }
+    switch ($prioridade4) {
+      case 1:
+          $escolha4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $escolha4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $escolha4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $escolha4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $escolha4 = "Procedimento interno IT 001.";
+      default:
+      $escolha4 =  "";
+          break;
+    }
   
-  if ($result->num_rows > 0) {
-      // Extrai o resultado da consulta
-      $row = $result->fetch_assoc();
-      $endereco = $row["endereço"];
-      echo "O endereço é: " . $endereco;
-  } else {
-      echo "Nenhum resultado encontrado.";
-  }
+
 
 $conn->close();
 
@@ -215,6 +202,7 @@ $conn->close();
   <script>
     // função para converter imagem para base64
     function converterImagem(){
+        
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
@@ -304,13 +292,16 @@ addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecia
 addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereço)); ?>, 10, ypagina, maxWidth);
 
 ypagina += marginTop; // Adiciona o espaço entre as linhas
+doc.setFontStyle('bold');
 addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
+doc.setFontStyle('normal');
 addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
 
 ypagina += marginTop; // Adiciona o espaço entre as linhas
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
-addTextWithLineBreak('Ensaio(s) / Análise(s) Solicitado(s): Ensaio de Tração', 10, ypagina, maxWidth);
+
+addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                             Ensaio de Tração', 10, ypagina, maxWidth);
 
 if (ypagina < 87) {
     ypagina = 87;
@@ -446,11 +437,11 @@ doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreak1('<?php echo $procediment;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade1;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade2;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade3;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade4;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $escolha;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $escolha1;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $escolha2;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $escolha3;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $escolha4;?>', 9,ypagina, maxWidth);
 
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 if(ypagina+6 <270){
