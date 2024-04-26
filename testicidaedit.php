@@ -175,7 +175,7 @@ switch ($procediment) {
       case 5:
           $escolha4 = "Procedimento interno IT 001.";
       default:
-      $escolha4 =  "";
+      $escolha4 = "";
           break;
     }
   
