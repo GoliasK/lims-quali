@@ -49,13 +49,15 @@ $ano = date("y");
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = "01";
-
+function substituir_php_por_hifen($string) {
+    return empty($string) ? '-' : $string;
+}
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
-$Limite_Resistencia = $_POST['Limite_Resistencia'];
-$Limite_Escoamento = $_POST['Limite_Escoamento'];
-$Alongamento = $_POST['Alongamento'];
-$Reducao_Area = $_POST['Reducao_Area'];
+$Limite_Resistencia = substituir_php_por_hifen($_POST['Limite_Resistencia']);
+$Limite_Escoamento = substituir_php_por_hifen($_POST['Limite_Escoamento']);
+$Alongamento = substituir_php_por_hifen($_POST['Alongamento']);
+$Reducao_Area = substituir_php_por_hifen($_POST['Reducao_Area']);
 $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -207,9 +209,19 @@ $conn->close();
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
 
   <script>
+
     // função para converter imagem para base64
+
+ 
     function converterImagem(){
         
+ // Função para converter "-" em um texto legível
+function tratarValor(valor) {
+    return (valor === "-") ? valor : valor.toString();
+}
+
+// Variáveis do PHP
+// 
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
@@ -238,7 +250,7 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
 
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 20; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -264,7 +276,7 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
 
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 20; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -303,7 +315,7 @@ addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialcha
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
 
-addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                             Ensaio de Tração', 10, ypagina, maxWidth);
+addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth);
 
 if (ypagina < 87) {
     ypagina = 87;
@@ -313,14 +325,14 @@ if (ypagina < 87) {
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 ypagina +=5;
-addTextWithLineBreak('Resultados obtidos', 80, ypagina, maxWidth);	
+addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
 
 ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 9, 'F');
+doc.rect(9, ypagina, 191, 10, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
@@ -343,35 +355,38 @@ var y = ypagina-9;
 
 // Adiciona o cabeçalho da tabela
 doc.setFontSize(9);
-
+// Função para exibir "-" quando o valor for "-"
+function tratarValor(valor) {
+    return (valor === "-") ? valor : valor.toString();
+}
 // Adiciona os valores mínimos
 doc.setFontStyle('bold');
-doc.text("Min.", 45, y+2);
+doc.text("Minimo", 45, y+2);
 doc.setFontStyle('normal');
-doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x + 40, y+2);
-doc.text((<?php echo $_SESSION['Limite_Escoamento_min'] ?>).toString(), x + 78, y+2);
-doc.text((<?php echo $_SESSION['Alongamento_min'] ?>).toString(), x + 110, y+2);
-doc.text((<?php echo $_SESSION['Reducao_Area_min'] ?>).toString(), x + 138, y+2); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_min'])); ?>, x + 40, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_min'])); ?>, x + 78, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_min'])); ?>, x + 110, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_min'])); ?>, x + 138, y+2); 
 
 // Adiciona os valores máximos
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
-doc.text("Max.", 45, y);
+doc.text("Maximo", 45, y);
 doc.setFontStyle('normal');
-doc.text((<?php echo $Limite_Resistencia_max ?>).toString(), x + 40, y);
-doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(), x + 78, y);
-doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(), x + 110, y);
-doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_max'])); ?>, x + 40, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_max'])); ?>, x + 78, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_max'])); ?>, x + 110, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max'])); ?>, x + 138, y);
  yLinha = y+4
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Obtido.", 25, y);
 doc.setFontStyle('normal');
-doc.text((<?php echo $Limite_Resistencia?>).toString(), x + 40, y);
-doc.text((<?php echo $Limite_Escoamento?>).toString(),x + 78, y);
-doc.text((<?php echo $Alongamento?>).toString(),x + 110, y);
-doc.text((<?php echo $Reducao_Area?>).toString(), x + 138, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 40, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 78, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 110, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 138, y);
 
 yTbaixo = y+2;
 
@@ -422,13 +437,13 @@ addTextWithLineBreak1('Temperatura de realização do ensaio/análise',118, ypag
 addNTextWithLineBreak('Certificado Calibração n° ',9, ypagina, maxWidth);
 addTextWithLineBreak1('Condições Ambientais',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('    Paquímetro Universal: EQ-QS: 008 ',9, ypagina, maxWidth);
+addNTextWithLineBreak('    Paquímetro Universal:           EQ-QS: 008 ',9, ypagina, maxWidth);
 addTextWithLineBreak1('Temperatura          22°C',118, ypagina, maxWidth);
-addNTextWithLineBreak('Certificado Calibração n°	35929.',9,  ypagina, maxWidth);
+addNTextWithLineBreak('Certificado Calibração n°	   35929.',9,  ypagina, maxWidth);
 addTextWithLineBreak1('Umidade		50%',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('    Termohigrômetro EQ-QS: 012',9, ypagina, maxWidth);
-addTextWithLineBreak1('Certificado Calibração n°	 C/0535/19',9,  ypagina, maxWidth);
+addTextWithLineBreak1('    Termohigrômetro                   EQ-QS: 012',9, ypagina, maxWidth);
+addTextWithLineBreak1('Certificado Calibração n°	   C/0535/19',9,  ypagina, maxWidth);
 
 //-----------------
 if(ypagina+6<220){
@@ -446,11 +461,12 @@ addTextWithLineBreak1('<?php echo $prioridade2;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade3;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade4;?>', 9,ypagina, maxWidth);
 
-doc.line(9, ypagina, 200, ypagina); // Linha inferior
+
 if(ypagina+6 <270){
     ypagina = 270;
 }
 
+doc.line(9, ypagina-20, 200, ypagina-20);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -510,8 +526,10 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
           // Adicionar cabeçalho
           doc.setTextColor(0, 0, 0); // Vermelho
           doc.text(retocabeçalho, 68, 13);
-          var rela = '\nRelatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
+          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
           doc.setFontStyle('bold');
+          doc.setFillColor(192, 192, 192); // Cinza
+          doc.rect(68, 24, 108, 5, 'F');
           doc.text(rela, 68, 24);
                   // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
@@ -523,9 +541,10 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
         }
 
         lerArquivo.readAsDataURL(carregarImagem);  
-      }  
+       }
     }
-    
+
+
   </script>
 
 

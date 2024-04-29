@@ -49,13 +49,15 @@ $ano = date("y");
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = "01";
-
+function substituir_php_por_hifen($string) {
+    return empty($string) ? '-' : $string;
+}
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
-$Limite_Resistencia = $_POST['Limite_Resistencia'];
-$Limite_Escoamento = $_POST['Limite_Escoamento'];
-$Alongamento = $_POST['Alongamento'];
-$Reducao_Area = $_POST['Reducao_Area'];
+$Limite_Resistencia = substituir_php_por_hifen($_POST['Limite_Resistencia']);
+$Limite_Escoamento = substituir_php_por_hifen($_POST['Limite_Escoamento']);
+$Alongamento = substituir_php_por_hifen($_POST['Alongamento']);
+$Reducao_Area = substituir_php_por_hifen($_POST['Reducao_Area']);
 $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -84,98 +86,99 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-
 switch ($procediment) {
     case 1:
-        $escolha = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $procediment = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $escolha = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $procediment = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $escolha = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $procediment = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-      $escolha ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+      $procediment ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
       case 5:
-        $escolha ="Procedimento interno IT 001.";
+        $procediment="Procedimento interno IT 001.";
     default:
-    $escolha= " ";
+        echo  " ";
         break;
   }
   switch ($prioridade1) {
       case 1:
-          $escolha1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          $prioridade1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
           break;
       case 2:
-          $escolha1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          $prioridade1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
           break;
       case 3:
-          $escolha1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          $prioridade1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
           break;
       case 4:
-          $escolha1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          $prioridade1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
           break;
       case 5:
-        $escolha1 =" ";
+          $prioridade1 = "Procedimento interno IT 001.";
+      default:
+          echo " ";
           break;
     }
     switch ($prioridade2) {
       case 1:
-          $escolha2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          $prioridade2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
           break;
       case 2:
-          $escolha2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          $prioridade2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
           break;
       case 3:
-          $escolha2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          $prioridade2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
           break;
       case 4:
-        $escolha2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
           break;
       case 5:
-          $escolha2 = "Procedimento interno IT 001.";
+          $prioridade2 = "Procedimento interno IT 001.";
       default:
-      $escolha2 = "";
+          echo " ";
           break;
     }
     switch ($prioridade3) {
       case 1:
-          $escolha3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          $prioridade3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
           break;
       case 2:
-          $escolha3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          $prioridade3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
           break;
       case 3:
-          $escolha3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          $prioridade3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
           break;
       case 4:
-          $escolha3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          $prioridade3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
           break;
       case 5:
-          $escolha3 = "Procedimento interno IT 001.";
+          $prioridade3 = "Procedimento interno IT 001.";
       default:
-      $escolha3 = "";
+          echo "";
           break;
     }
     switch ($prioridade4) {
       case 1:
-          $escolha4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          $prioridade4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
           break;
       case 2:
-          $escolha4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          $prioridade4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
           break;
       case 3:
-          $escolha4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          $prioridade4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
           break;
       case 4:
-          $escolha4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          $prioridade4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
           break;
       case 5:
-          $escolha4 = "Procedimento interno IT 001.";
+          $prioridade4 = "Procedimento interno IT 001.";
       default:
-      $escolha4 = "";
+          echo " ";
           break;
     }
   
@@ -231,17 +234,17 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
 
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 20; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
-            ypagina +=4;
-            y += 6; // Aumenta a posição y apenas se houver mais de uma linha
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
         }
         doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
     
-    ypagina += 4; // Aumenta a posição y para a próxima linha
+    ypagina += 4.5; // Aumenta a posição y para a próxima linha
 }
 
 function addTextWithLineBreak1(text, x, y, maxWidth) {
@@ -257,24 +260,23 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
 
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 20; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
-            ypagina +=6;
-            y += 6; // Aumenta a posição y apenas se houver mais de uma linha
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
         }
         doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
-    
-    ypagina += 6; // Aumenta a posição y para a próxima linha
+    ypagina +=4.5;
 }
 
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-        ypagina += 6; // Aumenta a posição y para a próxima linha
+        ypagina += 4.5; // Aumenta a posição y para a próxima linha
     }
 }
 
@@ -290,18 +292,14 @@ var yStart = ypagina; // Salva a posição y inicial
 
 addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereço)); ?>, 10, ypagina, maxWidth);
-
-ypagina += marginTop; // Adiciona o espaço entre as linhas
 doc.setFontStyle('bold');
 addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
 doc.setFontStyle('normal');
 addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
-
-ypagina += marginTop; // Adiciona o espaço entre as linhas
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
 
-addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                             Ensaio de Tração', 10, ypagina, maxWidth);
+addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth);
 
 if (ypagina < 87) {
     ypagina = 87;
@@ -311,7 +309,7 @@ if (ypagina < 87) {
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 ypagina +=5;
-addTextWithLineBreak('Resultados obtidos', 80, ypagina, maxWidth);	
+addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
 
 ypagina += 5;
@@ -325,50 +323,50 @@ ypagina -= 2;
 ypagina += 6;
  
 addTextWithLineBreak('      Limite de Resistência    Limite de Escoamento        Alongamento      Redução de Área 	', 60, ypagina, maxWidth);
-ypagina -= 2;
+ypagina -= 1;
 addTextWithLineBreak('  (MPa)                                 (MPa)                             (%)                          (%)		', 75, ypagina, maxWidth);
-ypagina -= 4;
+ypagina -= 1.5;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 10;
 // doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
-ypagina -=4;
-addTextWithLineBreak('Especificado ', 10, ypagina, maxWidth);
+
+addTextWithLineBreak('Especificado ', 16, ypagina, maxWidth);
 doc.setFontStyle('normal');
+ypagina -= 2;
 var x = 40;
 var y = ypagina-9;
 
 // Adiciona o cabeçalho da tabela
 doc.setFontSize(9);
 
-// Adiciona os valores mínimos
 doc.setFontStyle('bold');
-doc.text("Min.", 45, y+2);
+doc.text("Minimo", 45, y+2);
 doc.setFontStyle('normal');
-doc.text((<?php echo $_SESSION['Limite_Resistencia_min'] ?>).toString(), x + 40, y+2);
-doc.text((<?php echo $_SESSION['Limite_Escoamento_min'] ?>).toString(), x + 78, y+2);
-doc.text((<?php echo $_SESSION['Alongamento_min'] ?>).toString(), x + 110, y+2);
-doc.text((<?php echo $_SESSION['Reducao_Area_min'] ?>).toString(), x + 138, y+2); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_min'])); ?>, x + 40, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_min'])); ?>, x + 78, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_min'])); ?>, x + 110, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_min'])); ?>, x + 138, y+2); 
 
 // Adiciona os valores máximos
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
-doc.text("Max.", 45, y);
+doc.text("Maximo", 45, y);
 doc.setFontStyle('normal');
-doc.text((<?php echo $_SESSION['Limite_Resistencia_max'] ?>).toString(), x + 40, y);
-doc.text((<?php echo $_SESSION['Limite_Escoamento_max'] ?>).toString(), x + 78, y);
-doc.text((<?php echo $_SESSION['Alongamento_max'] ?>).toString(), x + 110, y);
-doc.text((<?php echo $_SESSION['Reducao_Area_max'] ?>).toString(), x + 138, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_max'])); ?>, x + 40, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_max'])); ?>, x + 78, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_max'])); ?>, x + 110, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max'])); ?>, x + 138, y);
  yLinha = y+4
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Obtido.", 25, y);
 doc.setFontStyle('normal');
-doc.text((<?php echo $Limite_Resistencia?>).toString(), x + 40, y);
-doc.text((<?php echo $Limite_Escoamento?>).toString(),x + 78, y);
-doc.text((<?php echo $Alongamento?>).toString(),x + 110, y);
-doc.text((<?php echo $Reducao_Area?>).toString(), x + 138, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 40, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 78, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 110, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 138, y);
 
 yTbaixo = y+2;
 
@@ -419,13 +417,13 @@ addTextWithLineBreak1('Temperatura de realização do ensaio/análise',118, ypag
 addNTextWithLineBreak('Certificado Calibração n° ',9, ypagina, maxWidth);
 addTextWithLineBreak1('Condições Ambientais',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('    Paquímetro Universal: EQ-QS: 008 ',9, ypagina, maxWidth);
+addNTextWithLineBreak('    Paquímetro Universal:           EQ-QS: 008 ',9, ypagina, maxWidth);
 addTextWithLineBreak1('Temperatura          22°C',118, ypagina, maxWidth);
-addNTextWithLineBreak('Certificado Calibração n°	35929.',9,  ypagina, maxWidth);
+addNTextWithLineBreak('Certificado Calibração n°	   35929.',9,  ypagina, maxWidth);
 addTextWithLineBreak1('Umidade		50%',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('    Termohigrômetro EQ-QS: 012',9, ypagina, maxWidth);
-addTextWithLineBreak1('Certificado Calibração n°	 C/0535/19',9,  ypagina, maxWidth);
+addTextWithLineBreak1('    Termohigrômetro                   EQ-QS: 012',9, ypagina, maxWidth);
+addTextWithLineBreak1('Certificado Calibração n°	   C/0535/19',9,  ypagina, maxWidth);
 
 //-----------------
 if(ypagina+6<220){
@@ -436,18 +434,26 @@ doc.setFontSize(10);
 doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
 doc.setFontSize(9);
-doc.setFontStyle('normal');
-addTextWithLineBreak1('<?php echo $escolha;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $escolha1;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $escolha2;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $escolha3;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $escolha4;?>', 9,ypagina, maxWidth);
+function addTextIfNotZeroOrEmpty(text, fontSize, x, y, maxWidth) {
+    if (text.trim() !== '' && text.trim() !== '0') {
+        doc.setFontStyle('normal');
+        addTextWithLineBreak1(text, fontSize, x, y, maxWidth);
+    }
+}
 
-doc.line(9, ypagina, 200, ypagina); // Linha inferior
+// Uso da função:
+addTextIfNotZeroOrEmpty('<?php echo $procediment;?>', 9, ypagina, maxWidth);
+addTextIfNotZeroOrEmpty('<?php echo $prioridade1;?>', 9, ypagina, maxWidth);
+addTextIfNotZeroOrEmpty('<?php echo $prioridade2;?>', 9, ypagina, maxWidth);
+addTextIfNotZeroOrEmpty('<?php echo $prioridade3;?>', 9, ypagina, maxWidth);
+addTextIfNotZeroOrEmpty('<?php echo $prioridade4;?>', 9, ypagina, maxWidth);
+
 if(ypagina+6 <270){
     ypagina = 270;
 }
 
+
+doc.line(9, ypagina-20, 200, ypagina-20); // Linha inferior
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -488,13 +494,13 @@ var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009
 doc.text(assinatura,150, ypagina);	
 doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
 doc.setFontSize(8);
-ypagina +=14;
+ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
 
-// Texto do cabeçalho
-          doc.setFontSize(11);  // Definindo o tamanho da fonte
+// Texto do cabeçalho 
+doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
           doc.setTextColor(0, 0, 255); // Vermelho
@@ -507,8 +513,10 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
           // Adicionar cabeçalho
           doc.setTextColor(0, 0, 0); // Vermelho
           doc.text(retocabeçalho, 68, 13);
-          var rela = '\nRelatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
+          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
           doc.setFontStyle('bold');
+          doc.setFillColor(192, 192, 192); // Cinza
+          doc.rect(68, 24, 108, 5, 'F');
           doc.text(rela, 68, 24);
                   // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
@@ -520,8 +528,9 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
         }
 
         lerArquivo.readAsDataURL(carregarImagem);  
-      }  
+       }
     }
+
     
   </script>
 

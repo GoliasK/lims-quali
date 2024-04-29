@@ -183,21 +183,21 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-    // Armazena também o valor de ensaio_tracao
-    $ensaio_tracao = $row['ensaio_tracao'];
-    $endereço =  $row['endereço'];
-     $Limite_Resistencia =$row['Limite_Resistencia'];
-     $Limite_Escoamento =  $row['Limite_Escoamento'];
-      $Alongamento=  $row['Alongamento'];
-       $Reducao_Area=  $row['Reducao_Area'];
+        // Armazena também o valor de ensaio_tracao
+        $ensaio_tracao = $row['ensaio_tracao'];
+        $endereço =  $row['endereço'];
+        $Limite_Resistencia =$row['Limite_Resistencia'];
+        $Limite_Escoamento =  $row['Limite_Escoamento'];
+        $Alongamento=  $row['Alongamento'];
+        $Reducao_Area=  $row['Reducao_Area'];
         $conclusao=  $row['conclusao'];
-         $comentarios=  $row['comentarios'];
-          $procediment=  $row['procediment'];
-           $prioridade=  $row['prioridade'];
-            $prioridade1=  $row['prioridade1'];
-             $prioridade2=  $row['prioridade2'];
-              $prioridade3=  $row['prioridade3'];
-              $prioridade4=  $row['prioridade4'];
+        $comentarios=  $row['comentarios'];
+        $procediment=  $row['procediment'];
+        $prioridade=  $row['prioridade'];
+        $prioridade1=  $row['prioridade1'];
+        $prioridade2=  $row['prioridade2'];
+        $prioridade3=  $row['prioridade3'];
+        $prioridade4=  $row['prioridade4'];
 
     // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
     $revisao = $max_revisao;
@@ -370,10 +370,10 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                     
                     <tr>
                         <td>Obtido.</td>
-                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder=" <?php echo $Limite_Resistencia; ?> " step="0.001" required    ></td>
-                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder=" <?php echo $Limite_Escoamento; ?>" step="0.001" required></td>
-                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder=" <?php echo $Alongamento; ?>" step="0.001" required></td>
-                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder=" <?php echo $Reducao_Area; ?>" step="0.001" required></td>
+                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder=" <?php echo $Limite_Resistencia; ?> " step="0.001"     ></td>
+                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder=" <?php echo $Limite_Escoamento; ?>" step="0.001" ></td>
+                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder=" <?php echo $Alongamento; ?>" step="0.001" ></td>
+                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder=" <?php echo $Reducao_Area; ?>" step="0.001" ></td>
                     </tr>
                 </table>
         
@@ -382,7 +382,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                 <label for="conclusao">Conclusão:</label><br>
                 <input type="text" id="conclusao" name="conclusao" value="   <?php echo $conclusao; ?>" required><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  <?php echo $comentarios; ?> " required><br><br>
+                <input type="text" id="comentarios" name="comentarios" value="  <?php echo $comentarios; ?> " ><br><br>
                 
         
                 <div class="table-container">

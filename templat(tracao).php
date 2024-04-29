@@ -268,19 +268,19 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                     
                     <tr>
                         <td>Obtido.</td>
-                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001" required    ></td>
-                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001" required></td>
-                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001" required></td>
-                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001" required></td>
+                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001"     ></td>
+                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001" ></td>
+                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001" ></td>
+                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001" ></td>
                     </tr>
                 </table>
         
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao" name="conclusao" value="  " required><br>
+                <input type="text" id="conclusao" name="conclusao" value="  " ><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  " required><br><br>
+                <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
                 
         
                 <div class="table-container">
@@ -351,7 +351,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                 <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" >
-                            <option value="">Selecione o procedimento: </option>
+                            <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
@@ -359,7 +359,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade1Input" name="prioridade1" >
-                        <option value="">Selecione o procedimento: </option>
+                        <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
@@ -367,7 +367,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade2Input" name="prioridade2" >
-                        <option value="">Selecione o procedimento: </option>
+                        <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
@@ -375,7 +375,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade3Input" name="prioridade3" >
-                        <option value="">Selecione o procedimento: </option>
+                        <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
@@ -383,7 +383,7 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
                             <option vauleu="5">Procedimento interno IT 001.</option>
                         </select></td><br>
                         <td> <select id="prioridade4Input" name="prioridade4" >
-                        <option value="">Selecione o procedimento: </option>
+                        <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
                             <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
