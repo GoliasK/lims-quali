@@ -13,11 +13,8 @@
             text-align: center;
             padding: 10px;
             height: 30px;
-
-        
         }
 
-        
         .table-container {
             display: flex;
             justify-content: space-between;
@@ -29,8 +26,8 @@
         .table-container table {
             width: 100%;
         }
-        
-            input[type="number"] {
+
+        input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
@@ -38,11 +35,9 @@
     text-align: center; /* Centraliza o texto horizontalmente */
     padding: 0; /* Remove o preenchimento interno */
 
-
     background-color: #221d1d; /* Define a cor de fundo */
     color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
     }
-
         body {
         font-family: Arial, sans-serif;
         margin: 0;
@@ -212,7 +207,6 @@ echo  $_SESSION['ordem_servico'];
 
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
-
 
  echo ' Esse fulano mora na ' . $endereço . '<br>';
  echo ' o ensaio de tração :' . $ensaio_tracao . '<br>';

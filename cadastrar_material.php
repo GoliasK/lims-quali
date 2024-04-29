@@ -2,7 +2,6 @@
 // Inclua o arquivo de conexão com o banco de dados
 require_once 'ConectorM.php';
 
-
 // Consulta SQL para obter o máximo da coluna 'versao'
 $query_numero_relatorio ="SELECT CODM FROM especificacao ORDER BY versao DESC LIMIT 1;";
 $result = $conn->query($query_numero_relatorio);
@@ -13,8 +12,6 @@ function substituir_php_por_hifen($string) {
 }
 
 // Exemplo de uso
-
-
 $versao = $row['CODM']+1;
 $Id = $row['CODM']+1;
 $amostra = substituir_php_por_hifen($_POST['amostra']);
@@ -104,8 +101,6 @@ $Camada_Endurecida_min = substituir_php_por_hifen($_POST['Camada_Endurecida_min'
 $Camada_Endurecida_max = substituir_php_por_hifen($_POST['Camada_Endurecida_max']);
 
 echo ' Bom ' . $Camada_Endurecida_max . '<br>';
-
-
 // Prepare a declaração SQL para inserir os dados no banco de dados
 $campos = "amostra, CODM, versao, fornecedor, C_min, Mn_min, P_min, S_min, Si_min, Cr_min, Ni_min, Mo_min, Cu_min, N_min, Al_min, V_min, W_min, C_max, Mn_max, P_max, S_max, Si_max, Cr_max, Ni_max, Mo_max, Cu_max, N_max, Al_max, V_max, W_max, Co_min, Ti_min, Pb_min, B_min, Ca_min, Mg_min, Ce_min, Zr_min, Ta_min, Sn_min, Co_max, Ti_max, Pb_max, B_max, Ca_max, Mg_max, Ce_max, Zr_max, Ta_max, Sn_max, Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max, Dureza_Brinell_min, Dureza_Rockwell_C_min, Dureza_Rockwell_A_min, Dureza_Vickers_min, Dureza_Brinell_max, Dureza_Rockwell_C_max, Dureza_Rockwell_A_max, Dureza_Vickers_max, Dureza_BrinellN_min, Dureza_RockwellN_C_min, Dureza_RockwellN_A_min, Dureza_VickersN_min, Dureza_BrinellN_max, Dureza_RockwellN_C_max, Dureza_RockwellN_A_max, Dureza_VickersN_max, Dureza_BrinellS_min, Dureza_RockwellS_C_min, Dureza_RockwellS_A_min, Dureza_VickersS_min, Dureza_BrinellS_max, Dureza_RockwellS_C_max, Dureza_RockwellS_A_max, Dureza_VickersS_max, Impacto_Charpy_min, Impacto_Charpy_max, Camada_Endurecida_min, Camada_Endurecida_max";
 // Montando os placeholders para a instrução preparada

@@ -76,8 +76,6 @@ echo "comentarios: " . $comentarios . "<br>";
 echo "procedimento: " . $procediment . "<br>";
 echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
-
-
 $estadoSql =1;
 // Construa a consulta SQL de inserção
 $sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3,prioridade4, endereço) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3','$prioridade4', '$endereço')";
@@ -221,7 +219,6 @@ function tratarValor(valor) {
 }
 
 // Variáveis do PHP
-// 
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
@@ -241,7 +238,6 @@ function tratarValor(valor) {
 
  // Introdução dos dados 
 // Introdução dos dados 
-
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
@@ -259,7 +255,6 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
         }
         doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
-    
     ypagina += 4.5; // Aumenta a posição y para a próxima linha
 }
 
@@ -314,7 +309,6 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
-
 addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth);
 
 if (ypagina < 87) {
@@ -411,8 +405,6 @@ ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
 addTextWithLineBreakAndStyle1('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth);
-
-
 addTextWithLineBreakAndStyle1('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth);
 
 if(ypagina+6 < 179){
@@ -543,11 +535,7 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
         lerArquivo.readAsDataURL(carregarImagem);  
        }
     }
-
-
   </script>
-
-
 </body>
 
 </html>

@@ -182,8 +182,6 @@ switch ($procediment) {
           break;
     }
   
-
-
 $conn->close();
 
 ?>
@@ -298,7 +296,6 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
-
 addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth);
 
 if (ypagina < 87) {
@@ -391,8 +388,6 @@ ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
 addTextWithLineBreakAndStyle1('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth);
-
-
 addTextWithLineBreakAndStyle1('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth);
 
 if(ypagina+6 < 179){
@@ -440,7 +435,6 @@ function addTextIfNotZeroOrEmpty(text, fontSize, x, y, maxWidth) {
         addTextWithLineBreak1(text, fontSize, x, y, maxWidth);
     }
 }
-
 // Uso da função:
 addTextIfNotZeroOrEmpty('<?php echo $procediment;?>', 9, ypagina, maxWidth);
 addTextIfNotZeroOrEmpty('<?php echo $prioridade1;?>', 9, ypagina, maxWidth);
@@ -451,7 +445,6 @@ addTextIfNotZeroOrEmpty('<?php echo $prioridade4;?>', 9, ypagina, maxWidth);
 if(ypagina+6 <270){
     ypagina = 270;
 }
-
 
 doc.line(9, ypagina-20, 200, ypagina-20); // Linha inferior
 doc.setFillColor(192, 192, 192); // Cinza
@@ -529,12 +522,8 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
 
         lerArquivo.readAsDataURL(carregarImagem);  
        }
-    }
-
-    
+    } 
   </script>
-
-
 </body>
 
 </html>

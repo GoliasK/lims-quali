@@ -72,7 +72,6 @@ $result4 = $conn -> query($sqlm);
 if ($result4){
     $row4 = $result4 ->fetch_assoc();
     $material = isset($row4["amostra"]) ? $row4["amostra"] : null;
-    
 
 } else {
     echo "Error fetching version: " . $conn->error;
@@ -205,11 +204,9 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
             }
             // Exibir o teste com o estado e a classe correspondente
             echo "<a href='relatorio_edits.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a> echo $class;<br>";
-            
         } 
     } 
 }
-
 
 $endereço = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
 $result = $ronn->query($endereço);

@@ -47,14 +47,10 @@ if ($result3) {
     echo "Error fetching version: " . $conn->error;
 }
 
-
-
-
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao ASC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
 $stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE, $data_entrada, $data_prevista);
-
 
 if ($stmtc->fetch()) {
     // Se a consulta foi bem-sucedida, defina 'versao' e outras variáveis de sessão
@@ -88,8 +84,6 @@ if ($stmtc->fetch()) {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
 }
-
-
 
 // Definir os tipos de teste em um array
 $tiposTeste = [
@@ -155,7 +149,6 @@ if (array_key_exists('versao', $data)) {
     $versao = $data['versao'];
    
 } 
-
 // Função para exibir o estado do teste
 function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     // Obter o valor do teste
@@ -195,10 +188,6 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     }
 }
         
-
-
-
-
 // Uso da função
 $tipoTeste = 'analise_falhas';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
