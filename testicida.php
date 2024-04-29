@@ -242,13 +242,13 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
-            ypagina +=4;
-            y += 6; // Aumenta a posição y apenas se houver mais de uma linha
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
         }
         doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
     
-    ypagina += 4; // Aumenta a posição y para a próxima linha
+    ypagina += 4.5; // Aumenta a posição y para a próxima linha
 }
 
 function addTextWithLineBreak1(text, x, y, maxWidth) {
@@ -268,20 +268,19 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
-            ypagina +=6;
-            y += 6; // Aumenta a posição y apenas se houver mais de uma linha
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
         }
         doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
-    
-    ypagina += 6; // Aumenta a posição y para a próxima linha
+    ypagina +=4.5;
 }
 
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-        ypagina += 6; // Aumenta a posição y para a próxima linha
+        ypagina += 4.5; // Aumenta a posição y para a próxima linha
     }
 }
 
@@ -297,14 +296,10 @@ var yStart = ypagina; // Salva a posição y inicial
 
 addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereço)); ?>, 10, ypagina, maxWidth);
-
-ypagina += marginTop; // Adiciona o espaço entre as linhas
 doc.setFontStyle('bold');
 addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
 doc.setFontStyle('normal');
 addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
-
-ypagina += marginTop; // Adiciona o espaço entre as linhas
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
 addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
 
@@ -325,23 +320,24 @@ ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 10, 'F');
+doc.rect(9, ypagina, 191, 9, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
  
 addTextWithLineBreak('      Limite de Resistência    Limite de Escoamento        Alongamento      Redução de Área 	', 60, ypagina, maxWidth);
-ypagina -= 2;
+ypagina -= 1;
 addTextWithLineBreak('  (MPa)                                 (MPa)                             (%)                          (%)		', 75, ypagina, maxWidth);
-ypagina -= 4;
+ypagina -= 1.5;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 10;
 // doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
-ypagina -=4;
-addTextWithLineBreak('Especificado ', 10, ypagina, maxWidth);
+
+addTextWithLineBreak('Especificado ', 16, ypagina, maxWidth);
 doc.setFontStyle('normal');
+ypagina -= 2;
 var x = 40;
 var y = ypagina-9;
 
@@ -495,7 +491,7 @@ var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009
 doc.text(assinatura,150, ypagina);	
 doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
 doc.setFontSize(8);
-ypagina +=14;
+ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
