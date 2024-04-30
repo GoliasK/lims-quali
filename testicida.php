@@ -78,8 +78,7 @@ echo "procedimento: " . $procediment . "<br>";
 echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
 $estadoSql =1;
-// Construa a consulta SQL de inserção
-$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3,prioridade4, endereço) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3','$prioridade4', '$endereço')";
+$sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereço) VALUES ('$cod_cliente', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereço')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -199,9 +198,10 @@ $conn->close();
 
     <h1>Gerar PDF</h1>
   </div>
+  <button onclick="converterImagem()">Converter Imagem</button>
 
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
-  <button onclick="converterImagem()">Converter Imagem</button>
+  
   <div id="apresentar-imagem"></div>
 
   <!-- biblioteca para gerar pdf  -->
@@ -224,7 +224,7 @@ function tratarValor(valor) {
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
 
-      if (receberArquivo.length > 0) {
+      
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
 
@@ -535,7 +535,7 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
 
         lerArquivo.readAsDataURL(carregarImagem);  
        }
-    }
+    
   </script>
 </body>
 
