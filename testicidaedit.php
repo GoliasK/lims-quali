@@ -5,8 +5,8 @@ já que considerando que esse site está funcionando, e ainda recebendo variavel
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'] ;
 ini_set('default_charset', 'UTF-8');
-$COD =$_SESSION['COD']; 
-echo $_SESSION['COD'] . '<br>';
+$COD =$_SESSION['cliente']; 
+echo $_SESSION['cliente'] . '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
 

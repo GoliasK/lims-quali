@@ -5,8 +5,8 @@ já que considerando que esse site está funcionando, e ainda recebendo variavel
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'] ;
 ini_set('default_charset', 'UTF-8');
-$COD =$_SESSION['COD']; 
-echo $_SESSION['COD'] . '<br>';
+$COD =$_SESSION['cliente']; 
+echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
 
@@ -58,6 +58,7 @@ $Limite_Resistencia = substituir_php_por_hifen($_POST['Limite_Resistencia']);
 $Limite_Escoamento = substituir_php_por_hifen($_POST['Limite_Escoamento']);
 $Alongamento = substituir_php_por_hifen($_POST['Alongamento']);
 $Reducao_Area = substituir_php_por_hifen($_POST['Reducao_Area']);
+
 $conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -200,7 +201,7 @@ $conn->close();
   </div>
 
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
-
+  <button onclick="converterImagem()">Converter Imagem</button>
   <div id="apresentar-imagem"></div>
 
   <!-- biblioteca para gerar pdf  -->
