@@ -214,10 +214,10 @@ $result = $ronn->query($endereco);
 if ($result->num_rows > 0) {
     // Extrai o resultado da consulta
     $row = $result->fetch_assoc();
-    $endereco = $row["enderec                                                                                                                                                                                                                                                                                                                                                        o"];
-    echo "O endereço é: " . $endereco;
+    $endereco = $row["endereco"];
+    echo 'O endereço é: ' . $endereco;
 } else {
-    echo "Nenhum resultado encontrado.";
+    echo 'Nenhum resultado encontrado.';
 }
 
 // Uso da função

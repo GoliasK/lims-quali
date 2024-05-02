@@ -80,103 +80,109 @@ echo "Codigo" . $cod_cliente . "<br>";
 
 $estadoSql =1;
 
+$procediment_ = '';
+$prioridade_1 = '';
+$prioridade_2 = '';
+$prioridade_3 = '';
+$prioridade_4 = '';
 
 switch ($procediment) {
   case 1:
-      $procediment = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+      $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
       break;
   case 2:
-      $procediment = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+      $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
       break;
   case 3:
-      $procediment = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+      $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
       break;
   case 4:
-    $procediment ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+    $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
       break;
     case 5:
-      $procediment="Procedimento interno IT 001.";
+      $procediment_ ="Procedimento interno IT 001.";
   default:
       echo  " ";
       break;
 }
 switch ($prioridade1) {
     case 1:
-        $prioridade1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-        $prioridade1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $prioridade1 = "Procedimento interno IT 001.";
+        $prioridade_1 = "Procedimento interno IT 001.";
     default:
         echo " ";
         break;
   }
   switch ($prioridade2) {
     case 1:
-        $prioridade2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-      $prioridade2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+      $prioridade_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $prioridade2 = "Procedimento interno IT 001.";
+        $prioridade_2 = "Procedimento interno IT 001.";
     default:
         echo " ";
         break;
   }
   switch ($prioridade3) {
     case 1:
-        $prioridade3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-        $prioridade3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $prioridade3 = "Procedimento interno IT 001.";
+        $prioridade_3 = "Procedimento interno IT 001.";
     default:
         echo "";
         break;
   }
   switch ($prioridade4) {
     case 1:
-        $prioridade4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $prioridade4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-        $prioridade4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $prioridade4 = "Procedimento interno IT 001.";
+        $prioridade_4 = "Procedimento interno IT 001.";
     default:
         echo " ";
         break;
   }
-  $sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco) VALUES ('$cod_cliente', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco')";
+ 
+  $sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco,procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) VALUES ('$cod_cliente', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -469,11 +475,11 @@ doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreak1('<?php echo $procediment;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade1;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade2;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade3;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade4;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $procediment_;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
 
 
 if(ypagina+6 <270){

@@ -429,18 +429,5 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
     </form>
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 </body>
 </html>
