@@ -5,7 +5,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 session_start();
 
 // Add this block to validate and sanitize the input
-$requiredFields = ['os', 'amostra', 'material', 'cliente', 'COD_CLIENTE'];
+$requiredFields = ['os', 'amostra', 'material', 'cliente', 'cliente_id'];
 foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
         echo "Error: Required field '$field' is missing.";
@@ -59,7 +59,7 @@ $data = [
 ];
 
 $allowedFields = [
-    'os', 'amostra', 'material', 'cliente', 'COD_CLIENTE', 'analise_falhas',
+    'os', 'amostra', 'material', 'cliente', 'cliente_id', 'analise_falhas',
     'analise_macrografica', 'macrografia_ASMED1', 'macrografica_ASME_IX',
     'analise_metalografica', 'analise_quimica', 'camada_endurecida',
     'impacto_charpy', 'ensaio_achatamento', 'ensaio_achatamento_reverso',
@@ -88,7 +88,7 @@ foreach ($_POST as $key => $value) {
 require_once "conectorS.php";
 
 // Prepare and bind parameters
-$stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, material, COD_CLIENTE, 
+$stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, material, cliente_id, 
     analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, 
     analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, 
     ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, 
@@ -112,7 +112,7 @@ if ($stmt === false) {
 // Bind parameters
 $stmt->bind_param(
     "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisssss",
-    $versao, $data['os'],$data['cliente'], $data['amostra'], $data['material'], $data['COD_CLIENTE'],
+    $versao, $data['os'],$data['cliente'], $data['amostra'], $data['material'], $data['cliente_id'],
     $data['analise_falhas'], $data['analise_macrografica'], $data['macrografia_ASMED1'], $data['macrografica_ASME_IX'],
     $data['analise_metalografica'], $data['analise_quimica'], $data['camada_endurecida'], $data['impacto_charpy'],
     $data['ensaio_achatamento'], $data['ensaio_achatamento_reverso'], $data['ensaio_corrosao_G36'], $data['ensaio_corrosão_G48'],
@@ -144,19 +144,19 @@ if (!empty($data['qualificação']) || !empty($data['especificacao'])) {
         $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("siiisssss",$versao, $data['Ano'], $data['COD_CLIENTE'], $data['os'], $data['RQS'], $data['EPS'], $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
+        $stmt->bind_param("siiisssss",$versao, $data['Ano'], $data['cliente_id'], $data['os'], $data['RQS'], $data['EPS'], $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
         $stmt->execute();
     } elseif (!empty($data['especificacao'])) { // Se apenas especificacao_procedimento tiver valor                
         $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("siiissss",$versao, $data['Ano'], $data['COD_CLIENTE'], $data['os'], $data['EPS'],  $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
+        $stmt->bind_param("siiissss",$versao, $data['Ano'], $data['cliente_id'], $data['os'], $data['EPS'],  $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
         $stmt->execute();
     } elseif (!empty($data['qualificação'])) { // Se apenas qualificacao_soldador tiver valor
         $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("siiissss",$versao, $data['Ano'], $data['COD_CLIENTE'], $data['os'], $data['RQS'],  $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
+        $stmt->bind_param("siiissss",$versao, $data['Ano'], $data['cliente_id'], $data['os'], $data['RQS'],  $data['amostra'],$data['cliente'], $data['tecnico_responsavel']);
         $stmt->execute();
     } else {
         echo "não foi ";
@@ -173,9 +173,9 @@ function registrar($tabela, $data, $versao, $ronn) {
     // Verifica se há dados para inserir na tabela
     if (!empty($data)) {
         // Lista de colunas disponíveis na tabela
-        $colunas = array('COD_CLIENTE', 'COD', 'versao', 'id', $tabela, 'estadoSQL');
+        $colunas = array('cliente_id', 'COD', 'versao', 'id', $tabela, 'estadoSQL');
         // Lista de valores a serem inseridos
-        $valores = array($data['COD_CLIENTE'], $data['cliente'], $versao, $data['os'], $data[$tabela], '1'); // Assumindo que o estadoSQL seja '1' inicialmente
+        $valores = array($data['cliente_id'], $data['cliente'], $versao, $data['os'], $data[$tabela], '1'); // Assumindo que o estadoSQL seja '1' inicialmente
         // Monta a consulta SQL dinamicamente
         $sql = "INSERT INTO $tabela (";
         $sql .= implode(", ", $colunas);

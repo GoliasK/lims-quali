@@ -46,14 +46,14 @@ if ($result_revisao) {
 
 // Variáveis do PHP
 $ano = date("y");
-$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT);
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = "01";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 // Número de relatório
-$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisao";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $Limite_Resistencia = substituir_php_por_hifen($_POST['Limite_Resistencia']);
 $Limite_Escoamento = substituir_php_por_hifen($_POST['Limite_Escoamento']);
 $Alongamento = substituir_php_por_hifen($_POST['Alongamento']);
@@ -76,7 +76,7 @@ echo "conclusao: " . $conclusao . "<br>";
 echo "comentarios: " . $comentarios . "<br>";
 echo "procedimento: " . $procediment . "<br>";
 echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
-echo "Codigo" . $cod_cliente . "<br>";
+echo "Codigo" . $cliente_id . "<br>";
 
 $estadoSql =1;
 

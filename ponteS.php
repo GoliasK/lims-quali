@@ -8,7 +8,7 @@ $ano = date('Y');
 
 // Assuming that the form has been submitted and the data is available in the $_POST superglobal array
 $amostra = $_POST['amostra'];
-$COD_CLIENTE = $_POST['COD_CLIENTE']; // COD_Cliente no banco de dado cliente
+$cliente_id = $_POST['cliente_id']; // COD_Cliente no banco de dado cliente
 $prioridade = $_POST['prioridade'];
 $tecnico_responsavel = $_POST['tecnico_responsavel'];
 
@@ -21,8 +21,8 @@ if ($resultado_numero_relatorio && mysqli_num_rows($resultado_numero_relatorio) 
     $numero_relatorio = $row['id']; // Assuming that the column name is 'id'
 
     // Query SQL para inserir os dados na tabela solda
-    $sql = "INSERT INTO solda (Ano, COD_CLIENTE, qualificacaoSoldadorInput, especificacaoProcedimentoInput, amostra, NumeroRelatorioLaboratorio, Cliente, TecnicoResponsavel)
-            VALUES ('$ano', '$COD_CLIENTE', '$qualificacaoSoldadorInput', '$especificacaoProcedimentoInput', '$amostra', '$numero_relatorio', '$cliente', '$tecnico_responsavel')";
+    $sql = "INSERT INTO solda (Ano, cliente_id, qualificacaoSoldadorInput, especificacaoProcedimentoInput, amostra, NumeroRelatorioLaboratorio, Cliente, TecnicoResponsavel)
+            VALUES ('$ano', '$cliente_id', '$qualificacaoSoldadorInput', '$especificacaoProcedimentoInput', '$amostra', '$numero_relatorio', '$cliente', '$tecnico_responsavel')";
 
     if ($conn->query($sql) === TRUE) {
         echo "New record created successfully";

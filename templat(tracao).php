@@ -200,7 +200,7 @@ if ($stmtm->fetch()) {
 }
 // Variáveis do PHP
 $ano = date("y"); // Obtém o ano atual
-$cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
@@ -226,7 +226,7 @@ if ($result_revisao) {
 }
 
 // Número de relatório
-$num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
 <form id="pdfForm" method="POST" action="testicida.php">

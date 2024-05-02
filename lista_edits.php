@@ -81,14 +81,14 @@ $_SESSION['material'] = $material;
 // $stmt = $conn->prepare("SELECT ensaio_tracao FROM ensaio_tracao WHERE versao = :versao ORDER BY versao DESC LIMIT 1");
 // $stmt->bindParam(':versao', $_SESSION['versao']);
 // $stmt->execute();
-// $ensaio_tracao = $stmt->fetchColumn();
+// $ensaio_tracao = $stmt->fetchColumn();cliente_id
 // $_SESSION['ordem_servico'] = $ordem_servico;
 // echo $ordem_servico;
 
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, cliente_id, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
-$stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE, $data_entrada, $data_prevista);
+$stmtc->bind_result( $id, $cliente, $amostra, $material, $cliente_id, $data_entrada, $data_prevista);
 
 if ($stmtc->fetch()) {
     // Se a consulta foi bem-sucedida, defina 'versao' e outras variáveis de sessão
@@ -97,7 +97,7 @@ if ($stmtc->fetch()) {
     $_SESSION['cliente'] = $cliente;
     $_SESSION['amostra'] = $amostra;
     $_SESSION['material'] = $material;
-    $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
+    $_SESSION['cliente_id'] = $cliente_id;
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
     $_SESSION['endereco'] = $endereco;

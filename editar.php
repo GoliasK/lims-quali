@@ -69,7 +69,7 @@ WHERE versao = (
                 echo "<td> Material: </td>";
                 echo "<td><input type='text' name='material' value='" . $row["material"] . "'></td>";
                 echo "<td> Código do Cliente: </td>";
-                echo "<td><input type='text' name='COD_CLIENTE' value='" . $row["COD_CLIENTE"] . "'></td>";
+                echo "<td><input type='text' name='COD_CLIENTE' value='" . $row["cliente_id"] . "'></td>";
                 
 
             }

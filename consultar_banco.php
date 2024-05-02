@@ -132,7 +132,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             echo "<td>" . $row["cliente"] . "</td>";
             echo "<td>" . $row["amostra"] . "</td>";
             echo "<td>" . $row["material"] . "</td>";
-            echo "<td>" . $row["COD_CLIENTE"] . "</td>";
+            echo "<td>" . $row["cliente_id"] . "</td>";
             echo "<td>" . $row["analise_falhas"] . "</td>";
             echo "<td>" . $row["analise_macrografica"] . "</td>";
             echo "<td>" . $row["macrografia_ASMED1"] . "</td>";
