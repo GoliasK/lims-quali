@@ -85,7 +85,7 @@ $_SESSION['material'] = $material;
 // $_SESSION['ordem_servico'] = $ordem_servico;
 // echo $ordem_servico;
 
-$stmtc = $conn->prepare("SELECT id, cliente, amostra, material, COD_CLIENTE, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
+$stmtc = $conn->prepare("SELECT id, cliente, amostra, material, cliente_id, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
 $stmtc->bind_result( $id, $cliente, $amostra, $material, $COD_CLIENTE, $data_entrada, $data_prevista);

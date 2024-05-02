@@ -66,7 +66,7 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereço = $_POST['endereço'];
+$endereco = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
 echo "Limite_Escoamento: ". $Limite_Escoamento . "<br>";
@@ -76,9 +76,10 @@ echo "conclusao: " . $conclusao . "<br>";
 echo "comentarios: " . $comentarios . "<br>";
 echo "procedimento: " . $procediment . "<br>";
 echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
+echo "Codigo" . $cod_cliente . "<br>";
 
 $estadoSql =1;
-$sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereço) VALUES ('$cod_cliente', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereço')";
+$sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco) VALUES ('$cod_cliente', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -198,7 +199,6 @@ $conn->close();
 
     <h1>Gerar PDF</h1>
   </div>
-  <button onclick="converterImagem()">Converter Imagem</button>
 
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
   
@@ -303,7 +303,7 @@ var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
 addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth);
-addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereço)); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth);
 doc.setFontStyle('bold');
 addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
 doc.setFontStyle('normal');
@@ -336,7 +336,7 @@ ypagina += 6;
 addTextWithLineBreak('      Limite de Resistência    Limite de Escoamento        Alongamento      Redução de Área 	', 60, ypagina, maxWidth);
 ypagina -= 1;
 addTextWithLineBreak('  (MPa)                                 (MPa)                             (%)                          (%)		', 75, ypagina, maxWidth);
-ypagina -= 1.5;
+ypagina -= 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 10;
@@ -356,7 +356,7 @@ function tratarValor(valor) {
 }
 // Adiciona os valores mínimos
 doc.setFontStyle('bold');
-doc.text("Minimo", 45, y+2);
+doc.text("Mínimo", 45, y+2);
 doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_min'])); ?>, x + 40, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_min'])); ?>, x + 78, y+2);
@@ -366,7 +366,7 @@ doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_min']))
 // Adiciona os valores máximos
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
-doc.text("Maximo", 45, y);
+doc.text("Máximo", 45, y);
 doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_max'])); ?>, x + 40, y);
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_max'])); ?>, x + 78, y);
@@ -376,7 +376,7 @@ doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max']))
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10 ; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
-doc.text("Obtido.", 25, y);
+doc.text("Obtido", 25, y);
 doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 41, y);
 doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 79, y);
@@ -427,7 +427,7 @@ doc.setFontStyle('normal');
 addNTextWithLineBreak('    Máquina de Ensaio Universal EQ-QS: 006 Modelo: UPB-20 ',9, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('Temperatura de realização do ensaio/análise',118, ypagina, maxWidth);
-addNTextWithLineBreak('Certificado Calibração n° ',9, ypagina, maxWidth);
+addNTextWithLineBreak('Certificado Calibração n°           EQ-QS: 008 ',9, ypagina, maxWidth);
 addTextWithLineBreak1('Condições Ambientais',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addNTextWithLineBreak('    Paquímetro Universal:           EQ-QS: 008 ',9, ypagina, maxWidth);

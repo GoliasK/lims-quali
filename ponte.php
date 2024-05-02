@@ -89,7 +89,7 @@ $database = "cadastro";
 $port = 3306;
 
 $fonn = new mysqli($servername, $username, $password, $database, $port);
-if ($conn->connect_error) {
+if ($fonn->connect_error) {
     die("Connection failed: " . $fonn->connect_error);
 }
 
@@ -100,7 +100,7 @@ $database = "material";
 $port = 3306;
 
 $monn = new mysqli($servername, $username, $password, $database, $port);
-if ($conn->connect_error) {
+if ($monn->connect_error) {
     die("Connection failed: " . $monn->connect_error);
 }
 
@@ -111,7 +111,7 @@ $database = "relatorios";
 $port = 3306;
 
 $ronn = new mysqli($servername, $username, $password, $database, $port);
-if ($conn->connect_error) {
+if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);
 }
 
@@ -161,14 +161,6 @@ if (isset($_POST['secreto'])){
  }
 }
 
-
-
-
-
-
-
-
-
 $RQS = 'RQS';
 $EPS = "EPS";
 $query_numero_relatorio = "SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
@@ -195,11 +187,6 @@ $query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
 $result = $fonn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 $sequencia = $row['id'];
-
-
-
-
-
 
 $qualificacao_soldador =$_POST['qualificacao_soldador'];
 
@@ -250,13 +237,12 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
     }
 }
 
-
 // Um adendo especial para a Macrografia, dobramento, dureza, tração, Metalografia, Quimica e o RQS
 // vamos fazer o seguinte, aqui eu vou salvar já o registro de cada um já nos relatórios, então sempre que for cadastrado alguem eu ja salvo
 // Diferente do que eu ia  fazer de criar o arquivo quando fosse fazer, mas é melhor já fazer aqui pq já separa as info pra ele ká deixar semi pronta a ideia
 // nesse caso eu preciso salvar apenas nas tabelas do relatórios que tiverem alguem campo que ele preemcheu, alem dele ter algumas correntes 
     // Insere dados nas tabelas de relatórios
-    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id_cod', 'id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'qualificação', 'especificacao' , 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
+    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id_cod', 'cod_cliente', 'id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'qualificação', 'especificacao' , 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
 
     // Executa a consulta
     $result = $conn->query($sql);
