@@ -32,8 +32,8 @@ $csql= "SELECT Endereco from clientes";
 $resultc = $ccnn->query($csql);
 if ($resultc) {
     $rowc = $resultc->fetch_assoc();
-    $endereço = isset($rowc["Endereco"]) ? $rowc["Endereco"] : null;
-    echo "Endereco:".$endereço. "<br> " ;
+    $endereco = isset($rowc["Endereco"]) ? $rowc["Endereco"] : null;
+    echo "Endereco:".$endereco. "<br> " ;
     
 };
 $sql= "SELECT versao from cadastro ";
@@ -100,7 +100,7 @@ if ($stmtc->fetch()) {
     $_SESSION['COD_CLIENTE'] = $COD_CLIENTE;
     $_SESSION['data_entrada'] = $data_entrada;
     $_SESSION['data_prevista'] = $data_prevista;
-    $_SESSION['endereço'] = $endereço;
+    $_SESSION['endereco'] = $endereco;
 } else {
     // Se houver um erro, imprima a mensagem de erro
     echo "Error: Não foi possível encontrar os dados da amostra.";
@@ -208,14 +208,14 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     } 
 }
 
-$endereço = "SELECT endereço FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
-$result = $ronn->query($endereço);
+$endereco = "SELECT endereco FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
+$result = $ronn->query($endereco);
 
 if ($result->num_rows > 0) {
     // Extrai o resultado da consulta
     $row = $result->fetch_assoc();
-    $endereço = $row["endereço"];
-    echo "O endereço é: " . $endereço;
+    $endereco = $row["enderec                                                                                                                                                                                                                                                                                                                                                        o"];
+    echo "O endereço é: " . $endereco;
 } else {
     echo "Nenhum resultado encontrado.";
 }

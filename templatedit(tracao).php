@@ -162,7 +162,7 @@ $ano = date("y"); // Obtém o ano atual
 $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao, endereço, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao, endereco, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
                 FROM ensaio_tracao 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE id = '$ordem_servico')";
@@ -180,7 +180,7 @@ if ($result_revisao) {
     }
         // Armazena também o valor de ensaio_tracao
         $ensaio_tracao = $row['ensaio_tracao'];
-        $endereço =  $row['endereço'];
+        $endereco =  $row['endereco'];
         $Limite_Resistencia =$row['Limite_Resistencia'];
         $Limite_Escoamento =  $row['Limite_Escoamento'];
         $Alongamento=  $row['Alongamento'];
@@ -188,11 +188,11 @@ if ($result_revisao) {
         $conclusao=  $row['conclusao'];
         $comentarios=  $row['comentarios'];
         $procediment=  $row['procediment'];
-        $prioridade=  $row['prioridade'];
-        $prioridade1=  $row['prioridade1'];
-        $prioridade2=  $row['prioridade2'];
-        $prioridade3=  $row['prioridade3'];
-        $prioridade4=  $row['prioridade4'];
+        $escolha = $row['prioridade'];
+        $escolha1 =  $row['prioridade1'];
+        $escolha2 = $row['prioridade2'];
+        $escolha3 =  $row['prioridade3'];
+        $escolha4 = $row['prioridade4'];
 
     // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
     $revisao = $max_revisao;
@@ -208,7 +208,7 @@ echo  $_SESSION['ordem_servico'];
 // Número de relatório
 $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
 
- echo ' Esse fulano mora na ' . $endereço . '<br>';
+ echo ' Esse fulano mora na ' . $endereco . '<br>';
  echo ' o ensaio de tração :' . $ensaio_tracao . '<br>';
  echo ' o Limite de Resistência :' . $Limite_Resistencia . '<br>';
  echo ' o Limite_Escoamento :' . $Limite_Escoamento . '<br>';
@@ -218,11 +218,13 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
  echo ' o comentarios :' . $comentarios . '<br>';
  echo ' a prioridade: ' . $prioridade . '<br>';
 
- $escolha = "Selecione o procedimento: ";
- $escolha1 = "Selecione o procedimento: ";
- $escolha2 = "Selecione o procedimento: ";
- $escolha3 = "Selecione o procedimento: ";
- $escolha4 = "Selecione o procedimento: ";
+ $procediment= "Selecione o procedimento: ";
+ $prioridade=  "Selecione o procedimento: ";
+ $prioridade1= "Selecione o procedimento: ";
+ $prioridade2= "Selecione o procedimento: ";
+ $prioridade3= "Selecione o procedimento: ";
+ $prioridade4= "Selecione o procedimento: ";
+
  switch ($procediment) {
     case 1:
         $escolha = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
@@ -319,9 +321,6 @@ $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R00$revisao";
           break;
     }
   
-
-
-
  // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
 ?>
 

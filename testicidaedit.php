@@ -65,7 +65,7 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereço = $_POST['endereço'];
+$endereco = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
 echo "Limite_Escoamento: ". $Limite_Escoamento . "<br>";
@@ -76,9 +76,11 @@ echo "comentarios: " . $comentarios . "<br>";
 echo "procedimento: " . $procediment . "<br>";
 echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
 
+
+
 $estadoSql =1;
 // Construa a consulta SQL de inserção
-$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, cod_cliente, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3,prioridade4, endereço) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment',  '$cod_cliente', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3','$prioridade4', '$endereço')";
+$sql_insert = "INSERT INTO ensaio_tracao (num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1,prioridade2,prioridade3,prioridade4, endereco) VALUES ('$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1','$prioridade2','$prioridade3','$prioridade4', '$endereco')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -181,6 +183,25 @@ switch ($procediment) {
           echo " ";
           break;
     }
+
+$text1 = 'Equipamentos utilizados na realização dos ensaios';
+$text2 ='Condições ambientais dos ensaios';
+$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
+$text3 ='    Máquina de Ensaio Universal '.$cert1;
+$text4 ='Temperatura de realização do ensaio/análise';
+$text5 ='Certificado Calibração n° ';
+$text6 ='Condições Ambientais';
+$cert2 ='EQ-QS: 008';
+$text7 ='    Paquímetro Universal:           ' .$cert2;
+$text8 ='Temperatura          22°C';
+$cert3 ='35929';
+$text9 = 'Certificado Calibração n°	   '.$cert3;
+$text10 ='Umidade		50%';
+$cert4 = 'EQ-QS: 012';
+$text11 ='    Termohigrômetro                   '. $cert4;
+$cert5 ='C/0535/19';
+$text12 ='Certificado Calibração n°	   ' .$cert5;
+
   
 $conn->close();
 
@@ -289,7 +310,7 @@ var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
 addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth);
-addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereço)); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth);
 doc.setFontStyle('bold');
 addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
 doc.setFontStyle('normal');
@@ -358,7 +379,7 @@ doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max']))
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
-doc.text("Obtido.", 25, y);
+doc.text("Obtido", 25, y);
 doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 40, y);
 doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 78, y);
@@ -402,23 +423,23 @@ ypagina +=6
 doc.setFontSize(10);
 // AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
-addNTextWithLineBreak('Equipamentos utilizados na realização dos ensaios',9, ypagina,maxWidth);
-addTextWithLineBreak1('Condições ambientais dos ensaios',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
+addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addNTextWithLineBreak('    Máquina de Ensaio Universal EQ-QS: 006 Modelo: UPB-20 ',9, ypagina,maxWidth);
+addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('Temperatura de realização do ensaio/análise',118, ypagina, maxWidth);
-addNTextWithLineBreak('Certificado Calibração n° ',9, ypagina, maxWidth);
-addTextWithLineBreak1('Condições Ambientais',118, ypagina,maxWidth);
+addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('    Paquímetro Universal:           EQ-QS: 008 ',9, ypagina, maxWidth);
-addTextWithLineBreak1('Temperatura          22°C',118, ypagina, maxWidth);
-addNTextWithLineBreak('Certificado Calibração n°	   35929.',9,  ypagina, maxWidth);
-addTextWithLineBreak1('Umidade		50%',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('    Termohigrômetro                   EQ-QS: 012',9, ypagina, maxWidth);
-addTextWithLineBreak1('Certificado Calibração n°	   C/0535/19',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 
 //-----------------
 if(ypagina+6<220){
