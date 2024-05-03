@@ -455,6 +455,7 @@ doc.text(conclu,70, ypagina);
 doc.setFontSize(9);
 
 // Texto de conclusão 
+// s0 funciona e é basicamente acom esse limite 4, 
 
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
