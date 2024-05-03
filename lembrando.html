@@ -23,13 +23,13 @@
  <?php
     // Variáveis do PHP
     $ano = date("y"); // Obtém o ano atual
-    $cod_cliente = str_pad($_SESSION['COD_CLIENTE'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+    $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
     $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
     $cod_teste = "01"; // Código do teste (fixo neste caso)
     $revisoes = 0; // Inicializa a quantidade de revisões
 
     // Número de relatório
-    $num_relatorio = "$ano.$cod_cliente.$os.0$cod_teste.R0$revisoes";
+    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisoes";
 ?>
 
     <h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>

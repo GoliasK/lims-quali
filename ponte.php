@@ -6,7 +6,7 @@ apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 
 $secreto = $_POST['secreto'];
 $amostra = $_POST['amostra'];
-$COD_CLIENTE = $_POST['COD_CLIENTE'];
+$cliente_id = $_POST['cliente_id'];
 $analise_falhas = $_POST['analise_falhas'];
 $analise_macrografica = $_POST['analise_macrografica'];
 $macrografia_ASMED1 = $_POST['macrografia_ASMED1'];
@@ -115,9 +115,9 @@ if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);
 }
 
-if (isset($_POST['COD_CLIENTE'])) {
+if (isset($_POST['cliente_id'])) {
     // Obtém o código do cliente enviado via POST
-    $cliente = $_POST['COD_CLIENTE'];
+    $cliente = $_POST['cliente_id'];
 
     // Consulta o banco de dados para obter os detalhes do cliente selecionado
     $sql = "SELECT COD FROM clientes WHERE cliente_id = ?";
@@ -172,7 +172,7 @@ $versao = $row['id'] + 1;
 $sql = "INSERT INTO amostra (versao, id, cliente, amostra, material,cliente_id, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_desgaste, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_AWSD1, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista) 
         VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = $fonn->prepare($sql);
-$stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssss", $versao, $sequencia, $cliente, $amostra, $material,$COD_CLIENTE, $analise_falhas, $analise_macrografica, $macrografia_ASMED1, $macrografica_ASME_IX, $analise_metalografica, $analise_quimica, $camada_endurecida, $impacto_charpy, $ensaio_achatamento, $ensaio_achatamento_reverso, $ensaio_corrosao_G36, $ensaio_corrosão_G48, $ensaio_desgaste, $ensaio_dobramento_face_raiz_AWSD1, $ensaio_dobramento_face_raiz_ASME, $ensaio_dobramento_lateral_ASME, $ensaio_dobramento_lateral_AWSD1, $ensaio_durezaHRC, $ensaio_durezaHB, $ensaio_durezaHV, $ensaio_dureza_N133_HV, $ensaio_expansao, $ensaio_flangamento, $ensaio_nick_breack, $ensaio_tracao, $ensaio_tracao_solda_AWSD1, $ensaio_tracao_solda_ASME_IX, $teste_de_fratura_ASME_IX, $teste_fratura_AWS1, $tratamento_térmico_CPS, $medicao_camada_endurecimento, $qualificação, $especificacao, $prioridade, $tecnico_responsavel, $mes, $hoje, $tempo_finalizacao);
+$stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssss", $versao, $sequencia, $cliente, $amostra, $material,$cliente_id, $analise_falhas, $analise_macrografica, $macrografia_ASMED1, $macrografica_ASME_IX, $analise_metalografica, $analise_quimica, $camada_endurecida, $impacto_charpy, $ensaio_achatamento, $ensaio_achatamento_reverso, $ensaio_corrosao_G36, $ensaio_corrosão_G48, $ensaio_desgaste, $ensaio_dobramento_face_raiz_AWSD1, $ensaio_dobramento_face_raiz_ASME, $ensaio_dobramento_lateral_ASME, $ensaio_dobramento_lateral_AWSD1, $ensaio_durezaHRC, $ensaio_durezaHB, $ensaio_durezaHV, $ensaio_dureza_N133_HV, $ensaio_expansao, $ensaio_flangamento, $ensaio_nick_breack, $ensaio_tracao, $ensaio_tracao_solda_AWSD1, $ensaio_tracao_solda_ASME_IX, $teste_de_fratura_ASME_IX, $teste_fratura_AWS1, $tratamento_térmico_CPS, $medicao_camada_endurecimento, $qualificação, $especificacao, $prioridade, $tecnico_responsavel, $mes, $hoje, $tempo_finalizacao);
 
 // Executar a declaração preparada
 $stmt->execute();
@@ -198,39 +198,39 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
         $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiiisssss",$versao, $Ano, $COD_CLIENTE, $sequencia, $RQS, $EPS, $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiisssss",$versao, $Ano, $cliente_id, $sequencia, $RQS, $EPS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
         $sqlInsert1 = "INSERT INTO relatorios.qualificação (estadoSql, COD, id_cod, id, versao,qualificação)  VALUES (?,?,?,?,?,?)";
         $stmt3 = $ronn->prepare($sqlInsert1);
                 // Vincula os parâmetros à declaração preparada
-            $stmt3->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $qualificação);
+            $stmt3->bind_param("isiisi", $estadoSql, $cliente, $cliente_id, $sequencia, $versao, $qualificação);
             $stmt3->execute();
             $sqlInsert2 = "INSERT INTO relatorios.especificacao (estadoSql, COD, id_cod, id, versao,especificacao)  VALUES (?,?,?,?,?,?)";
             $stmt4 = $ronn->prepare($sqlInsert2);
             // Vincula os parâmetros à declaração preparada
-            $stmt4->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $especificacao);
+            $stmt4->bind_param("isiisi", $estadoSql, $cliente, $cliente_id, $sequencia, $versao, $especificacao);
             $stmt4->execute();
     } elseif (!empty($especificacao_procedimento)) { // Se apenas especificacao_procedimento tiver valor                
         $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiiissss",$versao, $Ano, $COD_CLIENTE, $sequencia, $EPS,  $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiissss",$versao, $Ano, $cliente_id, $sequencia, $EPS,  $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
         $sqlInsert1 = "INSERT INTO relatorios.qualificação (estadoSql, COD, id_cod, id, versao,qualificação)  VALUES (?,?,?,?,?,?)";
         $stmt3 = $ronn->prepare($sqlInsert1);
                 // Vincula os parâmetros à declaração preparada
-                $stmt3->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $qualificação);
+                $stmt3->bind_param("isiisi", $estadoSql, $cliente, $cliente_id, $sequencia, $versao, $qualificação);
                 $stmt3->execute();
     } elseif (!empty($qualificacao_soldador)) { // Se apenas qualificacao_soldador tiver valor
         $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiiissss",$versao, $Ano, $COD_CLIENTE, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiissss",$versao, $Ano, $cliente_id, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
         $sqlInsert1 = "INSERT INTO relatorios.especificacao (estadoSql, COD, id_cod, id, versao,especificacao)  VALUES (?,?,?,?,?,?)";
         $stmt3 = $ronn->prepare($sqlInsert1);
                 // Vincula os parâmetros à declaração preparada
-                $stmt3->bind_param("isiisi", $estadoSql, $cliente, $COD_CLIENTE, $sequencia, $versao, $especificacao);
+                $stmt3->bind_param("isiisi", $estadoSql, $cliente, $cliente_id, $sequencia, $versao, $especificacao);
                 $stmt3->execute();
     } else {
         echo "não foi ";
@@ -242,7 +242,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
 // Diferente do que eu ia  fazer de criar o arquivo quando fosse fazer, mas é melhor já fazer aqui pq já separa as info pra ele ká deixar semi pronta a ideia
 // nesse caso eu preciso salvar apenas nas tabelas do relatórios que tiverem alguem campo que ele preemcheu, alem dele ter algumas correntes 
     // Insere dados nas tabelas de relatórios
-    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id_cod', 'cod_cliente', 'id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'qualificação', 'especificacao' , 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
+    $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id_cod', 'cliente_id', 'id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'qualificação', 'especificacao' , 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
 
     // Executa a consulta
     $result = $conn->query($sql);
@@ -268,7 +268,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
                 // lembrar que depois eu ainda preciso arrumar essa parte ja que mesmo modificando o msql, ele ainda não interpreta essa parte da qualificação e do outro 
                 $stmt2 = $ronn->prepare($sqlInsert);
                 // Vincula os parâmetros à declaração preparada
-                $stmt2->bind_param("iisisi",$COD_CLIENTE, $estadoSql, $cliente, $sequencia, $versao, $valorTeste);
+                $stmt2->bind_param("iisisi",$cliente_id, $estadoSql, $cliente, $sequencia, $versao, $valorTeste);
                 $stmt2->execute();
                 // Executa a declara ->execute();
 

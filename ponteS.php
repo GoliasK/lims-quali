@@ -8,7 +8,7 @@ $ano = date('Y');
 
 // Assuming that the form has been submitted and the data is available in the $_POST superglobal array
 $amostra = $_POST['amostra'];
-$cliente_id = $_POST['cliente_id']; // COD_Cliente no banco de dado cliente
+$cliente_id = $_POST['cliente_id']; // cliente_id no banco de dado cliente
 $prioridade = $_POST['prioridade'];
 $tecnico_responsavel = $_POST['tecnico_responsavel'];
 

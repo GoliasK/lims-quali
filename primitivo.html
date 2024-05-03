@@ -12,13 +12,13 @@ if ($conn->connect_error) {
 }
 
 // Consulta SQL para obter os dados do cliente
-$sql = "SELECT COD_CLIENT FROM analise_falhas WHERE id = $ordem_servico ORDER BY version DESC LIMIT 1";
+$sql = "SELECT cliente_id FROM analise_falhas WHERE id = $ordem_servico ORDER BY version DESC LIMIT 1";
 $result = $conn->query($sql);
 
 if ($result->num_rows > 0) {
     // Loop através dos resultados da consulta
     while($row = $result->fetch_assoc()) {
-        $client_name = $row["COD_CLIENT"];
+        $client_name = $row["cliente_id"];
     }
 } else {
     $client_name = "Cliente não encontrado";
