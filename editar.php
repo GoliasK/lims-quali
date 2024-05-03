@@ -69,7 +69,7 @@ WHERE versao = (
                 echo "<td> Material: </td>";
                 echo "<td><input type='text' name='material' value='" . $row["material"] . "'></td>";
                 echo "<td> Código do Cliente: </td>";
-                echo "<td><input type='text' name='COD_CLIENTE' value='" . $row["cliente_id"] . "'></td>";
+                echo "<td><input type='text' name='cliente_id' value='" . $row["cliente_id"] . "'></td>";
                 
 
             }
@@ -78,7 +78,7 @@ WHERE versao = (
             echo "</table>";
             echo "</div>";
             
-            // Segunda tabela
+            // Segunda tabela   
             echo "<div class='tabela-container'>";
             echo "<h2>Análise ou Ensaios</h2>";
             echo "<table style='float: left;'>";

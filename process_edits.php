@@ -173,7 +173,7 @@ function registrar($tabela, $data, $versao, $ronn) {
     // Verifica se há dados para inserir na tabela
     if (!empty($data)) {
         // Lista de colunas disponíveis na tabela
-        $colunas = array('cliente_id', 'COD', 'versao', 'id', $tabela, 'estadoSQL');
+        $colunas = array('id_cod', 'COD', 'versao', 'id', $tabela, 'estadoSQL');
         // Lista de valores a serem inseridos
         $valores = array($data['cliente_id'], $data['cliente'], $versao, $data['os'], $data[$tabela], '1'); // Assumindo que o estadoSQL seja '1' inicialmente
         // Monta a consulta SQL dinamicamente

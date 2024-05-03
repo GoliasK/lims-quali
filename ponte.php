@@ -120,7 +120,7 @@ if (isset($_POST['cliente_id'])) {
     $cliente = $_POST['cliente_id'];
 
     // Consulta o banco de dados para obter os detalhes do cliente selecionado
-    $sql = "SELECT COD FROM clientes WHERE cliente_id = ?";
+    $sql = "SELECT COD FROM clientes WHERE COD_CLIENTE = ?";
     $stmt = $donn->prepare($sql);
     $stmt->bind_param('s', $cliente);
     $stmt->execute();
