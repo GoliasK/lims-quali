@@ -141,7 +141,7 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -154,9 +154,9 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-    // Armazena também o valor de ensaio_tracao
-    $ensaio_tracao = $row['ensaio_tracao'];
-    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
+    // Armazena também o valor de analise_quimica
+    $analise_quimica = $row['analise_quimica'];
+    // Agora você pode usar $max_revisao e $analise_quimica como desejado
     $revisao = $max_revisao;
 } else {
     // Se houver um erro na consulta
@@ -244,7 +244,7 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 2; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -257,9 +257,9 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-    // Armazena também o valor de ensaio_tracao
-    $ensaio_tracao = $row['ensaio_tracao'];
-    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
+    // Armazena também o valor de analise_quimica
+    $analise_quimica = $row['analise_quimica'];
+    // Agora você pode usar $max_revisao e $analise_quimica como desejado
     $revisao = $max_revisao;
 } else {
     // Se houver um erro na consulta
@@ -270,7 +270,7 @@ if ($result_revisao) {
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
-<form id="pdfForm" method="POST" action="testicida.php">
+<form id="pdfForm" method="POST" action="quinstida.php">
 
                 <h1>Análise Química</h1>
                 <h2>Informações do Cliente</h2>    
