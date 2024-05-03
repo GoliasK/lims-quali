@@ -189,24 +189,23 @@ switch ($procediment) {
         echo "Erro ao inserir dados: " . $conn->error;
     }
 
-$text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal '.$cert1;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n° ';
-$text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:           ' .$cert2;
-$text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	   '.$cert3;
-$text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                   '. $cert4;
-$cert5 ='C/0535/19';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
-
+    $text1 = 'Equipamentos utilizados na realização dos ensaios';
+    $text2 ='Condições ambientais dos ensaios';
+    $cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
+    $text3 ='    Máquina de Ensaio Universal ' . $cert1;
+    $text4 ='Temperatura de realização do ensaio/análise';
+    $text5 ='Certificado Calibração n°:           '. $cert1;
+    $text6 ='Condições Ambientais';
+    $cert2 ='EQ-QS: 008';
+    $text7 ='    Paquímetro Universal:            ' .$cert2;
+    $text8 ='Temperatura          22°C';
+    $cert3 ='35929';
+    $text9 = 'Certificado Calibração n°	    '.$cert3;
+    $text10 ='Umidade		50%';
+    $cert4 = 'EQ-QS: 012';
+    $text11 ='    Termohigrômetro                    '. $cert4;
+    $cert5 ='C/0535/19';
+    $text12 ='Certificado Calibração n°	   ' .$cert5;
   
 $conn->close();
 
