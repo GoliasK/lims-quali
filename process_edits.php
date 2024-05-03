@@ -193,7 +193,7 @@ function registrar($tabela, $data, $versao, $ronn) {
             $stmt->execute();
             // Verifica se a inserção foi bem-sucedida
             if ($stmt->affected_rows > 0) {
-                echo "Inserção em $tabela realizada com sucesso.";
+                echo "Inserção em $tabela realizada com sucesso." . "<br>";
             } else {
                 echo "Não foi realizada a inserção em $tabela.";
             }
