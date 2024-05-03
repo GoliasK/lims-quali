@@ -323,19 +323,47 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
         doc.text(textLines[i], x, ypagina);
     }
 }
+function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
+    var parts = text.split(': '); 
+    doc.setFontStyle('bold'); 
+    doc.text(parts[0] + ': ', x, y); 
+
+    doc.setFontStyle('normal'); 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        if (i > 0) {
+            
+            y += 4.5;
+        }
+        doc.text(textLines[i], secondPartX, y);
+    }
+    ypagina += (4.5 * linesToAdd); 
+}
+
+function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4.5;
+    }
+}
+
 
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
-addTextWithLineBreakAndStyle('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth);
-addTextWithLineBreakAndStyle('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
 doc.setFontStyle('bold');
-addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
+addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyle('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth);
-addTextWithLineBreakAndStyle('Fornecedor: ', 10, ypagina, maxWidth);
-addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth);
+addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
+addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth, 3);
 
 if (ypagina < 87) {
     ypagina = 87;
@@ -431,8 +459,8 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addTextWithLineBreakAndStyle1('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth);
-addTextWithLineBreakAndStyle1('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth);
+addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
+addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 
 if(ypagina+6 < 179){
     ypagina = 179;

@@ -208,7 +208,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     } 
 }
 
-$endereco = "SELECT endereco FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id ASC LIMIT 1";
+$endereco = "SELECT endereco FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id DESC LIMIT 1";
 $result = $ronn->query($endereco);
 
 if ($result->num_rows > 0) {
