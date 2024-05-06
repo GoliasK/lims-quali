@@ -46,6 +46,7 @@
             case 'analise_quimica':
                 echo "<h2>Relatório do Teste de Análise Química</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location: templatedit(quimica).php");
                 break;
             case 'camada_endurecida':
                 echo "<h2>Relatório do Teste de Camada Endurecida</h2>";

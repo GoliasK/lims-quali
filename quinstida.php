@@ -451,22 +451,22 @@ doc.setFontStyle('bold');
 doc.text("Máximo", 45, y);
 doc.setFontStyle('normal');
 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['C_max'] )); ?>, x + 20,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mn_max'])); ?>, x + 31.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['P_max'] )); ?>, x + 42.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['S_max'] )); ?>, x + 53.75, y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Si_max'])); ?>, x + 65,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cr_max'])); ?>, x + 76.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ni_max'])); ?>, x + 87.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mo_max'])); ?>, x + 99.75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cu_max'])); ?>, x + 110,   y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['N_max'] )); ?>, x + 121.25,y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Al_max'])); ?>, x + 132.5, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['V_max'] )); ?>, x + 143.75,y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['W_max'] )); ?>, x + 154,   y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['C_max'] )); ?>, x + 20,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mn_max'])); ?>, x + 31.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['P_max'] )); ?>, x + 42.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['S_max'] )); ?>, x + 53.75, y); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Si_max'])); ?>, x + 65,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cr_max'])); ?>, x + 76.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ni_max'])); ?>, x + 87.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mo_max'])); ?>, x + 99.75, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cu_max'])); ?>, x + 110,   y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['N_max'] )); ?>, x + 121.25,y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Al_max'])); ?>, x + 132.5, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['V_max'] )); ?>, x + 143.75,y); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['W_max'] )); ?>, x + 154,   y);
  yLinha = y+4;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
-y += 10 ; // Ajusta a posição vertical para a próxima linha
+y += 9 ; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Obtido", 25, y);
 doc.text(<?php echo json_encode(htmlspecialchars($C )); ?>, x + 20,     y);
@@ -545,22 +545,22 @@ doc.setFontStyle('bold');
 doc.text("Máximo", 45, y);
 doc.setFontStyle('normal');
 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Co_max'] ));?>, x + 20,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ti_max'])); ?>, x + 31.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Pb_max'] ));?>, x + 42.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['B_max'] )); ?>, x + 53.75, y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ca_max'])); ?>, x + 65,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mg_max'])); ?>, x + 76.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ce_max'])); ?>, x + 87.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Zr_max'])); ?>, x + 99.75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ta_max'])); ?>, x + 110,   y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Sn_max'] ));?>, x + 121.25,y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 132.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 143.75, y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 154,    y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Co_max'] ));?>, x + 20,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ti_max'])); ?>, x + 31.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Pb_max'] ));?>, x + 42.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['B_max'] )); ?>, x + 53.75, y); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ca_max'])); ?>, x + 65,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mg_max'])); ?>, x + 76.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ce_max'])); ?>, x + 87.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Zr_max'])); ?>, x + 99.75, y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ta_max'])); ?>, x + 110,   y);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Sn_max'] ));?>, x + 121.25,y);
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 132.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 143.75, y); 
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 154,    y);
  yLinha = y+4;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
-y += 10 ; // Ajusta a posição vertical para a próxima linha
+y += 9 ; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Obtido", 25, y);
 doc.text(<?php echo json_encode(htmlspecialchars($Co )); ?>, x + 20,     y);
@@ -707,6 +707,13 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
 // Texto do cabeçalho
           doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
+          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
+          doc.setFontStyle('bold');
+          doc.setFontSize(9);  // Definindo o tamanho da fonte
+          doc.setFillColor(192, 192, 192); // Cinza
+          doc.rect(68, 25, 108, 5, 'F');
+          doc.text(rela, 68, 25);
+          doc.setFontSize(11); 
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
           doc.setTextColor(0, 0, 255); // Vermelho
           doc.text(cabecalhoTexto, 68, 13);
@@ -716,13 +723,9 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
           var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
           doc.setFontSize(9);  // Definindo o tamanho da fonte
           // Adicionar cabeçalho
-          doc.setTextColor(0, 0, 0); // Vermelho
+          doc.setTextColor(0, 0, 0); 
           doc.text(retocabeçalho, 68, 13);
-          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
-          doc.setFontStyle('bold');
-          doc.setFillColor(192, 192, 192); // Cinza
-          doc.rect(68, 24, 108, 5, 'F');
-          doc.text(rela, 68, 24);
+          
                   // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');

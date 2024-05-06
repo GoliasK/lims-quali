@@ -167,7 +167,7 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao, endereco, Lim
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
-
+    
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     // Verifica se a consulta retornou algum resultado
@@ -180,15 +180,11 @@ if ($result_revisao) {
     }
         // Armazena também o valor de ensaio_tracao
         $ensaio_tracao = $row['ensaio_tracao'];
-        $endereco =  $row['endereco'];
-        $Limite_Resistencia =$row['Limite_Resistencia'];
-        $Limite_Escoamento =  $row['Limite_Escoamento'];
-        $Alongamento=  $row['Alongamento'];
-        $Reducao_Area=  $row['Reducao_Area'];
-        $conclusao=  $row['conclusao'];
+        $endereco =    $row['endereco'];
+        $conclusao=    $row['conclusao'];
         $comentarios=  $row['comentarios'];
         $procediment=  $row['procediment'];
-        $prioridade=  $row['prioridade'];
+        $prioridade=   $row['prioridade'];
         $prioridade1=  $row['prioridade1'];
         $prioridade2=  $row['prioridade2'];
         $prioridade3=  $row['prioridade3'];
