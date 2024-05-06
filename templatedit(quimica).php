@@ -202,7 +202,8 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 2; // Código do teste (fixo neste caso)
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4, endereco, C, Mn, P, S, Si, Cr, Ni, Mo, Cu, N, Al, V, W, Co, Ti, Pb, B, Ca, Mg, Ce, Zr, Ta, Sn 
-FROM analise_quimica WHERE id = '$ordem_servico'";
+FROM analise_quimica WHERE id = '$ordem_servico'
+  AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE id = '$ordem_servico')";; 
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -223,7 +224,7 @@ if ($result_revisao) {
         $prioridade2=  $row['prioridade2'];
         $prioridade3=  $row['prioridade3'];
         $prioridade4=  $row['prioridade4'];
-        $endereco = $row['endereco'];
+        $endereco =    $row['endereco'];
         $C = $row['C'];
         $Mn = $row['Mn'];
         $P = $row['P'];
@@ -257,7 +258,7 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
-
+echo " a conclusão é" . $conclusao;
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
@@ -399,7 +400,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <th>W</th>
                     </tr>
                 <tr>
-    <td>Min.</td>
+    <td>Min.        </td>
                         <td><?php echo $C_min  ;?></td>
                         <td><?php echo $Mn_min ;?></td>
                         <td><?php echo $P_min  ;?></td>
@@ -415,7 +416,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <td><?php echo $W_min  ;?></td>
                     </tr>
                     <tr>
-    <td>Max.</td>
+    <td>Max.        </td>
                         <td><?php echo $C_max  ;?></td>
                         <td><?php echo $Mn_max ;?></td>
                         <td><?php echo $P_max  ;?></td>
@@ -494,7 +495,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
     
     <tr>
-    <td>Obtido.</td>
+    <td>Obtido.     </td>
                         <td><input type="number" id="Co"  name="Co"  placeholder="<?php echo $Co; ?>" step="0.001" ></td>
                         <td><input type="number" id="Ti"  name="Ti"  placeholder="<?php echo $Ti; ?>" step="0.001" ></td>
                         <td><input type="number" id="Pb"  name="Pb"  placeholder="<?php echo $Pb; ?>" step="0.001" ></td>
