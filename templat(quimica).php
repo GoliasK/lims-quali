@@ -185,9 +185,7 @@ $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
 
 $stmtm->execute();
 $stmtm->bind_result( $C_min, $Mn_min, $P_min, $S_min, $Si_min, $Cr_min, $Ni_min, $Mo_min, $Cu_min, $N_min, $Al_min, $V_min, $W_min,  $C_max, $Mn_max, $P_max, $S_max, $Si_max, $Cr_max,  $Ni_max, $Mo_max, $Cu_max, $N_max, $Al_max, $V_max, $W_max, $Co_min, $Ti_min, $Pb_min, $B_min, $Ca_min, $Mg_min, $Ce_min, $Zr_min, $Ta_min, $Sn_min,$Co_max, $Ti_max, $Pb_max, $B_max, $Ca_max, $Mg_max, $Ce_max, $Zr_max, $Ta_max, $Sn_max);
-
 if ($stmtm->fetch()) {
-
     $_SESSION['C_min'] = $C_min;
     $_SESSION['Mn_min'] = $Mn_min;
     $_SESSION['P_min'] = $P_min;
@@ -297,7 +295,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <th>Mo</th>
                         <th>Cu</th>
                         <th>N</th>
-                        <th>Ai</th>
+                        <th>Al</th>
                         <th>V</th>
                         <th>W</th>
                     </tr>
@@ -363,7 +361,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <th>Ca</th>
                 <th>Mg</th>
                 <th>Ce</th>
-                <th>Mo</th>
                 <th>Zr</th>
                 <th>Ta</th>
                 <th>Sn</th>
@@ -378,7 +375,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <td><?php echo $Ca_min ;?></td>
                         <td><?php echo $Mg_min ;?></td>
                         <td><?php echo $Ce_min ;?></td>
-                        <td><?php echo $Mo_min ;?></td>
                         <td><?php echo $Zr_min ;?></td>
                         <td><?php echo $Ta_min ;?></td>
                         <td><?php echo $Sn_min ;?></td>
@@ -392,7 +388,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <td><?php echo $Ca_max ;?></td>
                         <td><?php echo $Mg_max ;?></td>
                         <td><?php echo $Ce_max ;?></td>
-                        <td><?php echo $Mo_max ;?></td>
                         <td><?php echo $Zr_max ;?></td>
                         <td><?php echo $Ta_max ;?></td>
                         <td><?php echo $Sn_max ;?></td>
@@ -408,7 +403,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <td><input type="number" id="Ca"  name="Ca"  placeholder="-" step="0.001" ></td>
                         <td><input type="number" id="Mg"  name="Mg"  placeholder="-" step="0.001" ></td>
                         <td><input type="number" id="Ce"  name="Ce"  placeholder="-" step="0.001" ></td>
-                        <td><input type="number" id="Mo"  name="Mo"  placeholder="-" step="0.001" ></td>
                         <td><input type="number" id="Zr"  name="Zr"  placeholder="-" step="0.001" ></td>                       
                         <td><input type="number" id="Ta"  name="Ta"  placeholder="-" step="0.001" ></td>
                         <td><input type="number" id="Sn"  name="Sn"  placeholder="-" step="0.001" ></td>
@@ -495,7 +489,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de Química</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
                             <option value="5">Procedimento interno IT 001.</option>
                         </select></td><br>
@@ -503,7 +497,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de Química</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
                             <option value="5">Procedimento interno IT 001.</option>
                         </select></td><br>
@@ -511,7 +505,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de Química</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
                             <option value="5">Procedimento interno IT 001.</option>
                         </select></td><br>
@@ -519,7 +513,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de Química</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
                             <option value="5">Procedimento interno IT 001.</option>
                         </select></td><br>
@@ -527,7 +521,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <option value=" ">Selecione o procedimento: </option>
                             <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
                             <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de Química</option>
                             <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
                             <option value="5">Procedimento interno IT 001.</option>
                         </select></td>

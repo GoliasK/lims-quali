@@ -22,6 +22,10 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
+
+
+// Parte que altera
+
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 
@@ -35,6 +39,7 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
+
     // Armazena também o valor de analise_quimica
     $analise_quimica = $row['analise_quimica'];
     // Agora você pode usar $max_revisao e $analise_quimica como desejado
@@ -43,6 +48,9 @@ if ($result_revisao) {
     // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
+
+//----------------------------------
+
 
 // Variáveis do PHP
 $ano = date("y");
@@ -54,7 +62,30 @@ function substituir_php_por_hifen($string) {
 }
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$Limite_Resistencia = substituir_php_por_hifen($_POST['Limite_Resistencia']);
+$C = substituir_php_por_hifen($_POST['C']);
+$Mn = substituir_php_por_hifen($_POST['Mn']);
+$P = substituir_php_por_hifen($_POST['P']);
+$S = substituir_php_por_hifen($_POST['S']);
+$Si = substituir_php_por_hifen($_POST['Si']);
+$Cr = substituir_php_por_hifen($_POST['Cr']);
+$Ni = substituir_php_por_hifen($_POST['Ni']);
+$Mo = substituir_php_por_hifen($_POST['Mo']);
+$Cu = substituir_php_por_hifen($_POST['Cu']);
+$N = substituir_php_por_hifen($_POST['N']);
+$Ai = substituir_php_por_hifen($_POST['Al']);
+$V = substituir_php_por_hifen($_POST['V']);
+$W = substituir_php_por_hifen($_POST['W']);
+
+$Co = substituir_php_por_hifen($_POST['Co']);
+$Ti = substituir_php_por_hifen($_POST['Ti']);
+$Pb = substituir_php_por_hifen($_POST['Pb']);
+$B = substituir_php_por_hifen($_POST['B']);
+$Ca = substituir_php_por_hifen($_POST['Ca']);
+$Mg = substituir_php_por_hifen($_POST['Mg']);
+$Ce = substituir_php_por_hifen($_POST['Ce']);
+$Zr = substituir_php_por_hifen($_POST['Zr']);
+$Ta = substituir_php_por_hifen($_POST['Ta']);
+$Sn = substituir_php_por_hifen($_POST['Sn']);
 
 
 $conclusao = $_POST['conclusao'];
@@ -66,7 +97,6 @@ $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco = $_POST['endereco'];
 echo $num_relatorio . '<br>';
-echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
 
 echo "Codigo" . $cliente_id . "<br>";
 
@@ -86,7 +116,7 @@ switch ($procediment) {
       $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
       break;
   case 3:
-      $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+      $procediment_ = "Preparação dos corpos de prova para o ensaio de Química.";
       break;
   case 4:
     $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
@@ -105,7 +135,7 @@ switch ($prioridade1) {
         $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
         $prioridade_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
@@ -124,7 +154,7 @@ switch ($prioridade1) {
         $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
       $prioridade_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
@@ -143,7 +173,7 @@ switch ($prioridade1) {
         $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
         $prioridade_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
@@ -162,7 +192,7 @@ switch ($prioridade1) {
         $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
         $prioridade_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
@@ -174,7 +204,8 @@ switch ($prioridade1) {
         break;
   }
  
-  $sql_insert = "INSERT INTO analise_quimica (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, analise_quimica, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) VALUES ('$cliente_id', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$analise_quimica', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_quimica (id_cod, num_relatorio, C,    Mn,    P,    S,  Si,    Cr,    Ni,    Mo,    Cu,    N,  Al,    V,   W,   Co,   Ti,   Pb,   B,   Ca,   Mg,   Ce,   Zr,   Ta,  Sn,    conclusao, comentarios, procediment,         COD,     revisao,    versao,      id,            estadoSql,     analise_quimica,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4) 
+ VALUES ('$cliente_id', '$num_relatorio',                          '$C', '$Mn', '$P', '$S','$Si','$Cr', '$Ni', '$Mo', '$Cu', '$N','$Al','$V','$W','$Co','$Ti','$Pb','$B','$Ca','$Mg','$Ce','$Zr','$Ta','$Sn' '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$analise_quimica', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -183,11 +214,6 @@ if ($conn->query($sql_insert) === TRUE) {
     echo "Erro ao inserir dados: " . $conn->error;
 }
 
-$Limite_Resistencia_max = $_SESSION['Limite_Resistencia_max'];
-
-echo $_SESSION['Limite_Resistencia_max'] . '<br>';
-echo $Limite_Resistencia_max;
-  
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
