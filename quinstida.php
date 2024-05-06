@@ -231,7 +231,7 @@ $cert4 = 'EQ-QS: 012';
 $text11 ='    Termohigrômetro                    '. $cert4;
 $cert5 ='C/0535/19';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
-
+$traço = '-';
 $conn->close();
 
 ?>
@@ -394,7 +394,7 @@ ypagina +=5;
 addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
 
-ypagina += 5;
+
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
@@ -406,7 +406,7 @@ ypagina += 6;
  
 addTextWithLineBreak('Composição (% peso)', 90, ypagina, maxWidth);
 ypagina -= 1;
-addTextWithLineBreak('     C          Mn        P          S          Si         Cr         Ni         Mo       Cu       N            Al          V        W     	', 56, ypagina, maxWidth);
+addTextWithLineBreak('     C          Mn        P          S          Si         Cr         Ni         Mo       Cu        N           Al          V        W     	', 56, ypagina, maxWidth);
 ypagina -= 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -489,7 +489,7 @@ yTbaixo = y+2;
 //linhas
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
-ypagina += 6;
+ypagina += 15;
 doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 10, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
@@ -499,7 +499,8 @@ ypagina += 6;
  
 addTextWithLineBreak('Composição (% peso)', 90, ypagina, maxWidth);
 ypagina -= 1;
-addTextWithLineBreak('     C          Mn        P          S          Si         Cr         Ni         Mo       Cu       N            Al          V        W     	', 56, ypagina, maxWidth);
+
+addTextWithLineBreak('     Co       Ti        Pb          B          Ca        Mg        Ce         Zr       Ta        Sn            ', 56, ypagina, maxWidth);
 ypagina -= 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -522,20 +523,20 @@ function tratarValor(valor) {
 doc.setFontStyle('bold');
 doc.text("Mínimo", 45, y+2);
 doc.setFontStyle('normal');
-20 - 155
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['C_min'] )); ?>, x + 20,     y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mn_min'])); ?>, x + 31.25,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['P_min'] )); ?>, x + 42.5,   y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['S_min'] )); ?>, x + 53.75,  y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Si_min'])); ?>, x + 65,     y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cr_min'])); ?>, x + 76.25,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ni_min'])); ?>, x + 87.5,   y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mo_min'])); ?>, x + 98.75,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cu_min'])); ?>, x + 110,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['N_min'] )); ?>, x + 121.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Al_min'])); ?>, x + 132.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['V_min'] )); ?>, x + 143.75, y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['W_min'] )); ?>, x + 154,    y+2); 
+
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Co_min'] ));?>, x + 20,     y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ti_min'])); ?>, x + 31.25,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Pb_min'] ));?>, x + 42.5,   y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['B_min'] )); ?>, x + 53.75,  y+2); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ca_min'])); ?>, x + 65,     y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mg_min'])); ?>, x + 76.25,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ce_min'])); ?>, x + 87.5,   y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Zr_min'])); ?>, x + 98.75,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ta_min'])); ?>, x + 110,    y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Sn_min'] ));?>, x + 121.25, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 132.5,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 143.75, y+2); 
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 154,    y+2); 
 
 
 // Adiciona os valores máximos
@@ -544,37 +545,37 @@ doc.setFontStyle('bold');
 doc.text("Máximo", 45, y);
 doc.setFontStyle('normal');
 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['C_max'] )); ?>, x + 20,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mn_max'])); ?>, x + 31.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['P_max'] )); ?>, x + 42.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['S_max'] )); ?>, x + 53.75, y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Si_max'])); ?>, x + 65,    y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cr_max'])); ?>, x + 76.25, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ni_max'])); ?>, x + 87.5,  y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mo_max'])); ?>, x + 99.75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Cu_max'])); ?>, x + 110,   y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['N_max'] )); ?>, x + 121.25,y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Al_max'])); ?>, x + 132.5, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['V_max'] )); ?>, x + 143.75,y+2); 
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['W_max'] )); ?>, x + 154,   y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Co_max'] ));?>, x + 20,    y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ti_max'])); ?>, x + 31.25, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Pb_max'] ));?>, x + 42.5,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['B_max'] )); ?>, x + 53.75, y+2); 
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ca_max'])); ?>, x + 65,    y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mg_max'])); ?>, x + 76.25, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ce_max'])); ?>, x + 87.5,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Zr_max'])); ?>, x + 99.75, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Ta_max'])); ?>, x + 110,   y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Sn_max'] ));?>, x + 121.25,y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 132.5,  y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 143.75, y+2); 
+doc.text(<?php echo json_encode(htmlspecialchars($traço )); ?>, x + 154,    y+2);
  yLinha = y+4;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10 ; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Obtido", 25, y);
-doc.text(<?php echo json_encode(htmlspecialchars($C )); ?>, x + 20,     y);
-doc.text(<?php echo json_encode(htmlspecialchars($Mn)); ?>, x + 31.25,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($P )); ?>, x + 42.5,   y);
-doc.text(<?php echo json_encode(htmlspecialchars($S )); ?>, x + 53.75,  y); 
-doc.text(<?php echo json_encode(htmlspecialchars($Si)); ?>, x + 65,     y);
-doc.text(<?php echo json_encode(htmlspecialchars($Cr)); ?>, x + 76.25,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($Ni)); ?>, x + 87.5,   y);
-doc.text(<?php echo json_encode(htmlspecialchars($Mo)); ?>, x + 99.75,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($Cu)); ?>, x + 110,    y);
-doc.text(<?php echo json_encode(htmlspecialchars($N )); ?>, x + 121.25, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Al)); ?>, x + 132.5,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($V )); ?>, x + 143.75, y); 
-doc.text(<?php echo json_encode(htmlspecialchars($W )); ?>, x + 154,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($Co )); ?>, x + 20,     y);
+doc.text(<?php echo json_encode(htmlspecialchars($Ti));  ?>, x + 31.25,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($Pb));  ?>, x + 42.5,   y);
+doc.text(<?php echo json_encode(htmlspecialchars($B ));  ?>, x + 53.75,  y); 
+doc.text(<?php echo json_encode(htmlspecialchars($Ca));  ?>, x + 65,     y);
+doc.text(<?php echo json_encode(htmlspecialchars($Mg));  ?>, x + 76.25,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($Ce));  ?>, x + 87.5,   y);
+doc.text(<?php echo json_encode(htmlspecialchars($Zr));  ?>, x + 99.75,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($Ta));  ?>, x + 110,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($Sn));  ?>, x + 121.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 132.5, y);
+doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 143.75,y); 
+doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 154,   y);
 
 
 yTbaixo = y+2;
@@ -652,12 +653,12 @@ addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
 
+doc.line(9, ypagina, 200, ypagina);
 
-if(ypagina+6 <274){
-    ypagina = 274;
-}
+    ypagina = 273;
 
-doc.line(9, ypagina-15, 200, ypagina-15);
+
+
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
