@@ -43,7 +43,6 @@ if ($result_revisao) {
     // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
 // Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -515,7 +514,7 @@ if(ypagina+6 <270){
     ypagina = 270;
 }
 
-doc.line(9, ypagina-20, 200, ypagina-20);
+doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
