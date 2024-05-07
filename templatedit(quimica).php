@@ -145,37 +145,37 @@ $stmtm->execute();
 $stmtm->bind_result($C_min, $Mn_min, $P_min, $S_min, $Si_min, $Cr_min, $Ni_min, $Mo_min, $Cu_min, $N_min, $Al_min, $V_min, $W_min,  $C_max, $Mn_max, $P_max, $S_max, $Si_max, $Cr_max,  $Ni_max, $Mo_max, $Cu_max, $N_max, $Al_max, $V_max, $W_max, $Co_min, $Ti_min, $Pb_min, $B_min, $Ca_min, $Mg_min, $Ce_min, $Zr_min, $Ta_min, $Sn_min,$Co_max, $Ti_max, $Pb_max, $B_max, $Ca_max, $Mg_max, $Ce_max, $Zr_max, $Ta_max, $Sn_max);
 
 if ($stmtm->fetch()) {
-    $_SESSION['C_min'] = $C_min;
+    $_SESSION['C_min']  =  $C_min;
     $_SESSION['Mn_min'] = $Mn_min;
-    $_SESSION['P_min'] = $P_min;
-    $_SESSION['S_min'] = $S_min;
+    $_SESSION['P_min']  =  $P_min;
+    $_SESSION['S_min']  =  $S_min;
     $_SESSION['Si_min'] = $Si_min;
     $_SESSION['Cr_min'] = $Cr_min;  
     $_SESSION['Ni_min'] = $Ni_min;
     $_SESSION['Mo_min'] = $Mo_min; 
     $_SESSION['Cu_min'] = $Cu_min;
-    $_SESSION['N_min'] = $N_min; 
+    $_SESSION['N_min']  =  $N_min; 
     $_SESSION['Al_min'] = $Al_min;
-    $_SESSION['V_min'] = $V_min; 
-    $_SESSION['W_min'] = $W_min;
-    $_SESSION['C_max'] = $C_max; 
+    $_SESSION['V_min']  =  $V_min; 
+    $_SESSION['W_min']  =  $W_min;
+    $_SESSION['C_max']  =  $C_max; 
     $_SESSION['Mn_max'] = $Mn_max;
-    $_SESSION['P_max'] = $P_max;  
-    $_SESSION['S_max'] = $S_max; 
+    $_SESSION['P_max']  =  $P_max;  
+    $_SESSION['S_max']  =  $S_max; 
     $_SESSION['Si_max'] = $Si_max;
     $_SESSION['Cr_max'] = $Cr_max; 
     $_SESSION['Ni_max'] = $Ni_max;
     $_SESSION['Mo_max'] = $Mo_max;  
     $_SESSION['Cu_max'] = $Cu_max; 
-    $_SESSION['N_max'] = $N_max;
+    $_SESSION['N_max']  =  $N_max;
     $_SESSION['Al_max'] = $Al_max; 
-    $_SESSION['V_max'] = $V_max;
-    $_SESSION['W_max'] = $W_max; 
+    $_SESSION['V_max']  =  $V_max;
+    $_SESSION['W_max']  =  $W_max; 
      
     $_SESSION['Co_min'] = $Co_min;
     $_SESSION['Ti_min'] = $Ti_min;
     $_SESSION['Pb_min'] = $Pb_min;
-    $_SESSION['B_min'] =  $B_min;
+    $_SESSION['B_min']  =  $B_min;
     $_SESSION['Ca_min'] = $Ca_min;
     $_SESSION['Mg_min'] = $Mg_min;
     $_SESSION['Ce_min'] = $Ce_min;
@@ -185,7 +185,7 @@ if ($stmtm->fetch()) {
     $_SESSION['Co_max'] = $Co_max;
     $_SESSION['Ti_max'] = $Ti_max;
     $_SESSION['Pb_max'] = $Pb_max;
-    $_SESSION['B_max']  = $B_max;
+    $_SESSION['B_max']  =  $B_max;
     $_SESSION['Ca_max'] = $Ca_max;
     $_SESSION['Mg_max'] = $Mg_max;
     $_SESSION['Ce_max'] = $Ce_max;
@@ -201,11 +201,13 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 2; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4, endereco, C, Mn, P, S, Si, Cr, Ni, Mo, Cu, N, Al, V, W, Co, Ti, Pb, B, Ca, Mg, Ce, Zr, Ta, Sn 
-FROM analise_quimica WHERE id = '$ordem_servico'
-  AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE id = '$ordem_servico')";; 
-$result_revisao = $ronn->query($sql_revisao);
 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4, endereco, C, Mn, P, S, Si, Cr, Ni, Mo, Cu, N, Al, V, W, Co, Ti, Pb, B, Ca, Mg, Ce, Zr, Ta, Sn 
+                 FROM analise_quimica 
+                WHERE id = '$ordem_servico' 
+                AND revisao = (SELECT MAX(revisao) FROM analise_quimica WHERE id = '$ordem_servico')";
+$result_revisao = $ronn->query($sql_revisao);
+    
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     // Verifica se a consulta retornou algum resultado
@@ -216,6 +218,7 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
+    $analise_quimica = $row['analise_quimica'];
         $conclusao  =  $row['conclusao'];
         $comentarios=  $row['comentarios'];
         $procediment=  $row['procediment'];
@@ -225,23 +228,24 @@ if ($result_revisao) {
         $prioridade3=  $row['prioridade3'];
         $prioridade4=  $row['prioridade4'];
         $endereco =    $row['endereco'];
-        $C = $row['C'];
+
+        $C  =  $row['C'];
         $Mn = $row['Mn'];
-        $P = $row['P'];
-        $S = $row['S'];
+        $P  =  $row['P'];
+        $S  =  $row['S'];
         $Si = $row['Si'];
         $Cr = $row['Cr'];
         $Ni = $row['Ni'];
         $Mo = $row['Mo'];
         $Cu = $row['Cu'];
-        $N = $row['N'];
+        $N  =  $row['N'];
         $Al = $row['Al'];
-        $V = $row['V'];
-        $W = $row['W'];
+        $V  =  $row['V'];
+        $W  =  $row['W'];
         $Co = $row['Co'];
         $Ti = $row['Ti'];
         $Pb = $row['Pb'];
-        $B = $row['B'];
+        $B  =  $row['B'];
         $Ca = $row['Ca'];
         $Mg = $row['Mg'];
         $Ce = $row['Ce'];
@@ -249,9 +253,7 @@ if ($result_revisao) {
         $Ta = $row['Ta'];
         $Sn = $row['Sn'];
 
-    // Armazena também o valor de analise_quimica
-    $analise_quimica = $row['analise_quimica'];
-    // Agora você pode usar $max_revisao e $analise_quimica como desejado
+    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
     $revisao = $max_revisao;
 } else {
     // Se houver um erro na consulta
@@ -385,19 +387,19 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <tr> <?php echo $_SESSION['material']; ?> <tr>
                     <tr>Composição (% peso)<tr>
                 <th></th>
-                        <th>C</th>
+                        <th>C </th>
                         <th>Mn</th>
-                        <th>P</th>
-                        <th>S</th>
+                        <th>P </th>
+                        <th>S </th>
                         <th>Si</th>
                         <th>Cr</th>
                         <th>Ni</th>
                         <th>Mo</th>
                         <th>Cu</th>
-                        <th>N</th>
+                        <th>N </th>
                         <th>Al</th>
-                        <th>V</th>
-                        <th>W</th>
+                        <th>V </th>
+                        <th>W </th>
                     </tr>
                 <tr>
     <td>Min.        </td>
@@ -457,7 +459,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <th>Co</th>
                 <th>Ti</th>
                 <th>Pb</th>
-                <th>B</th>
+                <th>B </th>
                 <th>Ca</th>
                 <th>Mg</th>
                 <th>Ce</th>

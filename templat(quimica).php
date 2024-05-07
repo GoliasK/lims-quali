@@ -186,37 +186,36 @@ $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
 $stmtm->execute();
 $stmtm->bind_result( $C_min, $Mn_min, $P_min, $S_min, $Si_min, $Cr_min, $Ni_min, $Mo_min, $Cu_min, $N_min, $Al_min, $V_min, $W_min,  $C_max, $Mn_max, $P_max, $S_max, $Si_max, $Cr_max,  $Ni_max, $Mo_max, $Cu_max, $N_max, $Al_max, $V_max, $W_max, $Co_min, $Ti_min, $Pb_min, $B_min, $Ca_min, $Mg_min, $Ce_min, $Zr_min, $Ta_min, $Sn_min,$Co_max, $Ti_max, $Pb_max, $B_max, $Ca_max, $Mg_max, $Ce_max, $Zr_max, $Ta_max, $Sn_max);
 if ($stmtm->fetch()) {
-    $_SESSION['C_min'] = $C_min;
+    $_SESSION['C_min']  =  $C_min;
     $_SESSION['Mn_min'] = $Mn_min;
-    $_SESSION['P_min'] = $P_min;
-    $_SESSION['S_min'] = $S_min;
+    $_SESSION['P_min']  =  $P_min;
+    $_SESSION['S_min']  =  $S_min;
     $_SESSION['Si_min'] = $Si_min;
     $_SESSION['Cr_min'] = $Cr_min;  
     $_SESSION['Ni_min'] = $Ni_min;
     $_SESSION['Mo_min'] = $Mo_min; 
     $_SESSION['Cu_min'] = $Cu_min;
-    $_SESSION['N_min'] = $N_min; 
+    $_SESSION['N_min']  =  $N_min; 
     $_SESSION['Al_min'] = $Al_min;
-    $_SESSION['V_min'] = $V_min; 
-    $_SESSION['W_min'] = $W_min;
-    $_SESSION['C_max'] = $C_max; 
+    $_SESSION['V_min']  =  $V_min; 
+    $_SESSION['W_min']  =  $W_min;
+    $_SESSION['C_max']  =  $C_max; 
     $_SESSION['Mn_max'] = $Mn_max;
-    $_SESSION['P_max'] = $P_max;  
-    $_SESSION['S_max'] = $S_max; 
+    $_SESSION['P_max']  =  $P_max;  
+    $_SESSION['S_max']  =  $S_max; 
     $_SESSION['Si_max'] = $Si_max;
     $_SESSION['Cr_max'] = $Cr_max; 
     $_SESSION['Ni_max'] = $Ni_max;
     $_SESSION['Mo_max'] = $Mo_max;  
     $_SESSION['Cu_max'] = $Cu_max; 
-    $_SESSION['N_max'] = $N_max;
+    $_SESSION['N_max']  =  $N_max;
     $_SESSION['Al_max'] = $Al_max; 
-    $_SESSION['V_max'] = $V_max;
-    $_SESSION['W_max'] = $W_max; 
-     
+    $_SESSION['V_max']  =  $V_max;
+    $_SESSION['W_max']  =  $W_max; 
     $_SESSION['Co_min'] = $Co_min;
     $_SESSION['Ti_min'] = $Ti_min;
     $_SESSION['Pb_min'] = $Pb_min;
-    $_SESSION['B_min'] = $B_min;
+    $_SESSION['B_min']  =  $B_min;
     $_SESSION['Ca_min'] = $Ca_min;
     $_SESSION['Mg_min'] = $Mg_min;
     $_SESSION['Ce_min'] = $Ce_min;
@@ -226,7 +225,7 @@ if ($stmtm->fetch()) {
     $_SESSION['Co_max'] = $Co_max;
     $_SESSION['Ti_max'] = $Ti_max;
     $_SESSION['Pb_max'] = $Pb_max;
-    $_SESSION['B_max'] = $B_max;
+    $_SESSION['B_max']  =  $B_max;
     $_SESSION['Ca_max'] = $Ca_max;
     $_SESSION['Mg_max'] = $Mg_max;
     $_SESSION['Ce_max'] = $Ce_max;
@@ -285,19 +284,19 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <tr> <?php echo $_SESSION['material']; ?> <tr>
                     <tr>Composição (% peso)<tr>
                 <th></th>
-                        <th>C</th>
+                        <th>C </th>
                         <th>Mn</th>
-                        <th>P</th>
-                        <th>S</th>
+                        <th>P </th>
+                        <th>S </th>
                         <th>Si</th>
                         <th>Cr</th>
                         <th>Ni</th>
                         <th>Mo</th>
                         <th>Cu</th>
-                        <th>N</th>
+                        <th>N </th>
                         <th>Al</th>
-                        <th>V</th>
-                        <th>W</th>
+                        <th>V </th>
+                        <th>W </th>
                     </tr>
                 <tr>
     <td>Min.</td>
@@ -357,7 +356,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <th>Co</th>
                 <th>Ti</th>
                 <th>Pb</th>
-                <th>B</th>
+                <th>B </th>
                 <th>Ca</th>
                 <th>Mg</th>
                 <th>Ce</th>

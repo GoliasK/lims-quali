@@ -12,9 +12,9 @@ echo $versao . '<br>';
 
 // Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
+$username   = "root";
+$password   = "";
+$dbname     = "relatorios";
 
 // Conexão com o banco de dados
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -62,24 +62,24 @@ function substituir_php_por_hifen($string) {
 }
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$C  =  substituir_php_por_hifen($_POST['C']);
+$C  =  substituir_php_por_hifen( $_POST['C']);
 $Mn =  substituir_php_por_hifen($_POST['Mn']);
-$P  =  substituir_php_por_hifen($_POST['P']);
-$S  =  substituir_php_por_hifen($_POST['S']);
+$P  =  substituir_php_por_hifen( $_POST['P']);
+$S  =  substituir_php_por_hifen( $_POST['S']);
 $Si =  substituir_php_por_hifen($_POST['Si']);
 $Cr =  substituir_php_por_hifen($_POST['Cr']);
 $Ni =  substituir_php_por_hifen($_POST['Ni']);
 $Mo =  substituir_php_por_hifen($_POST['Mo']);
 $Cu =  substituir_php_por_hifen($_POST['Cu']);
-$N  =  substituir_php_por_hifen($_POST['N']);
+$N  =  substituir_php_por_hifen( $_POST['N']);
 $Al =  substituir_php_por_hifen($_POST['Al']);
-$V  =  substituir_php_por_hifen($_POST['V']);
-$W  =  substituir_php_por_hifen($_POST['W']);
+$V  =  substituir_php_por_hifen( $_POST['V']);
+$W  =  substituir_php_por_hifen( $_POST['W']);
 
 $Co =  substituir_php_por_hifen($_POST['Co']);
 $Ti =  substituir_php_por_hifen($_POST['Ti']);
 $Pb =  substituir_php_por_hifen($_POST['Pb']);
-$B  =  substituir_php_por_hifen($_POST['B']);
+$B  =  substituir_php_por_hifen( $_POST['B']);
 $Ca =  substituir_php_por_hifen($_POST['Ca']);
 $Mg =  substituir_php_por_hifen($_POST['Mg']);
 $Ce =  substituir_php_por_hifen($_POST['Ce']);
@@ -88,16 +88,16 @@ $Ta =  substituir_php_por_hifen($_POST['Ta']);
 $Sn =  substituir_php_por_hifen($_POST['Sn']);
 
 
-$conclusao = $_POST['conclusao'];
+$conclusao   =   $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereco = $_POST['endereco'];
-echo $num_relatorio . '<br>';
+$endereco    =    $_POST['endereco'];
 
+echo $num_relatorio . '<br>';
 echo "Codigo" . $cliente_id . "<br>";
 
 $estadoSql =1;
@@ -237,8 +237,8 @@ $conn->close();
 ?>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="http://localhost/img/logo.png"   alt="Logo da Empresa" id="imagem_logo"   style="display:none;">
+    <img src="http://localhost/img/QRcode.jpg" alt="QRcode"          id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>
@@ -373,13 +373,13 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
-addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' +<?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Endereço: ' +   <?php echo json_encode(htmlspecialchars($endereco));            ?>, 10, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 2);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Amostra: ' +    <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 2);
+addTextWithLineBreakAndStyle1('Material: ' +         <?php echo json_encode(htmlspecialchars($_SESSION['material']));?>, 10, ypagina, maxWidth, 2);
 addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Análise Química', 10, ypagina, maxWidth, 3);
 
@@ -563,16 +563,16 @@ doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 9 ; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Obtido", 25, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Co )); ?>, x + 20,     y);
-doc.text(<?php echo json_encode(htmlspecialchars($Ti));  ?>, x + 31.25,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($Pb));  ?>, x + 42.5,   y);
-doc.text(<?php echo json_encode(htmlspecialchars($B ));  ?>, x + 53.75,  y); 
-doc.text(<?php echo json_encode(htmlspecialchars($Ca));  ?>, x + 65,     y);
-doc.text(<?php echo json_encode(htmlspecialchars($Mg));  ?>, x + 76.25,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($Ce));  ?>, x + 87.5,   y);
-doc.text(<?php echo json_encode(htmlspecialchars($Zr));  ?>, x + 99.75,  y);
-doc.text(<?php echo json_encode(htmlspecialchars($Ta));  ?>, x + 110,    y);
-doc.text(<?php echo json_encode(htmlspecialchars($Sn));  ?>, x + 121.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Co ));   ?>, x + 20,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($Ti));    ?>, x + 31.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Pb));    ?>, x + 42.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($B ));    ?>, x + 53.75, y); 
+doc.text(<?php echo json_encode(htmlspecialchars($Ca));    ?>, x + 65,    y);
+doc.text(<?php echo json_encode(htmlspecialchars($Mg));    ?>, x + 76.25, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Ce));    ?>, x + 87.5,  y);
+doc.text(<?php echo json_encode(htmlspecialchars($Zr));    ?>, x + 99.75, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Ta));    ?>, x + 110,   y);
+doc.text(<?php echo json_encode(htmlspecialchars($Sn));    ?>, x + 121.25,y);
 doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 132.5, y);
 doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 143.75,y); 
 doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 154,   y);
@@ -603,7 +603,7 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,3);
+addTextWithLineBreakAndStyleLimited('Conclusão: <?php   echo $conclusao ?>',  9,ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 3);
 
 if(ypagina+6 < 179){
@@ -619,22 +619,22 @@ doc.setFontSize(10);
 // AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
 doc.setFontStyle('bold');
-addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
-addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text1  ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text2  ?>',118,ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text3  ?>',9,  ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text4  ?>',118,ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text5  ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text6  ?>',118,ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text7  ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8  ?>',118,ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text9  ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text10 ?>',118,ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text11 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 
 //-----------------

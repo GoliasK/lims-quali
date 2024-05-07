@@ -146,13 +146,13 @@ $stmtm->bind_result( $Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamen
 
 if ($stmtm->fetch()) {
     $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
-    $_SESSION['Limite_Escoamento_min'] = $Limite_Escoamento_min;
-    $_SESSION['Alongamento_min'] = $Alongamento_min;
-    $_SESSION['Reducao_Area_min'] = $Reducao_Area_min;
+    $_SESSION['Limite_Escoamento_min']  =  $Limite_Escoamento_min;
+    $_SESSION['Alongamento_min']        =        $Alongamento_min;
+    $_SESSION['Reducao_Area_min']       =       $Reducao_Area_min;
     $_SESSION['Limite_Resistencia_max'] = $Limite_Resistencia_max;
-    $_SESSION['Limite_Escoamento_max'] = $Limite_Escoamento_max; // Corrigido o nome da variável
-    $_SESSION['Alongamento_max'] = $Alongamento_max;
-    $_SESSION['Reducao_Area_max'] = $Reducao_Area_max; // Corrigido o nome da variável
+    $_SESSION['Limite_Escoamento_max']  =  $Limite_Escoamento_max; // Corrigido o nome da variável
+    $_SESSION['Alongamento_max']        =        $Alongamento_max;
+    $_SESSION['Reducao_Area_max']       =       $Reducao_Area_max; // Corrigido o nome da variável
  
 } else {
     echo "Error: 1" . $stmtm->error;
@@ -162,6 +162,7 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
+
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao, endereco, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
                 FROM ensaio_tracao 
                 WHERE id = '$ordem_servico' 
@@ -179,12 +180,12 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
         // Armazena também o valor de ensaio_tracao
-        $ensaio_tracao = $row['ensaio_tracao'];
-        $endereco =    $row['endereco'];
-        $conclusao=    $row['conclusao'];
+    $ensaio_tracao  =$row['ensaio_tracao'];
+        $endereco   =     $row['endereco'];
+        $conclusao  =    $row['conclusao'];
         $comentarios=  $row['comentarios'];
         $procediment=  $row['procediment'];
-        $prioridade=   $row['prioridade'];
+        $prioridade =   $row['prioridade'];
         $prioridade1=  $row['prioridade1'];
         $prioridade2=  $row['prioridade2'];
         $prioridade3=  $row['prioridade3'];
@@ -204,15 +205,15 @@ echo  $_SESSION['ordem_servico'];
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
- echo ' Esse fulano mora na ' . $endereco . '<br>';
- echo ' o ensaio de tração :' . $ensaio_tracao . '<br>';
- echo ' o Limite de Resistência :' . $Limite_Resistencia . '<br>';
- echo ' o Limite_Escoamento :' . $Limite_Escoamento . '<br>';
- echo ' o Alongamento :' . $Alongamento . '<br>';
- echo ' a Reducao_Area :' . $Reducao_Area . '<br>';
- echo ' a conclusão foi: '  . $conclusao . '<br>';
- echo ' o comentarios :' . $comentarios . '<br>';
- echo ' a prioridade: ' . $prioridade . '<br>';
+ echo ' Esse fulano mora na ' .     $endereco .          '<br>';
+ echo ' o ensaio de tração :' .     $ensaio_tracao .     '<br>';
+ echo ' o Limite de Resistência :' .$Limite_Resistencia .'<br>';
+ echo ' o Limite_Escoamento :' .    $Limite_Escoamento . '<br>';
+ echo ' o Alongamento :' .          $Alongamento .       '<br>';
+ echo ' a Reducao_Area :' .         $Reducao_Area .      '<br>';
+ echo ' a conclusão foi: '  .       $conclusao .         '<br>';
+ echo ' o comentarios :' .          $comentarios .       '<br>';
+ echo ' a prioridade: ' .           $prioridade .        '<br>';
 
  $procediment_ = '';
  $prioridade_1 = '';
@@ -336,32 +337,32 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <tr> <?php echo $_SESSION['material']; ?> <tr>
                 <th></th>
 
-                    <th>Limite de Resistência (MPa)</th>
+                    <th>Limite de Resistência (MPa)   </th>
                         <th>Limite de Escoamento (MPa)</th>
-                        <th>Alongamento (%)</th>
-                        <th>Redução de Área (%)</th>
+                        <th>Alongamento (%)           </th>
+                        <th>Redução de Área (%)       </th>
                     </tr>
                 <tr>
                         <td>Min.</td>
                         <td><?php echo $Limite_Resistencia_min; ?></td>
                         <td><?php echo $Limite_Escoamento_min ; ?></td>
-                        <td><?php echo $Alongamento_min ; ?></td>
-                        <td><?php echo $Reducao_Area_min ; ?></td>
+                        <td><?php echo $Alongamento_min ;       ?></td>
+                        <td><?php echo $Reducao_Area_min ;      ?></td>
                     </tr>
                     <tr>
                         <td>Max.</td>
                         <td><?php echo $Limite_Resistencia_max ; ?></td>
-                        <td><?php echo $Limite_Escoamento_max ; ?></td>
-                        <td><?php echo $Alongamento_max ; ?></td>
-                        <td><?php echo $Reducao_Area_max ; ?></td>
+                        <td><?php echo $Limite_Escoamento_max ;  ?></td>
+                        <td><?php echo $Alongamento_max ;        ?></td>
+                        <td><?php echo $Reducao_Area_max ;       ?></td>
                     </tr>
                     
                     <tr>
                         <td>Obtido.</td>
-                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder=" <?php echo $Limite_Resistencia; ?> " step="0.001"     ></td>
-                        <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder=" <?php echo $Limite_Escoamento; ?>" step="0.001" ></td>
-                        <td><input type="number" id="Alongamento" name="Alongamento" placeholder=" <?php echo $Alongamento; ?>" step="0.001" ></td>
-                        <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder=" <?php echo $Reducao_Area; ?>" step="0.001" ></td>
+                        <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder=" <?php echo $Limite_Resistencia; ?> "  step="0.001" ></td>
+                        <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento"  placeholder=" <?php echo $Limite_Escoamento; ?>"    step="0.001" ></td>
+                        <td><input type="number" id="Alongamento"        name="Alongamento"        placeholder=" <?php echo $Alongamento; ?>"          step="0.001" ></td>
+                        <td><input type="number" id="Reducao_Area"       name="Reducao_Area"       placeholder=" <?php echo $Reducao_Area; ?>"         step="0.001" ></td>
                     </tr>
                 </table>
         
