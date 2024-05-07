@@ -145,6 +145,7 @@ $stmtm->execute();
 $stmtm->bind_result($C_min, $Mn_min, $P_min, $S_min, $Si_min, $Cr_min, $Ni_min, $Mo_min, $Cu_min, $N_min, $Al_min, $V_min, $W_min,  $C_max, $Mn_max, $P_max, $S_max, $Si_max, $Cr_max,  $Ni_max, $Mo_max, $Cu_max, $N_max, $Al_max, $V_max, $W_max, $Co_min, $Ti_min, $Pb_min, $B_min, $Ca_min, $Mg_min, $Ce_min, $Zr_min, $Ta_min, $Sn_min,$Co_max, $Ti_max, $Pb_max, $B_max, $Ca_max, $Mg_max, $Ce_max, $Zr_max, $Ta_max, $Sn_max);
 
 if ($stmtm->fetch()) {
+    
     $_SESSION['C_min']  =  $C_min;
     $_SESSION['Mn_min'] = $Mn_min;
     $_SESSION['P_min']  =  $P_min;
@@ -219,15 +220,15 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
     $analise_quimica = $row['analise_quimica'];
-        $conclusao  =  $row['conclusao'];
-        $comentarios=  $row['comentarios'];
-        $procediment=  $row['procediment'];
-        $prioridade =  $row['prioridade'];
-        $prioridade1=  $row['prioridade1'];
-        $prioridade2=  $row['prioridade2'];
-        $prioridade3=  $row['prioridade3'];
-        $prioridade4=  $row['prioridade4'];
-        $endereco =    $row['endereco'];
+        $conclusao   =    $row['conclusao'];
+        $comentarios =  $row['comentarios'];
+        $procediment =  $row['procediment'];
+        $prioridade  =   $row['prioridade'];
+        $prioridade1 =  $row['prioridade1'];
+        $prioridade2 =  $row['prioridade2'];
+        $prioridade3 =  $row['prioridade3'];
+        $prioridade4 =  $row['prioridade4'];
+        $endereco    =     $row['endereco'];
 
         $C  =  $row['C'];
         $Mn = $row['Mn'];
@@ -370,7 +371,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
  // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
 ?>
 
-<form id="pdfForm" method="POST" action="testicidaedit.php">
+<form id="pdfForm" method="POST" action="quinstidaedits.php">
 
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    
