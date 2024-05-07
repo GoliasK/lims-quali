@@ -195,6 +195,8 @@ exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 $tipoTeste = 'analise_macrografica';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 // Uso da função para 'macrografia_ASMED1'
+
+
 $tipoTeste = 'macrografia_ASMED1';
 exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 
