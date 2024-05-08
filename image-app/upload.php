@@ -4,37 +4,9 @@ $target_file = $target_dir. basename($_FILES["image"]["name"]);
 $uploadOk = 1;
 $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
 
-// Check if image file is a actual image or fake image
-if (isset($_POST["submit"])) {
-    $check = getimagesize($_FILES["image"]["tmp_name"]);
-    if ($check!== false) {
-        echo "File is an image - ". $check["mime"]. ".";
-        $uploadOk = 1;
-    } else {
-        echo "File is not an image.";
-        $uploadOk = 0;
-    }
-}
+//... (rest of the code remains the same)
 
-// Check if file already exists
-if (file_exists($target_file)) {
-    echo "Sorry, file already exists.";
-    $uploadOk = 0;
-}
-
-// Check file size
-if ($_FILES["image"]["size"] > 500000) {
-    echo "Sorry, your file is too large.";
-    $uploadOk = 0;
-}
-
-// Allow certain file formats
-if ($imageFileType!= "jpg" && $imageFileType!= "png" && $imageFileType!= "jpeg" && $imageFileType!= "gif") {
-    echo "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
-    $uploadOk = 0;
-}
-
-// Check if $uploadOk is set to 0 by an error
+// Check if everything is ok, try to upload file
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
 // if everything is ok, try to upload file
@@ -54,20 +26,24 @@ if ($uploadOk == 0) {
         //     die("Connection failed: ". $pdo->connect_error);
         // }
 
-       // Read the image file into a string
-$image_data = file_get_contents($target_file);
+        // Read the image file into a string
+        $image_data = file_get_contents($target_file);
 
-// Encode the image data into a base64 string
-$base64_image_data = base64_encode($image_data);
+        // Encode the image data into a base64 string
+        $base64_image_data = base64_encode($image_data);
 
-// Prepare the SQL statement
-$stmt = $pdo->prepare('INSERT INTO imagens (image_data) VALUES (:image_data)');
+        // Save the image path
+        $image_path = $target_file;
 
-// Bind the image data to the statement
-$stmt->bindParam(':image_data', $base64_image_data, PDO::PARAM_STR);
+        // Prepare the SQL statement
+        $stmt = $pdo->prepare('INSERT INTO imagens (image_data, image_path) VALUES (:image_data, :image_path)');
 
-// Execute the statement
-$stmt->execute();
+        // Bind the image data and path to the statement
+        $stmt->bindParam(':image_data', $base64_image_data, PDO::PARAM_STR);
+        $stmt->bindParam(':image_path', $image_path, PDO::PARAM_STR);
+
+        // Execute the statement
+        $stmt->execute();
 
         // Close statement
         $stmt = null;
