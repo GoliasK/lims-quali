@@ -2,30 +2,220 @@
 <html>
 <head>
   <title>Gerar PDF</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
 </head>
 <body>
+  <div id="header">
+    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+
+    <h1>Gerar PDF</h1>
+  </div>
+
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
+  
   <div id="apresentar-imagem"></div>
+
   <script>
+
+    // função para converter imagem para base64
+
+ 
     function converterImagem(){
-      var receberArquivo = document.getElementById("imagem_usuario").files;
-      var carregarImagem = receberArquivo[0];
-      var lerArquivo = new FileReader();
-      lerArquivo.onloadend = function(arquivoCarregado){
-        var imagemBase64 = arquivoCarregado.target.result;
-        var novaImagem = document.createElement('img');
-        novaImagem.src = imagemBase64;
-        document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-        var doc = new jsPDF();
-        var ypagina = 37;
+        
+ // Função para converter "-" em um texto legível
+function tratarValor(valor) {
+    return (valor === "-")? valor : valor.toString();
+}
+
+// Variáveis do PHP
+        var ypagina =37;
         var maxWidth = 200;
-        var image_data = lerArquivo.result;
-        doc.addImage(image_data, 'JPEG', 15, ypagina, 170, 100);
-        doc.save('a4.pdf');
-      }
-      lerArquivo.readAsDataURL(carregarImagem);
+      var receberArquivo = document.getElementById("imagem_usuario").files;
+
+      
+        var carregarImagem = receberArquivo[0];
+        var lerArquivo = new FileReader();
+
+        lerArquivo.onloadend = function(arquivoCarregado){
+          var imagemBase64 = arquivoCarregado.target.result;
+
+          var novaImagem = document.createElement('img');
+          novaImagem.src = imagemBase64;
+          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
+
+          var doc = new jsPDF();
+
+ // Introdução dos dados 
+// Introdução dos dados 
+doc.setFontSize(10);  // Definindo o tamanho da fonte
+
+function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
+    var parts = text.split(': '); // Divide o texto em duas partes
+    doc.setFontStyle('bold'); // Define o estilo como negrito
+    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+
+    doc.setFontStyle('normal'); // Define o estilo normal
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
+    for (var i = 0; i < textLines.length; i++) {
+        if (i > 0) {
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
+        }
+        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
-  </script>
-</body>
-</html>
+    ypagina += 4.5; // Aumenta a posição y para a próxima linha
+}
+
+function addTextWithLineBreak1(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4; // Aumenta a posição y para a próxima linha
+    }
+}
+function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
+    var parts = text.split(': '); // Divide o texto em duas partes
+    doc.setFontStyle('bold'); // Define o estilo como negrito
+    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+
+    doc.setFontStyle('normal'); // Define o estilo normal
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto emlinhas com base no espaço disponível
+    for (var i = 0; i < textLines.length; i++) {
+        if (i > 0) {
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
+        }
+        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
+    }
+    ypagina +=4.5;
+}
+
+function addTextWithLineBreak(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4.5; // Aumenta a posição y para a próxima linha
+    }
+}
+
+function addNTextWithLineBreak(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+    }
+}
+function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
+    var parts = text.split(': '); 
+    doc.setFontStyle('bold'); 
+    doc.text(parts[0] + ': ', x, y); 
+
+    doc.setFontStyle('normal'); 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        if (i > 0) {
+            
+            y += 4.5;
+        }
+        doc.text(textLines[i], secondPartX, y);
+    }
+    ypagina += (4.5 * linesToAdd); 
+}
+
+function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4.5;
+    }
+}
+
+
+var marginTop = 2;
+var yStart = ypagina; // Salva a posição y inicial
+
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + '<?php echo htmlspecialchars($_SESSION['cliente']); ?>', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + '<?php echo htmlspecialchars($endereco); ?>', 10, ypagina, maxWidth, 3);
+doc.setFontStyle('bold');
+addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
+doc.setFontStyle('normal');
+addTextWithLineBreakAndStyleLimited('Amostra: ' + '<?php echo htmlspecialchars($_SESSION['amostra']); ?>', 10, ypagina, 180, 3);
+addTextWithLineBreakAndStyle1('Material: ' + '<?php echo htmlspecialchars($_SESSION['material']); ?>', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10,ypagina, maxWidth, 3);
+
+if (ypagina < 87) {
+    ypagina = 87;
+}
+
+// Resultados 
+doc.setFontSize(12); 
+doc.setFontStyle('bold');
+ypagina +=5;
+addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
+doc.setFontSize(9);
+
+ypagina += 5;
+ytabela = 130;
+
+doc.setFillColor(192, 192, 192); // Cinza
+doc.rect(9, ypagina, 191, 10, 'F');
+doc.line(9, ypagina, 200, ypagina); // Linha superior
+yTcima = ypagina;
+ypagina -= 2;
+ypagina += 6;
+
+$image_data = base64_encode(file_get_contents('image.jpg'));
+doc.addImage('<?php echo $image_data;?>', 'JPEG', 15, ypagina, 170, 100);
+
+//linhas
+yTbaixo = 140-7
+doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
+
+ypagina = yTbaixo+7;
+
+if(ypagina<140){
+    ypagina = 140;
+}
+ypagina += 4;
+doc.setFontSize(12); 
+doc.setFontStyle('bold');
+var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
+doc.text(conclu,70, ypagina);
+doc.setFontSize(9);
+
+// Texto de conclusão 
+// s0 funciona e é basicamente acom esse limite 4, 
+
+ypagina += 6;
+doc.line(9, ypagina, 200, ypagina); // Linha inferior
+ypagina += 4;
+addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
+addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
+
+if(ypagina+6 < 179){
+    ypagina = 179;
+}
+
+const tamanhoQuadradinho = 1;
+
+// Adicionar o texto após o quadradinho
+ypagina +=6
+// Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
+doc.setFontSize(10);
+// AGORA DEIXAR EM BOLD
+doc.setFontStyle('bold');
+addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
+addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
+doc.setFontSize(9);
+doc.setFontStyle('normal');
+addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text6 ?>',118,

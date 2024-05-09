@@ -444,8 +444,8 @@ addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialc
 addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
 
-if (ypagina < 87) {
-    ypagina = 87;
+if (ypagina < 70) {
+    ypagina = 70;
 }
 
 // Resultados 
@@ -466,10 +466,10 @@ ypagina -= 2;
 ypagina += 6;
  
 
-doc.addImage('<?php echo $image_date;?>', 'JPEG', 15, ypagina, 170, 100);
+doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 
 //linhas
-yTbaixo = 140-7
+yTbaixo =ypagina +75
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
 ypagina = yTbaixo+7;
