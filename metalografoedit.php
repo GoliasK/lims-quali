@@ -133,8 +133,8 @@ if ($uploadOk == 0) {
         // Log the error
         error_log("Error uploading image: $target_file");
 
-$escala = $_POST['escala'];
-$matrix = $_POST['matrix'];
+$escala           = $_POST['escala'];
+$matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
@@ -146,14 +146,14 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereco = $_POST['endereco'];
+$endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 
-echo "conclusao: " . $conclusao . "<br>";
-echo "comentarios: " . $comentarios . "<br>";
-echo "procedimento: " . $procediment . "<br>";
+echo "conclusao: "             . $conclusao             . "<br>";
+echo "comentarios: "           . $comentarios           . "<br>";
+echo "procedimento: "          . $procediment           . "<br>";
 echo "analise_metalografica: " . $analise_metalografica . "<br>";
-echo "Codigo" . $cliente_id . "<br>";
+echo "Codigo"                  . $cliente_id            . "<br>";
 
 $estadoSql =1;
 
@@ -258,14 +258,16 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-$escala = $_POST['escala'];
-$matrix = $_POST['matrix'];
-$observacao = $_POST['observacao'];
+  
+$escala           = $_POST['escala'];
+$matrix           = $_POST['matrix'];
+$observacao       = $_POST['observacao'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
  
-  $sql_insert = "INSERT INTO analise_metalografica (id_cod, num_relatorio,escala, matrix, particularidades, caracteristicas, reagente_químico, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) VALUES ('$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_metalografica (id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                         VALUES ('$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {

@@ -180,18 +180,6 @@ if(isset($_SESSION['mensagem'])){
 }
 // no caso desse eu acho que não vai precisam selecionar as variavez já que a maior parte tem que ser feita para 
 
-// $stmtm = $monn->prepare("SELECT a FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");
-// $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
-
-// $stmtm->execute();
-// $stmtm->bind_result( $Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
-
-// if ($stmtm->fetch()) {
-//     $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
-
-// } else {
-//     echo "Error: " . $stmtm->error;
-// }
 // Variáveis do PHP
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
@@ -220,6 +208,7 @@ if ($result_revisao) {
 }
 
 // Número de relatório
+
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
@@ -269,7 +258,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <label for="comentarios">Comentários:</label><br>
                 <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
                 
-        
+         
                 <div class="table-container">
         <!-- Tabela de Equipamentos -->
                 <table class="tabela_maquina">
