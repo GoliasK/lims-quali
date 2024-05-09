@@ -254,7 +254,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <label for= "particularidades">Particularidades:</label>
                 <input type="text"              id="particularidades" name="particularidades"   value="  " ><br>
                 <label for= "caracteristicas">Características:</label>
-                <input type="text"              id="caracteristicas " name="caracteristicas "   value="  " ><br>
+                <input type="text"              id="caracteristicas" name="caracteristicas"   value="  " ><br>
                 <label for= "observacao">Observação:</label>
                 <input type="text"              id="observacao"       name="observacao"         value="  " ><br>
                 <label for= "reagente_químico">Reagente Químico:</label>

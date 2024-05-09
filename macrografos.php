@@ -9,7 +9,7 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$target_dir = "uploads/";
+$target_dir = "image-app/uploads/";
 $target_file = $target_dir. basename($_FILES["image"]["name"]);
 $uploadOk = 1;
 $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
@@ -108,9 +108,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 $escala = $_POST['escala'];
 $matrix = $_POST['matrix'];
-$particularidades  = $_POST['particularidades'];
- $caracteristicas  = $_POST['caracteristicas'];
- $reagente_químico = $_POST['reagente_químico'];
+$particularidades = $_POST['particularidades'];
+$caracteristicas  = $_POST['caracteristicas'];
+$reagente_químico = $_POST['reagente_químico'];
 
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -231,11 +231,11 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-  $escala = $_POST['escala'];
+$escala = $_POST['escala'];
 $matrix = $_POST['matrix'];
-$particularidades  = $_POST['particularidades'];
- $caracteristicas  = $_POST['caracteristicas'];
- $reagente_químico = $_POST['reagente_químico'];
+$particularidades = $_POST['particularidades'];
+$caracteristicas  = $_POST['caracteristicas'];
+$reagente_químico = $_POST['reagente_químico'];
  
   $sql_insert = "INSERT INTO analise_metalografica (id_cod, num_relatorio,escala, matrix, particularidades, caracteristicas, reagente_químico, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) VALUES ('$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
@@ -246,9 +246,6 @@ if ($conn->query($sql_insert) === TRUE) {
     echo "Erro ao inserir dados: " . $conn->error;
 }
 
-$Limite_Resistencia_max = $_SESSION[''];
-
-echo $_SESSION[''] . '<br>';
 
   
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
