@@ -705,7 +705,7 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
 
 // Texto do cabeçalho
-          doc.setFontSize(11);  // Definindo o tamanho da fonte
+doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
           var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
           doc.setFontStyle('bold');

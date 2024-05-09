@@ -71,7 +71,7 @@ if (is_writable('image-app/uploads/') === false) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "01";
+$cod_teste = "03";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
@@ -459,13 +459,13 @@ ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 10, 'F');
+doc.rect(9, ypagina, 191, 4, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
- 
-
+doc.line(9, ypagina, 200, ypagina); // Linha superior
+ypagina += 1;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 
 //linhas
@@ -592,8 +592,15 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
 
 // Texto do cabeçalho
-          doc.setFontSize(11);  // Definindo o tamanho da fonte
+doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
+          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
+          doc.setFontStyle('bold');
+          doc.setFontSize(9);  // Definindo o tamanho da fonte
+          doc.setFillColor(192, 192, 192); // Cinza
+          doc.rect(68, 25, 108, 5, 'F');
+          doc.text(rela, 68, 25);
+          doc.setFontSize(11); 
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
           doc.setTextColor(0, 0, 255); // Vermelho
           doc.text(cabecalhoTexto, 68, 13);
@@ -603,13 +610,9 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
           var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
           doc.setFontSize(9);  // Definindo o tamanho da fonte
           // Adicionar cabeçalho
-          doc.setTextColor(0, 0, 0); // Vermelho
+          doc.setTextColor(0, 0, 0); 
           doc.text(retocabeçalho, 68, 13);
-          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
-          doc.setFontStyle('bold');
-          doc.setFillColor(192, 192, 192); // Cinza
-          doc.rect(68, 24, 108, 5, 'F');
-          doc.text(rela, 68, 24);
+          
                   // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');
