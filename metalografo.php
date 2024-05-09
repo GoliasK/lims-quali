@@ -91,6 +91,9 @@ if ($uploadOk == 0) {
     if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
         echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
         $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
+        $image_path = $target_dir. $num_relatorio. ".". $imageFileType;
+
+        $image_date = base64_encode(file_get_contents($image_path));
         $servername = "localhost";
         $username = "root";
         $password = "";
@@ -439,7 +442,7 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Tração', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
 
 if (ypagina < 87) {
     ypagina = 87;
@@ -462,60 +465,11 @@ yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
  
-addTextWithLineBreak('      Limite de Resistência    Limite de Escoamento        Alongamento      Redução de Área 	', 60, ypagina, maxWidth);
-ypagina -= 1;
-addTextWithLineBreak('  (MPa)                                 (MPa)                             (%)                          (%)		', 75, ypagina, maxWidth);
-ypagina -= 2;
 
-doc.line(9, ypagina, 200, ypagina); // Linha meio cima
-ypagina += 10;
-// doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
-
-addTextWithLineBreak('Especificado ', 16, ypagina, maxWidth);
-doc.setFontStyle('normal');
-ypagina -= 2;
-var x = 40;
-var y = ypagina-9;
-
-// Adiciona o cabeçalho da tabela
-doc.setFontSize(9);
-// Função para exibir "-" quando o valor for "-"
-function tratarValor(valor) {
-    return (valor === "-") ? valor : valor.toString();
-}
-// Adiciona os valores mínimos
-doc.setFontStyle('bold');
-doc.text("Mínimo", 45, y+2);
-doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_min'])); ?>, x + 40, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_min'])); ?>, x + 78, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_min'])); ?>, x + 110, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_min'])); ?>, x + 138, y+2); 
-
-// Adiciona os valores máximos
-y += 10; // Ajusta a posição vertical para a próxima linha
-doc.setFontStyle('bold');
-doc.text("Máximo", 45, y);
-doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_max'])); ?>, x + 40, y);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_max'])); ?>, x + 78, y);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_max'])); ?>, x + 110, y);
-doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max'])); ?>, x + 138, y);
- yLinha = y+4;
-doc.line(9, yLinha, 200, yLinha); // Linha inferior
-y += 10 ; // Ajusta a posição vertical para a próxima linha
-doc.setFontStyle('bold');
-doc.text("Obtido", 25, y);
-doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 41, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 79, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 111, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 139, y);
-
-
-yTbaixo = y+2;
+doc.addImage('<?php echo $image_date;?>', 'JPEG', 15, ypagina, 170, 100);
 
 //linhas
+yTbaixo = 140-7
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
 ypagina = yTbaixo+7;
