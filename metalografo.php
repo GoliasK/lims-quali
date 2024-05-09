@@ -260,6 +260,7 @@ switch ($prioridade1) {
   }
 $escala = $_POST['escala'];
 $matrix = $_POST['matrix'];
+$observacao = $_POST['observacao'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
@@ -451,37 +452,48 @@ if (ypagina < 70) {
 // Resultados 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
-ypagina +=5;
+ypagina += 5;
 addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
 
-ypagina += 5;
-ytabela = 130;
 
+ytabela = 130;
+ypagina -= 1;
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 4, 'F');
+doc.rect(9, ypagina, 191, 5.5, 'F');
+
 doc.line(9, ypagina, 200, ypagina); // Linha superior
+ypag = (ypagina+4);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($escala)); ?>, 145, ypag, maxWidth, 3);
 yTcima = ypagina;
-ypagina -= 2;
-ypagina += 6;
-doc.line(9, ypagina, 200, ypagina); // Linha superior
+ypagina -= 1;
+ypagina +=2;
+doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 
 //linhas
-yTbaixo =ypagina +75
+yTbaixo =ypagina +75;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
 ypagina = yTbaixo+7;
 
+addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 10, ypagina, maxWidth, 3);
+
 if(ypagina<140){
     ypagina = 140;
 }
+doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina += 4;
+ypag = ypagina + 2; 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
-doc.text(conclu,70, ypagina);
+doc.text(conclu,70, ypag);
 doc.setFontSize(9);
 
 // Texto de conclusão 
@@ -500,7 +512,7 @@ if(ypagina+6 < 179){
 const tamanhoQuadradinho = 1;
 
 // Adicionar o texto após o quadradinho
-ypagina +=6
+ypagina +=5;
 // Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 doc.setFontSize(10);
 // AGORA DEIXAR EM BOLD
@@ -528,7 +540,7 @@ addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){
     ypagina=220;
 }
-ypagina +=4;
+ypagina +=3;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
@@ -544,8 +556,8 @@ addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
 if(ypagina+6 <270){
     ypagina = 270;
 }
-
-doc.line(9, ypagina-15, 200, ypagina-15);
+ypagina +=1;
+// doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
