@@ -142,13 +142,6 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 
-
-
-
-
-
-
-
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
@@ -186,21 +179,46 @@ if(isset($_SESSION['mensagem'])){
 }
 
 }
-// no caso desse eu acho que não vai precisam selecionar as variavez já que a maior parte tem que ser feita para 
 
-// $stmtm = $monn->prepare("SELECT a FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");
-// $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, procediment_, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 
+                 FROM analise_metalografica 
+                WHERE id = '$ordem_servico' 
+                AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
+$result_revisao = $ronn->query($sql_revisao);
+    
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    // Verifica se a consulta retornou algum resultado
+    if ($row['max_revisao'] !== null) {
+        // Incrementa o valor máximo da revisão em 1
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        // Se não houver registros correspondentes, define a revisão como 1
+        $max_revisao = 1;
+    }
+    $analise_metalografica = $row['analise_metalografica'];
+    $procediment           = $row['procediment_'];
+    $prioridade1           = $row['prioridade1'];
+    $prioridade2           = $row['prioridade2'];
+    $prioridade3           = $row['prioridade3'];
+    $prioridade4           = $row['prioridade4'];
+    $endereco              = $row['endereco'];
+    $escala                = $row['escala'];
+    $matrix                = $row['matrix'];
+    $observacao            = $row['observacao'];
+    $particularidades      = $row['particularidades'];
+    $caracteristicas       = $row['caracteristicas'];
+    $reagente_químico      = $row['reagente_químico'];
 
-// $stmtm->execute();
-// $stmtm->bind_result( $Limite_Resistencia_min, $Limite_Escoamento_min, $Alongamento_min, $Reducao_Area_min, $Limite_Resistencia_max, $Limite_Escoamento_max, $Alongamento_max, $Reducao_Area_max);
+    $revisao = $max_revisao;
 
-// if ($stmtm->fetch()) {
-//     $_SESSION['Limite_Resistencia_min'] = $Limite_Resistencia_min;
+} else {
+    // Se houver um erro na consulta
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
 
-// } else {
-//     echo "Error: " . $stmtm->error;
-// }
-// Variáveis do PHP
+
+
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
@@ -240,7 +258,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
                 <label for="endereco">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value="  " ><br>
+                <input type="text" id="endereco" name="endereco" value="  <?php echo $endereco; ?> " ><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
                 <p>Teste(s)/Análise(s) Solicitado(a):  Análise Metalográfica</p>
@@ -258,24 +276,24 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     </tr>
                 <tr>
                 <label for= "matrix">Matriz:</label>
-                <input type="text"              id="matrix"           name="matrix"             value="  " ><br>
+                <input type="text"              id="matrix"           name="matrix"             value=" <?php echo $matrix; ?> " ><br>
                 <label for= "particularidades">Particularidades:</label>
-                <input type="text"              id="particularidades" name="particularidades"   value="  " ><br>
+                <input type="text"              id="particularidades" name="particularidades"   value=" <?php echo $particularidades; ?> " ><br>
                 <label for= "caracteristicas">Características:</label>
-                <input type="text"              id="caracteristicas" name="caracteristicas"   value="  " ><br>
+                <input type="text"              id="caracteristicas" name="caracteristicas"   value=" <?php echo $caracteristicas; ?> " ><br>
                 <label for= "observacao">Observação:</label>
-                <input type="text"              id="observacao"       name="observacao"         value="  " ><br>
+                <input type="text"              id="observacao"       name="observacao"         value=" <?php echo $observacao; ?> " ><br>
                 <label for= "reagente_químico">Reagente Químico:</label>
-                <input type="text"              id="reagente_químico" name="reagente_químico"   value="  " ><br>
+                <input type="text"              id="reagente_químico" name="reagente_químico"   value=" <?php echo $reagente_químico; ?> " ><br>
 
                 </table>
         
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
+                <input type="text" id="conclusao"   name="conclusao"   value=" <?php echo $conclusao; ?> " ><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+                <input type="text" id="comentarios" name="comentarios" value=" <?php echo $comentarios; ?> " ><br><br>
                 
         
                 <div class="table-container">

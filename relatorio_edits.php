@@ -41,6 +41,7 @@
                 break;
             case 'analise_metalografica':
                 echo "<h2>Relatório do Teste de Análise Metalográfica</h2>";
+                header("Location: templatedit(metalografica).php");
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 break;
             case 'analise_quimica':
