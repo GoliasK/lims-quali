@@ -223,7 +223,7 @@ if ($result_revisao) {
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
-<form id="pdfForm" method="POST" action="macrografos.php"  enctype="multipart/form-data">
+<form id="pdfForm" method="POST" action="metalografo.php"  enctype="multipart/form-data">
 
  
 

@@ -9,12 +9,79 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$target_dir = "image-app/uploads/";
-$target_file = $target_dir. basename($_FILES["image"]["name"]);
-$uploadOk = 1;
-$imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
 
-//... (rest of the code remains the same)
+        
+// Configuração do banco de dados (substitua pelas suas credenciais)
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "relatorios";
+
+// Conexão com o banco de dados
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if ($conn->connect_error) {
+    die("Conexão falhou: " . $conn->connect_error);
+}
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
+$result_revisao = $conn->query($sql_revisao);
+
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    // Verifica se a consulta retornou algum resultado
+    if ($row['max_revisao'] !== null) {
+        // Incrementa o valor máximo da revisão em 1
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        // Se não houver registros correspondentes, define a revisão como 1
+        $max_revisao = 1;
+    }
+    // Armazena também o valor de analise_metalografica
+    $analise_metalografica = $row['analise_metalografica'];
+    // Agora você pode usar $max_revisao e $analise_metalografica como desejado
+    $revisao = $max_revisao;
+} else {
+    // Se houver um erro na consulta
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
+
+
+
+
+// Check if the uploads directory exists
+if (!file_exists('image-app/uploads/')) {
+    // If the directory doesn't exist, create it
+    mkdir('image-app/uploads/', 0777, true);
+    echo "The uploads directory was created.";
+} else {
+    echo "The uploads directory already exists.";
+}
+
+// Check if the uploads directory is writable
+if (is_writable('image-app/uploads/') === false) {
+    echo "The uploads directory is not writable.";
+} else {
+    echo "The uploads directory is writable.";
+}
+
+
+
+
+// Variáveis do PHP
+$ano = date("y");
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cod_teste = "01";
+function substituir_php_por_hifen($string) {
+    return empty($string) ? '-' : $string;
+}
+// Número de relatório
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+
+
+$target_dir = "image-app/uploads/";
+$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
+$uploadOk = 1;
 
 // Check if everything is ok, try to upload file
 if ($uploadOk == 0) {
@@ -23,6 +90,7 @@ if ($uploadOk == 0) {
 } else {
     if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
         echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
+        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
         $servername = "localhost";
         $username = "root";
         $password = "";
@@ -58,53 +126,9 @@ if ($uploadOk == 0) {
                 echo "Sorry, there was an error uploading your file.";
             }
         }
-        
+
         // Log the error
         error_log("Error uploading image: $target_file");
-// Configuração do banco de dados (substitua pelas suas credenciais)
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-
-// Conexão com o banco de dados
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
-    if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        // Se não houver registros correspondentes, define a revisão como 1
-        $max_revisao = 1;
-    }
-    // Armazena também o valor de analise_metalografica
-    $analise_metalografica = $row['analise_metalografica'];
-    // Agora você pode usar $max_revisao e $analise_metalografica como desejado
-    $revisao = $max_revisao;
-} else {
-    // Se houver um erro na consulta
-    echo "Erro ao executar a consulta: " . $conn->error;
-}
-// Variáveis do PHP
-$ano = date("y");
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "01";
-function substituir_php_por_hifen($string) {
-    return empty($string) ? '-' : $string;
-}
-// Número de relatório
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-
 
 $escala = $_POST['escala'];
 $matrix = $_POST['matrix'];
