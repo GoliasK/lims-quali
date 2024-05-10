@@ -23,7 +23,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_data FROM analise_metalografica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -38,6 +38,7 @@ if ($result_revisao) {
     }
     // Armazena também o valor de analise_metalografica
     $analise_metalografica = $row['analise_metalografica'];
+    $image_data            = $row['image_data'];
     // Agora você pode usar $max_revisao e $analise_metalografica como desejado
     $revisao = $max_revisao;
 } else {
@@ -77,62 +78,11 @@ function substituir_php_por_hifen($string) {
 }
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+// $revi = $revisao -1;
+// $num_relato =  "$ano.$cliente_id.$os.0$cod_teste.R0$revi";
 
 
-$target_dir = "image-app/uploads/";
-$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
-$uploadOk = 1;
-
-// Check if everything is ok, try to upload file
-if ($uploadOk == 0) {
-    echo "Sorry, your file was not uploaded.";
-// if everything is ok, try to upload file
-} else {
-    if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
-        echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
-        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
-        $image_path = $target_dir. $num_relatorio. ".". $imageFileType;
-
-        $image_date = base64_encode(file_get_contents($image_path));
-        $servername = "localhost";
-        $username = "root";
-        $password = "";
-        $database = "imagens_devmedia";
-
-        // Create connection
-        $pdo = new PDO("mysql:host=$servername;dbname=$database", $username, $password);
-
-        $image_data = file_get_contents($target_file);
-
-        // Encode the image data into a base64 string
-        $base64_image_data = base64_encode($image_data);
-
-        // Save the image path
-        $image_path = $target_file;
-
-        // Prepare the SQL statement
-        $stmti = $pdo->prepare('INSERT INTO imagens (image_data, image_path) VALUES (:image_data, :image_path)');
-
-        // Bind the image data and path to the statement
-        $stmti->bindParam(':image_data', $base64_image_data, PDO::PARAM_STR);
-        $stmti->bindParam(':image_path', $image_path, PDO::PARAM_STR);
-                // Execute the statement
-                $stmti->execute();
-
-                // Close statement
-                $stmti = null;
-        
-                // Close connection
-                $pdo = null;
-        
-            } else {
-                echo "Sorry, there was an error uploading your file.";
-            }
-        }
-
-        // Log the error
-        error_log("Error uploading image: $target_file");
-
+   
 $escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
@@ -146,7 +96,7 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$image_date  = $_POST['image'];
+
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 
@@ -259,7 +209,30 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-  
+
+$target_dir = "image-app/uploads/";
+$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
+$tmp_name = $_FILES["image"]["tmp_name"];
+
+// Get the file extension
+$imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
+
+// Generate a unique file name
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+$target_file = $target_dir. $num_relatorio. ".". $imageFileType;
+
+// Move the uploaded file to the uploads directory
+if (!move_uploaded_file($tmp_name, $target_file)) {
+    echo "Sorry, there was an error uploading your file.";
+}
+
+// Get the absolute path of the file
+$image_path = $target_file;
+
+// Encode the image data in base64
+$image_date = base64_encode(file_get_contents($image_path));
+
+
 $escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
 $observacao       = $_POST['observacao'];
@@ -438,13 +411,13 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
-addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>,  10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Endereço: '    + <?php echo json_encode(htmlspecialchars($endereco)); ?>,             10, ypagina, maxWidth, 3);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Amostra: '     + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>,  10, ypagina, 180, 3);
+addTextWithLineBreakAndStyle1('Material: '          + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
 
@@ -467,7 +440,7 @@ doc.rect(9, ypagina, 191, 5.5, 'F');
 
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($escala)); ?>, 145, ypag, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       '   + <?php echo json_encode(htmlspecialchars($escala)); ?>,            145,  ypag, maxWidth, 3);
 yTcima = ypagina;
 ypagina -= 1;
 ypagina +=2;
@@ -481,11 +454,11 @@ doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
 ypagina = yTbaixo+7;
 
-addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('         Matriz: '         + <?php echo json_encode(htmlspecialchars($matrix)); ?>,             2,  ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Particularidades:      '   + <?php echo json_encode(htmlspecialchars($particularidades)); ?>,   10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Características:   '       + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>,    10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited(' Observação: '             + <?php echo json_encode(htmlspecialchars($observacao)); ?>,         9,  ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       '  + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>,   10, ypagina, maxWidth, 3);
 
 if(ypagina<140){
     ypagina = 140;
@@ -505,7 +478,7 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
+addTextWithLineBreakAndStyleLimited(  'Conclusão: <?php echo $conclusao ?>',  9,ypagina, maxWidth ,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 
 if(ypagina+6 < 179){
@@ -521,23 +494,23 @@ doc.setFontSize(10);
 // AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
 doc.setFontStyle('bold');
-addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
-addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text1 ?>', 9,   ypagina,maxWidth);
+addTextWithLineBreak1('<?php echo $text2 ?>', 118, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text3 ?>', 9,   ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,   tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text4 ?>', 118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>', 9,   ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text6 ?>', 118, ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,   tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text7 ?>', 9,   ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8 ?>', 118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text9 ?>', 9,   ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,   tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text11 ?>',9,   ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text12 ?>',9,   ypagina, maxWidth);
 
 //-----------------
 if(ypagina+6<220){
@@ -569,8 +542,8 @@ ypagina +=4;
 //Datas finalização
 doc.setFontSize(10);
 doc.setFontStyle('bold');
-addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
-addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
+addNTextWithLineBreak('   Data de Recepção',  9,    ypagina, maxWidth);
+addNTextWithLineBreak('Data de Conclusão',    60,   ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
 doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
 //variaveis para datas
@@ -629,7 +602,7 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.text(retocabeçalho, 68, 13);
           
                   // Adicionar imagens  
-          var imagem_logo = document.getElementById('imagem_logo');
+          var imagem_logo   = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
           doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);

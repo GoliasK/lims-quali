@@ -120,6 +120,15 @@
 
 <?php
 session_start();
+if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+    $uploadDir = '/path/to/upload/directory'; // Update this with your desired upload directory
+    $uploadFile = $uploadDir. '/'. basename($_FILES['image']['name']);
+    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile)) {
+        $image_path = $uploadFile;
+    } else {
+        // Handle file upload error
+    }
+}
 $ordem_servico = $_SESSION['ordem_servico'];
 $servername = "localhost";
 $username = "root";
@@ -271,7 +280,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             Imagem.<br>
             <input type="file" name="image"><br>
             <p> Essa foi a imagem usada </p>
-                <img class="material-image" src="<?php echo $image_path; ?>" alt="imagem do material" name="image"><br>
+            <img class="material-image" src="<?php echo $image_path;?>" alt="imagem do material" ><br>
             <label for="escala">Escala:</label>
             <input type="text" name="escala" value="<?php echo $escala; ?>">
         </tr>
@@ -286,7 +295,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <input type="text"              id="observacao"       name="observacao"         value=" <?php echo $observacao; ?> " ><br>
                 <label for= "reagente_químico">Reagente Químico:</label>
                 <input type="text"              id="reagente_químico" name="reagente_químico"   value=" <?php echo $reagente_químico; ?> " ><br>
-
+                
                 </table>
         
                 <h2>Conclusão/Observação</h2>
