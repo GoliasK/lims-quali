@@ -170,7 +170,7 @@ if ($result_revisao) {
 }
 
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 
                  FROM analise_metalografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
@@ -187,6 +187,7 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
     $analise_metalografica = $row['analise_metalografica'];
+    $num_relatorio         = $row['num_relatorio'];
     $conclusao             = $row['conclusao'];
     $image_path            = $row['image_path'];
     $comentarios           = $row['comentarios'];
@@ -220,7 +221,7 @@ if ($result_revisao) {
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 1; // Código do teste (fixo neste caso)
+$cod_teste = 3; // Código do teste (fixo neste caso)
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica  FROM analise_metalografica WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
@@ -237,6 +238,7 @@ if ($result_revisao) {
     // Armazena também o valor de analise_metalografica
     $analise_metalografica = $row['analise_metalografica'];
     // Agora você pode usar $max_revisao e $analise_metalografica como desejado
+    
     $revisao = $max_revisao;
 } else {
     // Se houver um erro na consulta
@@ -246,20 +248,8 @@ if ($result_revisao) {
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
-if (!empty($_FILES['image']['name'])) {
-    // Move the uploaded file to a permanent location
-    $upload_dir = '/path/to/upload/directory';
-    $upload_file = $upload_dir . '/' . basename($_FILES['image']['name']);
-    move_uploaded_file($_FILES['image']['tmp_name'], $upload_file);
 
-    // Set the image path to the uploaded file
-    $image_path = $upload_file;
-} else {
-    // Use the existing image path
-    // Certifique-se de que $image_path tenha um valor definido anteriormente
-    // Caso contrário, defina-o como uma string vazia ou o caminho padrão da imagem
-    $image_path = isset($image_path) ? $image_path : '';
-}
+
 ?>
 <form id="pdfForm" method="POST" action="metalografoedit.php" enctype="multipart/form-data">
     <h1>Análise Metalográfica</h1>
@@ -280,7 +270,8 @@ if (!empty($_FILES['image']['name'])) {
         <tr>
             Imagem.<br>
             <input type="file" name="image"><br>
-            <img class="material-image" src="<?php echo $image_path; ?>" alt="imagem do material"><br>
+            <p> Essa foi a imagem usada </p>
+                <img class="material-image" src="<?php echo $image_path; ?>" alt="imagem do material" name="image"><br>
             <label for="escala">Escala:</label>
             <input type="text" name="escala" value="<?php echo $escala; ?>">
         </tr>
