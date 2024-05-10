@@ -109,6 +109,11 @@
     .ativa{
         border: 0px;
     }
+    .material-image {
+    width: 600px;
+    height: 400px;
+}
+
     </style>
 </head>
 <body>
@@ -164,23 +169,8 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
 
-if ($max_revisao > 2) {
-      // Mensagem de notificação com link para o index.php
-      $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
-      // Define a mensagem na sessão
-      $_SESSION['mensagem'] = $mensagem;
-    
-   // Verifica se há uma mensagem na sessão
-if(isset($_SESSION['mensagem'])){
-    // Exibe a mensagem
-    echo '<div>' . $_SESSION['mensagem'] . '</div>';
-    // Remove a mensagem da sessão para que ela não seja exibida novamente
-    unset($_SESSION['mensagem']);
-}
 
-}
-
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, procediment_, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 
                  FROM analise_metalografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
@@ -197,7 +187,15 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
     $analise_metalografica = $row['analise_metalografica'];
-    $procediment           = $row['procediment_'];
+    $conclusao             = $row['conclusao'];
+    $image_path            = $row['image_path'];
+    $comentarios           = $row['comentarios'];
+    $procediment_          = $row['procediment_'];
+    $prioridade_1          = $row['prioridade_1'];
+    $prioridade_2          = $row['prioridade_2'];
+    $prioridade_3          = $row['prioridade_3'];
+    $prioridade_4          = $row['prioridade_4'];
+    $procediment           = $row['procediment'];
     $prioridade1           = $row['prioridade1'];
     $prioridade2           = $row['prioridade2'];
     $prioridade3           = $row['prioridade3'];
@@ -268,13 +266,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <tr> <?php echo $_SESSION['material']; ?> <tr>
                 <th></th>
 
-                <tr>
-                        Imagem.<br>
-                        <input type="file" name="image"  ><br>
-                        <label for= "escala">Escala:</label>
-                        <input type="text" name="escala" value="  ">
+                    <tr>
+                     Imagem.<br>
+                <input type="file" name="image"><br>
+                <img class="material-image" src="<?php echo $image_path; ?>" alt="imagem do material"><br>
+                <label for="escala">Escala:</label>
+                <input type="text" name="escala" value="<?php echo $escala; ?>">
                     </tr>
-                <tr>
+
                 <label for= "matrix">Matriz:</label>
                 <input type="text"              id="matrix"           name="matrix"             value=" <?php echo $matrix; ?> " ><br>
                 <label for= "particularidades">Particularidades:</label>
@@ -364,7 +363,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" >
-                            <option value=" ">Selecione o procedimento: </option>
+                    <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
                             <option value="2">ASTM E 3 e ASTM E 112.</option>
                             <option value="3">3</option>
@@ -372,7 +371,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade1Input" name="prioridade1" >
-                        <option value=" ">Selecione o procedimento: </option>
+                        <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
                             <option value="2">ASTM E 3 e ASTM E 112.</option>
                             <option value="3">3</option>
@@ -380,7 +379,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade2Input" name="prioridade2" >
-                        <option value=" ">Selecione o procedimento: </option>
+                        <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
                             <option value="2">ASTM E 3 e ASTM E 112.</option>
                             <option value="3">3</option>
@@ -388,7 +387,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade3Input" name="prioridade3" >
-                        <option value=" ">Selecione o procedimento: </option>
+                        <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
                             <option value="2">ASTM E 3 e ASTM E 112.</option>
                             <option value="3">3</option>
@@ -396,7 +395,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade4Input" name="prioridade4" >
-                        <option value=" ">Selecione o procedimento: </option>
+                        <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
                             <option value="2">ASTM E 3 e ASTM E 112.</option>
                             <option value="3">3</option>

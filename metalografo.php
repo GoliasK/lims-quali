@@ -23,7 +23,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_path FROM analise_metalografica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -32,6 +32,7 @@ if ($result_revisao) {
     if ($row['max_revisao'] !== null) {
         // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
+        $image_path =$row['image_path'];
     } else {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
@@ -64,9 +65,6 @@ if (is_writable('image-app/uploads/') === false) {
     echo "The uploads directory is writable.";
 }
 
-
-
-
 // Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -87,58 +85,14 @@ $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
 // if everything is ok, try to upload file
-} else {
-    if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
-        echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
-        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
-        $image_path = $target_dir. $num_relatorio. ".". $imageFileType;
-
-        $image_date = base64_encode(file_get_contents($image_path));
-        $servername = "localhost";
-        $username = "root";
-        $password = "";
-        $database = "imagens_devmedia";
-
-        // Create connection
-        $pdo = new PDO("mysql:host=$servername;dbname=$database", $username, $password);
-
-        $image_data = file_get_contents($target_file);
-
-        // Encode the image data into a base64 string
-        $base64_image_data = base64_encode($image_data);
-
-        // Save the image path
-        $image_path = $target_file;
-
-        // Prepare the SQL statement
-        $stmti = $pdo->prepare('INSERT INTO imagens (image_data, image_path) VALUES (:image_data, :image_path)');
-
-        // Bind the image data and path to the statement
-        $stmti->bindParam(':image_data', $base64_image_data, PDO::PARAM_STR);
-        $stmti->bindParam(':image_path', $image_path, PDO::PARAM_STR);
-                // Execute the statement
-                $stmti->execute();
-
-                // Close statement
-                $stmti = null;
-        
-                // Close connection
-                $pdo = null;
-        
-            } else {
-                echo "Sorry, there was an error uploading your file.";
-            }
-        }
-
-        // Log the error
-        error_log("Error uploading image: $target_file");
+} 
 
 $escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
-
+$observacao       = $_POST['observacao'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -258,18 +212,31 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-$escala           = $_POST['escala'];
-$matrix           = $_POST['matrix'];
-$observacao       = $_POST['observacao'];
-$particularidades = $_POST['particularidades'];
-$caracteristicas  = $_POST['caracteristicas'];
-$reagente_químico = $_POST['reagente_químico'];
+
+  echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
+  $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
+  $image_path = $target_dir. $num_relatorio. ".". $imageFileType;
+
+  $image_date = base64_encode(file_get_contents($image_path));
+
+  $image_data = file_get_contents($target_file);
+
+  // Encode the image data into a base64 string
+  $base64_image_data = base64_encode($image_data);
+
+  // Save the image path
+  $image_path = $target_file;
+
+  // Log the error
+  error_log("Error uploading image: $target_file");
+  $image_data = mysqli_real_escape_string($conn, $image_data);
+
 $estadoSql = 1;
 
 $id =$_SESSION['id'];
 
-  $sql_insert = "INSERT INTO analise_metalografica (COD, , observacao,   estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD','$observacao, '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_metalografica (COD,   image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$COD','$image_data', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
