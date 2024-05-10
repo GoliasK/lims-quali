@@ -246,33 +246,44 @@ if ($result_revisao) {
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
+if (!empty($_FILES['image']['name'])) {
+    // Move the uploaded file to a permanent location
+    $upload_dir = '/path/to/upload/directory';
+    $upload_file = $upload_dir . '/' . basename($_FILES['image']['name']);
+    move_uploaded_file($_FILES['image']['tmp_name'], $upload_file);
+
+    // Set the image path to the uploaded file
+    $image_path = $upload_file;
+} else {
+    // Use the existing image path
+    // Certifique-se de que $image_path tenha um valor definido anteriormente
+    // Caso contrário, defina-o como uma string vazia ou o caminho padrão da imagem
+    $image_path = isset($image_path) ? $image_path : '';
+}
 ?>
-<form id="pdfForm" method="POST" action="metalografo.php"  enctype="multipart/form-data">
-
- 
-
-                <h1> Análise Metalográfica</h1>
-                <h2>Informações do Cliente</h2>    
-                <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
-                <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-                <label for="endereco">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value="  <?php echo $endereco; ?> " ><br>
-                <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
-                <h2>Teste Solicitado</h2>  
-                <p>Teste(s)/Análise(s) Solicitado(a):  Análise Metalográfica</p>
-        
-                <h2>Resultados</h2>
-                <table>
-                    <tr> <?php echo $_SESSION['material']; ?> <tr>
-                <th></th>
-
-                    <tr>
-                     Imagem.<br>
-                <input type="file" name="image"><br>
-                <img class="material-image" src="<?php echo $image_path; ?>" alt="imagem do material"><br>
-                <label for="escala">Escala:</label>
-                <input type="text" name="escala" value="<?php echo $escala; ?>">
-                    </tr>
+<form id="pdfForm" method="POST" action="metalografoedit.php" enctype="multipart/form-data">
+    <h1>Análise Metalográfica</h1>
+    <h2>Informações do Cliente</h2>
+    <p>Versão: <?php echo htmlspecialchars($_SESSION['versao']); ?></p>
+    <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente']); ?></p>
+    <label for="endereco">Endereço:</label>
+    <input type="text" id="endereco" name="endereco" value="<?php echo $endereco; ?>"><br>
+    <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
+    <h2>Teste Solicitado</h2>
+    <p>Teste(s)/Análise(s) Solicitado(a): Análise Metalográfica</p>
+    <h2>Resultados</h2>
+    <table>
+        <tr>
+            <?php echo $_SESSION['material']; ?>
+        </tr>
+        <th></th>
+        <tr>
+            Imagem.<br>
+            <input type="file" name="image"><br>
+            <img class="material-image" src="<?php echo $image_path; ?>" alt="imagem do material"><br>
+            <label for="escala">Escala:</label>
+            <input type="text" name="escala" value="<?php echo $escala; ?>">
+        </tr>
 
                 <label for= "matrix">Matriz:</label>
                 <input type="text"              id="matrix"           name="matrix"             value=" <?php echo $matrix; ?> " ><br>

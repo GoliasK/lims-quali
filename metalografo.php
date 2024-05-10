@@ -1,250 +1,250 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
 
-<?php
-session_start();
-$ordem_servico = $_SESSION['ordem_servico'] ;
-ini_set('default_charset', 'UTF-8');
-$COD =$_SESSION['cliente']; 
-echo 'cliente ' . $COD. '<br>';
-$versao = $_SESSION['versao'];
-echo $versao . '<br>';
+    <?php
+    session_start();
+    $ordem_servico = $_SESSION['ordem_servico'] ;
+    ini_set('default_charset', 'UTF-8');
+    $COD =$_SESSION['cliente']; 
+    echo 'cliente ' . $COD. '<br>';
+    $versao = $_SESSION['versao'];
+    echo $versao . '<br>';
 
-        
-// Configuração do banco de dados (substitua pelas suas credenciais)
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
+            
+    // Configuração do banco de dados (substitua pelas suas credenciais)
+    $servername = "localhost";
+    $username = "root";
+    $password = "";
+    $dbname = "relatorios";
 
-// Conexão com o banco de dados
-$conn = new mysqli($servername, $username, $password, $dbname);
+    // Conexão com o banco de dados
+    $conn = new mysqli($servername, $username, $password, $dbname);
 
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_path FROM analise_metalografica WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
+    if ($conn->connect_error) {
+        die("Conexão falhou: " . $conn->connect_error);
+    }
+    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_path FROM analise_metalografica WHERE id = '$ordem_servico'";
+    $result_revisao = $conn->query($sql_revisao);
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
-    if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
-        $max_revisao = $row['max_revisao'] + 1;
-        $image_path =$row['image_path'];
+    if ($result_revisao) {
+        $row = $result_revisao->fetch_assoc();
+        // Verifica se a consulta retornou algum resultado
+        if ($row['max_revisao'] !== null) {
+            // Incrementa o valor máximo da revisão em 1
+            $max_revisao = $row['max_revisao'] + 1;
+            $image_path =$row['image_path'];
+        } else {
+            // Se não houver registros correspondentes, define a revisão como 1
+            $max_revisao = 1;
+        }
+
+        // Armazena também o valor de analise_metalografica
+        $analise_metalografica = $row['analise_metalografica'];
+        // Agora você pode usar $max_revisao e $analise_metalografica como desejado
+        $revisao = $max_revisao;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
-        $max_revisao = 1;
+        // Se houver um erro na consulta
+        echo "Erro ao executar a consulta: " . $conn->error;
     }
 
-    // Armazena também o valor de analise_metalografica
-    $analise_metalografica = $row['analise_metalografica'];
-    // Agora você pode usar $max_revisao e $analise_metalografica como desejado
-    $revisao = $max_revisao;
-} else {
-    // Se houver um erro na consulta
-    echo "Erro ao executar a consulta: " . $conn->error;
-}
 
 
+    // Check if the uploads directory exists
+    if (!file_exists('image-app/uploads/')) {
+        // If the directory doesn't exist, create it
+        mkdir('image-app/uploads/', 0777, true);
+        echo "The uploads directory was created.";
+    } else {
+        echo "The uploads directory already exists.";
+    }
 
-// Check if the uploads directory exists
-if (!file_exists('image-app/uploads/')) {
-    // If the directory doesn't exist, create it
-    mkdir('image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
+    // Check if the uploads directory is writable
+    if (is_writable('image-app/uploads/') === false) {
+        echo "The uploads directory is not writable.";
+    } else {
+        echo "The uploads directory is writable.";
+    }
 
-// Check if the uploads directory is writable
-if (is_writable('image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
-} else {
-    echo "The uploads directory is writable.";
-}
-
-// Variáveis do PHP
-$ano = date("y");
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "03";
-function substituir_php_por_hifen($string) {
-    return empty($string) ? '-' : $string;
-}
-// Número de relatório
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+    // Variáveis do PHP
+    $ano = date("y");
+    $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+    $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+    $cod_teste = "03";
+    function substituir_php_por_hifen($string) {
+        return empty($string) ? '-' : $string;
+    }
+    // Número de relatório
+    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 
-$target_dir = "image-app/uploads/";
-$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
-$uploadOk = 1;
+    $target_dir = "image-app/uploads/";
+    $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
+    $uploadOk = 1;
 
-// Check if everything is ok, try to upload file
-if ($uploadOk == 0) {
-    echo "Sorry, your file was not uploaded.";
-// if everything is ok, try to upload file
-} 
+    // Check if everything is ok, try to upload file
+    if ($uploadOk == 0) {
+        echo "Sorry, your file was not uploaded.";
+    // if everything is ok, try to upload file
+    } 
 
-$escala           = $_POST['escala'];
-$matrix           = $_POST['matrix'];
-$particularidades = $_POST['particularidades'];
-$caracteristicas  = $_POST['caracteristicas'];
-$reagente_químico = $_POST['reagente_químico'];
-$observacao       = $_POST['observacao'];
-$conclusao   = $_POST['conclusao'];
-$comentarios = $_POST['comentarios'];
-$procediment = $_POST['procediment'];
-$prioridade1 = $_POST['prioridade1'];
-$prioridade2 = $_POST['prioridade2'];
-$prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
-$endereco    = $_POST['endereco'];
-echo $num_relatorio . '<br>';
+    $escala           = $_POST['escala'];
+    $matrix           = $_POST['matrix'];
+    $particularidades = $_POST['particularidades'];
+    $caracteristicas  = $_POST['caracteristicas'];
+    $reagente_químico = $_POST['reagente_químico'];
+    $observacao       = $_POST['observacao'];
+    $conclusao   = $_POST['conclusao'];
+    $comentarios = $_POST['comentarios'];
+    $procediment = $_POST['procediment'];
+    $prioridade1 = $_POST['prioridade1'];
+    $prioridade2 = $_POST['prioridade2'];
+    $prioridade3 = $_POST['prioridade3'];
+    $prioridade4 = $_POST['prioridade4'];
+    $endereco    = $_POST['endereco'];
+    echo $num_relatorio . '<br>';
 
-echo "conclusao: "              . $conclusao               . "<br>";
-echo "comentarios: "            . $comentarios             . "<br>";
-echo "procedimento: "           . $procediment             . "<br>";
-echo "analise_metalografica: "  . $analise_metalografica   . "<br>";
-echo "Codigo"                   . $cliente_id              . "<br>";
+    echo "conclusao: "              . $conclusao               . "<br>";
+    echo "comentarios: "            . $comentarios             . "<br>";
+    echo "procedimento: "           . $procediment             . "<br>";
+    echo "analise_metalografica: "  . $analise_metalografica   . "<br>";
+    echo "Codigo"                   . $cliente_id              . "<br>";
 
-$estadoSql =1;
+    $estadoSql =1;
 
-$procediment_ = '';
-$prioridade_1 = '';
-$prioridade_2 = '';
-$prioridade_3 = '';
-$prioridade_4 = '';
+    $procediment_ = '';
+    $prioridade_1 = '';
+    $prioridade_2 = '';
+    $prioridade_3 = '';
+    $prioridade_4 = '';
 
-switch ($procediment) {
-  case 1:
-      $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-      break;
-  case 2:
-      $procediment_ = "ASTM E 3 e ASTM E 112.";
-      break;
-  case 3:
-      $procediment_ = "3";
-      break;
-  case 4:
-    $procediment_ ="4";
-      break;
-    case 5:
-      $procediment_ ="5";
-  default:
-      echo  " ";
-      break;
-}
-switch ($prioridade1) {
+    switch ($procediment) {
     case 1:
-        $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
         break;
     case 2:
-        $prioridade_1 = "ASTM E 3 e ASTM E 112.";
+        $procediment_ = "ASTM E 3 e ASTM E 112.";
         break;
     case 3:
-        $prioridade_1 = "3";
+        $procediment_ = "3";
         break;
     case 4:
-        $prioridade_1 = "4";
+        $procediment_ ="4";
         break;
-    case 5:
-        $prioridade_1 = "5";
+        case 5:
+        $procediment_ ="5";
     default:
-        echo " ";
+        echo  " ";
         break;
-  }
-  switch ($prioridade2) {
-    case 1:
-        $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_2 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_2 = "3";
-        break;
-    case 4:
-      $prioridade_2 = "4";
-        break;
-    case 5:
-        $prioridade_2 = "5";
-    default:
-        echo " ";
-        break;
-  }
-  switch ($prioridade3) {
-    case 1:
-        $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_3 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_3 = "3";
-        break;
-    case 4:
-        $prioridade_3 = "4";
-        break;
-    case 5:
-        $prioridade_3 = "5";
-    default:
-        echo "";
-        break;
-  }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_4 = "3";
-        break;
-    case 4:
-        $prioridade_4 = "4";
-        break;
-    case 5:
-        $prioridade_4 = "5";
-    default:
-        echo " ";
-        break;
-  }
+    }
+    switch ($prioridade1) {
+        case 1:
+            $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+            break;
+        case 2:
+            $prioridade_1 = "ASTM E 3 e ASTM E 112.";
+            break;
+        case 3:
+            $prioridade_1 = "3";
+            break;
+        case 4:
+            $prioridade_1 = "4";
+            break;
+        case 5:
+            $prioridade_1 = "5";
+        default:
+            echo " ";
+            break;
+    }
+    switch ($prioridade2) {
+        case 1:
+            $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+            break;
+        case 2:
+            $prioridade_2 = "ASTM E 3 e ASTM E 112.";
+            break;
+        case 3:
+            $prioridade_2 = "3";
+            break;
+        case 4:
+        $prioridade_2 = "4";
+            break;
+        case 5:
+            $prioridade_2 = "5";
+        default:
+            echo " ";
+            break;
+    }
+    switch ($prioridade3) {
+        case 1:
+            $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+            break;
+        case 2:
+            $prioridade_3 = "ASTM E 3 e ASTM E 112.";
+            break;
+        case 3:
+            $prioridade_3 = "3";
+            break;
+        case 4:
+            $prioridade_3 = "4";
+            break;
+        case 5:
+            $prioridade_3 = "5";
+        default:
+            echo "";
+            break;
+    }
+    switch ($prioridade4) {
+        case 1:
+            $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+            break;
+        case 2:
+            $prioridade_4 = "ASTM E 3 e ASTM E 112.";
+            break;
+        case 3:
+            $prioridade_4 = "3";
+            break;
+        case 4:
+            $prioridade_4 = "4";
+            break;
+        case 5:
+            $prioridade_4 = "5";
+        default:
+            echo " ";
+            break;
+    }
 
-  echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
-  $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
-  $image_path = $target_dir. $num_relatorio. ".". $imageFileType;
+    // Check if everything is ok, try to upload file
+    if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
+        echo "The file ". basename($_FILES["image"]["name"]). " has been uploaded.";
+        $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION)); // get the file extension now
+        $image_path = $target_dir. $num_relatorio. ".". $imageFileType;
+    
+        // Encode the image data into a base64 string
+        $image_data = file_get_contents($target_file);
+        $base64_image_data = base64_encode($image_data);
+    
+        // Save the image path
+        $image_path = $target_file;
+    
+        // Log the error
+        error_log("Error uploading image: $target_file");
+    } else {
+        echo "Sorry, there was an error uploading your file.";
+    }
+    
+    $estadoSql = 1;
+    
+    $id = $_SESSION['id'];
 
-  $image_date = base64_encode(file_get_contents($image_path));
 
-  $image_data = file_get_contents($target_file);
+    $sql_insert = "INSERT INTO analise_metalografica (COD, image_path, observacao, conclusao, comentarios, estadoSql, versao, id, analise_metalografica, revisao, id_cod, num_relatorio, escala, matrix, particularidades, caracteristicas, reagente_químico, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4) VALUES ('$COD', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
-  // Encode the image data into a base64 string
-  $base64_image_data = base64_encode($image_data);
-
-  // Save the image path
-  $image_path = $target_file;
-
-  // Log the error
-  error_log("Error uploading image: $target_file");
-  $image_data = mysqli_real_escape_string($conn, $image_data);
-
-$estadoSql = 1;
-
-$id =$_SESSION['id'];
-
-  $sql_insert = "INSERT INTO analise_metalografica (COD,   image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD','$image_data', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
-
-// Executar a consulta de inserção
-if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
-} else {
-    echo "Erro ao inserir dados: " . $conn->error;
-}
-
+    // Executar a consulta de inserção
+    if ($conn->query($sql_insert) === TRUE) {
+        echo "Dados inseridos com sucesso!";
+    } else {
+        echo "Erro ao inserir dados: " . $conn->error;
+    }
 
   
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
