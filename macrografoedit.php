@@ -84,9 +84,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
    
 $escala           = $_POST['escala'];
-$matrix           = $_POST['matrix'];
-$particularidades = $_POST['particularidades'];
-$caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
 
 $conclusao   = $_POST['conclusao'];
@@ -234,15 +231,12 @@ $image_date = base64_encode(file_get_contents($image_path));
 
 
 $escala           = $_POST['escala'];
-$matrix           = $_POST['matrix'];
 $laudo            = $_POST['laudo'];
 $observacao       = $_POST['observacao'];
-$particularidades = $_POST['particularidades'];
-$caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
 
-  $sql_insert = "INSERT INTO analise_macrografica (estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
-                                        VALUES   ('$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
+  $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,    escala,     reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
+                                        VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio', '$escala', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
