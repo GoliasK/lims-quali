@@ -455,7 +455,7 @@ doc.rect(9, ypagina, 191, 5.5, 'F');
 
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($escala)); ?>, 145, ypag, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 3);
 yTcima = ypagina;
 ypagina -= 1;
 ypagina +=2;
@@ -467,13 +467,21 @@ doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 yTbaixo =ypagina +75;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
-ypagina = yTbaixo+7;
-
+ypagina = yTbaixo-5.5;
+doc.setFontSize(12);
+doc.setFontStyle('bold');
+doc.setFillColor(255, 255, 255); // Cinza
+doc.rect(127, ypagina, 20, 5.5, 'F');
+ypagina +=3.5; 
+doc.text( <?php echo json_encode(htmlspecialchars($escala)); ?>, 128, ypagina   );
+ypagina += 6;
+doc.setFontSize(9);
+doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 10, ypagina, maxWidth, 3);
+
 
 if(ypagina<140){
     ypagina = 140;
@@ -544,8 +552,8 @@ addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
 
 
-if(ypagina+6 <270){
-    ypagina = 270;
+if(ypagina <272){
+    ypagina = 272;
 }
 ypagina +=1;
 // doc.line(9, ypagina-15, 200, ypagina-15);

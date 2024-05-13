@@ -209,7 +209,6 @@ function registrar($tabela, $data, $versao, $ronn) {
     }
 }
 
-
 // Exemplo de chamada da função para inserir dados em "analise_metalografica"
 registrar('analise_falhas', $data, $versao, $ronn);
 
