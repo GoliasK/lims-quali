@@ -37,7 +37,7 @@
             case 'analise_macrografica':
                 echo "<h2>Relatório do Teste de Análise Macrográfica</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
-                
+                header("Location: templatedit(macrografia).php");
                 break;
             case 'analise_metalografica':
                 echo "<h2>Relatório do Teste de Análise Metalográfica</h2>";

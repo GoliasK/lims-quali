@@ -462,16 +462,14 @@ ypagina +=2;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
-
-//linhas
-yTbaixo =ypagina +75;
+yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
-ypagina = yTbaixo-5.5;
+ypagina = yTbaixo-5.4;
 doc.setFontSize(12);
 doc.setFontStyle('bold');
 doc.setFillColor(255, 255, 255); // Cinza
-doc.rect(127, ypagina, 20, 5.5, 'F');
+doc.rect(127, ypagina, 20, 5, 'F');
 ypagina +=3.5; 
 doc.text( <?php echo json_encode(htmlspecialchars($escala)); ?>, 128, ypagina   );
 ypagina += 6;
