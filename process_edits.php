@@ -169,6 +169,10 @@ $database = "relatorios";
 $port = 3306;
 $ronn = new mysqli($servername, $username, $password, $database);
 
+
+
+
+
 function registrar($tabela, $data, $versao, $ronn) {
     // Verifica se há dados para inserir na tabela
     if (!empty($data)) {

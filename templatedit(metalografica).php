@@ -264,7 +264,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <label for="escala">Escala:</label>
             <input type="text" name="escala" value="<?php echo $escala; ?>">
         </tr>
-
+        material-image
                 <label for= "matrix">Matriz:</label>
                 <input type="text"              id="matrix"           name="matrix"             value=" <?php echo $matrix; ?> " ><br>
                 <label for= "particularidades">Particularidades:</label>
