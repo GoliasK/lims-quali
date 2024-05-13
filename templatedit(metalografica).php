@@ -156,27 +156,7 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
-$result_revisao = $ronn->query($sql_revisao);
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
-    if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        // Se não houver registros correspondentes, define a revisão como 1
-        $max_revisao = 1;
-    }
-    // Armazena também o valor de analise_metalografica
-    $analise_metalografica = $row['analise_metalografica'];
-    // Agora você pode usar $max_revisao e $analise_metalografica como desejado
-    $revisao = $max_revisao;
-} else {
-    // Se houver um erro na consulta
-    echo "Erro ao executar a consulta: " . $ronn->error;
-}
 
 
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 

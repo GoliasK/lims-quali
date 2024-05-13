@@ -252,5 +252,5 @@ registrar('teste_fratura_AWS1', $data,$versao, $ronn);
 registrar('tratamento_térmico_CPS', $data, $versao, $ronn);
 
 
-
+header("Location: index.html");
 ?>

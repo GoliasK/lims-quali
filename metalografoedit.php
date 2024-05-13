@@ -240,8 +240,8 @@ $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
  
-  $sql_insert = "INSERT INTO analise_metalografica (id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                         VALUES ('$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_metalografica (estadoSql,     COD,    versao,         id,          revisao,    analise_metalografica,     id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
+                                        VALUES   ('$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_metalografica', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
