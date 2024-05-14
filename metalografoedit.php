@@ -209,29 +209,45 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-
-$target_dir = "image-app/uploads/";
-$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
-$tmp_name = $_FILES["image"]["tmp_name"];
-
-// Get the file extension
-$imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
-
-// Generate a unique file name
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_file = $target_dir. $num_relatorio. ".". $imageFileType;
-
-// Move the uploaded file to the uploads directory
-if (!move_uploaded_file($tmp_name, $target_file)) {
-    echo "Sorry, there was an error uploading your file.";
+  
+  if (!empty($image_path)) {
+    $image_data = file_get_contents($image_path);
+    $image_data = base64_decode($image_data);
+} else {
+    echo "Image path is empty or not set.";
 }
 
-// Get the absolute path of the file
+$target_dir = "image-app/uploads/";
+$image = $_FILES["image"]; // Obtém informações sobre o arquivo de imagem enviado
+
+// Verifica se um arquivo de imagem foi enviado
+if ($image['size'] > 0) {
+    // Um novo arquivo de imagem foi enviado
+    $target_file = $target_dir. $num_relatorio. ".". pathinfo($image["name"], PATHINFO_EXTENSION);
+    $tmp_name = $image["tmp_name"];
+    $imageFileType = strtolower(pathinfo($image["name"], PATHINFO_EXTENSION));
+
+    // Move o novo arquivo de imagem para o diretório de uploads
+    if (!move_uploaded_file($tmp_name, $target_file)) {
+        echo "Sorry, there was an error uploading your file.";
+        // Saia ou faça alguma outra manipulação de erro, se necessário
+    }
+} else {
+    // Nenhum novo arquivo de imagem foi enviado, então mantenha o arquivo anterior
+    // Use o mesmo caminho do arquivo anterior
+    // Certifique-se de que $image_data contém o caminho do arquivo anterior
+    $target_file = $image_data;
+}
+
+// Obtenha o caminho absoluto do arquivo
 $image_path = $target_file;
 
-// Encode the image data in base64
-$image_date = base64_encode(file_get_contents($image_path));
-
+if (!empty($image_path)) {
+    $image_data = file_get_contents($image_path);
+    $image_data = base64_encode($image_data);
+} else {
+    echo "Image path is empty or not set.";
+}
 
 $escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
@@ -407,7 +423,19 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     }
 }
 
-
+var reader = new FileReader();
+reader.onloadend = function() {
+  var imageData = reader.result;
+  // Now you can use imageData as the source for your image
+};
+reader.readAsDataURL(file);
+var image = new Image();
+image.onload = function() {
+  // The image is now loaded, so you can add it to the PDF
+};
+image.src = imageData;
+var fileInput = document.getElementById("imagem_usuario");
+var file = fileInput.files[0];
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
@@ -446,7 +474,7 @@ ypagina -= 1;
 ypagina +=2;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
-doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
+doc.addImage('<?php echo $image_data;?>', 'JPEG', 55, ypagina, 90, 75);
 
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
@@ -540,7 +568,7 @@ if(ypagina <272){
     ypagina = 272;
 }
 ypagina +=1;
-// doc.line(9, ypagina-15, 200, ypagina-15);
+// doc.line(9, ypagina-15, 200, ypagina-15); 
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -585,7 +613,7 @@ ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
-
+reader
 // Texto do cabeçalho
 doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
