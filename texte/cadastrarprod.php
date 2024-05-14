@@ -28,6 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Prepara a consulta SQL para inserir um novo produto na tabela "produtos"
     $sql = "INSERT INTO produtos (tipo, marca, modelo, cor, voltagem, cod_fabricante, preco) 
             VALUES ('$tipo', '$marca', '$modelo', '$cor', '$voltagem', '$cod_fabricante', '$preco')";
+    $sql = "INSERT INTO marcas (marcas) VALUES ('$marca')";
 
     if ($conn->query($sql) === TRUE) {
         echo "Novo produto cadastrado com sucesso!";
