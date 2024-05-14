@@ -1,0 +1,95 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <link rel="stylesheet" href="./css/stylec.css">
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        .bts {
+            background-color: rgb(15, 15, 37);
+        }
+    </style>
+</head>
+
+    <body>
+        <header class="cabecalho">
+            <nav class="cabecalho__menu">
+                <a class="cabecalho__menu__link" href="index.html">Home</a>
+                <a class="cabecalho__menu__link" href="cadastrarclient.html">Cadastro Cliente</a>
+                <a class="cabecalho__menu__link" href="cadastrarpedido.html">Cadastro Pedido</a>
+                <a class="cabecalho__menu__link" href="cadastrarmaquina.html">Cadastro Maquina</a>
+                <a class="cabecalho__menu__link" href="cadastrarprom.html">Cadastro Promoção</a>
+            </nav>
+</header>
+
+
+
+    <h1>
+        Formulário de Cadastro de Novos Clientes !
+    </h1>
+    <h2>
+        Lembre de preencher os campos de forma uniforme 
+    </h2>
+    
+    <!-- Formulário para cadastro dos clientes -->
+    <form action="cadastrarprod.php" method="post" id="formulario"> 
+        <!------------------------------ DADOS PESSOAIS --------------------------->
+        
+        <div class="tabela-container">
+            <h3>Dados Pessoais</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><label for="tipo">tipo do produto:</label></td>
+                        <td><input type="text" id="tipo" name="tipo"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="marca">nome da Marca:</label></td>
+                        <td><input type="text" id="marca" name="marca"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="modelo">Modelo:</label></td>
+                        <td><input type="text" id="modelo" name="modelo"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="cor">Cor:</label></td>
+                        <td><input type="text" id="cor" name="cor"></td>
+                    </tr>
+                    <td><label for="voltagem">Voltagem:</label></td>
+                   <td> <select id="voltagem" name="voltagem" required>
+                        <option value="">Select a priority</option>
+                        <option value="1">220V</option>
+                        <option value="2">110V</option>
+                        <option value="3">160V</option>
+                      </select></td>
+                    <tr>
+                        <td><label for="cod_fabricante">Cod Frab:</label></td>
+                        <td><input type="text" id="cod_fabricante" name="cod_fabricante"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="preco">Preço:</label></td>
+                        <td><input type="text" id="preco" name="preco"></td>
+                    </tr>
+                </tbody>
+                
+            </table>
+            <button class="bts" type="submit" name="submit">Cadastrar</button>
+        </div>
+        
+    
+    
+    </form>
+
+</body>

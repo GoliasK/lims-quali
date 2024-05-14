@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro de Promoção</title>
+    <link rel="stylesheet" href="./css/stylec.css">
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        .bts {
+            background-color: rgb(15, 15, 37);
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="cadastrarmaquina.html">Cadastro Máquina</a>
+            <a class="cabecalho__menu__link" href="cadastrarpedido.html">Cadastro Pedido</a>
+            <a class="cabecalho__menu__link" href="cadastrarprod.html">Cadastro Produto</a>
+            <a class="cabecalho__menu__link" href="cadastrarclient.html">Cadastro Cliente</a>
+        </nav>
+    </header>
+
+    <h1>Formulário de Cadastro de Promoção</h1>
+    <h2>Lembre de preencher os campos de forma uniforme</h2>
+
+    <!-- Formulário para cadastro de promoções -->
+    <form action="cadastrarprom.php" method="post" id="formulario"> 
+        <div class="tabela-container">
+            <h3>Dados da Promoção</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><label for="id_produto">ID do Produto:</label></td>
+                        <td><input type="text" id="id_produto" name="id_produto"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="data_inicio">Data de Início:</label></td>
+                        <td><input type="date" id="data_inicio" name="data_inicio"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="data_termino">Data de Término:</label></td>
+                        <td><input type="date" id="data_termino" name="data_termino"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="bts" type="submit" name="submit">Cadastrar</button>
+        </div>
+    </form>
+</body>
+</html>
