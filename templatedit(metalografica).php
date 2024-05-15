@@ -120,15 +120,7 @@
 
 <?php
 session_start();
-if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
-    $uploadDir = '/path/to/upload/directory'; // Update this with your desired upload directory
-    $uploadFile = $uploadDir. '/'. basename($_FILES['image']['name']);
-    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile)) {
-        $image_path = $uploadFile;
-    } else {
-        // Handle file upload error
-    }
-}
+
 $ordem_servico = $_SESSION['ordem_servico'];
 $servername = "localhost";
 $username = "root";

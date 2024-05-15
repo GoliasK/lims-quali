@@ -23,7 +23,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_data FROM analise_metalografica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -38,7 +38,7 @@ if ($result_revisao) {
     }
     // Armazena também o valor de analise_metalografica
     $analise_metalografica = $row['analise_metalografica'];
-    $image_data            = $row['image_data'];
+ 
     // Agora você pode usar $max_revisao e $analise_metalografica como desejado
     $revisao = $max_revisao;
 } else {
@@ -210,44 +210,91 @@ switch ($prioridade1) {
         break;
   }
   
-  if (!empty($image_path)) {
-    $image_data = file_get_contents($image_path);
-    $image_data = base64_decode($image_data);
-} else {
-    echo "Image path is empty or not set.";
-}
+//   if (!empty($image_path)) {
+//     $image_data = file_get_contents($image_path);
 
+// } else {
+//     echo "Image path is empty or not set.";
+// }
+
+
+// $image = $_FILES["image"]; // Obtém informações sobre o arquivo de imagem enviado
+
+// // Verifica se um arquivo de imagem foi enviado
+// if ($image['size'] > 0) {
+//     // Um novo arquivo de imagem foi enviado
+//     $target_file = $target_dir. $num_relatorio. ".". pathinfo($image["name"], PATHINFO_EXTENSION);
+//     $tmp_name = $image["tmp_name"];
+//     $imageFileType = strtolower(pathinfo($image["name"], PATHINFO_EXTENSION));
+
+//     // Move o novo arquivo de imagem para o diretório de uploads
+//     if (!move_uploaded_file($tmp_name, $target_file)) {
+//         echo "Sorry, there was an error uploading your file.";
+//         // Saia ou faça alguma outra manipulação de erro, se necessário
+//     }
+// } else {
+//     // Nenhum novo arquivo de imagem foi enviado, então mantenha o arquivo anterior
+//     // Use o mesmo caminho do arquivo anterior
+//     // Certifique-se de que $image_data contém o caminho do arquivo anterior
+//     $target_file = $image_data;
+// }
+
+// // Obtenha o caminho absoluto do arquivo
+// $image_path = $target_file;
+
+// if (!empty($image_path)) {
+//     $image_data = file_get_contents($image_path);
+//     $image_data = base64_encode($image_data);
+// } else {
+//     echo "Image path is empty or not set.";
+// }
+// // Verifica se o caminho da imagem não está vazio
+// if (!empty($image_path)) {
+//     // Converte a imagem em dados binários e codifica para base64
+//     $image_data = base64_encode(file_get_contents($image_path));
+// } else {
+//     echo "O caminho da imagem está vazio ou não foi definido.";
+// }
+
+
+$imagem =$_FILES["image"]["tmp_name"];
 $target_dir = "image-app/uploads/";
-$image = $_FILES["image"]; // Obtém informações sobre o arquivo de imagem enviado
 
-// Verifica se um arquivo de imagem foi enviado
-if ($image['size'] > 0) {
-    // Um novo arquivo de imagem foi enviado
-    $target_file = $target_dir. $num_relatorio. ".". pathinfo($image["name"], PATHINFO_EXTENSION);
-    $tmp_name = $image["tmp_name"];
-    $imageFileType = strtolower(pathinfo($image["name"], PATHINFO_EXTENSION));
-
-    // Move o novo arquivo de imagem para o diretório de uploads
-    if (!move_uploaded_file($tmp_name, $target_file)) {
-        echo "Sorry, there was an error uploading your file.";
-        // Saia ou faça alguma outra manipulação de erro, se necessário
+if ($imagem === NULL ) {
+    echo "Acerto ao pegar o File image ";
+    // Se não houver arquivo de imagem enviado, seleciona o último caminho de imagem do banco de dados
+    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, image_path FROM analise_metalografica WHERE id = '$ordem_servico'";
+    $result_revisao = $conn->query($sql_revisao);
+    
+    if ($result_revisao) {
+        $row = $result_revisao->fetch_assoc();
+        if ($row['max_revisao'] !== null) {
+            // Se houver um caminho de imagem no banco de dados, usa esse caminho
+            $image_path = $row['image_path'];
+        }
+    } else {
+        echo "Erro ao executar a consulta: " . $conn->error;
     }
+    
+    // Encode os dados da imagem em base64
+    $image_date = base64_encode(file_get_contents($image_path)); // Linha 288
 } else {
-    // Nenhum novo arquivo de imagem foi enviado, então mantenha o arquivo anterior
-    // Use o mesmo caminho do arquivo anterior
-    // Certifique-se de que $image_data contém o caminho do arquivo anterior
-    $target_file = $image_data;
+    echo "Erro ao pegar o File image ";
+    // Se houver um arquivo de imagem enviado, trata-o normalmente
+    $tmp_name = $_FILES["image"]["tmp_name"];
+    $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
+    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+    $target_file = $target_dir . $num_relatorio . "." . $imageFileType;
+    
+    if (!move_uploaded_file($tmp_name, $target_file)) {
+        echo "Desculpe, ocorreu um erro ao fazer o upload do seu arquivo. esse ? ";
+    }
+    
+    $image_path = $target_file;
+    $image_date = base64_encode(file_get_contents($image_path));
 }
 
-// Obtenha o caminho absoluto do arquivo
-$image_path = $target_file;
 
-if (!empty($image_path)) {
-    $image_data = file_get_contents($image_path);
-    $image_data = base64_encode($image_data);
-} else {
-    echo "Image path is empty or not set.";
-}
 
 $escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
@@ -256,15 +303,15 @@ $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
 
-  $sql_insert = "INSERT INTO analise_metalografica (estadoSql,     COD,    versao,         id,          revisao,    analise_metalografica,     id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
-                                        VALUES   ('$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_metalografica', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
+//   $sql_insert = "INSERT INTO analise_metalografica (estadoSql,     COD,    versao,         id,          revisao,    analise_metalografica,     id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
+//                                         VALUES   ('$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_metalografica', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
 
-// Executar a consulta de inserção
-if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
-} else {
-    echo "Erro ao inserir dados: " . $conn->error;
-}
+// // Executar a consulta de inserção
+// if ($conn->query($sql_insert) === TRUE) {
+//     echo "Dados inseridos com sucesso!";
+// } else {
+//     echo "Erro ao inserir dados: " . $conn->error;
+// }if ($imagem = NULL) {
 
 
   
@@ -310,7 +357,30 @@ $conn->close();
 
  
    function converterImagem(){
+      
+    var receberArquivo = document.getElementById("imagem_usuario").files;
+
+// Certifique-se de que há um arquivo selecionado
+if (receberArquivo.length > 0) {
+    var carregarImagem = receberArquivo[0];
+    var lerArquivo = new FileReader();
+
+    // Defina o manipulador onload após criar o objeto FileReader
+    lerArquivo.onload = function(event) {
+        var arquivoCarregado = event.target.result;
+        console.log("Conteúdo do arquivo carregado:", arquivoCarregado);
         
+        // Aqui você pode continuar com o processamento do arquivo
+        // por exemplo, adicioná-lo ao PDF
+    };
+
+    // Agora você pode carregar o arquivo
+    lerArquivo.readAsDataURL(carregarImagem);
+} else {
+    console.log("Nenhum arquivo selecionado.");
+}
+
+
  // Função para converter "-" em um texto legível
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
@@ -428,12 +498,7 @@ reader.onloadend = function() {
   var imageData = reader.result;
   // Now you can use imageData as the source for your image
 };
-reader.readAsDataURL(file);
-var image = new Image();
-image.onload = function() {
-  // The image is now loaded, so you can add it to the PDF
-};
-image.src = imageData;
+
 var fileInput = document.getElementById("imagem_usuario");
 var file = fileInput.files[0];
 var marginTop = 2;
@@ -474,7 +539,7 @@ ypagina -= 1;
 ypagina +=2;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
-doc.addImage('<?php echo $image_data;?>', 'JPEG', 55, ypagina, 90, 75);
+doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
@@ -495,9 +560,6 @@ addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_en
 addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
 
 
-if(ypagina<140){
-    ypagina = 140;
-}
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina += 4;
 ypag = ypagina + 2; 
