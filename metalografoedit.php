@@ -514,7 +514,7 @@ $conn->close();
        doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
        
        ypagina = yTbaixo-5.4;
-       doc.setFontSize(12);
+    
 
        ypagina +=3.5; 
 
