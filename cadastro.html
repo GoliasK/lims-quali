@@ -90,33 +90,38 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                             <td class="input-group">
                                 <input type="text" id="search" placeholder="Digite o nome do cliente..." name="cliente" required>
                                 <select id="clientDropdown"></select>
+                                <span id="clientDropdown" name="clientDropdown"></span>
                             </td>
                         </tr>
                         <tr>
                             <td><label for="amostraInput">Amostra:</label></td>
                             <td><input type="text" id="amostraInput" name="amostra" required></td>
+                        </tr>
                         <tr>
-                    
-                                <td><label for="formaterial">Pesquisar Material:</label></td>
-                                <td class="input-group">
-                                    <input type="text" id="material" placeholder="Selecione o material..." name="material">
-                                    <select id="materialDropdown"></select>
-                                    <input type="hidden" id="materialIdInput" >
-                                </td>
+                            <td><label for="material">Pesquisar Material:</label></td>
+                            <td class="input-group">
+                                <input type="text" id="material" placeholder="Selecione o material..." name="material">
+                                <input type="hidden" id="materialNomeInput" name="materialNomeInput">
+                                <select id="materialDropdown" name="materialDropdown"></select>
+                            </td>
                         </tr>
                         <tr>
                             <td><label for="numOsInput">Código:</label></td>
                             <td class="input-group">
                                 <input type="hidden" id="numOsInput" name="cliente_id" value="">
-                                <span id="clientCode"></span>
+                                <span id="clientCode" name ='clientCode'></span>
                             </td>
+                        </tr>
                         <tr>
-                                <td><label for="IdmaterialInput" > Id Material : </label></td>
-                                <td class="input-group">
-                                    <input type="hidden" id="Idmaterial" name="Idmaterial" value="">
-                                    <span id="idMaterial" ></span>
-                                </td>
+                            <td><label for="IdmaterialInput" >Id Material:</label></td>
+                            <td class="input-group">
+                                <input type="hidden" id="Idmaterial_" name="Idmaterial_" value="">
+                                <input type="hidden" id="IdmaterialInput" name="IdmaterialInput" value="">
+                                <input type="hidden" id="materialIdInput" name="materialIdInput">
+                                <span id="idMaterial" name="Idmaterial"></span>
                             </td>
+                        </tr>
+                        
                         </tr>
                         </tr>
                 </tbody>
@@ -307,6 +312,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
+
 $(document).ready(function() {
     $('#search').on('input', function() {
         const searchTerm = $(this).val();
@@ -322,8 +328,9 @@ $(document).ready(function() {
                     console.log(selectedClientId);
                     $('#clientCode').text(selectedClientId);
                     $('#numOsInput').val(selectedClientId);
+
                     // $('#O.SInput').val(query_OS); // Commented out because query_OS is not defined
-                },
+                },                                                                                                                                                 
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
                 }
@@ -336,7 +343,8 @@ $(document).ready(function() {
     });
     });
 
-    </script>
+    
+</script>
    <script>
 
 $(document).ready(function() {
@@ -349,8 +357,11 @@ $(document).ready(function() {
         
         // Atualize o ID do material no formulário
         $('#idMaterial').text(selectedMaterialId);
+        $('#Idmaterial_').text(selectedMaterialId);
+
+
         $('#IdmaterialInput').val(selectedMaterialId);
-        
+        $('#IdmaterialInput_').val(selectedMaterialId);
     });
 
     // Quando o campo de pesquisa de material é alterado
@@ -372,9 +383,15 @@ $(document).ready(function() {
                     
                     // Atualizar o ID do material no formulário
                     $('#idMaterial').text(selectedMaterialId);
+                    $('#materialIdInput').text(selectedMaterialId);
+                    $('#Idmaterial').val(selectedMaterialId);
                     $('#IdmaterialInput').val(selectedMaterialId);
                     $('#secreto').val(selectedMaterialId);
                    
+
+
+
+
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
@@ -385,6 +402,8 @@ $(document).ready(function() {
             $('#idMaterial').text(''); // Limpar o ID do material no formulário quando a pesquisa está vazia
             $('#IdmaterialInput').val('');
             
+
+
         }
     });
     $('#material').keypress(function(event) {
@@ -400,6 +419,6 @@ $(document).ready(function() {
     });
 });
 
-        </script>
+</script>
 </body>
 </html>

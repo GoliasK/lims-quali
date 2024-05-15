@@ -3,6 +3,9 @@ apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
 
 
+$materialIdInput = $_POST['materialIdInput'];
+$Idmaterial      = $_POST['Idmaterial'];
+
 
 $secreto = $_POST['secreto'];
 $amostra = $_POST['amostra'];
@@ -60,6 +63,12 @@ if ($prioridade == 0) {
 } elseif ($prioridade == 3) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
+echo $materialIdInput . '<br>'; 
+echo $Idmaterial. '<br>';
+
+
+
+
 
 $estadoSql = 0;
 
@@ -178,7 +187,7 @@ $stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssss", $versao, $sequ
 $stmt->execute();
 
 if ($stmt->affected_rows > 0) {
-    echo "New record created successfully";
+    echo "New record created successfully" . '<br>';
 } else {
     echo "Error: " . $stmt->error;
 }
@@ -283,7 +292,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
             }
         }
     }
-    header( 'Location: cadastro.html?success=1' );
+    // header( 'Location: cadastro.html?success=1' );
 $fonn->close();
 $conn->close();
 $monn->close();
