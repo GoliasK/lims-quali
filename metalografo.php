@@ -1,6 +1,5 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
-
 <?php
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'] ;
@@ -9,60 +8,40 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-     
-// Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "relatorios";
-
-// Conexão com o banco de dados
 $conn = new mysqli($servername, $username, $password, $dbname);
-
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, image_path FROM analise_metalografica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
-
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
     if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
         $image_path =$row['image_path'];
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-
-    // Armazena também o valor de analise_metalografica
     $analise_metalografica = $row['analise_metalografica'];
-    // Agora você pode usar $max_revisao e $analise_metalografica como desejado
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
-// Check if the uploads directory exists
 if (!file_exists('image-app/uploads/')) {
-    // If the directory doesn't exist, create it
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
     echo "The uploads directory already exists.";
 }
-
-// Check if the uploads directory is writable
 if (is_writable('image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";
 }
-
-// Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -70,19 +49,13 @@ $cod_teste = "03";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-// Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-
 $target_dir = "image-app/uploads/";
 $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
 $uploadOk = 1;
-
-// Check if everything is ok, try to upload file
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
-// if everything is ok, try to upload file
 } 
-
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
@@ -97,21 +70,17 @@ $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
-
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
 echo "procedimento: "           . $procediment             . "<br>";
 echo "analise_metalografica: "  . $analise_metalografica   . "<br>";
 echo "Codigo"                   . $cliente_id              . "<br>";
-
 $estadoSql =1;
-
 $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
-
 switch ($procediment) {
   case 1:
       $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
@@ -207,58 +176,35 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-
-// Check if the uploads directory exists
 if (!file_exists('image-app/uploads/')) {
-    // If the directory doesn't exist, create it
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
     echo "The uploads directory already exists.";
 }
-
-// Check if the uploads directory is writable
 if (is_writable('image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";
 }
-
-// Get the temporary file name and path
 $tmp_name = $_FILES["image"]["tmp_name"];
-
-// Get the file extension
 $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
-
-// Generate a unique file name
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $target_file = $target_dir. $num_relatorio. ".". $imageFileType;
-
-// Move the uploaded file to the uploads directory
 if (!move_uploaded_file($tmp_name, $target_file)) {
     echo "Sorry, there was an error uploading your file.";
 }
-
-// Get the absolute path of the file
 $image_path = $target_file;
-
-// Encode the image data in base64
 $image_date = base64_encode(file_get_contents($image_path));
-
 $estadoSql = 1;
-
 $id =$_SESSION['id'];
-
   $sql_insert = "INSERT INTO analise_metalografica (COD,   image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
                                           VALUES ('$COD','$image_date', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
-
-// Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
@@ -276,11 +222,8 @@ $cert4 = 'EQ-QS: 012';
 $text11 ='    Termohigrômetro                    '. $cert4;
 $cert5 ='C/0535/19';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
-
 $conn->close();
-
 ?>
-
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -289,47 +232,29 @@ $conn->close();
   </div>
 
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
-  
   <div id="apresentar-imagem"></div>
-
-<!-- biblioteca para gerar pdf  -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
-
   <script>
-
-// função para converter imagem para base64
     function converterImagem(){
-        
- // Função para converter "-" em um texto legível
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
-
-// Variáveis do PHP
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
-
-      
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
-
         lerArquivo.onloadend = function(arquivoCarregado){
           var imagemBase64 = arquivoCarregado.target.result;
-
           var novaImagem = document.createElement('img');
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-
           var doc = new jsPDF(); 
-// Introdução dos dados 
 doc.setFontSize(10);  // Definindo o tamanho da fonte
-
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
-
     doc.setFontStyle('normal'); // Define o estilo normal
     var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
@@ -342,7 +267,6 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     }
     ypagina += 4.5; // Aumenta a posição y para a próxima linha
 }
-
 function addTextWithLineBreak1(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
@@ -354,7 +278,6 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
-
     doc.setFontStyle('normal'); // Define o estilo normal
     var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
@@ -367,7 +290,6 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     }
     ypagina +=4.5;
 }
-
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
@@ -375,7 +297,6 @@ function addTextWithLineBreak(text, x, y, maxWidth) {
         ypagina += 4.5; // Aumenta a posição y para a próxima linha
     }
 }
-
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
@@ -386,21 +307,18 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(': '); 
     doc.setFontStyle('bold'); 
     doc.text(parts[0] + ': ', x, y); 
-
     doc.setFontStyle('normal'); 
     var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
-            
             y += 4.5;
         }
         doc.text(textLines[i], secondPartX, y);
     }
     ypagina += (4.5 * linesToAdd); 
 }
-
 function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
@@ -409,10 +327,8 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
         ypagina += 4.5;
     }
 }
-
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
-
 addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
 doc.setFontStyle('bold');
@@ -422,23 +338,18 @@ addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspe
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
-
 if (ypagina < 70) {
     ypagina = 70;
 }
-
-// Resultados 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 ypagina += 5;
 addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
-
 ytabela = 130;
 ypagina -= 1;
 doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
-
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
 addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 3);
@@ -459,7 +370,6 @@ addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo j
 addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
-
 if(ypagina<140){
     ypagina = 140;
 }
@@ -471,24 +381,17 @@ doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, ypag);
 doc.setFontSize(9);
-
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
 addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
-
 if(ypagina+6 < 179){
     ypagina = 179;
 }
-
 const tamanhoQuadradinho = 1;
-
-// Adicionar o texto após o quadradinho
 ypagina +=5;
-// Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 doc.setFontSize(10);
-// AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
@@ -508,8 +411,6 @@ addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-
-//-----------------
 if(ypagina+6<220){
     ypagina=220;
 }
@@ -535,35 +436,25 @@ ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
-//Datas finalização
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
 doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
-//variaveis para datas
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-// Obter a data de hoje
 var hoje = new Date();
-// Extrair o dia, mês e ano
 var dia = hoje.getDate();
 var mes = hoje.getMonth() + 1; // Adiciona 1 porque os meses são indexados de 0 a 11
 var ano = hoje.getFullYear();
-
-// Formatar a data no formato "dd/mm/aaaa"
 var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + mes + '/' + ano;
 ypagina +=6;
-// Exibir a data formatada
 console.log(dataFormatada); // Por exemplo, "18/04/2024"
 doc.text(dataFormatada,67,ypagina+3);
 var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
-// Supondo que dataRe seja a string '2024-04-12'
 var dataReFormatada = dataRe.split('-').reverse().join('/');
 doc.text(dataReFormatada, 20, ypagina+3);
-
-// tecnicos responsaveis
 var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
 doc.text(tecnicos,110, ypagina);
 var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009411'	;
@@ -573,9 +464,6 @@ doc.setFontSize(8);
 ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-// doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
-
-// Texto do cabeçalho
 doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
           var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
@@ -596,8 +484,6 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           // Adicionar cabeçalho
           doc.setTextColor(0, 0, 0); 
           doc.text(retocabeçalho, 68, 13);
-          
-                  // Adicionar imagens  
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);

@@ -33,38 +33,31 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         max-height: 200px;
         overflow-y: auto;
         box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
-    }
-
-    .material-dropdown li {
+        }
+        .material-dropdown li {
         padding: 0.5rem;
         cursor: pointer;
-    }
-
-    .material-dropdown li:hover {
+        }
+        .material-dropdown li:hover {
         background-color: #e9ecef;
-    }
-
-    .material-dropdown li.selected {
+        }
+        .material-dropdown li.selected {
         background-color: #e9ecef;
-    }
-
-    .material-dropdown li.option {
+        }
+        .material-dropdown li.option {
         display: flex;
         justify-content: space-between;
-    }
+        }
     </style>
 </head>
-
     <body>
         <header class="cabecalho">
             <nav class="cabecalho__menu">
                 <a class="cabecalho__menu__link" href="index.html">Home</a>
                 <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
                 <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <!-- <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a> -->
                 <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
                 <a href="selecionaros.html" class ="btn">Relatórios</a>
-            
             </nav>
 </header>
 <main class="apresentacao">
@@ -131,9 +124,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             </table>
         </div>
     </div>
-</main>
-    
-           
+</main> 
         <div class="tabela-container">
             <h2>Análise ou Ensaios</h2>
             <table>
@@ -205,7 +196,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                 </tbody>
             </table>
         </div>
-
         <div class="tabela-container">
             <h2>Análise ou Ensaios</h2>
             <table>
@@ -272,8 +262,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                 </tr>
             </table>
         </div>
-
-
         <div class="tabela-container">
             <h2>Soldas</h2>
             <table>
@@ -289,7 +277,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                 </tbody>
             </table>
         </div>
-        
         <table class="baixo">
             <tbody>
                 <tr>
@@ -311,24 +298,15 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <button class="bts" type="submit" name="submit">Cadastrar</button>
     </form>
 </div>
-
-
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-
 $(document).ready(function() {
     var selectedClientId; // Defina a variável fora do escopo das funções
-
-    //quando um item no dropdown de client for selecionado 
     $('#clientDropdown').change(function(){
-        //obtem o ID do cliente selecionado.
         selectedClientId = $(this).find(':selected').data('client-id');
-        //não sei se funciona 
         $('#clientCode').text(selectedClientId);
         $('#numOsInput').val(selectedClientId);
     });
-
-    // quando o campo de pesquisa de cliente for alteraldo 
     $('#client').on('input', function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
@@ -341,13 +319,9 @@ $(document).ready(function() {
                 },  
                 success: function(response) {
                     $('#clientDropdown').html(response);
-
-                     // Após atualizar o dropdown, obter o ID do client selecionado, se houver
                     selectedClientId = $('#clientDropdown').find(':selected').data('client-id');
-                    // não se funciona 
                     $('#clientCode').text(selectedClientId);
                     $('#numOsInput').val(selectedClientId);
-
                 },                                                                                                                                                 
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
@@ -368,30 +342,17 @@ $(document).ready(function() {
         $(this).text(selectedClientId);
     });
     });
-
-    
 </script>
    <script>
-
 $(document).ready(function() {
     var selectedMaterialId; // Defina a variável fora do escopo das funções
-
-    // Quando um item no dropdown de material for selecionado
     $('#materialDropdown').change(function() {
-        // Obtenha o ID do material selecionado
         selectedMaterialId = $(this).find(':selected').data('material-id');
-
         $('#IdmaterialInput').text(selectedMaterialId);//18 
-        // Atualize o ID do material no formulário
         $('#Idmaterial_').val(selectedMaterialId);
-
         $('#idMaterial').text(selectedMaterialId);
-        
-       
         $('#IdmaterialInput_').val(selectedMaterialId);
     });
-
-    // Quando o campo de pesquisa de material é alterado
     $('#material').on('input', function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
@@ -404,44 +365,32 @@ $(document).ready(function() {
                 },
                 success: function(response) {
                     $('#materialDropdown').html(response);
-                    
-                    // Após atualizar o dropdown, obter o ID do material selecionado, se houver
                     selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
-                    
                     $('#IdmaterialInput').text(selectedMaterialId);//18 
-                    // Atualizar o ID do material no formulário
                     $('#Idmaterial_').val(selectedMaterialId);
-
-
                     $('#idMaterial').text(selectedMaterialId);
                     $('#materialIdInput').text(selectedMaterialId);
                     $('#Idmaterial').val(selectedMaterialId);
-                    
                     $('#secreto').val(selectedMaterialId);
-
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
                 }
             });
         } else {
-
             $('#IdmaterialInput').val('');
             // aqui acontece 
             $('#Idmaterial_').val('');
-
             $('#materialDropdown').empty();
             $('#idMaterial').text(''); // Limpar o ID do material no formulário quando a pesquisa está vazia
         }
     });
     $('#material').keypress(function(event) {
         if (event.which === 13) { // Verifica se a tecla pressionada foi Enter
-            // Atualizar o valor do campo de pesquisa de material com o ID selecionado
             $(this).text(selectedMaterialId);
         }
     });
     $('#material').blur(function() {
-        // Atualizar o valor do campo de pesquisa de material com o ID selecionado
         $(this).text(selectedMaterialId);
     });
 });
