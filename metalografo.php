@@ -9,8 +9,7 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-
-        
+     
 // Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
 $username = "root";
@@ -47,8 +46,6 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
-
-
 // Check if the uploads directory exists
 if (!file_exists('image-app/uploads/')) {
     // If the directory doesn't exist, create it
@@ -76,7 +73,6 @@ function substituir_php_por_hifen($string) {
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
-
 $target_dir = "image-app/uploads/";
 $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
 $uploadOk = 1;
@@ -87,7 +83,6 @@ if ($uploadOk == 0) {
 // if everything is ok, try to upload file
 } 
 
-$escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
@@ -250,13 +245,12 @@ $image_path = $target_file;
 // Encode the image data in base64
 $image_date = base64_encode(file_get_contents($image_path));
 
-
 $estadoSql = 1;
 
 $id =$_SESSION['id'];
 
-  $sql_insert = "INSERT INTO analise_metalografica (COD,   image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD','$image_date', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_metalografica (COD,   image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$COD','$image_date', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -265,8 +259,6 @@ if ($conn->query($sql_insert) === TRUE) {
     echo "Erro ao inserir dados: " . $conn->error;
 }
 
-
-  
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
@@ -300,14 +292,12 @@ $conn->close();
   
   <div id="apresentar-imagem"></div>
 
-  <!-- biblioteca para gerar pdf  -->
+<!-- biblioteca para gerar pdf  -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
 
   <script>
 
-    // função para converter imagem para base64
-
- 
+// função para converter imagem para base64
     function converterImagem(){
         
  // Função para converter "-" em um texto legível
@@ -331,9 +321,7 @@ function tratarValor(valor) {
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
 
-          var doc = new jsPDF();
-
- // Introdução dos dados 
+          var doc = new jsPDF(); 
 // Introdução dos dados 
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 
@@ -422,7 +410,6 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     }
 }
 
-
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
@@ -447,7 +434,6 @@ ypagina += 5;
 addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
 
-
 ytabela = 130;
 ypagina -= 1;
 doc.setFillColor(192, 192, 192); // Cinza
@@ -464,13 +450,8 @@ ypagina += 1;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-
 ypagina = yTbaixo-5.4;
-
-
-
 ypagina +=3.5; 
-
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
@@ -478,7 +459,6 @@ addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo j
 addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
-
 
 if(ypagina<140){
     ypagina = 140;
@@ -491,9 +471,6 @@ doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, ypag);
 doc.setFontSize(9);
-
-// Texto de conclusão 
-// s0 funciona e é basicamente acom esse limite 4, 
 
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
@@ -547,7 +524,6 @@ addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
-
 
 if(ypagina <272){
     ypagina = 272;

@@ -10,8 +10,6 @@ echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
 
-        
-// Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -46,9 +44,6 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
-
-
-
 // Check if the uploads directory exists
 if (!file_exists('image-app/uploads/')) {
     // If the directory doesn't exist, create it
@@ -65,9 +60,6 @@ if (is_writable('image-app/uploads/') === false) {
     echo "The uploads directory is writable.";
 }
 
-
-
-
 // Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -78,12 +70,7 @@ function substituir_php_por_hifen($string) {
 }
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-// $revi = $revisao -1;
-// $num_relato =  "$ano.$cliente_id.$os.0$cod_teste.R0$revi";
 
-
-   
-$escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
@@ -210,53 +197,6 @@ switch ($prioridade1) {
         break;
   }
   
-//   if (!empty($image_path)) {
-//     $image_data = file_get_contents($image_path);
-
-// } else {
-//     echo "Image path is empty or not set.";
-// }
-
-
-// $image = $_FILES["image"]; // Obtém informações sobre o arquivo de imagem enviado
-
-// // Verifica se um arquivo de imagem foi enviado
-// if ($image['size'] > 0) {
-//     // Um novo arquivo de imagem foi enviado
-//     $target_file = $target_dir. $num_relatorio. ".". pathinfo($image["name"], PATHINFO_EXTENSION);
-//     $tmp_name = $image["tmp_name"];
-//     $imageFileType = strtolower(pathinfo($image["name"], PATHINFO_EXTENSION));
-
-//     // Move o novo arquivo de imagem para o diretório de uploads
-//     if (!move_uploaded_file($tmp_name, $target_file)) {
-//         echo "Sorry, there was an error uploading your file.";
-//         // Saia ou faça alguma outra manipulação de erro, se necessário
-//     }
-// } else {
-//     // Nenhum novo arquivo de imagem foi enviado, então mantenha o arquivo anterior
-//     // Use o mesmo caminho do arquivo anterior
-//     // Certifique-se de que $image_data contém o caminho do arquivo anterior
-//     $target_file = $image_data;
-// }
-
-// // Obtenha o caminho absoluto do arquivo
-// $image_path = $target_file;
-
-// if (!empty($image_path)) {
-//     $image_data = file_get_contents($image_path);
-//     $image_data = base64_encode($image_data);
-// } else {
-//     echo "Image path is empty or not set.";
-// }
-// // Verifica se o caminho da imagem não está vazio
-// if (!empty($image_path)) {
-//     // Converte a imagem em dados binários e codifica para base64
-//     $image_data = base64_encode(file_get_contents($image_path));
-// } else {
-//     echo "O caminho da imagem está vazio ou não foi definido.";
-// }
-
-
 $imagem =$_FILES["image"]["tmp_name"];
 $target_dir = "image-app/uploads/";
 
@@ -294,26 +234,11 @@ if ($imagem === NULL ) {
     $image_date = base64_encode(file_get_contents($image_path));
 }
 
-
-
-$escala           = $_POST['escala'];
 $matrix           = $_POST['matrix'];
 $observacao       = $_POST['observacao'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
-
-//   $sql_insert = "INSERT INTO analise_metalografica (estadoSql,     COD,    versao,         id,          revisao,    analise_metalografica,     id_cod,       num_relatorio,    escala,    matrix,    particularidades,    caracteristicas,    reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
-//                                         VALUES   ('$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_metalografica', '$cliente_id', '$num_relatorio', '$escala', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
-
-// // Executar a consulta de inserção
-// if ($conn->query($sql_insert) === TRUE) {
-//     echo "Dados inseridos com sucesso!";
-// } else {
-//     echo "Erro ao inserir dados: " . $conn->error;
-// }if ($imagem = NULL) {
-
-
   
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
@@ -336,7 +261,6 @@ $text12 ='Certificado Calibração n°	   ' .$cert5;
 $conn->close();
 
 ?>
-
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -353,154 +277,145 @@ $conn->close();
 
   <script>
 
-    // função para converter imagem para base64
+// função para converter imagem para base64
+function converterImagem(){
+    
+    // Função para converter "-" em um texto legível
+    function tratarValor(valor) {
+        return (valor === "-") ? valor : valor.toString();
+    }
+    
+// Variáveis do PHP
+var ypagina =37;
+var maxWidth = 200;
+var receberArquivo = document.getElementById("imagem_usuario").files;
 
- 
-    function converterImagem(){
-        
-        // Função para converter "-" em um texto legível
-       function tratarValor(valor) {
-           return (valor === "-") ? valor : valor.toString();
-       }
+
+var carregarImagem = receberArquivo[0];
+var lerArquivo = new FileReader();
+
+lerArquivo.onloadend = function(arquivoCarregado){
+    var imagemBase64 = arquivoCarregado.target.result;
+
+    var novaImagem = document.createElement('img');
+    novaImagem.src = imagemBase64;
+    document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
+
+    var doc = new jsPDF();
+    
+    // Introdução dos dados 
+    doc.setFontSize(10);  // Definindo o tamanho da fonte
        
-       // Variáveis do PHP
-               var ypagina =37;
-               var maxWidth = 200;
-             var receberArquivo = document.getElementById("imagem_usuario").files;
+function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
+    var parts = text.split(': '); // Divide o texto em duas partes
+    doc.setFontStyle('bold'); // Define o estilo como negrito
+    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+
+    doc.setFontStyle('normal'); // Define o estilo normal
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
+    for (var i = 0; i < textLines.length; i++) {
+        if (i > 0) {
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
+        }
+        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
+    }
+    ypagina += 4.5; // Aumenta a posição y para a próxima linha
+}
+
+function addTextWithLineBreak1(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4; // Aumenta a posição y para a próxima linha
+    }
+}
+function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
+    var parts = text.split(': '); // Divide o texto em duas partes
+    doc.setFontStyle('bold'); // Define o estilo como negrito
+    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+
+    doc.setFontStyle('normal'); // Define o estilo normal
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
+    for (var i = 0; i < textLines.length; i++) {
+        if (i > 0) {
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
+        }
+        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
+    }
+    ypagina +=4.5;
+}
        
-             
-               var carregarImagem = receberArquivo[0];
-               var lerArquivo = new FileReader();
-       
-               lerArquivo.onloadend = function(arquivoCarregado){
-                 var imagemBase64 = arquivoCarregado.target.result;
-       
-                 var novaImagem = document.createElement('img');
-                 novaImagem.src = imagemBase64;
-                 document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-       
-                 var doc = new jsPDF();
-       
-        // Introdução dos dados 
-       // Introdução dos dados 
-       doc.setFontSize(10);  // Definindo o tamanho da fonte
-       
-       function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-           var parts = text.split(': '); // Divide o texto em duas partes
-           doc.setFontStyle('bold'); // Define o estilo como negrito
-           doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
-       
-           doc.setFontStyle('normal'); // Define o estilo normal
-           var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
-           var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
-           for (var i = 0; i < textLines.length; i++) {
-               if (i > 0) {
-                   ypagina +=4.5;
-                   y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
-               }
-               doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
-           }
-           ypagina += 4.5; // Aumenta a posição y para a próxima linha
-       }
-       
-       function addTextWithLineBreak1(text, x, y, maxWidth) {
-           var textLines = doc.splitTextToSize(text, maxWidth);
-           for (var i = 0; i < textLines.length; i++) {
-               doc.text(textLines[i], x, ypagina);
-               ypagina += 4; // Aumenta a posição y para a próxima linha
-           }
-       }
-       function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
-           var parts = text.split(': '); // Divide o texto em duas partes
-           doc.setFontStyle('bold'); // Define o estilo como negrito
-           doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
-       
-           doc.setFontStyle('normal'); // Define o estilo normal
-           var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
-           var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
-           for (var i = 0; i < textLines.length; i++) {
-               if (i > 0) {
-                   ypagina +=4.5;
-                   y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
-               }
-               doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
-           }
-           ypagina +=4.5;
-       }
-       
-       function addTextWithLineBreak(text, x, y, maxWidth) {
-           var textLines = doc.splitTextToSize(text, maxWidth);
-           for (var i = 0; i < textLines.length; i++) {
-               doc.text(textLines[i], x, ypagina);
-               ypagina += 4.5; // Aumenta a posição y para a próxima linha
-           }
-       }
-       
-       function addNTextWithLineBreak(text, x, y, maxWidth) {
-           var textLines = doc.splitTextToSize(text, maxWidth);
-           for (var i = 0; i < textLines.length; i++) {
-               doc.text(textLines[i], x, ypagina);
-           }
-       }
-       function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-           var parts = text.split(': '); 
-           doc.setFontStyle('bold'); 
-           doc.text(parts[0] + ': ', x, y); 
-       
-           doc.setFontStyle('normal'); 
-           var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
-           var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
-           var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-           for (var i = 0; i < linesToAdd; i++) {
-               if (i > 0) {
-                   
-                   y += 4.5;
-               }
-               doc.text(textLines[i], secondPartX, y);
-           }
-           ypagina += (4.5 * linesToAdd); 
-       }
-       
-       function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
-           var textLines = doc.splitTextToSize(text, maxWidth);
-           var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-           for (var i = 0; i < linesToAdd; i++) {
-               doc.text(textLines[i], x, ypagina);
-               ypagina += 4.5;
-           }
-       }
-       
-       
+function addTextWithLineBreak(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4.5; // Aumenta a posição y para a próxima linha
+    }
+}
+
+function addNTextWithLineBreak(text, x, y, maxWidth) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    for (var i = 0; i < textLines.length; i++) {
+        doc.text(textLines[i], x, ypagina);
+    }
+}
+function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
+    var parts = text.split(': '); 
+    doc.setFontStyle('bold'); 
+    doc.text(parts[0] + ': ', x, y); 
+
+    doc.setFontStyle('normal'); 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        if (i > 0) {
+            
+            y += 4.5;
+        }
+        doc.text(textLines[i], secondPartX, y);
+    }
+    ypagina += (4.5 * linesToAdd); 
+}
+
+function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
+    var textLines = doc.splitTextToSize(text, maxWidth);
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        doc.text(textLines[i], x, ypagina);
+        ypagina += 4.5;
+    }
+}
+
        var marginTop = 2;
        var yStart = ypagina; // Salva a posição y inicial
        
-       addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
-       addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
-       doc.setFontStyle('bold');
-       addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
-       doc.setFontStyle('normal');
-       addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
-       addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
-       addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
-       addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
-       
+    addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
+    addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
+    doc.setFontStyle('bold');
+    addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
+    doc.setFontStyle('normal');
+    addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
+    addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
+    addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
+    addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
        if (ypagina < 70) {
            ypagina = 70;
        }
-       
        // Resultados 
        doc.setFontSize(12); 
        doc.setFontStyle('bold');
        ypagina += 5;
        addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
        doc.setFontSize(9);
-       
-       
        ytabela = 130;
        ypagina -= 1;
        doc.setFillColor(192, 192, 192); // Cinza
        doc.rect(9, ypagina, 191, 5.5, 'F');
-       
        doc.line(9, ypagina, 200, ypagina); // Linha superior
        ypag = (ypagina+4);
        addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 3);
@@ -512,173 +427,166 @@ $conn->close();
        doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
        yTbaixo =ypagina +76;
        doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-       
        ypagina = yTbaixo-5.4;
-    
-
        ypagina +=3.5; 
+       ypagina += 6;
+       doc.setFontSize(9);
+    doc.setFontStyle('normal');
+    addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
+    addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
+    addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
+if(ypagina<140){
+    ypagina = 140;
+}
+    doc.line(9, ypagina, 200, ypagina); // Linha superior
+    ypagina += 4;
+    ypag = ypagina + 2; 
+    doc.setFontSize(12); 
+    doc.setFontStyle('bold');
+    var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
+    doc.text(conclu,70, ypag);
+    doc.setFontSize(9);
+    
+    // Texto de conclusão 
+    // s0 funciona e é basicamente acom esse limite 4, 
+    
+    ypagina += 6;
+    doc.line(9, ypagina, 200, ypagina); // Linha inferior
+    ypagina += 4;
+addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
+addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 
-       ypagina += 6;
-       doc.setFontSize(9);
-       doc.setFontStyle('normal');
-       addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
-       addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
-       addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
-       addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
-       
-       
-       if(ypagina<140){
-           ypagina = 140;
-       }
-       doc.line(9, ypagina, 200, ypagina); // Linha superior
-       ypagina += 4;
-       ypag = ypagina + 2; 
-       doc.setFontSize(12); 
-       doc.setFontStyle('bold');
-       var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
-       doc.text(conclu,70, ypag);
-       doc.setFontSize(9);
-       
-       // Texto de conclusão 
-       // s0 funciona e é basicamente acom esse limite 4, 
-       
-       ypagina += 6;
-       doc.line(9, ypagina, 200, ypagina); // Linha inferior
-       ypagina += 4;
-       addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
-       addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
-       
-       if(ypagina+6 < 179){
-           ypagina = 179;
-       }
-       
-       const tamanhoQuadradinho = 1;
-       
-       // Adicionar o texto após o quadradinho
-       ypagina +=5;
-       // Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
-       doc.setFontSize(10);
-       // AGORA DEIXAR EM BOLD
-       doc.setFontStyle('bold');
-       doc.setFontStyle('bold');
-       addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
-       addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
-       doc.setFontSize(9);
-       doc.setFontStyle('normal');
-       addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
-       doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-       addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-       addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-       doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-       addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-       addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-       doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-       addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-       
-       //-----------------
-       if(ypagina+6<220){
-           ypagina=220;
-       }
-       ypagina +=3;
-       doc.setFontSize(10);
-       doc.setFontStyle('bold');
-       addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
-       doc.setFontSize(9);
-       doc.setFontStyle('normal');
-       addTextWithLineBreak1('<?php echo $procediment_;?>', 9,ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
-       
-       
-       if(ypagina <272){
-           ypagina = 272;
-       }
-       ypagina +=1;
-       // doc.line(9, ypagina-15, 200, ypagina-15);
-       doc.setFillColor(192, 192, 192); // Cinza
-       ypagina -=4;
-       doc.rect(9,ypagina , 191, 5, 'F'); 
-       doc.line(9, ypagina, 200, ypagina); // Linha superior
-       ypagina +=4;
-       //Datas finalização
-       doc.setFontSize(10);
-       doc.setFontStyle('bold');
-       addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
-       addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
-       addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
-       doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
-       //variaveis para datas
-       doc.setFontSize(9);
-       doc.setFontStyle('normal');
-       // Obter a data de hoje
-       var hoje = new Date();
-       // Extrair o dia, mês e ano
-       var dia = hoje.getDate();
-       var mes = hoje.getMonth() + 1; // Adiciona 1 porque os meses são indexados de 0 a 11
-       var ano = hoje.getFullYear();
-       
-       // Formatar a data no formato "dd/mm/aaaa"
-       var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + mes + '/' + ano;
-       ypagina +=6;
-       // Exibir a data formatada
-       console.log(dataFormatada); // Por exemplo, "18/04/2024"
-       doc.text(dataFormatada,67,ypagina+3);
-       var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
-       // Supondo que dataRe seja a string '2024-04-12'
-       var dataReFormatada = dataRe.split('-').reverse().join('/');
-       doc.text(dataReFormatada, 20, ypagina+3);
-       
-       // tecnicos responsaveis
-       var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
-       doc.text(tecnicos,110, ypagina);
-       var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009411'	;
-       doc.text(assinatura,150, ypagina);	
-       doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
-       doc.setFontSize(8);
-       ypagina +=12;
-       addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
-       addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-       // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
-       
-       // Texto do cabeçalho
-       doc.setFontSize(11);  // Definindo o tamanho da fonte
-                 doc.setFontStyle('bold');
-                 var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
-                 doc.setFontStyle('bold');
-                 doc.setFontSize(9);  // Definindo o tamanho da fonte
-                 doc.setFillColor(192, 192, 192); // Cinza
-                 doc.rect(68, 25, 108, 5, 'F');
-                 doc.text(rela, 68, 25);
-                 doc.setFontSize(11); 
-                 var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
-                 doc.setTextColor(0, 0, 255); // Vermelho
-                 doc.text(cabecalhoTexto, 68, 13);
-                         // Adicionar imagens  
-                 doc.setFontSize(9);  // Definindo o tamanho da fonte
-                 doc.setFontStyle('normal');
-                 var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
-                 doc.setFontSize(9);  // Definindo o tamanho da fonte
-                 // Adicionar cabeçalho
-                 doc.setTextColor(0, 0, 0); 
-                 doc.text(retocabeçalho, 68, 13);
-                 
-                         // Adicionar imagens  
-                 var imagem_logo = document.getElementById('imagem_logo');
-                 var imagem_QRcode = document.getElementById('imagem_QRcode');
-                 doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
-                 doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
-                 // É aqui que finaliza o arquivo 
-                 doc.save('a4.pdf');
-               }
-       
-               lerArquivo.readAsDataURL(carregarImagem);  
-              }
+    if(ypagina+6 < 179){
+        ypagina = 179;
+    }
+    
+    const tamanhoQuadradinho = 1;
+    
+    // Adicionar o texto após o quadradinho
+    ypagina +=5;
+    // Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
+doc.setFontSize(10);
+// AGORA DEIXAR EM BOLD
+doc.setFontStyle('bold');
+doc.setFontStyle('bold');
+addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
+addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
+doc.setFontSize(9);
+doc.setFontStyle('normal');
+addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+
+    //-----------------
+    if(ypagina+6<220){
+        ypagina=220;
+    }
+    ypagina +=3;
+doc.setFontSize(10);
+doc.setFontStyle('bold');
+addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
+doc.setFontSize(9);
+doc.setFontStyle('normal');
+addTextWithLineBreak1('<?php echo $procediment_;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
+
+    if(ypagina <272){
+        ypagina = 272;
+    }
+    ypagina +=1;
+    // doc.line(9, ypagina-15, 200, ypagina-15);
+    doc.setFillColor(192, 192, 192); // Cinza
+    ypagina -=4;
+    doc.rect(9,ypagina , 191, 5, 'F'); 
+    doc.line(9, ypagina, 200, ypagina); // Linha superior
+    ypagina +=4;
+    //Datas finalização
+doc.setFontSize(10);
+doc.setFontStyle('bold');
+addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
+addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
+addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
+doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
+//variaveis para datas
+doc.setFontSize(9);
+doc.setFontStyle('normal');
+    // Obter a data de hoje
+    var hoje = new Date();
+    // Extrair o dia, mês e ano
+    var dia = hoje.getDate();
+    var mes = hoje.getMonth() + 1; // Adiciona 1 porque os meses são indexados de 0 a 11
+    var ano = hoje.getFullYear();
+    
+    // Formatar a data no formato "dd/mm/aaaa"
+    var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + mes + '/' + ano;
+    ypagina +=6;
+    // Exibir a data formatada
+    console.log(dataFormatada); // Por exemplo, "18/04/2024"
+    doc.text(dataFormatada,67,ypagina+3);
+    var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
+    // Supondo que dataRe seja a string '2024-04-12'
+    var dataReFormatada = dataRe.split('-').reverse().join('/');
+    doc.text(dataReFormatada, 20, ypagina+3);
+    
+    // tecnicos responsaveis
+    var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
+    doc.text(tecnicos,110, ypagina);
+    var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009411'	;
+    doc.text(assinatura,150, ypagina);	
+    doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
+    doc.setFontSize(8);
+    ypagina +=12;
+    addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
+    addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
+    // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
+    
+// Texto do cabeçalho
+doc.setFontSize(11);  // Definindo o tamanho da fonte
+    doc.setFontStyle('bold');
+    var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
+    doc.setFontStyle('bold');
+    doc.setFontSize(9);  // Definindo o tamanho da fonte
+    doc.setFillColor(192, 192, 192); // Cinza
+    doc.rect(68, 25, 108, 5, 'F');
+    doc.text(rela, 68, 25);
+    doc.setFontSize(11); 
+    var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
+    doc.setTextColor(0, 0, 255); // Vermelho
+    doc.text(cabecalhoTexto, 68, 13);
+            // Adicionar imagens  
+    doc.setFontSize(9);  // Definindo o tamanho da fonte
+    doc.setFontStyle('normal');
+    var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
+    doc.setFontSize(9);  // Definindo o tamanho da fonte
+    // Adicionar cabeçalho
+    doc.setTextColor(0, 0, 0); 
+    doc.text(retocabeçalho, 68, 13);
+    
+            // Adicionar imagens  
+    var imagem_logo = document.getElementById('imagem_logo');
+    var imagem_QRcode = document.getElementById('imagem_QRcode');
+    doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
+    doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
+    // É aqui que finaliza o arquivo 
+    doc.save('a4.pdf');
+        }
+
+        lerArquivo.readAsDataURL(carregarImagem);  
+        }
            
          </script>
        </body>
