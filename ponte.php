@@ -5,6 +5,8 @@ apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 
 $materialIdInput = $_POST['materialIdInput'];
 $Idmaterial      = $_POST['Idmaterial'];
+$IdmaterialInput = $_POST['IdmaterialInput'];
+$Idmaterial_     = $_POST['Idmaterial_'];
 
 
 $secreto = $_POST['secreto'];
@@ -63,9 +65,15 @@ if ($prioridade == 0) {
 } elseif ($prioridade == 3) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
+// funcional 
+echo $IdmaterialInput . '<br>';
+
+//Ñ funcional 
+
 echo $materialIdInput . '<br>'; 
 echo $Idmaterial. '<br>';
-
+echo $IdmaterialInput . '<br>';
+echo $Idmaterial_. '<br>';
 
 
 

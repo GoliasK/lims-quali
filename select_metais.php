@@ -1,3 +1,5 @@
+
+
 <?php
 // Inclua a lógica de conexão com o banco de dados
 require_once 'conectorM.php';
@@ -26,16 +28,13 @@ if (!empty($searchTerm)) {
 
 // Execute a consulta SQL
 $stmt->execute();
-
-// Obtenha o resultado da consulta
 $result = $stmt->get_result();
 
 // Construa a marcação HTML para as opções do dropdown
 $options = '';
-while ($row = $result->fetch_assoc()) {
-    $options .= "<option value='" . $row["CODM"] . "' data-material-id='" . $row["CODM"] . "'>" . $row["amostra"] . "</option>"; 
+    while ($row = $result->fetch_assoc()) {
+        $options .= "<option value='" . $row["CODM"] . "' data-material-id='" . $row["CODM"] . "'>" . $row["amostra"] . "</option>"; 
 }
-
 // Retorne a marcação HTML para o elemento select
 echo $options;
 ?>

@@ -88,7 +88,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                         <tr>
                             <td><label for="search">Pesquisar Cliente:</label></td>
                             <td class="input-group">
-                                <input type="text" id="search" placeholder="Digite o nome do cliente..." name="cliente" required>
+                                <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
                                 <select id="clientDropdown"></select>
                                 <span id="clientDropdown" name="clientDropdown"></span>
                             </td>
@@ -115,8 +115,11 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                         <tr>
                             <td><label for="IdmaterialInput" >Id Material:</label></td>
                             <td class="input-group">
-                                <input type="hidden" id="Idmaterial_" name="Idmaterial_" value="">
-                                <input type="hidden" id="IdmaterialInput" name="IdmaterialInput" value="">
+                                <!-- Funcionando  -->
+                                <input type="hidden" id="IdmaterialInput" name="IdmaterialInput" >
+                                <!--  inconclusivo  -->
+                                <input type="hidden" id="Idmaterial_" name="Idmaterial_" >
+                                
                                 <input type="hidden" id="materialIdInput" name="materialIdInput">
                                 <span id="idMaterial" name="Idmaterial"></span>
                             </td>
@@ -314,22 +317,37 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <script>
 
 $(document).ready(function() {
-    $('#search').on('input', function() {
+    var selectedClientId; // Defina a variável fora do escopo das funções
+
+    //quando um item no dropdown de client for selecionado 
+    $('#clientDropdown').change(function(){
+        //obtem o ID do cliente selecionado.
+        selectedClientId = $(this).find(':selected').data('client-id');
+        //não sei se funciona 
+        $('#clientCode').text(selectedClientId);
+        $('#numOsInput').val(selectedClientId);
+    });
+
+    // quando o campo de pesquisa de cliente for alteraldo 
+    $('#client').on('input', function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
                 url: 'select_clients.php',
                 type: 'GET',
-                data: { search: searchTerm },
+                data: {
+                    search: searchTerm,
+                    clientId:selectedClientId
+                },  
                 success: function(response) {
                     $('#clientDropdown').html(response);
-                    // Update the client code element and the num_os input field every time the search input changes
-                    const selectedClientId = $('#clientDropdown').find(':selected').data('client-id');
-                    console.log(selectedClientId);
+
+                     // Após atualizar o dropdown, obter o ID do client selecionado, se houver
+                    selectedClientId = $('#clientDropdown').find(':selected').data('client-id');
+                    // não se funciona 
                     $('#clientCode').text(selectedClientId);
                     $('#numOsInput').val(selectedClientId);
 
-                    // $('#O.SInput').val(query_OS); // Commented out because query_OS is not defined
                 },                                                                                                                                                 
                 error: function(jqXHR, textStatus, errorThrown) {
                     console.log(textStatus, errorThrown);
@@ -340,6 +358,14 @@ $(document).ready(function() {
             $('#clientCode').empty(); // Clear the client code element
             $('#numOsInput').val(''); // Clear the num_os input field
         }
+    });
+    $('#client').keypress(function(event){
+        if (event.which == 13) {
+            $(this).text(selectedClientId);
+        }
+    });
+    $('#client').blur(function() {
+        $(this).text(selectedClientId);
     });
     });
 
@@ -354,13 +380,14 @@ $(document).ready(function() {
     $('#materialDropdown').change(function() {
         // Obtenha o ID do material selecionado
         selectedMaterialId = $(this).find(':selected').data('material-id');
-        
+
+        $('#IdmaterialInput').text(selectedMaterialId);//18 
         // Atualize o ID do material no formulário
+        $('#Idmaterial_').val(selectedMaterialId);
+
         $('#idMaterial').text(selectedMaterialId);
-        $('#Idmaterial_').text(selectedMaterialId);
-
-
-        $('#IdmaterialInput').val(selectedMaterialId);
+        
+       
         $('#IdmaterialInput_').val(selectedMaterialId);
     });
 
@@ -381,16 +408,16 @@ $(document).ready(function() {
                     // Após atualizar o dropdown, obter o ID do material selecionado, se houver
                     selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');
                     
+                    $('#IdmaterialInput').text(selectedMaterialId);//18 
                     // Atualizar o ID do material no formulário
+                    $('#Idmaterial_').val(selectedMaterialId);
+
+
                     $('#idMaterial').text(selectedMaterialId);
                     $('#materialIdInput').text(selectedMaterialId);
                     $('#Idmaterial').val(selectedMaterialId);
-                    $('#IdmaterialInput').val(selectedMaterialId);
+                    
                     $('#secreto').val(selectedMaterialId);
-                   
-
-
-
 
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
@@ -398,12 +425,13 @@ $(document).ready(function() {
                 }
             });
         } else {
+
+            $('#IdmaterialInput').val('');
+            // aqui acontece 
+            $('#Idmaterial_').val('');
+
             $('#materialDropdown').empty();
             $('#idMaterial').text(''); // Limpar o ID do material no formulário quando a pesquisa está vazia
-            $('#IdmaterialInput').val('');
-            
-
-
         }
     });
     $('#material').keypress(function(event) {
@@ -412,7 +440,6 @@ $(document).ready(function() {
             $(this).text(selectedMaterialId);
         }
     });
-
     $('#material').blur(function() {
         // Atualizar o valor do campo de pesquisa de material com o ID selecionado
         $(this).text(selectedMaterialId);
