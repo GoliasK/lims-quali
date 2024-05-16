@@ -1,12 +1,20 @@
 <!-- Bem para aquele que vir a ler esse código futuramente, eu gostaria de dizer que enquanto eu codava ele, apenas duas pessoas entendiam como ele funcionava 
 apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
+//funcional 
+$IdmaterialInput = $_POST['IdmaterialInput'];// 18 
+
+// não sei
+// $IdClientInput = $_POST['IdClientInput'];
+$Idmaterial = $_POST['idMaterial'];
 
 
-$materialIdInput = $_POST['materialIdInput'];
-$Idmaterial      = $_POST['Idmaterial'];
-$IdmaterialInput = $_POST['IdmaterialInput'];
-$Idmaterial_     = $_POST['Idmaterial_'];
+// funcional 
+echo $IdmaterialInput . '<br>';//18
+
+//Ñ funcional 
+// echo $IdClientInput. '<br>';
+echo $Idmaterial . '<br>';
 
 
 $secreto = $_POST['secreto'];
@@ -65,17 +73,6 @@ if ($prioridade == 0) {
 } elseif ($prioridade == 3) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
-// funcional 
-echo $IdmaterialInput . '<br>';
-
-//Ñ funcional 
-
-echo $materialIdInput . '<br>'; 
-echo $Idmaterial. '<br>';
-echo $IdmaterialInput . '<br>';
-echo $Idmaterial_. '<br>';
-
-
 
 
 $estadoSql = 0;
