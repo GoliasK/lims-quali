@@ -155,11 +155,11 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$image_path = $_POST['image_path1'];
 
 
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, observacao, reagente_químico, laudo
+
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
                  FROM analise_macrografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
@@ -180,7 +180,7 @@ if ($result_revisao) {
     $analise_macrografica  = $row['analise_macrografica'];
     $num_relatorio         = $row['num_relatorio'];
     $conclusao             = $row['conclusao'];
-    $image_path1            = $row['image_path'];
+    $image_path1           = $row['image_path'];
     $comentarios           = $row['comentarios'];
     $procediment_          = $row['procediment_'];
     $prioridade_1          = $row['prioridade_1'];
@@ -193,7 +193,6 @@ if ($result_revisao) {
     $prioridade3           = $row['prioridade3'];
     $prioridade4           = $row['prioridade4'];
     $endereco              = $row['endereco'];
-    $escala                = $row['escala'];
     $observacao            = $row['observacao'];
     $reagente_químico      = $row['reagente_químico'];
     $laudo                 = $row['laudo'];
@@ -204,9 +203,26 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
+
+
 if( $image_path = null) { 
-   $image_path1 =$image_path1;
+   $image_path1 = $image_path1;
+
+
+
+
+
+
+
+
+
+
 }
+
+
+
+
+
 
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
@@ -262,8 +278,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <input type="file" name="image"><br>
             <p> Essa foi a imagem usada </p>
             <img class="material-image" src="<?php echo $image_path;?>" alt="imagem do material" ><br>
-            <label for="escala">Escala:</label>
-            <input type="text" name="escala" value="<?php echo $escala; ?>">
+            
+            
         </tr>
         
         <label for= "laudo">Laudo:</label>

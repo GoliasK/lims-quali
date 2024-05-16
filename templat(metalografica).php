@@ -234,8 +234,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <tr>
                         Imagem.<br>
                         <input type="file" name="image"  ><br>
-                        <label for= "escala">Escala:</label>
-                        <input type="text" name="escala" value="  ">
+                        
                     </tr>
                 <tr>
                 <label for= "matrix">Matriz:</label>

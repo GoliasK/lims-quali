@@ -234,12 +234,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <tr>
                         Imagem.<br>
                         <input type="file" name="image"  ><br>
-                        <label for= "escala">Escala:</label>
-                        <input type="text" name="escala" value="  ">
+                        
                     </tr>
                 <tr>
                 <label for= "Laudo:">Laudo:</label>
-                <input type="text"              id="laudo"       name="laudo"         value="  " ><br>
+                <input type="text"              id="laudo"            name="laudo"              value="  " ><br>
                 <label for= "observacao">Observação:</label>
                 <input type="text"              id="observacao"       name="observacao"         value="  " ><br>
                 <label for= "reagente_químico">Reagente Químico:</label>

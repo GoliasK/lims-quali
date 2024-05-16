@@ -151,7 +151,7 @@ if ($monn->connect_error) {
 
 
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, escala, matrix, observacao, particularidades, caracteristicas, reagente_químico 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico 
                  FROM analise_metalografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
@@ -183,7 +183,6 @@ if ($result_revisao) {
     $prioridade3           = $row['prioridade3'];
     $prioridade4           = $row['prioridade4'];
     $endereco              = $row['endereco'];
-    $escala                = $row['escala'];
     $matrix                = $row['matrix'];
     $observacao            = $row['observacao'];
     $particularidades      = $row['particularidades'];
@@ -253,8 +252,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <input type="file" name="image"><br>
             <p> Essa foi a imagem usada </p>
             <img class="material-image" src="<?php echo $image_path;?>" alt="imagem do material" ><br>
-            <label for="escala">Escala:</label>
-            <input type="text" name="escala" value="<?php echo $escala; ?>">
+    
         </tr>
         material-image
                 <label for= "matrix">Matriz:</label>

@@ -297,7 +297,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
             }
         }
     }
-    // header( 'Location: cadastro.html?success=1' );
+     header( 'Location: cadastro.html?success=1' );
 $fonn->close();
 $conn->close();
 $monn->close();
