@@ -229,7 +229,7 @@ if ($result_revisao) {
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
-<form id="pdfForm" method="POST" action="testicida.php">
+<form id="pdfForm" method="POST" action="retesticida.php">
 
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    

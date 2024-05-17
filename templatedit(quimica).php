@@ -371,7 +371,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
  // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
 ?>
 
-<form id="pdfForm" method="POST" action="quinstidaedits.php">
+<form id="pdfForm" method="POST" action="requinstidaedits.php">
 
                 <h1>Ensaio de Tração</h1>
                 <h2>Informações do Cliente</h2>    

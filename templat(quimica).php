@@ -267,7 +267,7 @@ if ($result_revisao) {
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
-<form id="pdfForm" method="POST" action="quinstida.php">
+<form id="pdfForm" method="POST" action="requinstida.php">
 
                 <h1>Análise Química</h1>
                 <h2>Informações do Cliente</h2>    

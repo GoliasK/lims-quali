@@ -52,7 +52,6 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$escala           = $_POST['escala'];
 $reagente_químico = $_POST['reagente_químico'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -180,12 +179,11 @@ if (!move_uploaded_file($tmp_name, $target_file)) {
 }
 $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
-$escala           = $_POST['escala'];
 $laudo            = $_POST['laudo'];
 $observacao       = $_POST['observacao'];
 $reagente_químico = $_POST['reagente_químico'];
-  $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,    escala,     reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
-                                        VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio', '$escala', '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
+  $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
+                                        VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
 
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
@@ -409,7 +407,7 @@ if(ypagina <272){
     ypagina = 272;
 }
 ypagina +=1;
-// doc.line(9, ypagina-15, 200, ypagina-15);
+doc.line(9, ypagina-9, 200, ypagina-9);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -465,7 +463,8 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var imagem_QRcode = document.getElementById('imagem_QRcode');
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
           doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
-          doc.save('a4.pdf');
+          var num_relatorio = '<?php echo $num_relatorio; ?>';
+          doc.save(num_relatorio + '.pdf');
         }
         lerArquivo.readAsDataURL(carregarImagem);  
        }

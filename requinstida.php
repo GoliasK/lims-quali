@@ -9,78 +9,59 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-
-// Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
 $username   = "root";
 $password   = "";
 $dbname     = "relatorios";
-
-// Conexão com o banco de dados
 $conn = new mysqli($servername, $username, $password, $dbname);
-
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
-
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
     if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-    // Armazena também o valor de analise_quimica
     $analise_quimica = $row['analise_quimica'];
-    // Agora você pode usar $max_revisao e $analise_quimica como desejado
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-// Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "01";
+$cod_teste = "02";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-// Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$C  = substituir_php_por_hifen( $_POST['C']);
-$Mn = substituir_php_por_hifen($_POST['Mn']);
-$P  = substituir_php_por_hifen( $_POST['P']);
-$S  = substituir_php_por_hifen( $_POST['S']);
-$Si = substituir_php_por_hifen($_POST['Si']);
-$Cr = substituir_php_por_hifen($_POST['Cr']);
-$Ni = substituir_php_por_hifen($_POST['Ni']);
-$Mo = substituir_php_por_hifen($_POST['Mo']);
-$Cu = substituir_php_por_hifen($_POST['Cu']);
-$N  = substituir_php_por_hifen( $_POST['N']);
-$Al = substituir_php_por_hifen($_POST['Al']);
-$V  = substituir_php_por_hifen( $_POST['V']);
-$Co = substituir_php_por_hifen($_POST['Co']);
-$Ti = substituir_php_por_hifen($_POST['Ti']);
-$Pb = substituir_php_por_hifen($_POST['Pb']);
-$B  = substituir_php_por_hifen( $_POST['B']);
-$Ca = substituir_php_por_hifen($_POST['Ca']);
-$Mg = substituir_php_por_hifen($_POST['Mg']);
-$Ce = substituir_php_por_hifen($_POST['Ce']);
-$Zr = substituir_php_por_hifen($_POST['Zr']);
-$Ta = substituir_php_por_hifen($_POST['Ta']);
-$Sn = substituir_php_por_hifen($_POST['Sn']);
-$W  = substituir_php_por_hifen ($_POST['W']);
-$id = $ordem_servico;
-$id_cod = $cliente_id;
-
-
-
+$C  =  substituir_php_por_hifen( $_POST['C']);
+$Mn =  substituir_php_por_hifen($_POST['Mn']);
+$P  =  substituir_php_por_hifen( $_POST['P']);
+$S  =  substituir_php_por_hifen( $_POST['S']);
+$Si =  substituir_php_por_hifen($_POST['Si']);
+$Cr =  substituir_php_por_hifen($_POST['Cr']);
+$Ni =  substituir_php_por_hifen($_POST['Ni']);
+$Mo =  substituir_php_por_hifen($_POST['Mo']);
+$Cu =  substituir_php_por_hifen($_POST['Cu']);
+$N  =  substituir_php_por_hifen( $_POST['N']);
+$Al =  substituir_php_por_hifen($_POST['Al']);
+$V  =  substituir_php_por_hifen( $_POST['V']);
+$W  =  substituir_php_por_hifen( $_POST['W']);
+$Co =  substituir_php_por_hifen($_POST['Co']);
+$Ti =  substituir_php_por_hifen($_POST['Ti']);
+$Pb =  substituir_php_por_hifen($_POST['Pb']);
+$B  =  substituir_php_por_hifen( $_POST['B']);
+$Ca =  substituir_php_por_hifen($_POST['Ca']);
+$Mg =  substituir_php_por_hifen($_POST['Mg']);
+$Ce =  substituir_php_por_hifen($_POST['Ce']);
+$Zr =  substituir_php_por_hifen($_POST['Zr']);
+$Ta =  substituir_php_por_hifen($_POST['Ta']);
+$Sn =  substituir_php_por_hifen($_POST['Sn']);
 $conclusao   =   $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -88,25 +69,15 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereco    =    $_POST['endereco'];
-
-
+$endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
-
-echo "conclusao: " .     $conclusao .       "<br>";
-echo "comentarios: " .   $comentarios .     "<br>";
-echo "procedimento: " .  $procediment .     "<br>";
-echo "analise_quimica: ".$analise_quimica . "<br>";
-echo "Codigo" .          $cliente_id .      "<br>";
-
+echo "Codigo" . $cliente_id . "<br>";
 $estadoSql =1;
-
 $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
-
 switch ($procediment) {
   case 1:
       $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
@@ -115,7 +86,7 @@ switch ($procediment) {
       $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
       break;
   case 3:
-      $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+      $procediment_ = "Preparação dos corpos de prova para o ensaio de Química.";
       break;
   case 4:
     $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
@@ -128,83 +99,82 @@ switch ($procediment) {
 }
 switch ($prioridade1) {
     case 1:
-        $procediment_1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $procediment_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $procediment_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
-        $procediment_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $procediment_1 = "Procedimento interno IT 001.";
+        $prioridade_1 = "Procedimento interno IT 001.";
     default:
         echo " ";
         break;
   }
   switch ($prioridade2) {
     case 1:
-        $procediment_2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $procediment_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $procediment_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
-      $procediment_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+      $prioridade_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $procediment_2 = "Procedimento interno IT 001.";
+        $prioridade_2 = "Procedimento interno IT 001.";
     default:
         echo " ";
         break;
   }
   switch ($prioridade3) {
     case 1:
-        $procediment_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $procediment_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $procediment_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
-        $procediment_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $procediment_3 = "Procedimento interno IT 001.";
+        $prioridade_3 = "Procedimento interno IT 001.";
     default:
         echo "";
         break;
   }
   switch ($prioridade4) {
     case 1:
-        $procediment_4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        $prioridade_4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
         break;
     case 2:
-        $procediment_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 3:
-        $procediment_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de Química.";
         break;
     case 4:
-        $procediment_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $prioridade_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
-        $procediment_4 = "Procedimento interno IT 001.";
+        $prioridade_4 = "Procedimento interno IT 001.";
     default:
         echo " ";
         break;
   }
-  
-  $sql_insert = "INSERT INTO analise_quimica (estadoSql,    COD,    versao,    id,    analise_quimica,    revisao,    id_cod,    num_relatorio,    C,    Mn,    P,    S,    Si,    Cr,    Ni,    Mo,    Cu,    N,    Al,    V,    W,    Co,    Ti,    Pb,    B,    Ca,    Mg,    Ce,    Zr,    Ta,    Sn,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,     endereco,    conclusao,    comentarios)
-                      VALUES               ('$estadoSql', '$COD', '$versao', '$id', '$analise_quimica', '$revisao', '$id_cod', '$num_relatorio', '$C', '$Mn', '$P', '$S', '$Si', '$Cr', '$Ni', '$Mo', '$Cu', '$N', '$Al', '$V', '$W', '$Co', '$Ti', '$Pb', '$B', '$Ca', '$Mg', '$Ce', '$Zr', '$Ta', '$Sn', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$procediment_1', '$procediment_2', '$procediment_3', '$procediment_4', '$endereco', '$conclusao', '$comentarios')";
+  $sql_insert = "INSERT INTO analise_quimica (id_cod,    num_relatorio,   C,    Mn,    P,    S,   Si,   Cr,    Ni,    Mo,    Cu,    N,   Al,   V,   W,   Co,   Ti,   Pb,   B,   Ca,   Mg,   Ce,   Zr,   Ta,   Sn,    conclusao,    comentarios,    procediment,    COD,    revisao,    versao,    id,              estadoSql,     analise_quimica,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4) 
+                                 VALUES ('$cliente_id','$num_relatorio','$C', '$Mn', '$P', '$S','$Si','$Cr', '$Ni', '$Mo', '$Cu', '$N','$Al','$V','$W','$Co','$Ti','$Pb','$B','$Ca','$Mg','$Ce','$Zr','$Ta','$Sn', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$analise_quimica', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
@@ -212,7 +182,6 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-
 
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
@@ -237,8 +206,8 @@ $conn->close();
 ?>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="http://localhost/img/logo.png"   alt="Logo da Empresa" id="imagem_logo"   style="display:none;">
+    <img src="http://localhost/img/QRcode.jpg" alt="QRcode"          id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>
@@ -705,7 +674,7 @@ addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;
 // doc.line(9, ypagina+2, 200, ypagina+2); // Linha inferior
 
 // Texto do cabeçalho
-doc.setFontSize(11);  // Definindo o tamanho da fonte
+          doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
           var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
           doc.setFontStyle('bold');
@@ -732,7 +701,8 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
           doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
           // É aqui que finaliza o arquivo 
-          doc.save('a4.pdf');
+          var num_relatorio = '<?php echo $num_relatorio; ?>';
+          doc.save(num_relatorio + '.pdf');
         }
 
         lerArquivo.readAsDataURL(carregarImagem);  

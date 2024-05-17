@@ -1,7 +1,6 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
-
 session_start();
 $requiredFields = ['CODM', 'amostra', 'fornecedor','versao'];
 foreach ($requiredFields as $field) {
@@ -117,17 +116,13 @@ $allowedFields = [
     'Impacto_Charpy_max', 'Camada_Endurecida_min', 'Camada_Endurecida_max'
 
 ];
-
 $versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
-
-// Preenche o array $data com os valores dos campos permitidos
 foreach ($_POST as $key => $value) {
     if (in_array($key, $allowedFields)) {
         $data[$key] = trim($value);
         }
 }
 require_once "conectorM.php";
-// Prepare and bind parameters
 $stmt = $conn->prepare(
     "   INSERT INTO especificacao (
         amostra,versao, CODM, fornecedor,

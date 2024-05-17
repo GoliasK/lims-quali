@@ -168,7 +168,7 @@ if ($result_revisao) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 ?>
-<form id="pdfForm" method="POST" action="macrografo.php"  enctype="multipart/form-data">
+<form id="pdfForm" method="POST" action="remacrografo.php"  enctype="multipart/form-data">
     <h1> Análise Macrográfica</h1>
     <h2>Informações do Cliente</h2>    
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
