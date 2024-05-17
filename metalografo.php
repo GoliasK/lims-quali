@@ -230,7 +230,6 @@ $conn->close();
 
     <h1>Gerar PDF</h1>
   </div>
-
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>

@@ -103,7 +103,6 @@
     </style>
 </head>
 <body>
-
 <?php
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'];
@@ -178,7 +177,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
         <h2>Teste Solicitado</h2>  
         <p>Teste(s)/Análise(s) Solicitado(a):  Análise Metalográfica</p>
-
         <h2>Resultados</h2>
         <table>
             <tr> <?php echo $_SESSION['material']; ?> <tr>
@@ -205,7 +203,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <label for="comentarios">Comentários:</label><br>
         <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
         <div class="table-container">
-<!-- Tabela de Equipamentos -->
         <table class="tabela_maquina">
     <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
     <tbody>
@@ -309,9 +306,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <option value="5">5</option>
                 </select></td>
                 </tr>
-            
         </tbody>
- 
         <h2>Data de Recebimento & Responsabilidade Técnica</h2>
         <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
         <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
@@ -336,13 +331,10 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 </tbody>
 </table>
 <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
-
 </h4>
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
-
 <button class="bts" type="submit" name="submit">Cadastrar</button>
     </form>
 </div>
-
 </body>
 </html>

@@ -3,18 +3,13 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 
 session_start();
-
-// Add this block to validate and sanitize the input
 $requiredFields = ['CODM', 'amostra', 'fornecedor','versao'];
 foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
         echo "Error: Required field '$field' is missing.";
         exit();
-    }
-}
-
+    }}
 $data = [
-
         'amostra' => null,
         'fornecedor' => null,
         'C_min' => null,
@@ -98,10 +93,8 @@ $data = [
         'Impacto_Charpy_min' => null,
         'Impacto_Charpy_max' => null,
         'Camada_Endurecida_min' => null,
-        'Camada_Endurecida_max' => null    
-   
+        'Camada_Endurecida_max' => null     
 ];
-
 $allowedFields = [
     'amostra', 'CODM','versao', 'fornecedor', 'C_min', 'Mn_min', 'P_min', 'S_min', 'Si_min',
     'Cr_min', 'Ni_min', 'Mo_min', 'Cu_min', 'N_min', 'Al_min', 'V_min',
@@ -125,21 +118,15 @@ $allowedFields = [
 
 ];
 
-
-
-
 $versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
 
 // Preenche o array $data com os valores dos campos permitidos
 foreach ($_POST as $key => $value) {
     if (in_array($key, $allowedFields)) {
         $data[$key] = trim($value);
-
         }
 }
-
 require_once "conectorM.php";
-
 // Prepare and bind parameters
 $stmt = $conn->prepare(
     "   INSERT INTO especificacao (
@@ -166,12 +153,6 @@ $stmt = $conn->prepare(
 if ($stmt === false) {
     die("Error in preparing the statement: " . $conn->error);
 }
-
-
-
-
-// Bind parameters
-
     $stmt->bind_param(
         str_repeat("s", 86),
         $data['amostra'], $versao, $data['CODM'], $data['fornecedor'],
@@ -192,22 +173,14 @@ if ($stmt === false) {
         $data['Dureza_RockwellS_C_max'], $data['Dureza_RockwellS_A_max'], $data['Dureza_VickersS_max'], $data['Impacto_Charpy_min'],
         $data['Impacto_Charpy_max'], $data['Camada_Endurecida_min'], $data['Camada_Endurecida_max']
     );
-    
-// Execute the statement
 $result = $stmt->execute();
 if( $result===true){
     echo "bind deu certo ";
 }
-// Debug: Verifica se a execução da declaração foi bem-sucedida
 if ($result === false) {
     die("Error in executing the statement: " . $stmt->error);
 }
-
-
-
-
 exit();
-
 $stmt->close();
 $conn->close();
 ?>

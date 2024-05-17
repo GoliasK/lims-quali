@@ -9,50 +9,28 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-
-// Configuração do banco de dados (substitua pelas suas credenciais)
 $servername = "localhost";
 $username   = "root";
 $password   = "";
 $dbname     = "relatorios";
-
-// Conexão com o banco de dados
 $conn = new mysqli($servername, $username, $password, $dbname);
-
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-
-
-// Parte que altera
-
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
-
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
     if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-
-    // Armazena também o valor de analise_quimica
     $analise_quimica = $row['analise_quimica'];
-    // Agora você pode usar $max_revisao e $analise_quimica como desejado
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
-//----------------------------------
-
-
-// Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -60,7 +38,6 @@ $cod_teste = "02";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-// Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $C  =  substituir_php_por_hifen( $_POST['C']);
 $Mn =  substituir_php_por_hifen($_POST['Mn']);
@@ -75,7 +52,6 @@ $N  =  substituir_php_por_hifen( $_POST['N']);
 $Al =  substituir_php_por_hifen($_POST['Al']);
 $V  =  substituir_php_por_hifen( $_POST['V']);
 $W  =  substituir_php_por_hifen( $_POST['W']);
-
 $Co =  substituir_php_por_hifen($_POST['Co']);
 $Ti =  substituir_php_por_hifen($_POST['Ti']);
 $Pb =  substituir_php_por_hifen($_POST['Pb']);
@@ -86,8 +62,6 @@ $Ce =  substituir_php_por_hifen($_POST['Ce']);
 $Zr =  substituir_php_por_hifen($_POST['Zr']);
 $Ta =  substituir_php_por_hifen($_POST['Ta']);
 $Sn =  substituir_php_por_hifen($_POST['Sn']);
-
-
 $conclusao   =   $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -95,19 +69,15 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereco    =    $_POST['endereco'];
-
+$endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "Codigo" . $cliente_id . "<br>";
-
 $estadoSql =1;
-
 $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
-
 switch ($procediment) {
   case 1:
       $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
@@ -203,7 +173,6 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-
   $sql_insert = "INSERT INTO analise_quimica (id_cod,    num_relatorio,   C,    Mn,    P,    S,   Si,   Cr,    Ni,    Mo,    Cu,    N,   Al,   V,   W,   Co,   Ti,   Pb,   B,   Ca,   Mg,   Ce,   Zr,   Ta,   Sn,    conclusao,    comentarios,    procediment,    COD,    revisao,    versao,    id,              estadoSql,     analise_quimica,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4) 
                                  VALUES ('$cliente_id','$num_relatorio','$C', '$Mn', '$P', '$S','$Si','$Cr', '$Ni', '$Mo', '$Cu', '$N','$Al','$V','$W','$Co','$Ti','$Pb','$B','$Ca','$Mg','$Ce','$Zr','$Ta','$Sn', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$analise_quimica', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 

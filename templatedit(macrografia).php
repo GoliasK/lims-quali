@@ -107,7 +107,6 @@
     </style>
 </head>
 <body>
-
 <?php
 session_start();
 if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
@@ -124,24 +123,18 @@ $servername = "localhost";
 $username = "root";
 $password = "";
 $database = "cadastro";
-
 $conn = new mysqli($servername, $username, $password, $database);
-
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
 $database_relatorios = "relatorios";
 $ronn = new mysqli($servername, $username, $password, $database_relatorios);
-
 if ($ronn->connect_error) {
     die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
 }
-
 $database_material = "material";
 $port = 3306;
 $monn = new mysqli($servername, $username, $password, $database_material, $port);
-
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
@@ -214,13 +207,9 @@ if ($result_revisao) {
     $analise_macrografica    = $row['analise_macrografica'];
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
-// Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
-
 ?>
 <form id="pdfForm" method="POST" action="macrografoedit.php" enctype="multipart/form-data">
     <h1>Análise Macrográfica</h1>
@@ -253,15 +242,12 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <input type="text"              id="reagente_químico" name="reagente_químico"   value=" <?php echo $reagente_químico; ?> " ><br>
             
             </table>
-    
             <h2>Conclusão/Observação</h2>
-    
             <label for="conclusao">Conclusão:</label><br>
             <input type="text" id="conclusao"   name="conclusao"   value=" <?php echo $conclusao; ?> " ><br>
             <label for="comentarios">Comentários:</label><br>
             <input type="text" id="comentarios" name="comentarios" value=" <?php echo $comentarios; ?> " ><br><br>
             <div class="table-container">
-    <!-- Tabela de Equipamentos -->
             <table class="tabela_maquina">
         <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
     <tbody>
@@ -322,8 +308,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </div>
                 <tbody>
                     <tr>
-                <!-- <h2>Procedimentos/Métodos</h2>
-                <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
     <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
         <td> <select id="procedimentInput" name="procediment" >
         <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>

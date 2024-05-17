@@ -267,8 +267,7 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
@@ -290,14 +289,12 @@ function addTextWithLineBreak(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-    }
-}
+    }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(': '); 
     doc.setFontStyle('bold'); 
@@ -459,7 +456,7 @@ doc.setFontStyle('normal');
     ypagina +=12;
     addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
     addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-doc.setFontSize(11);  // Definindo o tamanho da fonte
+    doc.setFontSize(11);  // Definindo o tamanho da fonte
     doc.setFontStyle('bold');
     var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
     doc.setFontStyle('bold');

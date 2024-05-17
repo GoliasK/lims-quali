@@ -167,7 +167,6 @@ if ($result_revisao) {
     $reagente_químico      = $row['reagente_químico'];
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 $ano = date("y"); // Obtém o ano atual
@@ -230,7 +229,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <label for="comentarios">Comentários:</label><br>
                 <input type="text" id="comentarios" name="comentarios" value=" <?php echo $comentarios; ?> " ><br><br>
                 <div class="table-container">
-        <!-- Tabela de Equipamentos -->
                 <table class="tabela_maquina">
             <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
             <tbody>
@@ -337,10 +335,10 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
         </tbody>
 
-                <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
+                 <h2>Data de Recebimento & Responsabilidade Técnica</h2>
                 <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
                 <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
-                <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
+                <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> 
                 <table>
                 <thead>
                 <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
