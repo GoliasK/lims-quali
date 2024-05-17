@@ -168,45 +168,36 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-$target_dir = "image-app/uploads/";
-$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
-$tmp_name = $_FILES["image"]["tmp_name"];
-$imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_file = $target_dir. $num_relatorio. ".". $imageFileType;
-if (!move_uploaded_file($tmp_name, $target_file)) {
-    echo "Sorry, there was an error uploading your file.";
-}
-$image_path       = $target_file;
-$image_date       = base64_encode(file_get_contents($image_path));
+  
+  $target_dir = "image-app/uploads/";
+  $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
+  $tmp_name = $_FILES["image"]["tmp_name"];
+  $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
+  $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+  $target_file = $target_dir. $num_relatorio. ".". $imageFileType;
+  if (!move_uploaded_file($tmp_name, $target_file)) {
+      echo "Sorry, there was an error uploading your file.";
+  }
+  $image_path = $target_file;
+  $image_date = base64_encode(file_get_contents($image_path));
+
+  $laudo            = $_POST['laudo'];
+  $observacao       = $_POST['observacao'];
+  $reagente_químico = $_POST['reagente_químico'];
+    $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
+                                          VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
+  
+  if ($conn->query($sql_insert) === TRUE) {
+      echo "Dados inseridos com sucesso!";
+  } else {
+      echo "Erro ao inserir dados: " . $conn->error;
+  }
+
 $laudo            = $_POST['laudo'];
 $observacao       = $_POST['observacao'];
 $reagente_químico = $_POST['reagente_químico'];
+ 
 
-if($image_path = NULL){
-    $sql_imagem = "SELECT MAX(revisao) AS max_revisao, image_path FROM analise_macrografica WHERE id = '$ordem_servico'";
-$result_imagem = $conn->query($sql_imagem);
-if ($result_imagem) {
-    $row = $result_imagem->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    $image_path  = $row['image_path'];
-    $image_date       = base64_encode(file_get_contents($image_path));
-    $revisao     = $max_revisao;
-} else {
-    echo "Erro ao executar a consulta: " . $conn->error;
-}}
-  $sql_insert = "INSERT INTO analise_macrografica ( laudo,    estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data,   image_path)
-                                        VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data','$image_path' )";
-
-if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
-} else {
-    echo "Erro ao inserir dados: " . $conn->error;
-}
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
