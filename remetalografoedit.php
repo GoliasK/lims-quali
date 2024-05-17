@@ -218,7 +218,17 @@ $cert4 = 'EQ-QS: 012';
 $text11 ='    Termohigrômetro                    '. $cert4;
 $cert5 ='C/0535/19';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
+
+$sql_insert = "INSERT INTO analise_metalografica (estadoSql,    COD,   versao,    id,    analise_metalografica,   revisao,    id_cod,    num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,       procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_data,    image_path)
+               VALUES                          ('$estadoSql', '$COD','$versao', '$id', '$analise_metalografica','$revisao', '$id_cod', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico',    '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_data', '$image_path')";
+if ($conn->query($sql_insert) === TRUE) {
+echo "Dados inseridos com sucesso!";
+} else {
+echo "Erro ao inserir dados: " . $conn->error;
+}
 $conn->close();
+
+
 ?>
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">

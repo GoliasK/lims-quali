@@ -197,7 +197,7 @@ $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO analise_macrografica (COD,     laudo,    image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,     revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+  $sql_insert = "INSERT INTO analise_macrografica  (COD,    laudo,    image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
                                           VALUES ('$COD', '$laudo', '$image_date', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {

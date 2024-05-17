@@ -109,93 +109,48 @@
 <body>
 <?php
 session_start();
-if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
-    $uploadDir = '/path/to/upload/directory'; // Update this with your desired upload directory
-    $uploadFile = $uploadDir. '/'. basename($_FILES['image']['name']);
-    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile)) {
-        $image_path = $uploadFile;
-    } else {
-        // Handle file upload error
-    }
-}
-$ordem_servico = $_SESSION['ordem_servico'];
+
+// Configurações de banco de dados
 $servername = "localhost";
 $username = "root";
 $password = "";
 $database = "cadastro";
+
+// Conexão com o banco de dados 'cadastro'
 $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+
 $database_relatorios = "relatorios";
 $ronn = new mysqli($servername, $username, $password, $database_relatorios);
 if ($ronn->connect_error) {
     die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
 }
-$database_material = "material";
-$port = 3306;
-$monn = new mysqli($servername, $username, $password, $database_material, $port);
-if ($monn->connect_error) {
-    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
+
+$ordem_servico = $_SESSION['ordem_servico'];
+
+// Verificar e processar upload de nova imagem
+if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+    $uploadDir = '/path/to/upload/directory'; // Atualize este caminho para o diretório de upload desejado
+    $uploadFile = $uploadDir . '/' . basename($_FILES['image']['name']);
+    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile)) {
+        $image_path = $uploadFile;
+
+        // Atualizar caminho da imagem no banco de dados
+        $sql_update_image = "UPDATE analise_macrografica SET image_path = '$image_path' WHERE id = '$ordem_servico'";
+        if (!$ronn->query($sql_update_image)) {
+            echo "Erro ao atualizar caminho da imagem: " . $ronn->error;
+        }
+    } else {
+        echo "Erro ao fazer upload da imagem.";
+    }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
-                 FROM analise_macrografica 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
+                FROM analise_macrografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
-    
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    $analise_macrografica  = $row['analise_macrografica'];
-    $num_relatorio         = $row['num_relatorio'];
-    $conclusao             = $row['conclusao'];
-    $image_path1           = $row['image_path'];
-    $comentarios           = $row['comentarios'];
-    $procediment_          = $row['procediment_'];
-    $prioridade_1          = $row['prioridade_1'];
-    $prioridade_2          = $row['prioridade_2'];
-    $prioridade_3          = $row['prioridade_3'];
-    $prioridade_4          = $row['prioridade_4'];
-    $procediment           = $row['procediment'];
-    $prioridade1           = $row['prioridade1'];
-    $prioridade2           = $row['prioridade2'];
-    $prioridade3           = $row['prioridade3'];
-    $prioridade4           = $row['prioridade4'];
-    $endereco              = $row['endereco'];
-    $observacao            = $row['observacao'];
-    $reagente_químico      = $row['reagente_químico'];
-    $laudo                 = $row['laudo'];
-    $revisao = $max_revisao;
-
-} else {
-    // Se houver um erro na consulta
-    echo "Erro ao executar a consulta: " . $conn->error;
-}
-
-if( $image_path = null) { 
-   
-
-
-
-
-
-
-
-
-
-
-}
-$ano = date("y"); // Obtém o ano atual
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 4; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica  FROM analise_macrografica WHERE id = '$ordem_servico'";
-$result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -204,15 +159,40 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $analise_macrografica    = $row['analise_macrografica'];
-    $revisao = $max_revisao;
+    $analise_macrografica = $row['analise_macrografica'];
+    $num_relatorio = $row['num_relatorio'];
+    $conclusao    = $row['conclusao'];
+    $image_path  = $row['image_path'];
+    $comentarios  = $row['comentarios'];
+    $procediment_ = $row['procediment_'];
+    $prioridade_1 = $row['prioridade_1'];
+    $prioridade_2 = $row['prioridade_2'];
+    $prioridade_3 = $row['prioridade_3'];
+    $prioridade_4 = $row['prioridade_4'];
+    $procediment  = $row['procediment'];
+    $prioridade1  = $row['prioridade1'];
+    $prioridade2  = $row['prioridade2'];
+    $prioridade3  = $row['prioridade3'];
+    $prioridade4  = $row['prioridade4'];
+    $endereco     = $row['endereco'];
+    $observacao   = $row['observacao'];
+    $reagente_químico = $row['reagente_químico'];
+    $laudo        = $row['laudo'];
+    $revisao      = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    echo "Erro ao executar a consulta: " . $ronn->error;
 }
+
+$ano = date("y");
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cod_teste = 4;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+
 ?>
+
 <form id="pdfForm" method="POST" action="remacrografoedit.php" enctype="multipart/form-data">
-    <h1>Análise Macrográfica</h1>
+<h1>Análise Macrográfica</h1>
     <h2>Informações do Cliente</h2>
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao']); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente']); ?></p>
@@ -224,24 +204,24 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <h2>Resultados</h2>
     <table>
     <tr>
-        <?php echo $_SESSION['material']; ?>
+    <?php echo $_SESSION['material']; ?>
+
     </tr>
     <th></th>
     <tr>
         Imagem.<br>
         <input type="file" name="image"><br>
-        <p> Essa foi a imagem usada </p>
-        <img class="material-image" src="<?php echo $image_path;?>" alt="imagem do material" ><br>
+        <p>Essa foi a imagem usada:</p>
+        <img class="material-image" src="<?php echo $image_path;?>" alt="imagem do material"><br>
     </tr>
-    <label for= "laudo">Laudo:</label>
-            <input type="text"              id="laudo"       name="laudo"                   value=" <?php echo $laudo; ?> " ><br>
-            
-            <label for= "observacao">Observação:</label>
-            <input type="text"              id="observacao"       name="observacao"         value=" <?php echo $observacao; ?> " ><br>
-            <label for= "reagente_químico">Reagente Químico:</label>
-            <input type="text"              id="reagente_químico" name="reagente_químico"   value=" <?php echo $reagente_químico; ?> " ><br>
-            
-            </table>
+    <label for="laudo">Laudo:</label>
+    <input type="text" id="laudo" name="laudo" value="<?php echo $laudo; ?>"><br>
+    <label for="observacao">Observação:</label>
+    <input type="text" id="observacao" name="observacao" value="<?php echo $observacao; ?>"><br>
+    <label for="reagente_químico">Reagente Químico:</label>
+    <input type="text" id="reagente_químico" name="reagente_químico" value="<?php echo $reagente_químico; ?>"><br>
+    </table>
+    </table>
             <h2>Conclusão/Observação</h2>
             <label for="conclusao">Conclusão:</label><br>
             <input type="text" id="conclusao"   name="conclusao"   value=" <?php echo $conclusao; ?> " ><br>

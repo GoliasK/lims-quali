@@ -78,9 +78,6 @@ $Sn = substituir_php_por_hifen($_POST['Sn']);
 $W  = substituir_php_por_hifen ($_POST['W']);
 $id = $ordem_servico;
 $id_cod = $cliente_id;
-
-
-
 $conclusao   =   $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -89,18 +86,13 @@ $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco    =    $_POST['endereco'];
-
-
 echo $num_relatorio . '<br>';
-
 echo "conclusao: " .     $conclusao .       "<br>";
 echo "comentarios: " .   $comentarios .     "<br>";
 echo "procedimento: " .  $procediment .     "<br>";
 echo "analise_quimica: ".$analise_quimica . "<br>";
 echo "Codigo" .          $cliente_id .      "<br>";
-
 $estadoSql =1;
-
 $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
@@ -205,15 +197,11 @@ switch ($prioridade1) {
   
   $sql_insert = "INSERT INTO analise_quimica (estadoSql,    COD,    versao,    id,    analise_quimica,    revisao,    id_cod,    num_relatorio,    C,    Mn,    P,    S,    Si,    Cr,    Ni,    Mo,    Cu,    N,    Al,    V,    W,    Co,    Ti,    Pb,    B,    Ca,    Mg,    Ce,    Zr,    Ta,    Sn,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,     endereco,    conclusao,    comentarios)
                       VALUES               ('$estadoSql', '$COD', '$versao', '$id', '$analise_quimica', '$revisao', '$id_cod', '$num_relatorio', '$C', '$Mn', '$P', '$S', '$Si', '$Cr', '$Ni', '$Mo', '$Cu', '$N', '$Al', '$V', '$W', '$Co', '$Ti', '$Pb', '$B', '$Ca', '$Mg', '$Ce', '$Zr', '$Ta', '$Sn', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$procediment_1', '$procediment_2', '$procediment_3', '$procediment_4', '$endereco', '$conclusao', '$comentarios')";
-
-// Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-
-
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
@@ -233,9 +221,7 @@ $cert5 ='C/0535/19';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
 $traço = '-';
 $conn->close();
-
 ?>
-
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -251,23 +237,13 @@ $conn->close();
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
 
   <script>
-
-    // função para converter imagem para base64
-
- 
     function converterImagem(){
-        
- // Função para converter "-" em um texto legível
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
-
-// Variáveis do PHP
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
-
-      
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
 
