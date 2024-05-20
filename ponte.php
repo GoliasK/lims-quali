@@ -3,6 +3,7 @@ apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
 //funcional 
 $IdmaterialInput = $_POST['IdmaterialInput'];// 18 
+$materialD =$_POST['materialD'];
 $Idmaterial = $_POST['idMaterial'];
 echo $IdmaterialInput . '<br>';//18
 echo $Idmaterial . '<br>';
@@ -59,6 +60,7 @@ if ($prioridade == 0) {
 } elseif ($prioridade == 3) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
+echo 'será ' . $materialD;
 $estadoSql = 0;
 $servername = "localhost";
 $username = "root";
@@ -202,7 +204,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
                 } else {
                     echo "Erro ao inserir dados na tabela $tabelaRelatorio: ". $stmt2->error;
                 }}}}
-     header( 'Location: cadastro.html?success=1' );
+    //  header( 'Location: cadastro.html?success=1' );
 $fonn->close();
 $conn->close();
 $monn->close();
