@@ -16,8 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $IdmaterialInput = $_POST['IdmaterialInput'] ?? '';
     $Idmaterial_ = $_POST['Idmaterial_'] ?? '';
     $materialIdInput = $_POST['materialIdInput'] ?? '';
-
-    // Exemplo de como usar esses dados
     echo "Secreto: $secreto<br>";
     echo "Cliente: $cliente<br>";
     echo "Client Dropdown: $clientDropdown<br>";
@@ -29,12 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "Id Material Input: $IdmaterialInput<br>";
     echo "Id Material: $Idmaterial_<br>";
     echo "Material ID Input: $materialIdInput<br>";
-
-    // Aqui você pode adicionar lógica para processar esses dados,
-    // como salvar no banco de dados, enviar por e-mail, etc.
 }
-
-
 $secreto = $_POST['secreto'];
 $amostra = $_POST['amostra'];
 $cliente_id = $_POST['cliente_id'];
@@ -88,7 +81,6 @@ if ($prioridade == 0) {
 } elseif ($prioridade == 3) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
-echo 'será ' . $materialD;
 $estadoSql = 0;
 $servername = "localhost";
 $username = "root";
@@ -127,6 +119,21 @@ $ronn = new mysqli($servername, $username, $password, $database, $port);
 if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);
 }
+
+if (isset($_POST['materialDropdown'])) {
+    // Obtém o código do cliente enviado via POST
+   
+    $sql = "SELECT amostra FROM especificacao WHERE CODM = ?";
+    $stmt = $monn->prepare($sql);
+    $stmt->bind_param('s', $materialDropdown);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        $materialid = $row['amostra'];
+        echo 'o material é' . $materialid;
+    }}
+
 if (isset($_POST['cliente_id'])) {
     // Obtém o código do cliente enviado via POST
     $cliente = $_POST['cliente_id'];
@@ -139,18 +146,7 @@ if (isset($_POST['cliente_id'])) {
         $row = $result->fetch_assoc();
         $cliente = $row['COD'];
     }}
-if (isset($_POST['secreto'])){
-    $material = $_POST['secreto'];
-    $sql = "SELECT amostra FROM especificacao WHERE CODM = ? ORDER BY versao DESC LIMIT 1";
-    $stmt = $monn->prepare($sql);
-    $stmt->bind_param('s', $material);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    if ($result->num_rows > 0) {
-        // A amostra foi encontrada, agora você pode fazer o que precisar com ela
-            $row = $result->fetch_assoc();
-             $material = $row['amostra']; // Renomeando a variável para $material
-            }}
+
 $RQS = 'RQS';
 $EPS = "EPS";
 $query_numero_relatorio = "SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
@@ -158,10 +154,10 @@ $result = $fonn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
 $sequencia = $row['id'] + 1;
 $versao = $row['id'] + 1;
-$sql = "INSERT INTO amostra (versao, id, cliente, amostra, material,cliente_id, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_desgaste, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_AWSD1, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista) 
+$sql = "INSERT INTO amostra (versao, id, cliente, amostra, material, cliente_id, analise_falhas, analise_macrografica, macrografia_ASMED1, macrografica_ASME_IX, analise_metalografica, analise_quimica, camada_endurecida, impacto_charpy, ensaio_achatamento, ensaio_achatamento_reverso, ensaio_corrosao_G36, ensaio_corrosão_G48, ensaio_desgaste, ensaio_dobramento_face_raiz_AWSD1, ensaio_dobramento_face_raiz_ASME, ensaio_dobramento_lateral_ASME, ensaio_dobramento_lateral_AWSD1, ensaio_durezaHRC, ensaio_durezaHB, ensaio_durezaHV, ensaio_dureza_N133_HV, ensaio_expansao, ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_AWSD1, ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista) 
         VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = $fonn->prepare($sql);
-$stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssss", $versao, $sequencia, $cliente, $amostra, $material,$cliente_id, $analise_falhas, $analise_macrografica, $macrografia_ASMED1, $macrografica_ASME_IX, $analise_metalografica, $analise_quimica, $camada_endurecida, $impacto_charpy, $ensaio_achatamento, $ensaio_achatamento_reverso, $ensaio_corrosao_G36, $ensaio_corrosão_G48, $ensaio_desgaste, $ensaio_dobramento_face_raiz_AWSD1, $ensaio_dobramento_face_raiz_ASME, $ensaio_dobramento_lateral_ASME, $ensaio_dobramento_lateral_AWSD1, $ensaio_durezaHRC, $ensaio_durezaHB, $ensaio_durezaHV, $ensaio_dureza_N133_HV, $ensaio_expansao, $ensaio_flangamento, $ensaio_nick_breack, $ensaio_tracao, $ensaio_tracao_solda_AWSD1, $ensaio_tracao_solda_ASME_IX, $teste_de_fratura_ASME_IX, $teste_fratura_AWS1, $tratamento_térmico_CPS, $medicao_camada_endurecimento, $qualificação, $especificacao, $prioridade, $tecnico_responsavel, $mes, $hoje, $tempo_finalizacao);
+$stmt->bind_param("ssssssssssssssssssssssssssssssssssssssssssss", $versao, $sequencia, $cliente, $amostra, $materialid, $cliente_id, $analise_falhas, $analise_macrografica, $macrografia_ASMED1, $macrografica_ASME_IX, $analise_metalografica, $analise_quimica, $camada_endurecida, $impacto_charpy, $ensaio_achatamento, $ensaio_achatamento_reverso, $ensaio_corrosao_G36, $ensaio_corrosão_G48, $ensaio_desgaste, $ensaio_dobramento_face_raiz_AWSD1, $ensaio_dobramento_face_raiz_ASME, $ensaio_dobramento_lateral_ASME, $ensaio_dobramento_lateral_AWSD1, $ensaio_durezaHRC, $ensaio_durezaHB, $ensaio_durezaHV, $ensaio_dureza_N133_HV, $ensaio_expansao, $ensaio_flangamento, $ensaio_nick_breack, $ensaio_tracao, $ensaio_tracao_solda_AWSD1, $ensaio_tracao_solda_ASME_IX, $teste_de_fratura_ASME_IX, $teste_fratura_AWS1, $tratamento_térmico_CPS, $medicao_camada_endurecimento, $qualificação, $especificacao, $prioridade, $tecnico_responsavel, $mes, $hoje, $tempo_finalizacao);
 
 $stmt->execute();
 if ($stmt->affected_rows > 0) {
@@ -241,6 +237,6 @@ $ronn->close();
 $stmt->close();
 $stmt2->close();
 $stmt3->close();
-$stmt4->close();
+
 ?>
 
