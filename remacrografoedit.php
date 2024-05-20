@@ -17,7 +17,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, image_data FROM analise_macrografica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica FROM analise_macrografica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -27,22 +27,9 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
     $analise_macrografica = $row['analise_macrografica'];
-    $image_data            = $row['image_data'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
-}
-if (!file_exists('image-app/uploads/')) {
-    // If the directory doesn't exist, create it
-    mkdir('image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
-if (is_writable('image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
-} else {
-    echo "The uploads directory is writable.";
 }
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -168,43 +155,73 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-$imagemNova = $_POST['imagemNova'];
-  $target_dir = "image-app/uploads/";
-  if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
-  $tmp_name = $_FILES["image"]["tmp_name"];
-  $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
-  $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-  $target_file = $target_dir. $num_relatorio. ".". $imageFileType;
-  if (!move_uploaded_file($tmp_name, $target_file)) {
-      echo "Sorry, there was an error uploading your file.";
-  }
-  $image_path = $target_file;
-  $image_date = base64_encode(file_get_contents($image_path));
-  }else{
-    $tmp_name = $_FILES["imagemNova"]["tmp_name"];
-    $imageFileType = strtolower(pathinfo($_FILES["imagemNova"]["name"], PATHINFO_EXTENSION));
-    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-    $target_file = $target_dir. $num_relatorio. ".". $imageFileType;
-    if (!move_uploaded_file($tmp_name, $target_file)) {
-        echo "Sorry, there was an error uploading your file.";
+  
+  if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Recuperar a imagem antiga
+    $image_path = isset($_POST['image']) ? $_POST['image'] : '';
+
+    // Diretório de upload
+    $uploadDir = 'image-app/uploads/';
+    
+    // Certifique-se de que o diretório de upload existe e é gravável
+    if (!file_exists($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
     }
-    $image_path = $target_file;
-    $image_date = base64_encode(file_get_contents($image_path));
-  }
+
+    if (isset($_FILES['imagemNova']) && $_FILES['imagemNova']['error'] == 0) {
+        // Nova imagem enviada
+        $fileTmpPath = $_FILES['imagemNova']['tmp_name'];
+        $fileName = $_FILES['imagemNova']['name'];
+        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+        $newFileName = $num_relatorio . '.' . $fileExtension;
+        $newFilePath = $uploadDir . $newFileName;
+        $destPath = $uploadDir . $newFileName;
+
+        // Mover o arquivo carregado para o diretório de destino
+        if (move_uploaded_file($fileTmpPath, $destPath)) {
+            $image_path = $destPath;
+        } else {
+            echo "Houve um erro ao mover o arquivo para o diretório de upload.";
+        }
+    }
+
+    // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
+    echo "O caminho da imagem a ser usada é: " . $image_path;
+
+    // Seu código SQL para atualizar ou inserir informações no banco de dados
+    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, image_path FROM analise_macrografica WHERE id = '$ordem_servico'";
+    $result_revisao = $conn->query($sql_revisao);
+    if ($result_revisao) {
+        $row = $result_revisao->fetch_assoc();
+        if ($row['max_revisao'] !== null) {
+            $max_revisao = $row['max_revisao'] + 1;
+        } else {
+            $max_revisao = 1;
+        }
+        $analise_macrografica = $row['analise_macrografica'];
+        $limage_path = $row['image_path'];
+        $revisao = $max_revisao;
+    } else {
+        echo "Erro ao executar a consulta: " . $conn->error;
+    }
 
 
+} else {
+    echo "Nenhum arquivo foi enviado.";
+}
+  
   $laudo            = $_POST['laudo'];
   $observacao       = $_POST['observacao'];
   $reagente_químico = $_POST['reagente_químico'];
-    $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,   prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,    image_data)
-                                          VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios', '$image_data' )";
+    $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,      image_path)
+                                          VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios',   '$image_path' )";
   
   if ($conn->query($sql_insert) === TRUE) {
       echo "Dados inseridos com sucesso!";
   } else {
       echo "Erro ao inserir dados: " . $conn->error;
   }
-
+  $image_date = base64_encode(file_get_contents($image_path));
 $laudo            = $_POST['laudo'];
 $observacao       = $_POST['observacao'];
 $reagente_químico = $_POST['reagente_químico'];

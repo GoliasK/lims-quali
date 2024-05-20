@@ -191,7 +191,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
 
-<form id="pdfForm" method="POST" action="remacrografoedit.php" enctype="multipart/form-data">
+<form id="pdfForm" action="remacrografoedit.php" method="post" enctype="multipart/form-data">
 <h1>Análise Macrográfica</h1>
     <h2>Informações do Cliente</h2>
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao']); ?></p>
@@ -209,11 +209,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
     <th></th>
     <tr>
-    <input type="file" name="image"><br>
+    <input type="file" name="imagemNova"><br>
         <p>Essa foi a imagem usada:</p>
         <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
-        <input type="hidden" name="imagemNova" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
-       </tr>
+        <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
+        <input type="submit" value="Enviar">
     <label for="laudo">Laudo:</label>
     <input type="text" id="laudo" name="laudo" value="<?php echo $laudo; ?>"><br>
     <label for="observacao">Observação:</label>
