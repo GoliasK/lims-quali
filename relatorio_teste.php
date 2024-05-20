@@ -112,6 +112,7 @@
             case 'ensaio_flangamento':
                 echo "<h2>Relatório do Teste de Ensaio de Flangamento</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location: templat(flangeamento).php");
                 break;
             case 'ensaio_nick_breack':
                 echo "<h2>Relatório do Teste de Ensaio Nick Breack</h2>";

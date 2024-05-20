@@ -59,8 +59,7 @@ $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
 } 
-$reagente_químico = $_POST['reagente_químico'];
-$observacao       = $_POST['observacao'];
+
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -69,7 +68,6 @@ $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco    = $_POST['endereco'];
-$laudo       = $_POST['laudo'];
 echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
@@ -199,8 +197,8 @@ $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_flangamento    (COD,    laudo,    image_data,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD', '$laudo', '$image_date', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_flangamento    (COD,    conclusao,    comentarios, image_path,     estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$COD', '$conclusao',  '$comentarios', '$image_path',  '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
@@ -347,11 +345,7 @@ ypagina -= 1;
 doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypag = (ypagina+4);
-ypagina +=6;
-yTcima = ypagina;
-ypagina -= 1;
-ypagina +=2;
+ypagina += 5.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
@@ -359,10 +353,11 @@ yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 ypagina = yTbaixo-5.4;
 ypagina +=3.5; 
-ypagina += 6;
+ypagina += 8;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento:'; ?>, 9, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Foto 01: '+' Aspectos visual do corpo de prova após o ensaio de flangeamento', 10, ypagina, maxWidth, 3);
+ypagina -=2;
 if(ypagina<140){
     ypagina = 140;
 }
@@ -376,7 +371,7 @@ doc.text(conclu,70, ypag);
 doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 4;
+ypagina += 10;
 addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 if(ypagina+6 < 179){

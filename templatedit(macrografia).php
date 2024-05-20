@@ -138,7 +138,7 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         $image_path = $uploadFile;
 
         // Atualizar caminho da imagem no banco de dados
-        $sql_update_image = "UPDATE analise_macrografica SET image_path = '$image_path' WHERE id = '$ordem_servico'";
+        $sql_update_image = "UPDATE analise_metalografica SET image_path = '$image_path' WHERE id = '$ordem_servico'";
         if (!$ronn->query($sql_update_image)) {
             echo "Erro ao atualizar caminho da imagem: " . $ronn->error;
         }
@@ -146,10 +146,10 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
-                FROM analise_macrografica 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
+                FROM analise_metalografica 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
+                AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -159,10 +159,10 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $analise_macrografica = $row['analise_macrografica'];
-    $num_relatorio = $row['num_relatorio'];
+    $analise_metalografica = $row['analise_metalografica'];
+    $num_relatorio         = $row['num_relatorio'];
     $conclusao    = $row['conclusao'];
-    $image_path  = $row['image_path'];
+    $image_path   = $row['image_path'];
     $comentarios  = $row['comentarios'];
     $procediment_ = $row['procediment_'];
     $prioridade_1 = $row['prioridade_1'];
@@ -176,8 +176,6 @@ if ($result_revisao) {
     $prioridade4  = $row['prioridade4'];
     $endereco     = $row['endereco'];
     $observacao   = $row['observacao'];
-    $reagente_químico = $row['reagente_químico'];
-    $laudo        = $row['laudo'];
     $revisao      = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
@@ -215,12 +213,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
         <input type="submit" value="Enviar">
         
-    <label for="laudo">Laudo:</label>
-    <input type="text" id="laudo" name="laudo" value="<?php echo $laudo; ?>"><br>
     <label for="observacao">Observação:</label>
     <input type="text" id="observacao" name="observacao" value="<?php echo $observacao; ?>"><br>
-    <label for="reagente_químico">Reagente Químico:</label>
-    <input type="text" id="reagente_químico" name="reagente_químico" value="<?php echo $reagente_químico; ?>"><br>
     </table>
     </table>
             <h2>Conclusão/Observação</h2>

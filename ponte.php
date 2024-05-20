@@ -2,7 +2,6 @@
 apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
 //funcional 
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Capturando os dados do formulário
     $secreto = $_POST['secreto'] ?? '';
@@ -119,10 +118,7 @@ $ronn = new mysqli($servername, $username, $password, $database, $port);
 if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);
 }
-
 if (isset($_POST['materialDropdown'])) {
-    // Obtém o código do cliente enviado via POST
-   
     $sql = "SELECT amostra FROM especificacao WHERE CODM = ?";
     $stmt = $monn->prepare($sql);
     $stmt->bind_param('s', $materialDropdown);
@@ -133,9 +129,7 @@ if (isset($_POST['materialDropdown'])) {
         $materialid = $row['amostra'];
         echo 'o material é' . $materialid;
     }}
-
 if (isset($_POST['cliente_id'])) {
-    // Obtém o código do cliente enviado via POST
     $cliente = $_POST['cliente_id'];
     $sql = "SELECT COD FROM clientes WHERE COD_CLIENTE = ?";
     $stmt = $donn->prepare($sql);
@@ -146,7 +140,6 @@ if (isset($_POST['cliente_id'])) {
         $row = $result->fetch_assoc();
         $cliente = $row['COD'];
     }}
-
 $RQS = 'RQS';
 $EPS = "EPS";
 $query_numero_relatorio = "SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
@@ -228,7 +221,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
                 } else {
                     echo "Erro ao inserir dados na tabela $tabelaRelatorio: ". $stmt2->error;
                 }}}}
-    //  header( 'Location: cadastro.html?success=1' );
+     header( 'Location: cadastro.html?success=1' );
 $fonn->close();
 $conn->close();
 $monn->close();
