@@ -169,7 +169,7 @@ if ($result_revisao) {
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 ?>
 <form id="pdfForm" method="POST" action="reflangeamento.php"  enctype="multipart/form-data">
-    <h1> Análise Macrográfica</h1>
+    <h1> Ensaio de Flangeamento</h1>
     <h2>Informações do Cliente</h2>    
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
