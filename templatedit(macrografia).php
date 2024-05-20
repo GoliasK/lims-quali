@@ -209,11 +209,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
     <th></th>
     <tr>
-        Imagem.<br>
-        <input type="file" name="image"><br>
+    <input type="file" name="image"><br>
         <p>Essa foi a imagem usada:</p>
-        <img class="material-image" src="<?php echo $image_path;?>" alt="imagem do material"><br>
-    </tr>
+        <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
+        <input type="hidden" name="imagemNova" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
+       </tr>
     <label for="laudo">Laudo:</label>
     <input type="text" id="laudo" name="laudo" value="<?php echo $laudo; ?>"><br>
     <label for="observacao">Observação:</label>

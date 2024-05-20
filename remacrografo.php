@@ -17,6 +17,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
+//
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, image_path FROM analise_macrografica WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
@@ -32,6 +33,7 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
+echo "se houver um caminho :" . $image_path . '<br>';
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";

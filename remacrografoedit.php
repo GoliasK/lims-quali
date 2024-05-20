@@ -168,9 +168,9 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-  
+$imagemNova = $_POST['imagemNova'];
   $target_dir = "image-app/uploads/";
-  $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
+  if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
   $tmp_name = $_FILES["image"]["tmp_name"];
   $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
   $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
@@ -180,6 +180,18 @@ switch ($prioridade1) {
   }
   $image_path = $target_file;
   $image_date = base64_encode(file_get_contents($image_path));
+  }else{
+    $tmp_name = $_FILES["imagemNova"]["tmp_name"];
+    $imageFileType = strtolower(pathinfo($_FILES["imagemNova"]["name"], PATHINFO_EXTENSION));
+    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+    $target_file = $target_dir. $num_relatorio. ".". $imageFileType;
+    if (!move_uploaded_file($tmp_name, $target_file)) {
+        echo "Sorry, there was an error uploading your file.";
+    }
+    $image_path = $target_file;
+    $image_date = base64_encode(file_get_contents($image_path));
+  }
+
 
   $laudo            = $_POST['laudo'];
   $observacao       = $_POST['observacao'];
