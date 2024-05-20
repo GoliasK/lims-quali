@@ -169,32 +169,39 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-$imagem =$_FILES["image"]["tmp_name"];
-$target_dir = "image-app/uploads/";
-if ($imagem === NULL ) {
-    echo "Acerto ao pegar o File image ";
-    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, image_path FROM analise_metalografica WHERE id = '$ordem_servico'";
-    $result_revisao = $conn->query($sql_revisao);
-    if ($result_revisao) {
-        $row = $result_revisao->fetch_assoc();
-        if ($row['max_revisao'] !== null) {
-            $image_path = $row['image_path'];
+  if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Recuperar a imagem antiga
+    $image_path = isset($_POST['image']) ? $_POST['image'] : '';
+
+    // Diretório de upload
+    $uploadDir = 'image-app/uploads/';
+    
+    // Certifique-se de que o diretório de upload existe e é gravável
+    if (!file_exists($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    if (isset($_FILES['imagemNova']) && $_FILES['imagemNova']['error'] == 0) {
+        // Nova imagem enviada
+        $fileTmpPath = $_FILES['imagemNova']['tmp_name'];
+        $fileName = $_FILES['imagemNova']['name'];
+        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+        $newFileName = $num_relatorio . '.' . $fileExtension;
+        $newFilePath = $uploadDir . $newFileName;
+        $destPath = $uploadDir . $newFileName;
+
+        // Mover o arquivo carregado para o diretório de destino
+        if (move_uploaded_file($fileTmpPath, $destPath)) {
+            $image_path = $destPath;
+        } else {
+            echo "Houve um erro ao mover o arquivo para o diretório de upload.";
         }
-    } else {
-        echo "Erro ao executar a consulta: " . $conn->error;
     }
-    $image_date = base64_encode(file_get_contents($image_path)); // Linha 288
+
+    // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
+    echo "O caminho da imagem a ser usada é: " . $image_path;
 } else {
-    echo "Erro ao pegar o File image ";
-    $tmp_name = $_FILES["image"]["tmp_name"];
-    $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
-    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-    $target_file = $target_dir . $num_relatorio . "." . $imageFileType;
-    if (!move_uploaded_file($tmp_name, $target_file)) {
-        echo "Desculpe, ocorreu um erro ao fazer o upload do seu arquivo. esse ? ";
-    }
-    $image_path = $target_file;
-    $image_date = base64_encode(file_get_contents($image_path));
+    echo "Nenhum arquivo foi enviado.";
 }
 $matrix           = $_POST['matrix'];
 $observacao       = $_POST['observacao'];

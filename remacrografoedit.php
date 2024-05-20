@@ -187,25 +187,6 @@ switch ($prioridade1) {
 
     // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
     echo "O caminho da imagem a ser usada é: " . $image_path;
-
-    // Seu código SQL para atualizar ou inserir informações no banco de dados
-    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, image_path FROM analise_macrografica WHERE id = '$ordem_servico'";
-    $result_revisao = $conn->query($sql_revisao);
-    if ($result_revisao) {
-        $row = $result_revisao->fetch_assoc();
-        if ($row['max_revisao'] !== null) {
-            $max_revisao = $row['max_revisao'] + 1;
-        } else {
-            $max_revisao = 1;
-        }
-        $analise_macrografica = $row['analise_macrografica'];
-        $limage_path = $row['image_path'];
-        $revisao = $max_revisao;
-    } else {
-        echo "Erro ao executar a consulta: " . $conn->error;
-    }
-
-
 } else {
     echo "Nenhum arquivo foi enviado.";
 }
