@@ -2,11 +2,39 @@
 apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
 //funcional 
-$IdmaterialInput = $_POST['IdmaterialInput'];// 18 
-$materialD =$_POST['materialD'];
-$Idmaterial = $_POST['idMaterial'];
-echo $IdmaterialInput . '<br>';//18
-echo $Idmaterial . '<br>';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Capturando os dados do formulário
+    $secreto = $_POST['secreto'] ?? '';
+    $cliente = $_POST['cliente'] ?? '';
+    $clientDropdown = $_POST['clientDropdown'] ?? '';
+    $amostra = $_POST['amostra'] ?? '';
+    $material = $_POST['material'] ?? '';
+    $materialNomeInput = $_POST['materialNomeInput'] ?? '';
+    $materialDropdown = $_POST['materialDropdown'] ?? '';
+    $cliente_id = $_POST['cliente_id'] ?? '';
+    $IdmaterialInput = $_POST['IdmaterialInput'] ?? '';
+    $Idmaterial_ = $_POST['Idmaterial_'] ?? '';
+    $materialIdInput = $_POST['materialIdInput'] ?? '';
+
+    // Exemplo de como usar esses dados
+    echo "Secreto: $secreto<br>";
+    echo "Cliente: $cliente<br>";
+    echo "Client Dropdown: $clientDropdown<br>";
+    echo "Amostra: $amostra<br>";
+    echo "Material: $material<br>";
+    echo "Material Nome Input: $materialNomeInput<br>";
+    echo "Material Dropdown: $materialDropdown<br>";
+    echo "Cliente ID: $cliente_id<br>";
+    echo "Id Material Input: $IdmaterialInput<br>";
+    echo "Id Material: $Idmaterial_<br>";
+    echo "Material ID Input: $materialIdInput<br>";
+
+    // Aqui você pode adicionar lógica para processar esses dados,
+    // como salvar no banco de dados, enviar por e-mail, etc.
+}
+
+
 $secreto = $_POST['secreto'];
 $amostra = $_POST['amostra'];
 $cliente_id = $_POST['cliente_id'];
