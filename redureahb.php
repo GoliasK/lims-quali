@@ -379,12 +379,6 @@ doc.text(<?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 35, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 138, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
-
-
-
-
-// Adiciona os valores máximos
-y += 10; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
 doc.text("Superficie", 10, y);
 doc.setFontStyle('normal');
@@ -396,11 +390,6 @@ doc.text(<?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+
 
  yLinha = y+4;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
-
-
-
-
-
 if(ypagina<140){
     ypagina = 140;
 }

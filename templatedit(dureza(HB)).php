@@ -160,7 +160,7 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb, endereco, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb, endereco, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
                 FROM ensaio_durezahb 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahb WHERE id = '$ordem_servico')";
@@ -177,17 +177,28 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
         // Armazena também o valor de ensaio_durezahb
-    $ensaio_durezahb  =$row['ensaio_durezahb'];
-        $endereco   =  $row['endereco'];
-        $conclusao  =  $row['conclusao'];
-        $comentarios=  $row['comentarios'];
-        $procediment=  $row['procediment'];
-        $prioridade =  $row['prioridade'];
-        $prioridade1=  $row['prioridade1'];
-        $prioridade2=  $row['prioridade2'];
-        $prioridade3=  $row['prioridade3'];
-        $prioridade4=  $row['prioridade4'];
-
+    $ensaio_durezahb = $row['ensaio_durezahb'];
+        $nucleo1     =  $row['nucleo1'];
+        $nucleo2     =  $row['nucleo2'];
+        $nucleo3     =  $row['nucleo3'];
+        $nucleom     =  $row['nucleom'];
+        $nponton     =  $row['nponton'];
+        $endereco    =  $row['endereco'];
+        $conclusao   =  $row['conclusao'];
+        $prioridade  =  $row['prioridade'];
+        $comentarios =  $row['comentarios'];
+        $procediment =  $row['procediment'];
+        $prioridade1 =  $row['prioridade1'];
+        $prioridade2 =  $row['prioridade2'];
+        $prioridade3 =  $row['prioridade3'];
+        $prioridade4 =  $row['prioridade4'];
+        $superficie1 =  $row['superficie1'];
+        $superficie2 =  $row['superficie2'];
+        $superficie3 =  $row['superficie3'];
+        $superficiem =  $row['superficiem'];
+        $ensaio_durezahb  =$row['ensaio_durezahb'];
+      
+        $sponton     =  $row['sponton'];
     // Agora você pode usar $max_revisao e $ensaio_durezahb como desejado
     $revisao = $max_revisao;
 } else {
@@ -203,7 +214,7 @@ echo  $_SESSION['ordem_servico'];
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
  echo ' Esse fulano mora na ' .     $endereco .          '<br>';
- echo ' o ensaio de tração :' .     $ensaio_durezahb .     '<br>';
+ echo ' o ensaio de tração :' .     $ensaio_durezahb .   '<br>';
  echo ' a conclusão foi: '  .       $conclusao .         '<br>';
  echo ' o comentarios :' .          $comentarios .       '<br>';
  echo ' a prioridade: ' .           $prioridade .        '<br>';
@@ -313,51 +324,59 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
  // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
 ?>
 
-<form id="pdfForm" method="POST" action="retesticidaedit.php">
+<form id="pdfForm" method="POST" action="redureahbedit.php">
 
                 <h1>Ensaio de Dureza Brinell (HBw)</h1>
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-                <label for="endereso">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value=" <?php echo $endereco; ?> " required><br>
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
-                <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Dureza Brinell (HBw)</p>
+                <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
         
                 <h2>Resultados</h2>
                 <table>
-                    <tr> <?php echo $_SESSION['material']; ?> <tr>
+                    <tr> <?php echo $_SESSION['material']; ?> <th>
+                <p>Região</p>
+                
+                <th class="left-column">Brinell (HBw)</th>
+                <th class="right-column">Especificado pela norma</th>
+                </table>
+                <table>
+                <tr></tr>   
                 <th></th>
-
-                    
+                        <th>Ponto 01</th>
+                        <th>Ponto 02</th>
+                        <th>Ponto 03</th>
+                        <th>Média</th>
                         <th>Brinell (HBw)</th>
                     </tr>
-                <tr>
-                        <td>Min.</td>
-                        <td>    </td>
-                        
-                    </tr>
                     <tr>
-                        <td>.</td>
-                       
-                    </tr>
-                    
-                    <tr>
-                        <td>Obtido.</td>
-                        <td><input type="number" id=" " name=" " placeholder=" " step="0.001" ></td>
-                        <td><input type="number" id=" " name=" " placeholder=" " step="0.001" ></td>
-                        <td><input type="number" id=" " name=" " placeholder=" " step="0.001" ></td>
-                        <td><input type="number" id=" " name=" " placeholder=" " step="0.001" ></td>
-                    </tr>
+            <td>Núcleo</td>
+            <th><input type="number" id="ponton1" name="nucleo1" placeholder="<?php echo $nucleo1 ?>" step="0.001"></th>
+            <th><input type="number" id="ponton2" name="nucleo2" placeholder="<?php echo $nucleo2 ?>" step="0.001"></th>
+            <th><input type="number" id="ponton3" name="nucleo3" placeholder="<?php echo $nucleo3 ?>" step="0.001"></th>
+            <th><input type="number" id="medion"  name="nucleom" placeholder="<?php echo $nucleom ?>" step="0.001" readonly></th>
+            <th><input type="number" id="pontonn" name="nponton" placeholder="<?php echo $nponton ?>" step="0.001"></th>
+        </tr>
+        <tr>
+            <td>Superficie</td>
+            <th><input type="number" id="pontos1" name="superficie1" placeholder="<?php echo $superficie1 ?>" step="0.001"></th>
+            <th><input type="number" id="pontos2" name="superficie2" placeholder="<?php echo $superficie2 ?>" step="0.001"></th>
+            <th><input type="number" id="pontos3" name="superficie3" placeholder="<?php echo $superficie3 ?>" step="0.001"></th>
+            <th><input type="number" id="medios"  name="superficiem" placeholder="<?php echo $superficiem ?>" step="0.001" readonly></th>
+            <th><input type="number" id="pontons" name="sponton"     placeholder="<?php echo $sponton     ?>" step="0.001"></th>
+        </tr>
                 </table>
         
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao" name="conclusao" value="   <?php echo $conclusao; ?>" required><br>
+                <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  <?php echo $comentarios; ?> " ><br><br>
+                <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
                 
         
                 <div class="table-container">
@@ -366,35 +385,26 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
             <tbody>
                 <tr>
-                    <td>▪ Máquina de Ensaio Universal</td>
-                    <td>EQ-QS: 006</td>
-                    <td>Modelo: UPB-20</td>
+                    <td>▪ Durômetro de Bancada  Modelo:</td>
+                    <td>EQ-QS 002:</td>
+                    <td>Modelo: Fixo-Test 737L </td>
                 </tr>
                 <tr>
-                    <td>Certificado de Calibração n°</td>
+                    <td>Certificado de Calibração n°:</td>
                     <td></td>
-                    <td></td>
+                    <td> C/0535/19</td>
                 </tr>
                 <tr>
-                    <td>▪ Paquímetro Universal</td>
-                    <td>EQ-QS: 008</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°</td>
-                    <td></td>
-                    <td>35929</td>
-                </tr>
-                <tr>
-                    <td>▪ Termohigrômetro</td>
+                    <td>▪ Termohigrômetro </td>
                     <td>EQ-QS: 012</td>
                     <td></td>
                 </tr>
                 <tr>
-                    <td>Certificado de Calibração n°</td>
-                    <td></td>
-                    <td>C/0535/19</td>
+                    <td>Certificado de Calibração n°:</td>
+                    <td> </td>
+                    <td> C/0535/19</td>
                 </tr>
+                
             </tbody>
         </table>
 
@@ -428,44 +438,44 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" >
-                            <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
-                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option value="5">Procedimento interno IT 001.</option>
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade1Input" name="prioridade1" >
-                        <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
-                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option value="5">Procedimento interno IT 001.</option>
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade2Input" name="prioridade2" >
-                        <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
-                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option value="5">Procedimento interno IT 001.</option>
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade3Input" name="prioridade3" >
-                        <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option value="5">Procedimento interno IT 001.</option>
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade4Input" name="prioridade4" >
-                        <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
-                            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>
-                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)</option>
-                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                            <option value="5">Procedimento interno IT 001.</option>
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
                         </select></td>
                         </tr>
                   
@@ -505,19 +515,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <button class="bts" type="submit" name="submit">Cadastrar</button>
     </form>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 </body>
 </html>
