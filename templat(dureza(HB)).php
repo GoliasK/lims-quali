@@ -239,7 +239,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </script>
 <form id="pdfForm" method="POST" action="redureahb.php">
 
-                <h1>Ensaio de Tração</h1>
+                <h1>Ensaio de Dureza Brinell (HBw)</h1>
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
@@ -247,7 +247,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <input type="text" id="endereco" name="endereco" value="  " required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
-                <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>
+                <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
         
                 <h2>Resultados</h2>
                 <table>
@@ -287,7 +287,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao" name="conclusao" value="  " ><br>
+                <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
                 <label for="comentarios">Comentários:</label><br>
                 <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
                 
