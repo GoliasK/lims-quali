@@ -214,7 +214,28 @@ $text11 ='    Termohigrômetro                    '. $cert4;
 $cert5 ='C/0535/19';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
 $conn->close();
+
+$superficiem = $_POST['superficiem'];
+$sponton = $_POST['sponton'];
+
+// Calculate the value for medios
+$medios = ($superficie1 + $superficie2 + $superficie3) / 3;
+
+// Update the value for medios in the form
+echo "<script>
+document.getElementById('medios').value = $medios;
+</script>";
+
+// Calculate the value for pontons
+$pontons = $superficie1 + $superficie2 + $superficie3 + $superficiem + $sponton;
+
+// Update the value for pontons in the form
+echo "<script>
+document.getElementById('pontons').value = $pontons;
+</script>";
+
 ?>
+
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -343,14 +364,14 @@ ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 10, 'F');
+doc.rect(9, ypagina, 191, 12, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
  
 addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                           Especificado', 12, ypagina, maxWidth);
-
+ypagina +=2;
 addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 003                           Média                     Brinell (HBw)	', 32, ypagina, maxWidth);
 ypagina -= 3;
 
@@ -377,15 +398,16 @@ doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo1)); ?>, x + 1, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 35, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 138, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 107, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
 doc.setFontStyle('bold');
-doc.text("Superficie", 10, y);
+y += 6; 
+doc.text("Superficie", 10, y+2);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 1, y);
+doc.text(<?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 1, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($superficie2)); ?>, x + 35, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 138, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 107, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
 
  yLinha = y+4;
