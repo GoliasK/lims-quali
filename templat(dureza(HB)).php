@@ -28,8 +28,7 @@
         .table-container table {
             width: 100%;
         }
-        
-            input[type="number"] {
+        input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
@@ -40,44 +39,43 @@
 
     background-color: #221d1d; /* Define a cor de fundo */
     color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
-    }
-
+        }
         body {
         font-family: Arial, sans-serif;
         margin: 0;
         padding: 0;
         background-color: #f0f0f0; /* Defina a cor de fundo da página */
-    }
-    table {
+        }
+        table {
         width: 100%;
         max-width: 1920px; /* Defina o tamanho máximo da tabela */
         margin: 0 auto; /* Centraliza a tabela na página */
         border-collapse: collapse;
-    }
-    table td {
+        }
+        table td {
         padding: 10px; /* Espaçamento entre as células */
         border: 1px solid #ccc; /* Borda entre as células */
-    }
-
-    input[type="text"] {
+        }
+        input[type="text"] {
         width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
         background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
         text-align: center; /* Alinha o texto centralmente */
-    }
-    .titulo-destaque{
+        }
+        .titulo-destaque{
         display: flex;
         justify-content: space-between;
         align-items: center;
-    }
-    .left-column{
+        }
+        .left-column{
         width: 50%;
         text-align: left;
 
-    } .right-column {
+        }
+        .right-column {
         width: 50%;
         text-align: right; /* Centraliza o conteúdo na coluna */
-    }
-    .bts{
+        }
+        .bts{
     background-color: transparent;
     border: 1px solid #ccc;
     color: #555;
@@ -89,30 +87,30 @@
     cursor: pointer;
     border-radius: 4px;
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-    }
-    .escolha_titulo{
+        }
+        .escolha_titulo{
     font-size: 32px;
-    }
-    .table-container {
+        }
+        .table-container {
     display: flex;
     width: 800;
     margin: 10px;
-    }
-    .tabela_maquina{
+        }
+        .tabela_maquina{
     border-collapse: collapse;
 
     width: 800; /* Ajuste conforme necessário */
         margin-right: 10px; /* Espaço entre as tabelas */
         display: inline-block;
-    }
-    th, td {
+        }
+        th, td {
         border: 1px solid black;
         padding: 8px;
         text-align: left;
-    }
-    .ativa{
+        }
+        .ativa{
         border: 0px;
-    }
+        }
     </style>
 </head>
 <body>
@@ -279,8 +277,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <th><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001"></th>
             <th><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001"></th>
             <th><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="medios" name="superficiem" placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontons" name="sponton" placeholder="-" step="0.001"></th>
+            <th><input type="number" id="medios" name="superficiem"  placeholder="-" step="0.001" readonly></th>
+            <th><input type="number" id="pontons" name="sponton"     placeholder="-" step="0.001"></th>
         </tr>
                 </table>
         
