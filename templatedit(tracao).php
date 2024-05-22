@@ -180,16 +180,21 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
         // Armazena também o valor de ensaio_tracao
-    $ensaio_tracao  =$row['ensaio_tracao'];
-        $endereco   =     $row['endereco'];
-        $conclusao  =    $row['conclusao'];
-        $comentarios=  $row['comentarios'];
-        $procediment=  $row['procediment'];
-        $prioridade =   $row['prioridade'];
-        $prioridade1=  $row['prioridade1'];
-        $prioridade2=  $row['prioridade2'];
-        $prioridade3=  $row['prioridade3'];
-        $prioridade4=  $row['prioridade4'];
+    $ensaio_tracao    =$row['ensaio_tracao'];
+        $endereco     =     $row['endereco'];
+        $conclusao    =    $row['conclusao'];
+        $comentarios  =  $row['comentarios'];
+        $procediment  =  $row['procediment'];
+        $prioridade   =   $row['prioridade'];
+        $prioridade1  =  $row['prioridade1'];
+        $prioridade2  =  $row['prioridade2'];
+        $prioridade3  =  $row['prioridade3'];
+        $prioridade4  =  $row['prioridade4'];
+        $Alongamento  = $row['Alongamento'];
+        $Reducao_Area = $row['Reducao_Area'];
+        $Limite_Resistencia = $row['Limite_Resistencia'];
+        $Limite_Escoamento  = $row['Limite_Escoamento'];
+        
 
     // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
     $revisao = $max_revisao;

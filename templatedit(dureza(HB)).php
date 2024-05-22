@@ -343,194 +343,194 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             setupEventListeners(['pontos1', 'pontos2', 'pontos3'], 'medios');
         }
     </script>
-<form id="pdfForm" method="POST" action="redureahbedit.php">
+<form id="pdfForm" method="POST" action="redureahrcedit.php">
 
-                <h1>Ensaio de Dureza Brinell (HBw)</h1>
-                <h2>Informações do Cliente</h2>    
-                <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
-                <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-                <label for="endereco">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
-                <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
-                <h2>Teste Solicitado</h2>  
-                <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
-        
-                <h2>Resultados</h2>
-                <table>
-                    <tr> <?php echo $_SESSION['material']; ?> <th>
-                <p>Região</p>
-                
-                <th class="left-column">Brinell (HBw)</th>
-                <th class="right-column">Especificado pela norma</th>
-                </table>
-                <table>
-                <tr></tr>   
-                <th></th>
-                        <th>Ponto 01</th>
-                        <th>Ponto 02</th>
-                        <th>Ponto 03</th>
-                        <th>Média</th>
-                        <th>Brinell (HBw)</th>
-                    </tr>
-                    <tr>
-            <td>Núcleo</td>
-            <th><input type="number" id="ponton1" name="nucleo1" placeholder="<?php echo $nucleo1 ?>" step="0.001"></th>
-            <th><input type="number" id="ponton2" name="nucleo2" placeholder="<?php echo $nucleo2 ?>" step="0.001"></th>
-            <th><input type="number" id="ponton3" name="nucleo3" placeholder="<?php echo $nucleo3 ?>" step="0.001"></th>
-            <th><input type="number" id="medion"  name="nucleom" placeholder=" " step="0.001" readonly></th>
-            <th><input type="number" id="pontonn" name="nponton" placeholder="<?php echo $nponton ?>" step="0.001"></th>
-        </tr>
-        <tr>
-            <td>Superficie</td>
-            <th><input type="number" id="pontos1" name="superficie1" placeholder="<?php echo $superficie1 ?>" step="0.001"></th>
-            <th><input type="number" id="pontos2" name="superficie2" placeholder="<?php echo $superficie2 ?>" step="0.001"></th>
-            <th><input type="number" id="pontos3" name="superficie3" placeholder="<?php echo $superficie3 ?>" step="0.001"></th>
-            <th><input type="number" id="medios"  name="superficiem" placeholder=" " step="0.001" readonly></th>
-            <th><input type="number" id="pontons" name="sponton"     placeholder="<?php echo $sponton     ?>" step="0.001"></th>
-        </tr>
-                </table>
-        
-                <h2>Conclusão/Observação</h2>
-        
-                <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao ?>" ><br>
-                <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios ?>" ><br><br>
-                
-        
-                <div class="table-container">
-        <!-- Tabela de Equipamentos -->
-        <table class="tabela_maquina">
-            <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
-            <tbody>
-                <tr>
-                    <td>▪ Durômetro de Bancada  Modelo:</td>
-                    <td>EQ-QS 002:</td>
-                    <td>Modelo: Fixo-Test 737L </td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td></td>
-                    <td> C/0535/19</td>
-                </tr>
-                <tr>
-                    <td>▪ Termohigrômetro </td>
-                    <td>EQ-QS: 012</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td> </td>
-                    <td> C/0535/19</td>
-                </tr>
-                
-            </tbody>
-        </table>
+<h1>Ensaio de Dureza Brinell (HBw)</h1>
+<h2>Informações do Cliente</h2>    
+<p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
+<p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
+<label for="endereco">Endereço:</label>
+<input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
+<h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
+<h2>Teste Solicitado</h2>  
+<p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
 
-        <!-- Tabela de Condições Ambientais -->
+<h2>Resultados</h2>
+<table>
+    <tr> <?php echo $_SESSION['material']; ?> <th>
+<p>Região</p>
 
-        <table class="tabela_maquina">
-            <td class="ativa">Condições Ambientais dos Ensaios</td>
-            <tbody>
-                <tr>
-                    <td>Temperatura de realização do ensaio/análise</td>
-                    <td>22°C</td>
-                </tr>
-                <tr>
-                    <td>Condições Ambientais</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>Temperatura</td>
-                    <td>22°C</td>
-                </tr>
-                <tr>
-                    <td>Umidade</td>
-                    <td>50%</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-                <tbody>
-                    <tr>
-                <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-            <td> <select id="procedimentInput"    name="procediment" >
-            <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade1Input" name="prioridade1" >
-            <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade2Input" name="prioridade2" >
-            <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade3Input" name="prioridade3" >
-            <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade4Input" name="prioridade4" >
-            <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td>
-                    </tr>
-                  
-                </tbody>
+<th class="left-column">Brinell (HBw)</th>
+<th class="right-column">Especificado pela norma</th>
+</table>
+<table>
+<tr></tr>   
+<th></th>
+        <th>Ponto 01</th>
+        <th>Ponto 02</th>
+        <th>Ponto 03</th>
+        <th>Média</th>
+        <th>Brinell (HBw)</th>
+    </tr>
+    <tr>
+<td>Núcleo</td>
+<th><input type="number" id="ponton1" name="nucleo1" placeholder="<?php echo $nucleo1 ?>" step="0.001"></th>
+<th><input type="number" id="ponton2" name="nucleo2" placeholder="<?php echo $nucleo2 ?>" step="0.001"></th>
+<th><input type="number" id="ponton3" name="nucleo3" placeholder="<?php echo $nucleo3 ?>" step="0.001"></th>
+<th><input type="number" id="medion"  name="nucleom" placeholder="<?php echo $nucleom ?>" step="0.001" readonly></th>
+<th><input type="number" id="pontonn" name="nponton" placeholder="<?php echo $nponton ?>" step="0.001"></th>
+</tr>
+<tr>
+<td>Superficie</td>
+<th><input type="number" id="pontos1" name="superficie1" placeholder="<?php echo $superficie1 ?>" step="0.001"></th>
+<th><input type="number" id="pontos2" name="superficie2" placeholder="<?php echo $superficie2 ?>" step="0.001"></th>
+<th><input type="number" id="pontos3" name="superficie3" placeholder="<?php echo $superficie3 ?>" step="0.001"></th>
+<th><input type="number" id="medios"  name="superficiem" placeholder="<?php echo $superficiem ?>" step="0.001" readonly></th>
+<th><input type="number" id="pontons" name="sponton"     placeholder="<?php echo $sponton     ?>" step="0.001"></th>
+</tr>
+</table>
 
-                <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
-                <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
-                <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
-                <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
-                <table>
-                <thead>
-                <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-    
-            <tr>
-                <th>Data de Recepção</th>
-                <th>Data de Conclusão</th>
-                <th>Responsáveis Técnicos</th>
-                <th>Responsáveis Técnicos</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
-                <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
-                <td>"Leonardo Martins T.<br>Técnico de Laboratório"
-                <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
-            </tr>
-        </tbody>
-    </table>
-    <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+<h2>Conclusão/Observação</h2>
 
-    </h4>
+<label for="conclusao">Conclusão:</label><br>
+<input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao ?>" ><br>
+<label for="comentarios">Comentários:</label><br>
+<input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios ?>" ><br><br>
+
+
+<div class="table-container">
+<!-- Tabela de Equipamentos -->
+<table class="tabela_maquina">
+<td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
+<tbody>
+<tr>
+    <td>▪ Durômetro de Bancada  Modelo:</td>
+    <td>EQ-QS 002:</td>
+    <td>Modelo: Fixo-Test 737L </td>
+</tr>
+<tr>
+    <td>Certificado de Calibração n°:</td>
+    <td></td>
+    <td> C/0535/19</td>
+</tr>
+<tr>
+    <td>▪ Termohigrômetro </td>
+    <td>EQ-QS: 012</td>
+    <td></td>
+</tr>
+<tr>
+    <td>Certificado de Calibração n°:</td>
+    <td> </td>
+    <td> C/0535/19</td>
+</tr>
+
+</tbody>
+</table>
+
+<!-- Tabela de Condições Ambientais -->
+
+<table class="tabela_maquina">
+<td class="ativa">Condições Ambientais dos Ensaios</td>
+<tbody>
+<tr>
+    <td>Temperatura de realização do ensaio/análise</td>
+    <td>22°C</td>
+</tr>
+<tr>
+    <td>Condições Ambientais</td>
+    <td></td>
+</tr>
+<tr>
+    <td>Temperatura</td>
+    <td>22°C</td>
+</tr>
+<tr>
+    <td>Umidade</td>
+    <td>50%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<tbody>
+    <tr>
+<td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+<td> <select id="procedimentInput"    name="procediment" >
+<option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade1Input" name="prioridade1" >
+<option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade2Input" name="prioridade2" >
+<option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade3Input" name="prioridade3" >
+<option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade4Input" name="prioridade4" >
+<option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td>
+    </tr>
+  
+</tbody>
+
+<!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
+<p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
+<p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
+<p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
+<table>
+<thead>
+<td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+
+<tr>
+<th>Data de Recepção</th>
+<th>Data de Conclusão</th>
+<th>Responsáveis Técnicos</th>
+<th>Responsáveis Técnicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
+<td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
+<td>"Leonardo Martins T.<br>Técnico de Laboratório"
+<td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
+</tr>
+</tbody>
+</table>
+<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+
+</h4>
 
 <!-- ainda preciso ver oque disso realmente é importante  -->
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
 
 <button class="bts" type="submit" name="submit">Cadastrar</button>
-    </form>
+</form>
 </div>
 
 </body>

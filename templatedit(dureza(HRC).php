@@ -350,7 +350,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         
                 <h2>Resultados</h2>
                 <table>
-                    <tr> <?php echo $_SESSION['material']; ?> <th>
+                    <tr> <?php echo $_SESSION['material']; ?>  Mesmo que não mude, reescreva o valor</tr>
                 <p>Região</p>
                 
                 <th class="left-column">Brinell (HBw)</th>
@@ -446,51 +446,49 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </div>
                 <tbody>
                     <tr>
-                <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-            <td> <select id="procedimentInput"    name="procediment" >
-            <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade1Input" name="prioridade1" >
-            <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade2Input" name="prioridade2" >
-            <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade3Input" name="prioridade3" >
-            <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade4Input" name="prioridade4" >
-            <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td>
+                    <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+        <td> <select id="procedimentInput"    name="procediment" >
+        <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        </select></td><br>
+        <td> <select id="prioridade1Input" name="prioridade1" >
+        <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        </select></td><br>
+        <td> <select id="prioridade2Input" name="prioridade2" >
+        <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
+        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        </select></td><br>
+        <td> <select id="prioridade3Input" name="prioridade3" >
+        <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
+        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        </select></td><br>
+        <td> <select id="prioridade4Input" name="prioridade4" >
+        <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
+        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        </select></td>
                     </tr>
-                  
                 </tbody>
-
                 <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
                 <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
                 <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>

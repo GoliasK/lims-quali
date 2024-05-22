@@ -351,7 +351,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
@@ -359,7 +359,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
@@ -367,7 +367,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
@@ -375,7 +375,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
@@ -383,7 +383,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td>

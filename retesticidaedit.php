@@ -550,7 +550,7 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
 
         lerArquivo.readAsDataURL(carregarImagem);  
        }
-    
+    }
   </script>
 </body>
 
