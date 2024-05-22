@@ -14,7 +14,6 @@
             padding: 10px;
             height: 30px;
         }
-
         .table-container {
             display: flex;
             justify-content: space-between;
@@ -26,85 +25,80 @@
         .table-container table {
             width: 100%;
         }
-
         input[type="number"] {
-    width: 55px; /* Define a largura desejada */
-    height: 22px; /* Define a altura desejada */
-    border: none; /* Remove a borda */
-
-    text-align: center; /* Centraliza o texto horizontalmente */
-    padding: 0; /* Remove o preenchimento interno */
-
-    background-color: #221d1d; /* Define a cor de fundo */
-    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
-    }
+        width: 55px; /* Define a largura desejada */
+        height: 22px; /* Define a altura desejada */
+        border: none; /* Remove a borda */
+        text-align: center; /* Centraliza o texto horizontalmente */
+        padding: 0; /* Remove o preenchimento interno */
+        background-color: #221d1d; /* Define a cor de fundo */
+        color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+        }
         body {
         font-family: Arial, sans-serif;
         margin: 0;
         padding: 0;
         background-color: #f0f0f0; /* Defina a cor de fundo da página */
-    }
-    table {
-        width: 100%;
-        max-width: 1920px; /* Defina o tamanho máximo da tabela */
-        margin: 0 auto; /* Centraliza a tabela na página */
-        border-collapse: collapse;
-    }
-    table td {
-        padding: 10px; /* Espaçamento entre as células */
-        border: 1px solid #ccc; /* Borda entre as células */
-    }
-
-    input[type="text"] {
-        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-        text-align: center; /* Alinha o texto centralmente */
-    }
-    .titulo-destaque{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    .left-column, .right-column {
-        width: 50%;
-        text-align: center; /* Centraliza o conteúdo na coluna */
-    }
-    .bts{
-    background-color: transparent;
-    border: 1px solid #ccc;
-    color: #555;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-    }
-    .escolha_titulo{
-    font-size: 32px;
-    }
-    .table-container {
-    display: flex;
-    width: 800;
-    margin: 10px;
-    }
-    .tabela_maquina{
-    border-collapse: collapse;
-
-    width: 800; /* Ajuste conforme necessário */
-        margin-right: 10px; /* Espaço entre as tabelas */
+        }
+        table {
+            width: 100%;
+            max-width: 1920px; /* Defina o tamanho máximo da tabela */
+            margin: 0 auto; /* Centraliza a tabela na página */
+            border-collapse: collapse;
+        }
+        table td {
+            padding: 10px; /* Espaçamento entre as células */
+            border: 1px solid #ccc; /* Borda entre as células */
+        }
+        input[type="text"] {
+            width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+            background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+            text-align: center; /* Alinha o texto centralmente */
+        }
+        .titulo-destaque{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .left-column, .right-column {
+            width: 50%;
+            text-align: center; /* Centraliza o conteúdo na coluna */
+        }
+        .bts{
+        background-color: transparent;
+        border: 1px solid #ccc;
+        color: #555;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
         display: inline-block;
-    }
-    th, td {
-        border: 1px solid black;
-        padding: 8px;
-        text-align: left;
-    }
-    .ativa{
-        border: 0px;
-    }
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        .escolha_titulo{
+        font-size: 32px;
+        }
+        .table-container {
+        display: flex;
+        width: 800;
+        margin: 10px;
+        }
+        .tabela_maquina{
+            border-collapse: collapse;
+            width: 800; /* Ajuste conforme necessário */
+            margin-right: 10px; /* Espaço entre as tabelas */
+            display: inline-block;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        .ativa{
+            border: 0px;
+        }
     </style>
 </head>
 <body>
@@ -160,10 +154,10 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
-                FROM ensaio_durezahb 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahrc, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
+                FROM ensaio_durezahrc 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahb WHERE id = '$ordem_servico')";
+                AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahrc WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
     
 if ($result_revisao) {
@@ -176,8 +170,8 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-        // Armazena também o valor de ensaio_durezahb
-    $ensaio_durezahb = $row['ensaio_durezahb'];
+        // Armazena também o valor de ensaio_durezahrc
+    $ensaio_durezahrc = $row['ensaio_durezahrc'];
         $nucleo1     =  $row['nucleo1'];
         $nucleo2     =  $row['nucleo2'];
         $nucleo3     =  $row['nucleo3'];
@@ -195,9 +189,8 @@ if ($result_revisao) {
         $superficie2 =  $row['superficie2'];
         $superficie3 =  $row['superficie3'];
         $superficiem =  $row['superficiem'];
-        $ensaio_durezahb  =$row['ensaio_durezahb'];
         $sponton     =  $row['sponton'];
-    // Agora você pode usar $max_revisao e $ensaio_durezahb como desejado
+    // Agora você pode usar $max_revisao e $ensaio_durezahrc como desejado
     $revisao = $max_revisao;
 } else {
     // Se houver um erro na consulta
@@ -377,7 +370,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <th><input type="number" id="ponton1" name="nucleo1" placeholder="<?php echo $nucleo1 ?>" step="0.001"></th>
             <th><input type="number" id="ponton2" name="nucleo2" placeholder="<?php echo $nucleo2 ?>" step="0.001"></th>
             <th><input type="number" id="ponton3" name="nucleo3" placeholder="<?php echo $nucleo3 ?>" step="0.001"></th>
-            <th><input type="number" id="medion"  name="nucleom" placeholder=" " step="0.001" readonly></th>
+            <th><input type="number" id="medion"  name="nucleom" placeholder="<?php echo $nucleom ?>" step="0.001" readonly></th>
             <th><input type="number" id="pontonn" name="nponton" placeholder="<?php echo $nponton ?>" step="0.001"></th>
         </tr>
         <tr>
@@ -385,7 +378,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <th><input type="number" id="pontos1" name="superficie1" placeholder="<?php echo $superficie1 ?>" step="0.001"></th>
             <th><input type="number" id="pontos2" name="superficie2" placeholder="<?php echo $superficie2 ?>" step="0.001"></th>
             <th><input type="number" id="pontos3" name="superficie3" placeholder="<?php echo $superficie3 ?>" step="0.001"></th>
-            <th><input type="number" id="medios"  name="superficiem" placeholder=" " step="0.001" readonly></th>
+            <th><input type="number" id="medios"  name="superficiem" placeholder="<?php echo $superficiem ?>" step="0.001" readonly></th>
             <th><input type="number" id="pontons" name="sponton"     placeholder="<?php echo $sponton     ?>" step="0.001"></th>
         </tr>
                 </table>
@@ -403,10 +396,10 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <table class="tabela_maquina">
             <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
             <tbody>
-            <tr>
-                    <td>▪ Durômetro Vickers marca Microtest:</td>
-                    <td></td>
-                    <td>Modelo 3212B HV5 </td>
+                <tr>
+                    <td>▪ Durômetro de Bancada  Modelo:</td>
+                    <td>EQ-QS 002:</td>
+                    <td>Modelo: Fixo-Test 737L </td>
                 </tr>
                 <tr>
                     <td>Certificado de Calibração n°:</td>
@@ -453,46 +446,47 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </div>
                 <tbody>
                     <tr>
-                    <td> <select id="procedimentInput" name="procediment" >
-                            <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select></td><br>
-                        <td> <select id="prioridade1Input" name="prioridade1" >
-                            <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select></td><br>
-                        <td> <select id="prioridade2Input" name="prioridade2" >
-                            <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select></td><br>
-                        <td> <select id="prioridade3Input" name="prioridade3" >
-                            <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select></td><br>
-                        <td> <select id="prioridade4Input" name="prioridade4" >
-                            <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
-                        </select></td>
+                <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+            <td> <select id="procedimentInput"    name="procediment" >
+            <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select></td><br>
+            <td> <select id="prioridade1Input" name="prioridade1" >
+            <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select></td><br>
+            <td> <select id="prioridade2Input" name="prioridade2" >
+            <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select></td><br>
+            <td> <select id="prioridade3Input" name="prioridade3" >
+            <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select></td><br>
+            <td> <select id="prioridade4Input" name="prioridade4" >
+            <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select></td>
                     </tr>
                   
                 </tbody>

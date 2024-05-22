@@ -90,11 +90,12 @@
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 break;
             case 'ensaio_durezaHRC':
-                echo "<h2>Relatório do Teste de Ensaio de Dureza HB</h2>";
+                echo "<h2>Relatório do Teste de Ensaio de Dureza HRC</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location:templatedit(dureza(HRC).php");
                 break;
             case 'ensaio_durezaHB':
-                echo "<h2>Relatório do Teste de Ensaio de Dureza HRC</h2>";
+                echo "<h2>Relatório do Teste de Ensaio de Dureza HB</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 header("Location:templatedit(dureza(HB)).php"); 
                 break;

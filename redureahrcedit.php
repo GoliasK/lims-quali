@@ -31,17 +31,25 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 
-
-
-
-
-
-
-
-
-
-
-
+$nucleo1     = $_POST['nucleo1'];
+$nucleo2     = $_POST['nucleo2'];
+$nucleo3     = $_POST['nucleo3'];
+$nucleom     = $_POST['nucleom'];
+$nponton     = $_POST['nponton'];
+$sponton     = $_POST['sponton'];
+$endereco    = $_POST['endereco'];
+$conclusao   = $_POST['conclusao'];
+$superficie1 = $_POST['superficie1'];
+$superficie2 = $_POST['superficie2'];
+$superficie3 = $_POST['superficie3'];
+$superficiem = $_POST['superficiem'];
+$comentarios = $_POST['comentarios'];
+$procediment = $_POST['procediment'];
+$prioridade1 = $_POST['prioridade1'];
+$prioridade2 = $_POST['prioridade2'];
+$prioridade3 = $_POST['prioridade3'];
+$prioridade4 = $_POST['prioridade4'];
+$num_relatorio = $_POST['num_relatorio'];
 
 switch ($procediment) {
   case 1:
@@ -191,8 +199,6 @@ $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
 echo "<script>
 document.getElementById('pontons').value = $pontons;
 </script>";
-
-
 
 ?>
 
