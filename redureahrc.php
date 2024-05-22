@@ -16,7 +16,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb  FROM ensaio_durezahb WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahrc  FROM ensaio_durezahrc WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -25,7 +25,7 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $ensaio_durezahb = $row['ensaio_durezahb'];
+    $ensaio_durezahrc = $row['ensaio_durezahrc'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
@@ -44,7 +44,7 @@ if (is_writable('image-app/uploads/') === false) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "03";
+$cod_teste = "05";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
@@ -73,7 +73,7 @@ echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
 echo "procedimento: "           . $procediment             . "<br>";
-echo "ensaio_durezahb: "  . $ensaio_durezahb   . "<br>";
+echo "ensaio_durezahrc: "  . $ensaio_durezahrc   . "<br>";
 echo "Codigo"                   . $cliente_id              . "<br>";
 $estadoSql =1;
 $procediment_ = '';
@@ -81,7 +81,7 @@ $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
-switch ($procediment) {
+  switch ($procediment) {
   case 1:
       $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
       break;
@@ -98,9 +98,8 @@ switch ($procediment) {
       $procediment_ ="5";
   default:
       echo  " ";
-      break;
-}
-switch ($prioridade1) {
+      break;}
+  switch ($prioridade1) {
     case 1:
         $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
         break;
@@ -117,8 +116,7 @@ switch ($prioridade1) {
         $prioridade_1 = "5";
     default:
         echo " ";
-        break;
-  }
+        break;}
   switch ($prioridade2) {
     case 1:
         $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
@@ -136,8 +134,7 @@ switch ($prioridade1) {
         $prioridade_2 = "5";
     default:
         echo " ";
-        break;
-  }
+        break; }
   switch ($prioridade3) {
     case 1:
         $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
@@ -155,8 +152,7 @@ switch ($prioridade1) {
         $prioridade_3 = "5";
     default:
         echo "";
-        break;
-  }
+        break;}
   switch ($prioridade4) {
     case 1:
         $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
@@ -174,23 +170,21 @@ switch ($prioridade1) {
         $prioridade_4 = "5";
     default:
         echo " ";
-        break;
-  }
+        break;}
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
-    echo "The uploads directory already exists.";
-}
+    echo "The uploads directory already exists.";}
 if (is_writable('image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
-    echo "The uploads directory is writable.";
-}
+    echo "The uploads directory is writable.";}
 $estadoSql = 1;
 $id =$_SESSION['id'];
+$comentarios = $_POST['comentarios'];
   $sql_insert = "INSERT INTO ensaio_durezahrc(COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezaHRC,   revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,   superficie2 )
-                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton','$superficie2')";
+                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahrc', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton','$superficie2')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

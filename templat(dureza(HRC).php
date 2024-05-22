@@ -229,7 +229,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 });
             });
         }
-
         window.onload = function() {
             setupEventListeners(['ponton1', 'ponton2', 'ponton3'], 'medion');
             setupEventListeners(['pontos1', 'pontos2', 'pontos3'], 'medios');
@@ -247,12 +246,10 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
                 <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
-        
                 <h2>Resultados</h2>
                 <table>
                     <tr> <?php echo $_SESSION['material']; ?> <th>
                 <p>Região</p>
-                
                 <th class="left-column">Brinell (HBw)</th>
                 <th class="right-column">Especificado pela norma</th>
                 </table>
@@ -282,15 +279,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <th><input type="number" id="pontons" name="sponton"     placeholder="-" step="0.001"></th>
         </tr>
                 </table>
-        
                 <h2>Conclusão/Observação</h2>
-        
                 <label for="conclusao">Conclusão:</label><br>
                 <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
                 <label for="comentarios">Comentários:</label><br>
                 <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
-                
-        
                 <div class="table-container">
         <!-- Tabela de Equipamentos -->
         <table class="tabela_maquina">

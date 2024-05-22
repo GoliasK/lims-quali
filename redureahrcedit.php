@@ -16,7 +16,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb  FROM ensaio_durezahb WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahrc FROM ensaio_durezahrc WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -25,23 +25,30 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $ensaio_durezahb = $row['ensaio_durezahb'];
+    $ensaio_durezahrc = $row['ensaio_durezahrc'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
+$ano = date("y");
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cod_teste = "03";
+function substituir_php_por_hifen($string) {
+    return empty($string) ? '-' : $string;
+}
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $nucleo1     = $_POST['nucleo1'];
 $nucleo2     = $_POST['nucleo2'];
 $nucleo3     = $_POST['nucleo3'];
 $nucleom     = $_POST['nucleom'];
 $nponton     = $_POST['nponton'];
-$sponton     = $_POST['sponton'];
 $endereco    = $_POST['endereco'];
 $conclusao   = $_POST['conclusao'];
-$superficie1 = $_POST['superficie1'];
-$superficie2 = $_POST['superficie2'];
-$superficie3 = $_POST['superficie3'];
+$sponton     = floatval($_POST['sponton']);
+$superficie1 = floatval($_POST['superficie1']);
+$superficie2 = floatval($_POST['superficie2']);
+$superficie3 = floatval($_POST['superficie3']);
 $superficiem = $_POST['superficiem'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -49,7 +56,6 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$num_relatorio = $_POST['num_relatorio'];
 
 switch ($procediment) {
   case 1:
@@ -159,8 +165,8 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_durezahrc(COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezaHRC,   revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,  superficie2        )
-                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
+  $sql_insert = "INSERT INTO ensaio_durezahrc(COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezaHRC,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,      superficie2 )
+                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahrc', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -182,7 +188,6 @@ $text12 ='Certificado Calibração n°	   ' .$cert5;
 $conn->close();
 
 $superficiem = $_POST['superficiem'];
-$sponton = $_POST['sponton'];
 
 // Calculate the value for medios
 $medios = ($superficie1 + $superficie2 + $superficie3) / 3;
