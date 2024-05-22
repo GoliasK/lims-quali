@@ -1,10 +1,238 @@
+<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+<?php
+session_start();
+$ordem_servico = $_SESSION['ordem_servico'] ;
+ini_set('default_charset', 'UTF-8');
+$COD =$_SESSION['cliente']; 
+echo 'cliente ' . $COD. '<br>';
+$versao = $_SESSION['versao'];
+echo $versao . '<br>';
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "relatorios";
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("Conexão falhou: " . $conn->connect_error);
+}
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb  FROM ensaio_durezahb WHERE id = '$ordem_servico'";
+$result_revisao = $conn->query($sql_revisao);
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    if ($row['max_revisao'] !== null) {
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        $max_revisao = 1;
+    }
+    $ensaio_durezahb = $row['ensaio_durezahb'];
+    $revisao = $max_revisao;
+} else {
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
+if (!file_exists('image-app/uploads/')) {
+    mkdir('image-app/uploads/', 0777, true);
+    echo "The uploads directory was created.";
+} else {
+    echo "The uploads directory already exists.";
+}
+if (is_writable('image-app/uploads/') === false) {
+    echo "The uploads directory is not writable.";
+} else {
+    echo "The uploads directory is writable.";
+}
+$ano = date("y");
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cod_teste = "03";
+function substituir_php_por_hifen($string) {
+    return empty($string) ? '-' : $string;
+}
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
+$nucleo1     = $_POST['nucleo1'];
+$nucleo2     = $_POST['nucleo2'];
+$nucleo3     = $_POST['nucleo3'];
+$nucleom     = $_POST['nucleom'];
+$nponton     = $_POST['nponton'];
+$sponton     = $_POST['sponton'];
+$endereco    = $_POST['endereco'];
+$conclusao   = $_POST['conclusao'];
+$superficie1 = $_POST['superficie1'];
+$superficie2 = $_POST['superficie2'];
+$superficie3 = $_POST['superficie3'];
+$superficiem = $_POST['superficiem'];
+$comentarios = $_POST['comentarios'];
+$procediment = $_POST['procediment'];
+$prioridade1 = $_POST['prioridade1'];
+$prioridade2 = $_POST['prioridade2'];
+$prioridade3 = $_POST['prioridade3'];
+$prioridade4 = $_POST['prioridade4'];
 
+echo $num_relatorio . '<br>';
+echo "conclusao: "              . $conclusao               . "<br>";
+echo "comentarios: "            . $comentarios             . "<br>";
+echo "procedimento: "           . $procediment             . "<br>";
+echo "ensaio_durezahb: "  . $ensaio_durezahb   . "<br>";
+echo "Codigo"                   . $cliente_id              . "<br>";
+$estadoSql =1;
+$procediment_ = '';
+$prioridade_1 = '';
+$prioridade_2 = '';
+$prioridade_3 = '';
+$prioridade_4 = '';
+switch ($procediment) {
+  case 1:
+      $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+      break;
+  case 2:
+      $procediment_ = "ASTM E 3 e ASTM E 112.";
+      break;
+  case 3:
+      $procediment_ = "3";
+      break;
+  case 4:
+    $procediment_ ="4";
+      break;
+    case 5:
+      $procediment_ ="5";
+  default:
+      echo  " ";
+      break;
+}
+switch ($prioridade1) {
+    case 1:
+        $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        break;
+    case 2:
+        $prioridade_1 = "ASTM E 3 e ASTM E 112.";
+        break;
+    case 3:
+        $prioridade_1 = "3";
+        break;
+    case 4:
+        $prioridade_1 = "4";
+        break;
+    case 5:
+        $prioridade_1 = "5";
+    default:
+        echo " ";
+        break;
+  }
+  switch ($prioridade2) {
+    case 1:
+        $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        break;
+    case 2:
+        $prioridade_2 = "ASTM E 3 e ASTM E 112.";
+        break;
+    case 3:
+        $prioridade_2 = "3";
+        break;
+    case 4:
+      $prioridade_2 = "4";
+        break;
+    case 5:
+        $prioridade_2 = "5";
+    default:
+        echo " ";
+        break;
+  }
+  switch ($prioridade3) {
+    case 1:
+        $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        break;
+    case 2:
+        $prioridade_3 = "ASTM E 3 e ASTM E 112.";
+        break;
+    case 3:
+        $prioridade_3 = "3";
+        break;
+    case 4:
+        $prioridade_3 = "4";
+        break;
+    case 5:
+        $prioridade_3 = "5";
+    default:
+        echo "";
+        break;
+  }
+  switch ($prioridade4) {
+    case 1:
+        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        break;
+    case 2:
+        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
+        break;
+    case 3:
+        $prioridade_4 = "3";
+        break;
+    case 4:
+        $prioridade_4 = "4";
+        break;
+    case 5:
+        $prioridade_4 = "5";
+    default:
+        echo " ";
+        break;
+  }
+if (!file_exists('image-app/uploads/')) {
+    mkdir('image-app/uploads/', 0777, true);
+    echo "The uploads directory was created.";
+} else {
+    echo "The uploads directory already exists.";
+}
+if (is_writable('image-app/uploads/') === false) {
+    echo "The uploads directory is not writable.";
+} else {
+    echo "The uploads directory is writable.";
+}
+$estadoSql = 1;
+$id =$_SESSION['id'];
+  $sql_insert = "INSERT INTO ensaio_durezahrc(COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezaHRC,   revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,  superficie2        )
+                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
+if ($conn->query($sql_insert) === TRUE) {
+    echo "Dados inseridos com sucesso!";
+} else {
+    echo "Erro ao inserir dados: " . $conn->error;
+}
+$text1 = 'Equipamentos utilizados na realização dos ensaios';
+$text2 ='Condições ambientais dos ensaios';
+$cert1 = 'EQ-QS 002: Modelo: Fixo-Test 737L';
+$cert5 ='C/0535/19';
+$text3 ='   Durômetro de Bancada ' . $cert1;
+$text4 ='Temperatura de realização do ensaio/análise';
+$text5 ='Certificado Calibração n°:         '. $cert5;
+$text6 ='Condições Ambientais';
+$cert2 ='EQ-QS: 008';
+$text7 ='    Termohigrômetro:                  ' .$cert2;
+$text8 ='Temperatura          22°C';
+$text10 ='Umidade		50%';
+$text12 ='Certificado Calibração n°	   ' .$cert5;
+$conn->close();
 
+$superficiem = $_POST['superficiem'];
+$sponton = $_POST['sponton'];
 
+// Calculate the value for medios
+$medios = ($superficie1 + $superficie2 + $superficie3) / 3;
 
+// Update the value for medios in the form
+echo "<script>
+document.getElementById('medios').value = $medios;
+</script>";
 
-<div id="header">
+// Calculate the value for pontons
+$pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
+
+// Update the value for pontons in the form
+echo "<script>
+document.getElementById('pontons').value = $pontons;
+</script>";
+
+?>
+
+  <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
@@ -132,14 +360,14 @@ ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 10, 'F');
+doc.rect(9, ypagina, 191, 12, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
  
 addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                           Especificado', 12, ypagina, maxWidth);
-
+ypagina +=2;
 addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 003                           Média                     Brinell (HBw)	', 32, ypagina, maxWidth);
 ypagina -= 3;
 
@@ -166,18 +394,19 @@ doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo1)); ?>, x + 1, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 35, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 138, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 107, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
 doc.setFontStyle('bold');
-doc.text("Superficie", 10, y);
+y += 6; 
+doc.text("Superficie", 10, y+2);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 1, y);
+doc.text(<?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 1, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($superficie2)); ?>, x + 35, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 138, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 107, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
 
- yLinha = y+4;
+ yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 if(ypagina<140){
     ypagina = 140;
@@ -192,9 +421,9 @@ doc.setFontSize(9);
 // Texto de conclusão 
 // s0 funciona e é basicamente acom esse limite 4, 
 
-ypagina += 6;
+ypagina += 8;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 4;
+ypagina += 6;
 addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 
@@ -221,13 +450,12 @@ addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text7 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+
+
 
 //-----------------
 if(ypagina+6<220){
