@@ -227,7 +227,7 @@ document.getElementById('medios').value = $medios;
 </script>";
 
 // Calculate the value for pontons
-$pontons = $superficie1 + $superficie2 + $superficie3 + $superficiem + $sponton;
+$pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
 
 // Update the value for pontons in the form
 echo "<script>
@@ -410,7 +410,7 @@ doc.text(<?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2
 doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 107, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
 
- yLinha = y+4;
+ yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 if(ypagina<140){
     ypagina = 140;
@@ -425,9 +425,9 @@ doc.setFontSize(9);
 // Texto de conclusão 
 // s0 funciona e é basicamente acom esse limite 4, 
 
-ypagina += 6;
+ypagina += 8;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 4;
+ypagina += 6;
 addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 
