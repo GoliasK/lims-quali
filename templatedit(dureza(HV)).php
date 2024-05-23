@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gerar PDF com imagem</title>
+<style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: center;
+            padding: 10px;
+            height: 30px;
+        }
+
+        .table-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            margin-left: 250px;
+            margin-right: 250px;
+            max-width: 1000px; 
+        }
+        .table-container table {
+            width: 100%;
+        }
+
+        input[type="number"] {
+    width: 55px; /* Define a largura desejada */
+    height: 22px; /* Define a altura desejada */
+    border: none; /* Remove a borda */
+
+    text-align: center; /* Centraliza o texto horizontalmente */
+    padding: 0; /* Remove o preenchimento interno */
+
+    background-color: #221d1d; /* Define a cor de fundo */
+    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+    }
+        body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f0f0; /* Defina a cor de fundo da página */
+    }
+    table {
+        width: 100%;
+        max-width: 1920px; /* Defina o tamanho máximo da tabela */
+        margin: 0 auto; /* Centraliza a tabela na página */
+        border-collapse: collapse;
+    }
+    table td {
+        padding: 10px; /* Espaçamento entre as células */
+        border: 1px solid #ccc; /* Borda entre as células */
+    }
+
+    input[type="text"] {
+        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+        text-align: center; /* Alinha o texto centralmente */
+    }
+    .titulo-destaque{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .left-column, .right-column {
+        width: 50%;
+        text-align: center; /* Centraliza o conteúdo na coluna */
+    }
+    .bts{
+    background-color: transparent;
+    border: 1px solid #ccc;
+    color: #555;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .escolha_titulo{
+    font-size: 32px;
+    }
+    .table-container {
+    display: flex;
+    width: 800;
+    margin: 10px;
+    }
+    .tabela_maquina{
+    border-collapse: collapse;
+
+    width: 800; /* Ajuste conforme necessário */
+        margin-right: 10px; /* Espaço entre as tabelas */
+        display: inline-block;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+    .ativa{
+        border: 0px;
+    }
+    </style>
+</head>
+<body>
+
+<?php
+session_start();
+$ordem_servico = $_SESSION['ordem_servico'];
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "cadastro";
+
+$conn = new mysqli($servername, $username, $password, $database);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$database_relatorios = "relatorios";
+$ronn = new mysqli($servername, $username, $password, $database_relatorios);
+
+if ($ronn->connect_error) {
+    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
+}
+
+$database_material = "material";
+$port = 3306;
+$monn = new mysqli($servername, $username, $password, $database_material, $port);
+
+if ($monn->connect_error) {
+    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
+}
+// Variáveis do PHP
+$ano = date("y"); // Obtém o ano atual
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+$cod_teste = 1; // Código do teste (fixo neste caso)
+
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
+                FROM ensaio_durezahb 
+                WHERE id = '$ordem_servico' 
+                AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahb WHERE id = '$ordem_servico')";
+$result_revisao = $ronn->query($sql_revisao);
+    
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    // Verifica se a consulta retornou algum resultado
+    if ($row['max_revisao'] !== null) {
+        // Incrementa o valor máximo da revisão em 1
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        // Se não houver registros correspondentes, define a revisão como 1
+        $max_revisao = 1;
+    }
+        // Armazena também o valor de ensaio_durezahb
+    $ensaio_durezahb = $row['ensaio_durezahb'];
+        $nucleo1     =  $row['nucleo1'];
+        $nucleo2     =  $row['nucleo2'];
+        $nucleo3     =  $row['nucleo3'];
+        $nucleom     =  $row['nucleom'];
+        $nponton     =  $row['nponton'];
+        $endereco    =  $row['endereco'];
+        $conclusao   =  $row['conclusao'];
+        $comentarios =  $row['comentarios'];
+        $procediment =  $row['procediment'];
+        $prioridade1 =  $row['prioridade1'];
+        $prioridade2 =  $row['prioridade2'];
+        $prioridade3 =  $row['prioridade3'];
+        $prioridade4 =  $row['prioridade4'];
+        $superficie1 =  $row['superficie1'];
+        $superficie2 =  $row['superficie2'];
+        $superficie3 =  $row['superficie3'];
+        $superficiem =  $row['superficiem'];
+        $ensaio_durezahb  =$row['ensaio_durezahb'];
+        $sponton     =  $row['sponton'];
+    // Agora você pode usar $max_revisao e $ensaio_durezahb como desejado
+    $revisao = $max_revisao;
+} else {
+    // Se houver um erro na consulta
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
+
+$_SESSION['revisao'] = $max_revisao;
+
+
+// Número de relatório
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+
+ $procediment_ = '';
+ $prioridade_1 = '';
+ $prioridade_2 = '';
+ $prioridade_3 = '';
+ $prioridade_4 = '';
+
+ switch ($procediment) {
+    case 1:
+        $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        break;
+    case 2:
+        $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        break;
+    case 3:
+        $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        break;
+    case 4:
+      $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        break;
+      case 5:
+        $procediment_="Procedimento interno IT 001.";
+    default:
+        echo  " ";
+        break;
+  }
+  switch ($prioridade1) {
+      case 1:
+          $prioridade_1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $prioridade_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $prioridade_1 = "Procedimento interno IT 001.";
+      default:
+          echo " ";
+          break;
+    }
+    switch ($prioridade2) {
+      case 1:
+          $prioridade_2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $prioridade_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $prioridade_2 = "Procedimento interno IT 001.";
+      default:
+          echo "";
+          break;
+    }
+    switch ($prioridade3) {
+      case 1:
+          $prioridade_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $prioridade_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $prioridade_3 = "Procedimento interno IT 001.";
+      default:
+          echo "";
+          break;
+    }
+    switch ($prioridade4) {
+      case 1:
+          $prioridade_4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+          break;
+      case 2:
+          $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+          break;
+      case 3:
+          $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+          break;
+      case 4:
+          $prioridade_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+          break;
+      case 5:
+          $prioridade_4 = "Procedimento interno IT 001.";
+      default:
+          echo "";
+          break;
+    }
+  
+
+    // seguinte se ele fizer a parte de conseguir fazer o select do endereço mass caso isso aconteça 
+?>
+ <script>
+        function calculateSumAndAverage(ids, avgId) {
+            let sum = 0;
+            let count = 0;
+            ids.forEach(id => {
+                let value = parseFloat(document.getElementById(id).value);
+                if (!isNaN(value)) {
+                    sum += value;
+                    count++;
+                }
+            });
+            let average = count > 0 ? (sum / count).toFixed(3) : 0;
+            document.getElementById(avgId).value = average;
+        }
+
+        function setupEventListeners(ids, avgId) {
+            ids.forEach(id => {
+                document.getElementById(id).addEventListener('input', () => {
+                    calculateSumAndAverage(ids, avgId);
+                });
+            });
+        }
+
+        window.onload = function() {
+            setupEventListeners(['ponton1', 'ponton2', 'ponton3'], 'medion');
+            setupEventListeners(['pontos1', 'pontos2', 'pontos3'], 'medios');
+        }
+    </script>
+<form id="pdfForm" method="POST" action="redureahvedit.php">
+
+<h1>Ensaio de Microdureeza Vickers (HV)</h1>
+<h2>Informações do Cliente</h2>    
+<p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
+<p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
+<label for="endereco">Endereço:</label>
+<input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
+<h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
+<h2>Teste Solicitado</h2>  
+<p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Microdureeza Vickers (HV)</p>
+
+<h2>Resultados</h2>
+<table>
+    <tr> <?php echo $_SESSION['material']; ?> <th>
+<p>Região</p>
+
+<th class="left-column">Vickers (HV)</th>
+<th class="right-column">Especificado pela norma</th>
+</table>
+<table>
+<tr></tr>   
+<th></th>
+        <th>Ponto 01</th>
+        <th>Ponto 02</th>
+        <th>Ponto 03</th>
+        <th>Média</th>
+        <th>Vickers (HV)</th>
+    </tr>
+    <tr>
+<td>Núcleo</td>
+<th><input type="number" id="ponton1" name="nucleo1" placeholder="<?php echo $nucleo1 ?>" step="0.001"></th>
+<th><input type="number" id="ponton2" name="nucleo2" placeholder="<?php echo $nucleo2 ?>" step="0.001"></th>
+<th><input type="number" id="ponton3" name="nucleo3" placeholder="<?php echo $nucleo3 ?>" step="0.001"></th>
+<th><input type="number" id="medion"  name="nucleom" placeholder="<?php echo $nucleom ?>" step="0.001" readonly></th>
+<th><input type="number" id="pontonn" name="nponton" placeholder="<?php echo $nponton ?>" step="0.001"></th>
+</tr>
+<tr>
+<td>Superficie</td>
+<th><input type="number" id="pontos1" name="superficie1" placeholder="<?php echo $superficie1 ?>" step="0.001"></th>
+<th><input type="number" id="pontos2" name="superficie2" placeholder="<?php echo $superficie2 ?>" step="0.001"></th>
+<th><input type="number" id="pontos3" name="superficie3" placeholder="<?php echo $superficie3 ?>" step="0.001"></th>
+<th><input type="number" id="medios"  name="superficiem" placeholder="<?php echo $superficiem ?>" step="0.001" readonly></th>
+<th><input type="number" id="pontons" name="sponton"     placeholder="<?php echo $sponton     ?>" step="0.001"></th>
+</tr>
+</table>
+
+<h2>Conclusão/Observação</h2>
+
+<label for="conclusao">Conclusão:</label><br>
+<input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao ?>" ><br>
+<label for="comentarios">Comentários:</label><br>
+<input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios ?>" ><br><br>
+
+
+<div class="table-container">
+<!-- Tabela de Equipamentos -->
+<table class="tabela_maquina">
+<td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
+<tbody>
+<tr>
+    <td>▪ Durômetro Vickers marca Microtest</td>
+    <td>EQ-QS 002:</td>
+    <td>Modelo: 3212B HV5 </td>
+</tr>
+<tr>
+    <td>Certificado de Calibração n°:</td>
+    <td></td>
+    <td> C/0535/19</td>
+</tr>
+<tr>
+    <td>▪ Termohigrômetro </td>
+    <td>EQ-QS: 012</td>
+    <td></td>
+</tr>
+<tr>
+    <td>Certificado de Calibração n°:</td>
+    <td> </td>
+    <td> C/0535/19</td>
+</tr>
+
+</tbody>
+</table>
+
+<!-- Tabela de Condições Ambientais -->
+
+<table class="tabela_maquina">
+<td class="ativa">Condições Ambientais dos Ensaios</td>
+<tbody>
+<tr>
+    <td>Temperatura de realização do ensaio/análise</td>
+    <td>22°C</td>
+</tr>
+<tr>
+    <td>Condições Ambientais</td>
+    <td></td>
+</tr>
+<tr>
+    <td>Temperatura</td>
+    <td>22°C</td>
+</tr>
+<tr>
+    <td>Umidade</td>
+    <td>50%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<tbody>
+    <tr>
+<td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+<td> <select id="procedimentInput"    name="procediment" >
+<option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade1Input" name="prioridade1" >
+<option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade2Input" name="prioridade2" >
+<option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade3Input" name="prioridade3" >
+<option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td><br>
+<td> <select id="prioridade4Input" name="prioridade4" >
+<option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
+<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select></td>
+    </tr>
+  
+</tbody>
+
+<!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
+<p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
+<p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
+<p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
+<table>
+<thead>
+<td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+
+<tr>
+<th>Data de Recepção</th>
+<th>Data de Conclusão</th>
+<th>Responsáveis Técnicos</th>
+<th>Responsáveis Técnicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
+<td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
+<td>"Leonardo Martins T.<br>Técnico de Laboratório"
+<td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
+</tr>
+</tbody>
+</table>
+<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+
+</h4>
+
+<!-- ainda preciso ver oque disso realmente é importante  -->
+<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
+
+<button class="bts" type="submit" name="submit">Cadastrar</button>
+</form>
+</div>
+
+</body>
+</html>

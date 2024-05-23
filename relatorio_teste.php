@@ -100,9 +100,10 @@
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 header("Location: templat(dureza(HB)).php");
                 break;
-            case 'ensaio_durezahv':
+            case 'ensaio_durezaHV':
                 echo "<h2>Relatório do Teste de Ensaio de Dureza HV</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location: templat(dureza(HV)).php");
                 break;
             case 'ensaio_dureza_N133_HV':
                 echo "<h2>Relatório do Teste de Ensaio de Dureza N133 HV</h2>";

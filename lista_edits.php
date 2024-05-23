@@ -246,6 +246,7 @@ $tiposTesteDestacados = [
     'analise_quimica',
     'ensaio_durezaHRC',
     'ensaio_durezaHB',
+    'ensaio_durezaHV',
     'ensaio_flangamento',
     'ensaio_tracao',
 ];
