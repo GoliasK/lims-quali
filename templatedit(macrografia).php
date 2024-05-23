@@ -138,7 +138,7 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         $image_path = $uploadFile;
 
         // Atualizar caminho da imagem no banco de dados
-        $sql_update_image = "UPDATE analise_metalografica SET image_path = '$image_path' WHERE id = '$ordem_servico'";
+        $sql_update_image = "UPDATE analise_macrografica SET image_path = '$image_path' WHERE id = '$ordem_servico'";
         if (!$ronn->query($sql_update_image)) {
             echo "Erro ao atualizar caminho da imagem: " . $ronn->error;
         }
@@ -146,10 +146,10 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
-                FROM analise_metalografica 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
+                FROM analise_macrografica 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
+                AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -159,7 +159,7 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $analise_metalografica = $row['analise_metalografica'];
+    $analise_macrografica = $row['analise_macrografica'];
     $num_relatorio         = $row['num_relatorio'];
     $conclusao    = $row['conclusao'];
     $image_path   = $row['image_path'];

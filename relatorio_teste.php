@@ -32,7 +32,7 @@
         switch ($tipoTeste) {
             case 'analise_falhas':
                 echo "<h2>Relatório do Teste de Análise Falhas</h2>";
-                header("Location: templat(falha).php");
+               // header("Location: templat(falha).php");
                 break;
             case 'analise_macrografica':
                 echo "<h2>Relatório do Teste de Análise Macrográfica</h2>";

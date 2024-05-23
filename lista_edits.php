@@ -1,3 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .button-highlight {
+            background-color: #4CAF50; /* Green */
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Teste</th>
+            <th>Estado</th>
+        </tr>
 <?php
  session_start(); // Inicie a sessão
 $ordem_servico = $_POST['ordem_servico'];
@@ -77,13 +113,6 @@ if ($result4){
     echo "Error fetching version: " . $conn->error;
 }
 $_SESSION['material'] = $material;
-// Consulta SQL para obter o valor de ensaio_tracao
-// $stmt = $conn->prepare("SELECT ensaio_tracao FROM ensaio_tracao WHERE versao = :versao ORDER BY versao DESC LIMIT 1");
-// $stmt->bindParam(':versao', $_SESSION['versao']);
-// $stmt->execute();
-// $ensaio_tracao = $stmt->fetchColumn();cliente_id
-// $_SESSION['ordem_servico'] = $ordem_servico;
-// echo $ordem_servico;
 
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, cliente_id, data_entrada,	data_prevista FROM amostra WHERE id=?  ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
@@ -186,7 +215,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
         if ($result) {
             $rowEstado = $result->fetch_assoc();
             $estado = isset($rowEstado['estadoSql']) ? $rowEstado['estadoSql'] : null;
-            
+
             // Define a classe com base no estado
             switch ($estado) {
                 case 0:
@@ -202,154 +231,29 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
                     $class = "";
                     break;
             }
-            // Exibir o teste com o estado e a classe correspondente
-            echo "<a href='relatorio_edits.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}'>{$tipoTeste} ({$estado})</a> echo $class;<br>";
-        } 
-    } 
+            // Exibir o teste com o estado e a classe correspondente como um botão
+            echo "<tr>
+                    <td>{$tipoTeste}</td>
+                    <td><a href='relatorio_edits.php?ordem_servico={$ordem_servico}&tipo_teste={$tipoTeste}' class='button-highlight'>{$estado}</a></td>
+                  </tr>";
+        }
+    }
 }
 
-$endereco = "SELECT endereco FROM ensaio_tracao WHERE id = $ordem_servico ORDER BY id DESC LIMIT 1";
-$result = $ronn->query($endereco);
+$tiposTesteDestacados = [
+    'analise_macrografica',
+    'analise_metalografica',
+    'analise_quimica',
+    'ensaio_durezaHRC',
+    'ensaio_durezaHB',
+    'ensaio_flangamento',
+    'ensaio_tracao',
+];
 
-if ($result->num_rows > 0) {
-    // Extrai o resultado da consulta
-    $row = $result->fetch_assoc();
-    $endereco = $row["endereco"];
-    echo 'O endereço é: ' . $endereco;
-} else {
-    echo 'Nenhum resultado encontrado.';
+foreach ($tiposTesteDestacados as $tipoTeste) {
+    exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
 }
-
-// Uso da função
-$tipoTeste = 'analise_falhas';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-$tipoTeste = 'analise_macrografica';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-// Uso da função para 'macrografia_ASMED1'
-$tipoTeste = 'macrografia_ASMED1';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'macrografica_ASME_IX'
-$tipoTeste = 'macrografica_ASME_IX';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'analise_metalografica'
-$tipoTeste = 'analise_metalografica';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'analise_quimica'
-$tipoTeste = 'analise_quimica';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'camada_endurecida'
-$tipoTeste = 'camada_endurecida';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'impacto_charpy'
-$tipoTeste = 'impacto_charpy';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_achatamento'
-$tipoTeste = 'ensaio_achatamento';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-// Uso da função para 'ensaio_achatamento_reverso'
-$tipoTeste = 'ensaio_achatamento_reverso';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_corrosao_G36'
-$tipoTeste = 'ensaio_corrosao_G36';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_corrosão_G48'
-$tipoTeste = 'ensaio_corrosão_G48';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_desgaste'
-$tipoTeste = 'ensaio_desgaste';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_dobramento_face_raiz_AWSD1'
-$tipoTeste = 'ensaio_dobramento_face_raiz_AWSD1';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_dobramento_face_raiz_ASME'
-$tipoTeste = 'ensaio_dobramento_face_raiz_ASME';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_dobramento_lateral_ASME'
-$tipoTeste = 'ensaio_dobramento_lateral_ASME';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_dobramento_lateral_AWSD1'
-$tipoTeste = 'ensaio_dobramento_lateral_AWSD1';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-// Uso da função para 'ensaio_durezaHRC'
-$tipoTeste = 'ensaio_durezaHRC';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_durezaHB'
-$tipoTeste = 'ensaio_durezaHB';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_durezaHV'
-$tipoTeste = 'ensaio_durezaHV';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_dureza_N133_HV'
-$tipoTeste = 'ensaio_dureza_N133_HV';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_expansao'
-$tipoTeste = 'ensaio_expansao';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_flangamento'
-$tipoTeste = 'ensaio_flangamento';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_nick_breack'
-$tipoTeste = 'ensaio_nick_breack';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-// Uso da função para 'ensaio_tracao'
-$tipoTeste = 'ensaio_tracao';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-
-// Uso da função para 'ensaio_tracao_solda_AWSD1'
-$tipoTeste = 'ensaio_tracao_solda_AWSD1';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'ensaio_tracao_solda_ASME_IX'
-$tipoTeste = 'ensaio_tracao_solda_ASME_IX';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'teste_de_fratura_ASME_IX'
-$tipoTeste = 'teste_de_fratura_ASME_IX';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'teste_fratura_AWS1'
-$tipoTeste = 'teste_fratura_AWS1';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'tratamento_térmico_CPS'
-$tipoTeste = 'tratamento_térmico_CPS';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'medicao_camada_endurecimento'
-$tipoTeste = 'medicao_camada_endurecimento';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'qualificação'
-$tipoTeste = 'qualificação';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-// Uso da função para 'especificacao'
-$tipoTeste = 'especificacao';
-exibirTeste($tipoTeste, $ordem_servico, $data, $ronn);
-
-
-$stmtc->close(); // Fecha a conexão com o banco de dados
-$conn->close(); // Fecha a conexão com o banco de dados
-
- ?>
+?>
+</table>
+</body>
+</html>
