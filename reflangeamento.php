@@ -207,8 +207,8 @@ if ($conn->query($sql_insert) === TRUE) {
 }
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal ' . $cert1;
+$cert1 = 'EQ-QS:0020 ';
+$text3 ='    Máquina Universal de Ensaio de Tração Fabricante Wolpert-Werke GMBH TestA 600KN   ' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
 $text5 ='Certificado Calibração n°:           '. $cert1;
 $text6 ='Condições Ambientais';

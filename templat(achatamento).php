@@ -168,8 +168,8 @@ if ($result_revisao) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 ?>
-<form id="pdfForm" method="POST" action="reflangeamento.php"  enctype="multipart/form-data">
-    <h1> Ensaio de Flangeamento</h1>
+<form id="pdfForm" method="POST" action="reachamento.php"  enctype="multipart/form-data">
+    <h1> Ensaio de Achatamento</h1>
     <h2>Informações do Cliente</h2>    
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
@@ -177,17 +177,20 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <input type="text" id="endereco" name="endereco" value="  " ><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
     <h2>Teste Solicitado</h2>  
-    <p>Teste(s)/Análise(s) Solicitado(a):  Ensaio Flangamento</p>
+    <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Achatamento</p>
     <h2>Resultados</h2>
     <table>
-        <tr> <?php echo $_SESSION['material']; ?> <tr>
+        <tr> <?php echo $_SESSION['material']; ?> </tr><br>
     <th></th>
     <tr>
-        Imagem.<br>
-        <input type="file" name="image"  ><br>
+        Imagem 1.<br>
+        <input type="file" name="image1"  ><br>
+        <label for= "foto1:">Foto 01: Aspectos visual do corpo de prova após o ensaio de achatamento (1ª Etapa)</label><br>
     </tr>
+    Imagem 2.<br>
+        <input type="file" name="image2"  ><br>
+           <label for= "foto2:">Foto 02: Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)</label><br>
     <tr>
-    <label for= "Laudo:">Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento:</label>
     </table>
     <h2>Conclusão/Observação</h2>
     <label for="conclusao">Conclusão:</label><br>

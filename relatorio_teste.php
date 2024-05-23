@@ -56,6 +56,7 @@
             case 'ensaio_achatamento':
                 echo "<h2>Relatório do Teste de Ensaio de Achatamento</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location: templat(achatamento).php");
                 break;
             case 'ensaio_achatamento_reverso':
                 echo "<h2>Relatório do Teste de Ensaio de Achatamento Reverso</h2>";
