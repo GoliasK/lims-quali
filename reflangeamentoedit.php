@@ -344,7 +344,7 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina += 5.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
-doc.addImage('<?php echo $image_date;?>', 'JPEG', 15, ypagina, 180, 75);
+doc.addImage('<?php echo $image_date;?>', 'JPEG', 25, ypagina, 160, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 ypagina = yTbaixo-5.4;
