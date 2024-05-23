@@ -181,83 +181,79 @@ $tmp_name = $_FILES["imagem1Nova"]["tmp_name"];
 $image1FileType = strtolower(pathinfo($_FILES["imagem1Nova"]["name"], PATHINFO_EXTENSION));
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $target_file = $target_dir. $num_relatorio. "-01.". $image1FileType;
-if (!move_uploaded_file($tmp_name, $target_file)) {
-    echo "Sorry, there was an error uploading your file.";
-    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        // Recuperar a imagem antiga
-        $image_path = isset($_POST['image1']) ? $_POST['image1'] : '';
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Recuperar a imagem antiga
+    $image_path = isset($_POST['image1']) ? $_POST['image1'] : '';
+
+    // Diretório de upload
+    $uploadDir = 'image-app/uploads/';
     
-        // Diretório de upload
-        $uploadDir = 'image-app/uploads/';
-        
-        // Certifique-se de que o diretório de upload existe e é gravável
-        if (!file_exists($uploadDir)) {
-            mkdir($uploadDir, 0777, true);
+    // Certifique-se de que o diretório de upload existe e é gravável
+    if (!file_exists($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    if (isset($_FILES['imagem1Nova']) && $_FILES['imagem1Nova']['error'] == 0) {
+        // Nova imagem enviada
+        $fileTmpPath = $_FILES['imagem1Nova']['tmp_name'];
+        $fileName = $_FILES['imagem1Nova']['name'];
+        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+        $newFileName = $num_relatorio . '-01.' . $fileExtension;
+        $newFilePath = $uploadDir . $newFileName;
+        $destPath = $uploadDir . $newFileName;
+
+        // Mover o arquivo carregado para o diretório de destino
+        if (move_uploaded_file($fileTmpPath, $destPath)) {
+            $image1_path = $destPath;
+        } else {
+            echo "Houve um erro ao mover o arquivo para o diretório de upload.";
         }
-    
-        if (isset($_FILES['imagem1Nova']) && $_FILES['imagem1Nova']['error'] == 0) {
-            // Nova imagem enviada
-            $fileTmpPath = $_FILES['imagem1Nova']['tmp_name'];
-            $fileName = $_FILES['imagem1Nova']['name'];
-            $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
-            $newFileName = $num_relatorio . '-01.' . $fileExtension;
-            $newFilePath = $uploadDir . $newFileName;
-            $destPath = $uploadDir . $newFileName;
-    
-            // Mover o arquivo carregado para o diretório de destino
-            if (move_uploaded_file($fileTmpPath, $destPath)) {
-                $image1_path = $destPath;
-            } else {
-                echo "Houve um erro ao mover o arquivo para o diretório de upload.";
-            }
-        }
-    
-        // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
-        echo "O caminho da imagem a ser usada é: " . $image1_path;
-    } else {
-        echo "Nenhum arquivo foi enviado.";
-    }}
+    }
+
+    // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
+    echo "O caminho da imagem a ser usada é: " . $image1_path;
+} else {
+    echo "Nenhum arquivo foi enviado.";
+}
+
     $tmp_name = $_FILES["imagem2Nova"]["tmp_name"];
   $image2FileType = strtolower(pathinfo($_FILES["imagem2Nova"]["name"], PATHINFO_EXTENSION));
   $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-  $target_file = $target_dir. $num_relatorio. "-01.". $image2FileType;
-if (!move_uploaded_file($tmp_name, $target_file)) {
-        echo "Sorry, there was an error uploading your file.";
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            // Recuperar a imagem antiga
-            $image_path = isset($_POST['image2']) ? $_POST['image2'] : '';
-        
-            // Diretório de upload
-            $uploadDir = 'image-app/uploads/';
-            
-            // Certifique-se de que o diretório de upload existe e é gravável
-            if (!file_exists($uploadDir)) {
-                mkdir($uploadDir, 0777, true);
-            }
-        
-            if (isset($_FILES['imagem2Nova']) && $_FILES['imagem2Nova']['error'] == 0) {
-                // Nova imagem enviada
-                $fileTmpPath = $_FILES['imagem2Nova']['tmp_name'];
-                $fileName = $_FILES['imagem2Nova']['name'];
-                $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
-                $newFileName = $num_relatorio . '-02.' . $fileExtension;
-                $newFilePath = $uploadDir . $newFileName;
-                $destPath = $uploadDir . $newFileName;
-        
-                // Mover o arquivo carregado para o diretório de destino
-                if (move_uploaded_file($fileTmpPath, $destPath)) {
-                    $image2_path = $destPath;
-                } else {
-                    echo "Houve um erro ao mover o arquivo para o diretório de upload.";
-                }
-            }
-        
-            // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
-            echo "O caminho da imagem a ser usada é: " . $image2_path;
-        } else {
-            echo "Nenhum arquivo foi enviado.";
-        }}
+  $target_file = $target_dir. $num_relatorio. "-02.". $image2FileType;
+  if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Recuperar a imagem antiga
+    $image_path = isset($_POST['image2']) ? $_POST['image2'] : '';
 
+    // Diretório de upload
+    $uploadDir = 'image-app/uploads/';
+    
+    // Certifique-se de que o diretório de upload existe e é gravável
+    if (!file_exists($uploadDir)) {
+        mkdir($uploadDir, 0777, true);
+    }
+
+    if (isset($_FILES['imagem2Nova']) && $_FILES['imagem2Nova']['error'] == 0) {
+        // Nova imagem enviada
+        $fileTmpPath = $_FILES['imagem2Nova']['tmp_name'];
+        $fileName = $_FILES['imagem2Nova']['name'];
+        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
+        $newFileName = $num_relatorio . '-02.' . $fileExtension;
+        $newFilePath = $uploadDir . $newFileName;
+        $destPath = $uploadDir . $newFileName;
+
+        // Mover o arquivo carregado para o diretório de destino
+        if (move_uploaded_file($fileTmpPath, $destPath)) {
+            $image2_path = $destPath;
+        } else {
+            echo "Houve um erro ao mover o arquivo para o diretório de upload.";
+        }
+    }
+
+    // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
+    echo "O caminho da imagem a ser usada é: " . $image2_path;
+} else {
+    echo "Nenhum arquivo foi enviado.";
+}
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
