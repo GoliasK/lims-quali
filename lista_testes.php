@@ -128,7 +128,7 @@ $opcoesDestacadas = [
     'ensaio_durezaHB',
     'ensaio_durezaHV',
     'ensaio_flangamento',
-    
+    'ensaio_achatamento',
     'ensaio_tracao'
 ];
 

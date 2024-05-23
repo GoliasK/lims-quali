@@ -56,10 +56,12 @@
             case 'ensaio_achatamento':
                 echo "<h2>Relatório do Teste de Ensaio de Achatamento</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location: templatedit(achatamento).php");
                 break;
             case 'ensaio_achatamento_reverso':
                 echo "<h2>Relatório do Teste de Ensaio de Achatamento Reverso</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                
                 break;
             case 'ensaio_corrosao_G36':
                 echo "<h2>Relatório do Teste de Ensaio de Corrosão G36</h2>";

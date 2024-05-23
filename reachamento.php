@@ -62,7 +62,7 @@ if (is_writable('image1-app/uploads/') === false) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "04";
+$cod_teste = "08";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
@@ -220,7 +220,8 @@ if ($conn->query($sql_insert) === TRUE) {
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS:0020 ';
-$text3 ='    Máquina Universal de Ensaio de Tração Fabricante Wolpert-Werke GMBH TestA 600KN   ' . $cert1;
+$text3 ='    Máquina Universal de Ensaio de Tração   ' ;
+$fabricante = 'Fabricante Wolpert-Werke GMBH TestA 600KN ';
 $text4 ='Temperatura de realização do ensaio/análise';
 $text5 ='Certificado Calibração n°:           '. $cert1;
 $text6 ='Condições Ambientais';
@@ -402,13 +403,14 @@ doc.setFontStyle('normal');
 addNTextWithLineBreak('<?php echo $text3 ?>', 9, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text5 ?>', 9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $fabricante ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>', 9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9 ?>',  9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text9 ?>',  9,  ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
