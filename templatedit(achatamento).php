@@ -4,124 +4,112 @@
 <meta charset="UTF-8">
 <title>Gerar PDF com imagem</title>
 <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid #dddddd;
-            text-align: center;
-            padding: 10px;
-            height: 30px;
-        }
-        .table-container {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 8px;
-            margin-left: 250px;
-            margin-right: 250px;
-            max-width: 1000px; 
-        }
-        .table-container table {
-            width: 100%;
-        }
-        input[type="number"] {
-        width: 55px; /* Define a largura desejada */
-        height: 22px; /* Define a altura desejada */
-        border: none; /* Remove a borda */
-        text-align: center; /* Centraliza o texto horizontalmente */
-        padding: 0; /* Remove o preenchimento interno */
-        background-color: #221d1d; /* Define a cor de fundo */
-        color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
-        }
-        body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f0f0f0; /* Defina a cor de fundo da página */
-        }
-        table {
-        width: 100%;
-        max-width: 1920px; /* Defina o tamanho máximo da tabela */
-        margin: 0 auto; /* Centraliza a tabela na página */
-        border-collapse: collapse;
-        }
-        table td {
-        padding: 10px; /* Espaçamento entre as células */
-        border: 1px solid #ccc; /* Borda entre as células */
-        }
-        input[type="text"] {
-        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-        text-align: center; /* Alinha o texto centralmente */
-        }
-        .titulo-destaque{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        }
-        .left-column, .right-column {
-        width: 50%;
-        text-align: center; /* Centraliza o conteúdo na coluna */
-        }
-        .bts{
-        background-color: transparent;
-        border: 1px solid #ccc;
-        color: #555;
-        padding: 10px 20px;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-        font-size: 16px;
-        cursor: pointer;
-        border-radius: 4px;
-        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-        }
-        .escolha_titulo{
-        font-size: 32px;
-        }
-        .table-container {
-        display: flex;
-        width: 1600px;
-        margin: 10px;
-        align-items: baseline
-        }
-        .tabela_maquina{
-        border-collapse: collapse;
-        width: 1600px; /* Ajuste conforme necessário */
-        margin-right: 10px; /* Espaço entre as tabelas */
-        display: inline-block;
-        }
-        th, td {
-        border: 1px solid black;
-        padding: 8px;
-        text-align: left;
-        }
-        .ativa{
-            width: 800px;
-        border: 0px;
-        text-align: left;
-        }
-        .ativa1{
-        border: 0px;
-        }
-        .material-image {
-        width: 600px;
-        height: 400px;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 10px;
+    height: 30px;
+}
 
+.table-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    margin-left: 250px;
+    margin-right: 250px;
+    max-width: 1000px; 
+}
+.table-container table {
+    width: 100%;
+}
+input[type="number"] {
+    width: 55px; /* Define a largura desejada */
+    height: 22px; /* Define a altura desejada */
+    border: none; /* Remove a borda */
+    text-align: center; /* Centraliza o texto horizontalmente */
+    padding: 0; /* Remove o preenchimento interno */
+    background-color: #221d1d; /* Define a cor de fundo */
+    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* Defina a cor de fundo da página */
+}
+table {
+    width: 100%;
+    max-width: 1920px; /* Defina o tamanho máximo da tabela */
+    margin: 0 auto; /* Centraliza a tabela na página */
+    border-collapse: collapse;
+}
+table td {
+    padding: 10px; /* Espaçamento entre as células */
+    border: 1px solid #ccc; /* Borda entre as células */
+}
+input[type="text"] {
+    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+    text-align: center; /* Alinha o texto centralmente */
+}
+.titulo-destaque{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.left-column, .right-column {
+    width: 50%;
+    text-align: center; /* Centraliza o conteúdo na coluna */
+}
+.bts{
+    background-color: transparent;
+    border: 1px solid #ccc;
+    color: #555;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.escolha_titulo{
+    font-size: 32px;
+}
+.table-container {
+    display: flex;
+    width: 1600px;
+    margin: 10px;
+    align-items: baseline
+}
+.tabela_maquina{
+    border-collapse: collapse;
+    width: 800; /* Ajuste conforme necessário */
+    margin-right: 10px; /* Espaço entre as tabelas */
+    display: inline-block;
+}
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+.ativa{
+    border: 0px;
+}
     </style>
 </head>
 <body>
 <?php
 session_start();
-// Configurações de banco de dados
 $servername = "localhost";
 $username = "root";
 $password = "";
 $database = "cadastro";
-
-// Conexão com o banco de dados 'cadastro'
 $conn = new mysqli($servername, $username, $password, $database);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
@@ -132,10 +120,7 @@ $ronn = new mysqli($servername, $username, $password, $database_relatorios);
 if ($ronn->connect_error) {
     die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
 }
-
 $ordem_servico = $_SESSION['ordem_servico'];
-
-// Verificar e processar upload de nova imagem
 if (isset($_FILES['image1']) && $_FILES['image1']['error'] == UPLOAD_ERR_OK) {
     $uploadDir = '/path/to/upload/directory'; // Atualize este caminho para o diretório de upload desejado
     $uploadFile = $uploadDir . '/' . basename($_FILES['image1']['name']);
@@ -156,16 +141,13 @@ if (isset($_FILES['image2']) && $_FILES['image2']['error'] == UPLOAD_ERR_OK) {
     $uploadFile = $uploadDir . '/' . basename($_FILES['image2']['name']);
     if (move_uploaded_file($_FILES['image2']['tmp_name'], $uploadFile)) {
         $image2_path = $uploadFile;
-
-        // Atualizar caminho da imagem no banco de dados
         $sql_update_image2 = "UPDATE ensaio_achatamento SET image2_path = '$image2_path' WHERE id = '$ordem_servico'";
         if (!$ronn->query($sql_update_image2)) {
             echo "Erro ao atualizar caminho da imagem2: " . $ronn->error;
         }
     } else {
         echo "Erro ao fazer upload da imagem2.";
-    }
-}
+    }}
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
                 FROM ensaio_achatamento 
                 WHERE id = '$ordem_servico' 

@@ -4,78 +4,68 @@
 <meta charset="UTF-8">
 <title>Gerar PDF com imagem</title>
 <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid #dddddd;
-            text-align: center;
-            padding: 10px;
-            height: 30px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 10px;
+    height: 30px;
+}
 
-        
-        }
-
-        .table-container {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 8px;
-            margin-left: 250px;
-            margin-right: 250px;
-            max-width: 1000px; 
-        }
-        .table-container table {
-            width: 100%;
-        }
-        input[type="number"] {
+.table-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    margin-left: 250px;
+    margin-right: 250px;
+    max-width: 1000px; 
+}
+.table-container table {
+    width: 100%;
+}
+input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
-
     text-align: center; /* Centraliza o texto horizontalmente */
     padding: 0; /* Remove o preenchimento interno */
-
-
     background-color: #221d1d; /* Define a cor de fundo */
     color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
-        }
-        body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f0f0f0; /* Defina a cor de fundo da página */
-        }
-        table {
-        width: 100%;
-        max-width: 1920px; /* Defina o tamanho máximo da tabela */
-        margin: 0 auto; /* Centraliza a tabela na página */
-        border-collapse: collapse;
-        }
-        table td {
-        padding: 10px; /* Espaçamento entre as células */
-        border: 1px solid #ccc; /* Borda entre as células */
-        }
-        input[type="text"] {
-        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-        text-align: center; /* Alinha o texto centralmente */
-        }
-        .titulo-destaque{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        }
-        .left-column{
-        width: 50%;
-        text-align: left;
-
-        }
-        .right-column {
-        width: 50%;
-        text-align: right; /* Centraliza o conteúdo na coluna */
-        }
-        .bts{
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* Defina a cor de fundo da página */
+}
+table {
+    width: 100%;
+    max-width: 1920px; /* Defina o tamanho máximo da tabela */
+    margin: 0 auto; /* Centraliza a tabela na página */
+    border-collapse: collapse;
+}
+table td {
+    padding: 10px; /* Espaçamento entre as células */
+    border: 1px solid #ccc; /* Borda entre as células */
+}
+input[type="text"] {
+    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+    text-align: center; /* Alinha o texto centralmente */
+}
+.titulo-destaque{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.left-column, .right-column {
+    width: 50%;
+    text-align: center; /* Centraliza o conteúdo na coluna */
+}
+.bts{
     background-color: transparent;
     border: 1px solid #ccc;
     color: #555;
@@ -87,31 +77,30 @@
     cursor: pointer;
     border-radius: 4px;
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-        }
-        .escolha_titulo{
+}
+.escolha_titulo{
     font-size: 32px;
-        }
-        .table-container {
-        display: flex;
-        width: 1600px;
-        margin: 10px;
-        align-items: baseline
-        }
-        .tabela_maquina{
+}
+.table-container {
+    display: flex;
+    width: 1600px;
+    margin: 10px;
+    align-items: baseline
+}
+.tabela_maquina{
     border-collapse: collapse;
-
     width: 800; /* Ajuste conforme necessário */
-        margin-right: 10px; /* Espaço entre as tabelas */
-        display: inline-block;
-        }
-        th, td {
-        border: 1px solid black;
-        padding: 8px;
-        text-align: left;
-        }
-        .ativa{
-        border: 0px;
-        }
+    margin-right: 10px; /* Espaço entre as tabelas */
+    display: inline-block;
+}
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+.ativa{
+    border: 0px;
+}
     </style>
 </head>
 <body>
@@ -149,32 +138,21 @@ $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
     if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-    // Armazena também o valor de ensaio_durezahb
     $ensaio_durezahb = $row['ensaio_durezahb'];
-    // Agora você pode usar $max_revisao e $ensaio_durezahb como desejado
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
 
 if ($max_revisao > 2) {
-      // Mensagem de notificação com link para o index.php
       $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
-      // Define a mensagem na sessão
       $_SESSION['mensagem'] = $mensagem;
-    
-   // Verifica se há uma mensagem na sessão
 if(isset($_SESSION['mensagem'])){
-    // Exibe a mensagem
     echo '<div>' . $_SESSION['mensagem'] . '</div>';
     // Remove a mensagem da sessão para que ela não seja exibida novamente
     unset($_SESSION['mensagem']);
@@ -190,21 +168,15 @@ $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
     if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
     $revisao = $max_revisao;
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
-// Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
@@ -313,9 +285,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 
             </tbody>
         </table>
-
-        <!-- Tabela de Condições Ambientais -->
-
         <table class="tabela_maquina">
             <td class="ativa">Condições Ambientais dos Ensaios</td>
             <tbody>
@@ -340,8 +309,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </div>
                 <tbody>
                     <tr>
-                <!-- <h2>Procedimentos/Métodos</h2>
-                <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" >
                             <option value=" ">Selecione o procedimento: </option>
@@ -386,11 +353,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         </tr>
                   
                 </tbody>
-
-                <!-- <h2>Data de Recebimento & Responsabilidade Técnica</h2>
-                <p>Data de Recebimento: <?php echo htmlspecialchars($_SESSION['data_entrada'] ); ?></p>
-                <p>Data de Conclusão: <?php echo htmlspecialchars($_SESSION['data_prevista'] ); ?></p>
-                <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p> -->
                 <table>
                 <thead>
                 <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
@@ -411,11 +373,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             </tr>
         </tbody>
     </table>
-    <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
-
+    <h4>
+        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
     </h4>
-
-<!-- ainda preciso ver oque disso realmente é importante  -->
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
 
 <button class="bts" type="submit" name="submit">Cadastrar</button>

@@ -4,28 +4,29 @@
 <meta charset="UTF-8">
 <title>Gerar PDF com imagem</title>
 <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid #dddddd;
-            text-align: center;
-            padding: 10px;
-            height: 30px;
-        }
-        .table-container {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 8px;
-            margin-left: 250px;
-            margin-right: 250px;
-            max-width: 1000px; 
-        }
-        .table-container table {
-            width: 100%;
-        }
-        input[type="number"] {
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 10px;
+    height: 30px;
+}
+
+.table-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    margin-left: 250px;
+    margin-right: 250px;
+    max-width: 1000px; 
+}
+.table-container table {
+    width: 100%;
+}
+input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
@@ -33,38 +34,38 @@
     padding: 0; /* Remove o preenchimento interno */
     background-color: #221d1d; /* Define a cor de fundo */
     color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
-        }
-        body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f0f0f0; /* Defina a cor de fundo da página */
-        }
-        table {
-        width: 100%;
-        max-width: 1920px; /* Defina o tamanho máximo da tabela */
-        margin: 0 auto; /* Centraliza a tabela na página */
-        border-collapse: collapse;
-        }
-        table td {
-        padding: 10px; /* Espaçamento entre as células */
-        border: 1px solid #ccc; /* Borda entre as células */
-        }
-        input[type="text"] {
-        width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-        background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-        text-align: center; /* Alinha o texto centralmente */
-        }
-        .titulo-destaque{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        }
-        .left-column, .right-column {
-        width: 50%;
-        text-align: center; /* Centraliza o conteúdo na coluna */
-        }
-        .bts{
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* Defina a cor de fundo da página */
+}
+table {
+    width: 100%;
+    max-width: 1920px; /* Defina o tamanho máximo da tabela */
+    margin: 0 auto; /* Centraliza a tabela na página */
+    border-collapse: collapse;
+}
+table td {
+    padding: 10px; /* Espaçamento entre as células */
+    border: 1px solid #ccc; /* Borda entre as células */
+}
+input[type="text"] {
+    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+    text-align: center; /* Alinha o texto centralmente */
+}
+.titulo-destaque{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.left-column, .right-column {
+    width: 50%;
+    text-align: center; /* Centraliza o conteúdo na coluna */
+}
+.bts{
     background-color: transparent;
     border: 1px solid #ccc;
     color: #555;
@@ -76,35 +77,30 @@
     cursor: pointer;
     border-radius: 4px;
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-        }
-        .escolha_titulo{
+}
+.escolha_titulo{
     font-size: 32px;
-        }
-        .table-container {
-        display: flex;
-        width: 1600px;
-        margin: 10px;
-        align-items: baseline
-        }
-        .tabela_maquina{
-        border-collapse: collapse;
-        width: 800; /* Ajuste conforme necessário */
-        margin-right: 10px; /* Espaço entre as tabelas */
-        display: inline-block;
-        }
-        th, td {
-        border: 1px solid black;
-        padding: 8px;
-        text-align: left;
-        }
-        .ativa{
-        border: 0px;
-        }
-        .material-image {
-    width: 600px;
-    height: 400px;
-        }
-
+}
+.table-container {
+    display: flex;
+    width: 1600px;
+    margin: 10px;
+    align-items: baseline
+}
+.tabela_maquina{
+    border-collapse: collapse;
+    width: 800; /* Ajuste conforme necessário */
+    margin-right: 10px; /* Espaço entre as tabelas */
+    display: inline-block;
+}
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+.ativa{
+    border: 0px;
+}
     </style>
 </head>
 <body>
@@ -259,7 +255,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         </tr>
     </tbody>
 </table>
-<!-- Tabela de Condições Ambientais -->
 <table class="tabela_maquina">
     <td class="ativa">Condições Ambientais dos Ensaios</td>
     <tbody>
@@ -335,7 +330,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <table>
         <thead>
         <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-
     <tr>
         <th>Data de Recepção</th>
         <th>Data de Conclusão</th>
@@ -352,7 +346,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
         </tbody>
     </table>
-    <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+    <h4>
+        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
     </h4>
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
 
