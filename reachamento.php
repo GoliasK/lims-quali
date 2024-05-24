@@ -17,7 +17,6 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-//
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento, image1_path,  image2_path FROM ensaio_achatamento WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {

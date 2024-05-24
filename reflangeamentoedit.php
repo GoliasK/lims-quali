@@ -199,24 +199,24 @@ switch ($prioridade1) {
   }
   $image_date = base64_encode(file_get_contents($image_path));
 
-
-$text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal ' . $cert1;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert1;
-$text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
-$text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	    '.$cert3;
-$text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                    '. $cert4;
-$cert5 ='C/0535/19';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+  $text1 = 'Equipamentos utilizados na realização dos ensaios';
+  $text2 ='Condições ambientais dos ensaios';
+  $cert1 = 'EQ-QS:0020 ';
+  $text3 ='    Máquina Universal de Ensaio de Tração   ' ;
+  $fabricante = 'Fabricante Wolpert-Werke GMBH TestA 600KN ';
+  $text4 ='Temperatura de realização do ensaio/análise';
+  $text5 ='Certificado Calibração n°:           '. $cert1;
+  $text6 ='Condições Ambientais';
+  $cert2 ='EQ-QS: 008';
+  $text7 ='    Paquímetro Universal:            ' .$cert2;
+  $text8 ='Temperatura          22°C';
+  $cert3 ='35929';
+  $text9 = 'Certificado Calibração n°	    '.$cert3;
+  $text10 ='Umidade		50%';
+  $cert4 = 'EQ-QS: 012';
+  $text11 ='    Termohigrômetro                    '. $cert4;
+  $cert5 ='C/0535/19';
+  $text12 ='Certificado Calibração n°	   ' .$cert5;
 $conn->close();
 ?>
   <div id="header">
@@ -382,17 +382,18 @@ addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text3 ?>', 9, ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $fabricante ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>', 9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text9 ?>',  9,  ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){
