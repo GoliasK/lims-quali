@@ -263,7 +263,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         </tr>
     </tbody>
 </table>
-<!-- Tabela de Condições Ambientais -->
 <table class="tabela_maquina">
 <td class="ativa">Condições Ambientais dos Ensaios</td><br>   
     <tbody>
@@ -286,8 +285,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tbody>
 </table>
     </div>
-                <tbody>
-                    <tr>
+<tbody>
+    <tr>
     <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
         <td> <select id="procedimentInput" name="procediment" >
         <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>

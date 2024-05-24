@@ -186,19 +186,29 @@ if (is_writable('image-app/uploads/') === false) {
 } else {
     echo "The uploads directory is writable.";
 }
-$tmp_name = $_FILES["image"]["tmp_name"];
-$imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
+$tmp_name = $_FILES["image1"]["tmp_name"];
+$image1FileType = strtolower(pathinfo($_FILES["image1"]["name"], PATHINFO_EXTENSION));
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_file = $target_dir. $num_relatorio. ".". $imageFileType;
+$target_file = $target_dir. $num_relatorio. "-01.". $image1FileType;
 if (!move_uploaded_file($tmp_name, $target_file)) {
     echo "Sorry, there was an error uploading your file.";
 }
-$image_path = $target_file;
-$image_date = base64_encode(file_get_contents($image_path));
+$image1_path = $target_file;
+$image1_date = base64_encode(file_get_contents($image1_path));
+// imagem 2 
+$tmp_name = $_FILES["image2"]["tmp_name"];
+$image2FileType = strtolower(pathinfo($_FILES["image2"]["name"], PATHINFO_EXTENSION));
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+$target_file = $target_dir. $num_relatorio. "-02.". $image2FileType;
+if (!move_uploaded_file($tmp_name, $target_file)) {
+    echo "Sorry, there was an error uploading your file.";
+}
+$image2_path = $target_file;
+$image2_date = base64_encode(file_get_contents($image2_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_flangamento    (COD,    conclusao,    comentarios, image_path,     estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD', '$conclusao',  '$comentarios', '$image_path',  '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_flangamento    (COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$COD', '$conclusao',  '$comentarios', '$image1_path',  '$image2_path', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";

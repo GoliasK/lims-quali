@@ -135,7 +135,7 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento, num_relatorio, image_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
                 FROM ensaio_flangamento 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_flangamento WHERE id = '$ordem_servico')";
@@ -151,7 +151,8 @@ if ($result_revisao) {
     $ensaio_flangamento = $row['ensaio_flangamento'];
     $num_relatorio      = $row['num_relatorio'];
     $conclusao    =    $row['conclusao'];
-    $image_path   =   $row['image_path'];
+    $image1_path   =   $row['image1_path'];
+    $image2_path   =   $row['image2_path'];
     $comentarios  =  $row['comentarios'];
     $procediment_ = $row['procediment_'];
     $prioridade_1 = $row['prioridade_1'];
@@ -195,12 +196,16 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
     <th></th>
     <tr>
-    <input type="file" name="imagemNova"><br>
-        <p>Essa foi a imagem usada:</p>
-        <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
-        <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
-        <input type="submit" value="Enviar"><br>
-        <label for="conclusao">Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento</label><br> 
+    <input type="file" name="imagem1Nova"><br>
+    <p>Essa foi a imagem1 usada:</p>
+    <img class="material-image1" src="<?php echo isset($image1_path) ? $image1_path : ''; ?>" alt="imagem1 do material"><br>
+    <input type="hidden" name="image1" value="<?php echo isset($image1_path) ? $image1_path : ''; ?>">
+    <label for="conclusao">Foto 01: Aspectos visuais do corpo de prova após o ensaio de flangeamento</label><br> 
+    <input type="file" name="imagem2Nova"><br>
+    <p>Essa foi a imagem2 usada:</p>
+    <img class="material-image2" src="<?php echo isset($image2_path) ? $image2_path : ''; ?>" alt="imagem2 do material"><br>
+    <input type="hidden" name="image2" value="<?php echo isset($image2_path) ? $image2_path : ''; ?>">
+        <label for="conclusao">Foto 02: Aspectos visual do corpo de prova após o ensaio de flangeamento</label><br> 
     </table>
     </table>
             <h2>Conclusão/Observação</h2>

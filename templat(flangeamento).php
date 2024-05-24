@@ -185,9 +185,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <tr> <?php echo $_SESSION['material']; ?> <tr>
     <th></th>
     <tr>
-        Imagem.<br>
-        <input type="file" name="image"  ><br>
+        Imagem 1.<br>
+        <input type="file" name="image1"  ><br>
+        <label for= "foto1:">Foto 01: Aspectos visual do corpo de prova após o ensaio de achatamento (1ª Etapa)</label><br>
     </tr>
+    Imagem 2.<br>
+        <input type="file" name="image2"  ><br>
+           <label for= "foto2:">Foto 02: Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)</label><br>
+    <tr>
     <tr>
     <label for= "Laudo:">Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento:</label>
     </table>
