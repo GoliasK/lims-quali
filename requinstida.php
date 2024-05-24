@@ -229,33 +229,24 @@ function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
 
-// Variáveis do PHP
         var ypagina =37;
         var maxWidth = 200;
       var receberArquivo = document.getElementById("imagem_usuario").files;
-
-      
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
-
         lerArquivo.onloadend = function(arquivoCarregado){
           var imagemBase64 = arquivoCarregado.target.result;
-
           var novaImagem = document.createElement('img');
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
 
           var doc = new jsPDF();
-
- // Introdução dos dados 
-// Introdução dos dados 
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
     doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
-
     doc.setFontStyle('normal'); // Define o estilo normal
     var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
@@ -268,14 +259,12 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     }
     ypagina += 4.5; // Aumenta a posição y para a próxima linha
 }
-
 function addTextWithLineBreak1(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
@@ -293,21 +282,17 @@ function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     }
     ypagina +=4.5;
 }
-
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
-
+    }}
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-    }
-}
+    }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(': '); 
     doc.setFontStyle('bold'); 
@@ -333,10 +318,7 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     for (var i = 0; i < linesToAdd; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5;
-    }
-}
-
-
+    }}
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 
@@ -353,14 +335,11 @@ addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'  
 if (ypagina < 76) {
     ypagina = 76;
 }
-
-// Resultados 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 ypagina +=5;
 addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
 doc.setFontSize(9);
-
 
 ytabela = 130;
 
@@ -378,7 +357,6 @@ ypagina -= 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 10;
-// doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
 
 addTextWithLineBreak('Especificado ', 16, ypagina, maxWidth);
 doc.setFontStyle('normal');
@@ -386,17 +364,14 @@ ypagina -= 2;
 var x = 40;
 var y = ypagina-9;
 
-// Adiciona o cabeçalho da tabela
 doc.setFontSize(9);
-// Função para exibir "-" quando o valor for "-"
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
-// Adiciona os valores mínimos
 doc.setFontStyle('bold');
 doc.text("Mínimo", 40, y+2);
 doc.setFontStyle('normal');
-20 - 155
+
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['C_min'] )); ?>, x + 15,     y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Mn_min'])); ?>, x + 26.25,  y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['P_min'] )); ?>, x + 37.5,   y+2);
@@ -453,7 +428,6 @@ doc.text(<?php echo json_encode(htmlspecialchars($W )); ?>, x + 149,    y);
 
 yTbaixo = y+2;
 
-//linhas
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 
 ypagina += 15;
@@ -463,26 +437,18 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
- 
 addTextWithLineBreak('Composição (% peso)', 90, ypagina, maxWidth);
 ypagina -= 1;
-
 addTextWithLineBreak(' Co       Ti        Pb          B          Ca        Mg        Ce         Zr       Ta        Sn            ', 56, ypagina, maxWidth);
 ypagina -= 2;
-
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 10;
-// doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
-
 addTextWithLineBreak('Especificado ', 16, ypagina, maxWidth);
 doc.setFontStyle('normal');
 ypagina -= 2;
 var x = 40;
 var y = ypagina-9;
-
-// Adiciona o cabeçalho da tabela
 doc.setFontSize(9);
-// Função para exibir "-" quando o valor for "-"
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
@@ -544,14 +510,8 @@ doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 127.5, y);
 doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 138.75,y); 
 doc.text(<?php echo json_encode(htmlspecialchars($traço)); ?>, x + 149,   y);
 
-
 yTbaixo = y+2;
-
-//linhas
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-
-
-
 ypagina = yTbaixo+7;
 
 if(ypagina<140){
@@ -563,27 +523,17 @@ doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, ypagina);
 doc.setFontSize(9);
-
-// Texto de conclusão 
-// s0 funciona e é basicamente acom esse limite 4, 
-
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
 addTextWithLineBreakAndStyleLimited('Conclusão: <?php   echo $conclusao ?>',  9,ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 3);
-
 if(ypagina+6 < 179){
     ypagina = 179;
 }
-
 const tamanhoQuadradinho = 1;
-
-// Adicionar o texto após o quadradinho
 ypagina +=6
-// Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 doc.setFontSize(10);
-// AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1  ?>',9,  ypagina, maxWidth);

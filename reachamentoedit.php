@@ -177,83 +177,26 @@ if (is_writable('image-app/uploads/') === false) {
     echo "The uploads directory is writable.";
 }
 
-$tmp_name = $_FILES["imagem1Nova"]["tmp_name"];
-$image1FileType = strtolower(pathinfo($_FILES["imagem1Nova"]["name"], PATHINFO_EXTENSION));
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_file = $target_dir. $num_relatorio. "-01.". $image1FileType;
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Recuperar a imagem antiga
-    $image_path = isset($_POST['image1']) ? $_POST['image1'] : '';
+$upload_dir = 'image-app/uploads/';
 
-    // Diretório de upload
-    $uploadDir = 'image-app/uploads/';
-    
-    // Certifique-se de que o diretório de upload existe e é gravável
-    if (!file_exists($uploadDir)) {
-        mkdir($uploadDir, 0777, true);
-    }
+$image1_path = isset($_POST['image1']) ? $_POST['image1'] : '';
+$image2_path = isset($_POST['image2']) ? $_POST['image2'] : '';
 
-    if (isset($_FILES['imagem1Nova']) && $_FILES['imagem1Nova']['error'] == 0) {
-        // Nova imagem enviada
-        $fileTmpPath = $_FILES['imagem1Nova']['tmp_name'];
-        $fileName = $_FILES['imagem1Nova']['name'];
-        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
-        $newFileName = $num_relatorio . '-01.' . $fileExtension;
-        $newFilePath = $uploadDir . $newFileName;
-        $destPath = $uploadDir . $newFileName;
-
-        // Mover o arquivo carregado para o diretório de destino
-        if (move_uploaded_file($fileTmpPath, $destPath)) {
-            $image1_path = $destPath;
-        } else {
-            echo "Houve um erro ao mover o arquivo para o diretório de upload.";
-        }
-    }
-
-    // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
-    echo "O caminho da imagem a ser usada é: " . $image1_path;
-} else {
-    echo "Nenhum arquivo foi enviado.";
+// Verificar e processar a primeira imagem
+if (isset($_FILES['imagem1Nova']) && $_FILES['imagem1Nova']['error'] == UPLOAD_ERR_OK) {
+    $image1_path = $upload_dir . $num_relatorio . '-01.' . pathinfo($_FILES['imagem1Nova']['name'], PATHINFO_EXTENSION);
+    move_uploaded_file($_FILES['imagem1Nova']['tmp_name'], $image1_path);
 }
 
-    $tmp_name = $_FILES["imagem2Nova"]["tmp_name"];
-  $image2FileType = strtolower(pathinfo($_FILES["imagem2Nova"]["name"], PATHINFO_EXTENSION));
-  $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-  $target_file = $target_dir. $num_relatorio. "-02.". $image2FileType;
-  if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Recuperar a imagem antiga
-    $image_path = isset($_POST['image2']) ? $_POST['image2'] : '';
-
-    // Diretório de upload
-    $uploadDir = 'image-app/uploads/';
-    
-    // Certifique-se de que o diretório de upload existe e é gravável
-    if (!file_exists($uploadDir)) {
-        mkdir($uploadDir, 0777, true);
-    }
-
-    if (isset($_FILES['imagem2Nova']) && $_FILES['imagem2Nova']['error'] == 0) {
-        // Nova imagem enviada
-        $fileTmpPath = $_FILES['imagem2Nova']['tmp_name'];
-        $fileName = $_FILES['imagem2Nova']['name'];
-        $fileExtension = pathinfo($fileName, PATHINFO_EXTENSION);
-        $newFileName = $num_relatorio . '-02.' . $fileExtension;
-        $newFilePath = $uploadDir . $newFileName;
-        $destPath = $uploadDir . $newFileName;
-
-        // Mover o arquivo carregado para o diretório de destino
-        if (move_uploaded_file($fileTmpPath, $destPath)) {
-            $image2_path = $destPath;
-        } else {
-            echo "Houve um erro ao mover o arquivo para o diretório de upload.";
-        }
-    }
-
-    // Agora você pode usar $image_path, que contém o caminho da nova imagem ou da imagem anterior, conforme o caso
-    echo "O caminho da imagem a ser usada é: " . $image2_path;
-} else {
-    echo "Nenhum arquivo foi enviado.";
+// Verificar e processar a segunda imagem
+if (isset($_FILES['imagem2Nova']) && $_FILES['imagem2Nova']['error'] == UPLOAD_ERR_OK) {
+    $image2_path = $upload_dir . $num_relatorio . '-02.' . pathinfo($_FILES['imagem2Nova']['name'], PATHINFO_EXTENSION);
+    move_uploaded_file($_FILES['imagem2Nova']['tmp_name'], $image2_path);
 }
+
+    $image1_date = base64_encode(file_get_contents($image1_path));
+
+    $image2_date = base64_encode(file_get_contents($image2_path));
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
@@ -264,13 +207,11 @@ echo "Dados inseridos com sucesso!";
 } else {
 echo "Erro ao inserir dados: " . $conn->error;
 }
-$image2_path = base64_encode(file_get_contents($image2_path));
-$image1_path = base64_encode(file_get_contents($image1_path));
-
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS:0020 ';
-$text3 ='    Máquina Universal de Ensaio de Tração Fabricante Wolpert-Werke GMBH TestA 600KN   ' . $cert1;
+$text3 ='    Máquina Universal de Ensaio de Tração   ' ;
+$fabricante = 'Fabricante Wolpert-Werke GMBH TestA 600KN ';
 $text4 ='Temperatura de realização do ensaio/análise';
 $text5 ='Certificado Calibração n°:           '. $cert1;
 $text6 ='Condições Ambientais';
@@ -410,7 +351,9 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina += 5.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
-doc.addImage('<?php echo $image_date;?>', 'JPEG', 25, ypagina, 160, 75);
+
+doc.addImage('<?php echo $image1_date;?>', 'JPEG', 15, ypagina, 85, 75);
+doc.addImage('<?php echo $image2_date;?>', 'JPEG', 110, ypagina, 85, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 ypagina = yTbaixo-5.4;

@@ -210,19 +210,17 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <th></th>
     <tr>
     <input type="file" name="imagem1Nova"><br>
-        <p>Essa foi a imagem1 usada:</p>
-        <img class="material-image1" src="<?php echo isset($image1_path) ? $image1_path : ''; ?>" alt="imagem1 do material"><br>
-        <input type="hidden" name="image1" value="<?php echo isset($image1_path) ? $image1_path : ''; ?>">
-       
-        <label for="conclusao">Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento</label><br> 
-        
-        <input type="file" name="imagem2Nova"><br>
-        <p>Essa foi a imagem2 usada:</p>
-        <img class="material-image2" src="<?php echo isset($image2_path) ? $image2_path : ''; ?>" alt="imagem2 do material"><br>
-        <input type="hidden" name="image2" value="<?php echo isset($image2_path) ? $image2_path : ''; ?>">
-       
-        <label for="conclusao">Foto 02: Aspectos visual do corpo de prova após o ensaio de flangeamento</label><br> 
-    </table>
+    <p>Essa foi a imagem1 usada:</p>
+    <img class="material-image1" src="<?php echo isset($image1_path) ? $image1_path : ''; ?>" alt="imagem1 do material"><br>
+    <input type="hidden" name="image1" value="<?php echo isset($image1_path) ? $image1_path : ''; ?>">
+    
+    <label for="conclusao">Foto 01: Aspectos visuais do corpo de prova após o ensaio de flangeamento</label><br> 
+    
+    <input type="file" name="imagem2Nova"><br>
+    <p>Essa foi a imagem2 usada:</p>
+    <img class="material-image2" src="<?php echo isset($image2_path) ? $image2_path : ''; ?>" alt="imagem2 do material"><br>
+    <input type="hidden" name="image2" value="<?php echo isset($image2_path) ? $image2_path : ''; ?>">
+  
     </table>
             <h2>Conclusão/Observação</h2>
             <label for="conclusao">Conclusão:</label><br>
