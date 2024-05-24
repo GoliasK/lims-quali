@@ -81,9 +81,10 @@
     font-size: 32px;
         }
         .table-container {
-    display: flex;
-    width: 800;
-    margin: 10px;
+        display: flex;
+        width: 1600px;
+        margin: 10px;
+        align-items: baseline
         }
         .tabela_maquina{
     border-collapse: collapse;

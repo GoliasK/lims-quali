@@ -26,13 +26,13 @@
             width: 100%;
         }
         input[type="number"] {
-    width: 55px; /* Define a largura desejada */
-    height: 22px; /* Define a altura desejada */
-    border: none; /* Remove a borda */
-    text-align: center; /* Centraliza o texto horizontalmente */
-    padding: 0; /* Remove o preenchimento interno */
-    background-color: #221d1d; /* Define a cor de fundo */
-    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+        width: 55px; /* Define a largura desejada */
+        height: 22px; /* Define a altura desejada */
+        border: none; /* Remove a borda */
+        text-align: center; /* Centraliza o texto horizontalmente */
+        padding: 0; /* Remove o preenchimento interno */
+        background-color: #221d1d; /* Define a cor de fundo */
+        color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
         }
         body {
         font-family: Arial, sans-serif;
@@ -65,29 +65,30 @@
         text-align: center; /* Centraliza o conteúdo na coluna */
         }
         .bts{
-    background-color: transparent;
-    border: 1px solid #ccc;
-    color: #555;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        background-color: transparent;
+        border: 1px solid #ccc;
+        color: #555;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
         .escolha_titulo{
-    font-size: 32px;
+        font-size: 32px;
         }
         .table-container {
-    display: flex;
-    width: 800;
-    margin: 10px;
+        display: flex;
+        width: 1600px;
+        margin: 10px;
+        align-items: baseline
         }
         .tabela_maquina{
         border-collapse: collapse;
-        width: 800; /* Ajuste conforme necessário */
+        width: 1600px; /* Ajuste conforme necessário */
         margin-right: 10px; /* Espaço entre as tabelas */
         display: inline-block;
         }
@@ -97,11 +98,16 @@
         text-align: left;
         }
         .ativa{
+            width: 800px;
+        border: 0px;
+        text-align: left;
+        }
+        .ativa1{
         border: 0px;
         }
         .material-image {
-    width: 600px;
-    height: 400px;
+        width: 600px;
+        height: 400px;
         }
 
     </style>
@@ -109,7 +115,6 @@
 <body>
 <?php
 session_start();
-
 // Configurações de banco de dados
 $servername = "localhost";
 $username = "root";
@@ -226,14 +231,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <p>Essa foi a imagem1 usada:</p>
         <img class="material-image1" src="<?php echo isset($image1_path) ? $image1_path : ''; ?>" alt="imagem1 do material"><br>
         <input type="hidden" name="image1" value="<?php echo isset($image1_path) ? $image1_path : ''; ?>">
-        <input type="submit" value="Enviar"><br>
+       
         <label for="conclusao">Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento</label><br> 
         
         <input type="file" name="imagem2Nova"><br>
         <p>Essa foi a imagem2 usada:</p>
         <img class="material-image2" src="<?php echo isset($image2_path) ? $image2_path : ''; ?>" alt="imagem2 do material"><br>
         <input type="hidden" name="image2" value="<?php echo isset($image2_path) ? $image2_path : ''; ?>">
-        <input type="submit" value="Enviar"><br>
+       
         <label for="conclusao">Foto 02: Aspectos visual do corpo de prova após o ensaio de flangeamento</label><br> 
     </table>
     </table>
@@ -280,7 +285,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 </table>
 <!-- Tabela de Condições Ambientais -->
 <table class="tabela_maquina">
-    <td class="ativa">Condições Ambientais dos Ensaios</td>
+<td class="ativa">Condições Ambientais dos Ensaios</td><br>   
     <tbody>
         <tr>
             <td>Temperatura de realização do ensaio/análise</td>
@@ -353,7 +358,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <p>Pessoal Técnico: <?// por enquanto vai ter que ser um Leo "Leonardo" ?></p>
         <table>
         <thead>
-        <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+        <td class="ativa1">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
 
     <tr>
         <th>Data de Recepção</th>

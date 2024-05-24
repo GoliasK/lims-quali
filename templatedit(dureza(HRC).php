@@ -82,8 +82,9 @@
         }
         .table-container {
         display: flex;
-        width: 800;
+        width: 1600px;
         margin: 10px;
+        align-items: baseline
         }
         .tabela_maquina{
             border-collapse: collapse;
