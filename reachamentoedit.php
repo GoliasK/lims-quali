@@ -360,13 +360,14 @@ ypagina +=3.5;
 ypagina += 8;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Foto 01: '+' Aspectos visual do corpo de prova após o ensaio de flangeamento', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Foto 01: '+' Aspectos visual do corpo de prova após o ensaio de achatamento (1ª Etapa)', 10, ypagina, 100, 3);
+ypagina -= 9;
+addTextWithLineBreakAndStyleLimited('Foto 02: '+' Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)', 110, ypagina, maxWidth, 3);
 ypagina -=2;
 if(ypagina<140){
     ypagina = 140;
 }
 doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina += 4;
 ypag = ypagina + 2; 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');

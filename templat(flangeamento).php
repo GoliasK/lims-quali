@@ -194,7 +194,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
            <label for= "foto2:">Foto 02: Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)</label><br>
     <tr>
     <tr>
-    <label for= "Laudo:">Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento:</label>
     </table>
     <h2>Conclusão/Observação</h2>
     <label for="conclusao">Conclusão:</label><br>

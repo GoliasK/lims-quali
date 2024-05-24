@@ -18,13 +18,15 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 //
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento, image_path FROM ensaio_flangamento WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento, image1_path, image2_path FROM ensaio_flangamento WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
         $max_revisao = $row['max_revisao'] + 1;
-        $image_path =$row['image_path'];
+        $image1_path =$row['image1_path'];
+        $image2_path =$row['image2_path'];
+
     } else {
         $max_revisao = 1;
     }
@@ -33,7 +35,19 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-echo "se houver um caminho :" . $image_path . '<br>';
+echo "se houver um caminho :" . $image1_path . '<br>';
+if (!file_exists('image-app/uploads/')) {
+    mkdir('image-app/uploads/', 0777, true);
+    echo "The uploads directory was created.";
+} else {
+    echo "The uploads directory already exists.";
+}
+if (is_writable('image-app/uploads/') === false) {
+    echo "The uploads directory is not writable.";
+} else {
+    echo "The uploads directory is writable.";
+}
+echo "se houver um caminho :" . $image2_path . '<br>';
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -54,7 +68,6 @@ function substituir_php_por_hifen($string) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $target_dir = "image-app/uploads/";
-$target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
 $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
@@ -175,17 +188,7 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-if (!file_exists('image-app/uploads/')) {
-    mkdir('image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
-if (is_writable('image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
-} else {
-    echo "The uploads directory is writable.";
-}
+
 $tmp_name = $_FILES["image1"]["tmp_name"];
 $image1FileType = strtolower(pathinfo($_FILES["image1"]["name"], PATHINFO_EXTENSION));
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
@@ -360,7 +363,8 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina += 5.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
-doc.addImage('<?php echo $image_date;?>', 'JPEG', 25, ypagina, 160, 75);
+doc.addImage('<?php echo $image1_date;?>', 'JPEG', 15, ypagina, 85, 75);
+doc.addImage('<?php echo $image2_date;?>', 'JPEG', 110, ypagina, 85, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 ypagina = yTbaixo-5.4;
@@ -368,13 +372,14 @@ ypagina +=3.5;
 ypagina += 8;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Foto 01: '+' Aspectos visual do corpo de prova após o ensaio de flangeamento', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Foto 01: '+' Aspectos visual do corpo de prova após o ensaio de flangeamento', 10, ypagina, 100, 3);
+ypagina -= 9;
+addTextWithLineBreakAndStyleLimited('Foto 02: '+' Aspectos visual do corpo de prova após o ensaio de flangeamento', 110, ypagina, maxWidth, 3);
 ypagina -=2;
 if(ypagina<140){
     ypagina = 140;
 }
 doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina += 4;
 ypag = ypagina + 2; 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
