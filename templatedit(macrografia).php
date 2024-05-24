@@ -143,7 +143,7 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao, reagente_químico, laudo
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
                 FROM analise_macrografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
@@ -159,6 +159,8 @@ if ($result_revisao) {
     $analise_macrografica = $row['analise_macrografica'];
     $num_relatorio         = $row['num_relatorio'];
     $conclusao    = $row['conclusao'];
+    $laudo        = $row['laudo'];
+    $reagente_químico        = $row['reagente_químico'];
     $image_path   = $row['image_path'];
     $comentarios  = $row['comentarios'];
     $procediment_ = $row['procediment_'];
@@ -208,10 +210,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <p>Essa foi a imagem usada:</p>
         <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
         <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
-        <input type="submit" value="Enviar">
+        <input type="submit" value="Enviar"><br>
         
-    <label for="observacao">Observação:</label>
-    <input type="text" id="observacao" name="observacao" value="<?php echo $observacao; ?>"><br>
+        <label for= "Laudo:">Laudo:</label>
+    <input type="text"              id="laudo"            name="laudo"              value=" <?php echo $laudo; ?> " ><br>
+    <label for= "observacao">Observação:</label>
+    <input type="text"              id="observacao"       name="observacao"         value=" <?php echo $observacao; ?> " ><br>
+    <label for= "reagente_químico">Reagente Químico:</label>
+    <input type="text"              id="reagente_químico" name="reagente_químico"   value=" <?php echo $reagente_químico; ?> " ><br>
     </table>
     </table>
             <h2>Conclusão/Observação</h2>
