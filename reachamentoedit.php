@@ -317,6 +317,22 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     }
     ypagina += (4.5 * linesToAdd); 
 }
+function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
+    var parts = text.split(': '); 
+    doc.setFontStyle('bold'); 
+    doc.text(parts[0] + ': ', x, y); 
+    doc.setFontStyle('normal'); 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        if (i > 0) {
+            y += 4.5;
+        }
+        doc.text(textLines[i], secondPartX, y);
+    }
+    ypagina += (4.5 * linesToAdd); 
+}
 function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
@@ -368,16 +384,16 @@ if(ypagina<140){
     ypagina = 140;
 }
 doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypag = ypagina + 2; 
+ypagina += 6;
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
-doc.text(conclu,70, ypag);
+doc.text(conclu,70, ypagina);
 doc.setFontSize(9);
-ypagina += 6;
+ypagina += 4;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 10;
-addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
+ypagina += 4;
+addText2WithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 if(ypagina+6 < 179){
     ypagina = 179;

@@ -220,8 +220,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <p>Essa foi a imagem2 usada:</p>
     <img class="material-image2" src="<?php echo isset($image2_path) ? $image2_path : ''; ?>" alt="imagem2 do material"><br>
     <input type="hidden" name="image2" value="<?php echo isset($image2_path) ? $image2_path : ''; ?>">
-    
-    <input type="submit" name="submit" value="Enviar">
+   
 </form>
 
     </table>
