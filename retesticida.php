@@ -443,12 +443,12 @@ doc.text(<?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max']))
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 y += 10 ; // Ajusta a posição vertical para a próxima linha
 doc.setFontStyle('bold');
-doc.text("Obtido", 25, y);
+doc.text("Obtido", 24, y);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 41, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 79, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 111, y);
-doc.text(<?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 139, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 40, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 78, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 110, y);
+doc.text(<?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 138, y);
 
 
 yTbaixo = y+2;
