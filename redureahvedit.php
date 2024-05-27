@@ -186,15 +186,12 @@ $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
 $conn->close();
+
 $superficiem = $_POST['superficiem'];
 $medios = ($superficie1 + $superficie2 + $superficie3) / 3;
-echo "<script>
-document.getElementById('medios').value = $medios;
-</script>";
+
 $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
-echo "<script>
-document.getElementById('pontons').value = $pontons;
-</script>";
+
 ?>
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
@@ -406,7 +403,6 @@ if(ypagina+6 < 179){
 const tamanhoQuadradinho = 1;
 ypagina +=6
 doc.setFontSize(10);
-doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);

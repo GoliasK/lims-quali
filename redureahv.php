@@ -198,17 +198,17 @@ if ($conn->query($sql_insert) === TRUE) {
 }
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'Modelo 3212B HV5 ';
-$text3 ='    Durômetro Vickers marca Microtest ' . $cert1;
+$cert1 = 'EQ-QS 002: Modelo: Fixo-Test 737L';
+$cert5 ='C/0535/19';
+$text3 ='   Durômetro de Bancada ' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:   C/0535/19         '. $cert1;
+$text5 ='Certificado Calibração n°:          '. $cert5;
 $text6 ='Condições Ambientais';
 $cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
+$text7 ='    Termohigrômetro:                  ' .$cert2;
 $text8 ='Temperatura          22°C';
-$cert3 ='35929';
 $text10 ='Umidade		50%';
-
+$text12 ='Certificado Calibração n°	   ' .$cert5;
 $conn->close();
 
 $superficiem = $_POST['superficiem'];
@@ -217,18 +217,12 @@ $sponton = $_POST['sponton'];
 // Calculate the value for medios
 $medios = ($superficie1 + $superficie2 + $superficie3) / 3;
 
-// Update the value for medios in the form
-echo "<script>
-document.getElementById('medios').value = $medios;
-</script>";
+
 
 // Calculate the value for pontons
 $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
 
-// Update the value for pontons in the form
-echo "<script>
-document.getElementById('pontons').value = $pontons;
-</script>";
+
 
 ?>
 
@@ -455,7 +449,6 @@ ypagina +=6
 doc.setFontSize(10);
 // AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
-doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
@@ -466,12 +459,9 @@ addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text7 ?>',9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 
 //-----------------

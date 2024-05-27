@@ -364,6 +364,7 @@ if(ypagina<140){
     ypagina = 140;
 }
 doc.line(9, ypagina, 200, ypagina); // Linha superior
+ypagina += 4;
 ypag = ypagina + 2; 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
@@ -372,7 +373,7 @@ doc.text(conclu,70, ypag);
 doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 10;
+ypagina += 4;
 addText2WithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 if(ypagina+6 < 179){

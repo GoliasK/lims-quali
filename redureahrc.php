@@ -442,7 +442,6 @@ ypagina +=6
 doc.setFontSize(10);
 // AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
-doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
@@ -457,8 +456,6 @@ addNTextWithLineBreak('<?php echo $text8 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text7 ?>',9, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-
-
 
 //-----------------
 if(ypagina+6<220){
