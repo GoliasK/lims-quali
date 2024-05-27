@@ -330,6 +330,7 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     }
     ypagina += (4.5 * linesToAdd); 
 }
+
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(': '); 
     doc.setFontStyle('bold'); 
@@ -392,7 +393,7 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
        ypagina += 6;
        doc.setFontSize(9);
     doc.setFontStyle('normal');
-    addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
+    addText2WithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
     addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
     addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);

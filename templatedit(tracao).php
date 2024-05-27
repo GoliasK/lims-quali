@@ -192,18 +192,9 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 $_SESSION['revisao'] = $max_revisao;
-echo $_SESSION['revisao']  .  '<br>';
-echo  $_SESSION['ordem_servico'];
+
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
- echo ' Esse fulano mora na ' .     $endereco .          '<br>';
- echo ' o ensaio de tração :' .     $ensaio_tracao .     '<br>';
- echo ' o Limite de Resistência :' .$Limite_Resistencia .'<br>';
- echo ' o Limite_Escoamento :' .    $Limite_Escoamento . '<br>';
- echo ' o Alongamento :' .          $Alongamento .       '<br>';
- echo ' a Reducao_Area :' .         $Reducao_Area .      '<br>';
- echo ' a conclusão foi: '  .       $conclusao .         '<br>';
- echo ' o comentarios :' .          $comentarios .       '<br>';
- echo ' a prioridade: ' .           $prioridade .        '<br>';
+
  $procediment_ = '';
  $prioridade_1 = '';
  $prioridade_2 = '';

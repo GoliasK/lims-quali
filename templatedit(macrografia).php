@@ -210,8 +210,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <p>Essa foi a imagem usada:</p>
         <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
         <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
-        <input type="submit" value="Enviar"><br>
-        
         <label for= "Laudo:">Laudo:</label>
     <input type="text"              id="laudo"            name="laudo"              value=" <?php echo $laudo; ?> " ><br>
     <label for= "observacao">Observação:</label>
