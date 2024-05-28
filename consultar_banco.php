@@ -52,7 +52,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <th>Versão</th>
         <th>cliente</th>
         <th>Amostra</th>
-        <th>material</th>
+        <th>Fornecedor</th>
+        <th>Material</th>
         <th>COD_CLIENTE</th>
         <th>Analise Falhas</th>
         <th>Analise Macrografica</th>
@@ -131,6 +132,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             echo "<td>" . $row["versao"] . "</td>";
             echo "<td>" . $row["cliente"] . "</td>";
             echo "<td>" . $row["amostra"] . "</td>";
+            echo "<td>" . $row["fornecedor"] . "</td>";
             echo "<td>" . $row["material"] . "</td>";
             echo "<td>" . $row["cliente_id"] . "</td>";
             echo "<td>" . $row["analise_falhas"] . "</td>";

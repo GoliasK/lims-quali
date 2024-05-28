@@ -44,6 +44,7 @@ $data = [
     'medicao_camada_endurecimento' => null,
     'qualificação' => null,
     'especificacao' => null,
+    'fornecedor' => null,
     'Ano' => date('Y'),
     'RQS' => 'RQS',
     'EPS' => "EPS",
@@ -68,7 +69,7 @@ $allowedFields = [
     'ensaio_tracao_solda_ASME_IX', 'teste_de_fratura_ASME_IX',
     'teste_fratura_AWS1', 'tratamento_térmico_CPS',
     'medicao_camada_endurecimento', 'qualificação',
-    'especificacao', 'tecnico_responsavel', 'prioridade','mes', 'data_entrada', 'data_prevista', 'data_saida'
+    'especificacao','fornecedor', 'tecnico_responsavel', 'prioridade','mes', 'data_entrada', 'data_prevista', 'data_saida'
 ];
 $versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
 
@@ -91,13 +92,13 @@ $stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, mate
     ensaio_flangamento, ensaio_nick_breack, ensaio_tracao, ensaio_tracao_solda_AWSD1, 
     ensaio_tracao_solda_ASME_IX, teste_de_fratura_ASME_IX, teste_fratura_AWS1, 
     tratamento_térmico_CPS, medicao_camada_endurecimento, qualificação, 
-    especificacao, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista, data_saida) 
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
+    especificacao,fornecedor, prioridade, tecnico_responsavel, mes, data_entrada, data_prevista, data_saida) 
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)" );
 if ($stmt === false) {
     die("Error in preparing the statement: " . $conn->error);
 }
 $stmt->bind_param(
-    "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisssss",
+    "disssiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisisssss",
     $versao, $data['os'],$data['cliente'], $data['amostra'], $data['material'], $data['cliente_id'],
     $data['analise_falhas'], $data['analise_macrografica'], $data['macrografia_ASMED1'], $data['macrografica_ASME_IX'],
     $data['analise_metalografica'], $data['analise_quimica'], $data['camada_endurecida'], $data['impacto_charpy'],
@@ -108,7 +109,7 @@ $stmt->bind_param(
     $data['ensaio_flangamento'], $data['ensaio_nick_breack'], $data['ensaio_tracao'], $data['ensaio_tracao_solda_AWSD1'],
     $data['ensaio_tracao_solda_ASME_IX'], $data['teste_de_fratura_ASME_IX'], $data['teste_fratura_AWS1'],
     $data['tratamento_térmico_CPS'], $data['medicao_camada_endurecimento'], $data['qualificação'],
-    $data['especificacao'], $data['prioridade'], $data['tecnico_responsavel'], $data['mes'], $data['data_entrada'] , $data['data_prevista'],$data['data_saida']
+    $data['especificacao'],$data['fornecedor'], $data['prioridade'], $data['tecnico_responsavel'], $data['mes'], $data['data_entrada'] , $data['data_prevista'],$data['data_saida']
 );
 $result = $stmt->execute();
 if ($result === false) {

@@ -66,6 +66,8 @@ WHERE versao = (
                 echo "<td><input type='text' name='cliente' value='" . $row["cliente"] . "'></td>";
                 echo "<td> Amostra: </td>";
                 echo "<td><input type='text' name='amostra' value='" . $row["amostra"] . "'></td>";
+                echo "<td> Fornecedor: </td>";
+                echo "<td><input type='text' name='fornecedor' value='" . $row["fornecedor"] . "'></td>";
                 echo "<td> Material: </td>";
                 echo "<td><input type='text' name='material' value='" . $row["material"] . "'></td>";
                 echo "<td> Código do Cliente: </td>";
