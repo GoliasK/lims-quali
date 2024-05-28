@@ -113,6 +113,7 @@
             case 'ensaio_expansao':
                 echo "<h2>Relatório do Teste de Ensaio de Expansão</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location:templatedit(expansao).php");
                 break;
             case 'ensaio_flangamento':
                 echo "<h2>Relatório do Teste de Ensaio de Flangamento</h2>";
