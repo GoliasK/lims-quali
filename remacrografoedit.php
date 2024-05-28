@@ -1,5 +1,7 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
-já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
+Sendo Analizado: 0
+-->
 
 <?php
 session_start();
@@ -342,15 +344,15 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     }}
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
-addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 1);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
+addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['    '])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;
 }
@@ -365,7 +367,7 @@ doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 1);
 yTcima = ypagina;
 ypagina -= 1;
 ypagina +=2;
@@ -379,8 +381,8 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('          Laudo: '+ <?php echo json_encode(htmlspecialchars($laudo)); ?>, 1, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('          Laudo: '+ <?php echo json_encode(htmlspecialchars($laudo)); ?>, 1, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited(' Observação: '    + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 2);
 if(ypagina<140){
     ypagina = 140;
 }
@@ -395,15 +397,14 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addText2WithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
-addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
+addText2WithLineBreakAndStyleLimited('Conclusão: <?php  echo $conclusao   ?>',9,ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-ypagina +=5;
+
 doc.setFontSize(10);
-doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
@@ -431,11 +432,25 @@ doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreak1('<?php echo $procediment_;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
+<?php if (!empty($procediment_)): ?>
+        addTextWithLineBreak1('<?php echo $procediment_; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_1)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_1; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_2)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_2; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_3)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_3; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_4)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
 if(ypagina <272){
     ypagina = 272;
 }
@@ -471,7 +486,7 @@ var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009
 doc.text(assinatura,150, ypagina);	
 doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
 doc.setFontSize(8);
-ypagina +=12;
+ypagina +=6;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 doc.setFontSize(11);  // Definindo o tamanho da fonte

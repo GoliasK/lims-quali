@@ -1,3 +1,6 @@
+<!-- 
+    Sendo Analizado: 0 
+-->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -193,6 +196,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <h2>Informações do Cliente</h2>
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao']); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente']); ?></p>
+    <p>Nome do Fornecedor: <?php echo htmlspecialchars($_SESSION['fornecedor'] ); ?></p>
     <label for="endereco">Endereço:</label>
     <input type="text" id="endereco" name="endereco" value="<?php echo $endereco; ?>"><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
@@ -291,6 +295,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <option value="3">3</option>
                 <option value="4">4</option>
                 <option value="5">5</option>
+                <option value=""> </option>
             </select></td><br>
             <td> <select id="prioridade1Input" name="prioridade1" >
             <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>

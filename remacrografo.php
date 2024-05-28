@@ -1,5 +1,7 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
-já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
+Sendo Analizado: 0
+-->
 
 <?php
 session_start();
@@ -348,7 +350,7 @@ addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, yp
 doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
 addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 3);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 3);
 if (ypagina < 70) {
     ypagina = 70;
@@ -430,11 +432,25 @@ doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreak1('<?php echo $procediment_;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
+<?php if (!empty($procediment_)): ?>
+        addTextWithLineBreak1('<?php echo $procediment_; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_1)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_1; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_2)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_2; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_3)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_3; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_4)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
 if(ypagina <272){
     ypagina = 272;
 }

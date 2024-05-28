@@ -1,5 +1,5 @@
 <!--
-     Sendo Analizado: 0
+     Sendo Analizado: 0 - em espera 
  -->
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -178,6 +178,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <h2>Informações do Cliente</h2>    
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
+    <p>Nome do Fornecedor: <?php echo htmlspecialchars($_SESSION['fornecedor'] ); ?></p>
     <label for="endereco">Endereço:</label>
     <input type="text" id="endereco" name="endereco" value="  " ><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>

@@ -449,12 +449,25 @@ doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreak1('<?php echo $procediment_;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_1;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_2;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_3;?>', 9,ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $prioridade_4;?>', 9,ypagina, maxWidth);
-
+<?php if (!empty($procediment_)): ?>
+        addTextWithLineBreak1('<?php echo $procediment_; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_1)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_1; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_2)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_2; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_3)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_3; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
+    
+    <?php if (!empty($prioridade_4)): ?>
+        addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
+    <?php endif; ?>
 
 if(ypagina+6 <270){
     ypagina = 270;
