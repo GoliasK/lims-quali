@@ -1,5 +1,7 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
-já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
+Em analize: 0 
+-->
 <?php
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'] ;
@@ -234,7 +236,7 @@ $conn->close();
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
   <script>
-    function converterImagem(){
+ function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
@@ -248,7 +250,7 @@ function tratarValor(valor) {
           var novaImagem = document.createElement('img');
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-          var doc = new jsPDF(); 
+          var doc = new jsPDF();
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
@@ -271,8 +273,7 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
     var parts = text.split(': '); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
@@ -294,14 +295,12 @@ function addTextWithLineBreak(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-    }
-}
+    }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(': '); 
     doc.setFontStyle('bold'); 
@@ -340,26 +339,25 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     for (var i = 0; i < linesToAdd; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5;
-    }
-}
+    }}
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
-addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 1);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Fornecedor: ', 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Metalográfica', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
+addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;
 }
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 ypagina += 5;
-addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
+addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);		
 doc.setFontSize(9);
 ytabela = 130;
 ypagina -= 1;
@@ -367,7 +365,7 @@ doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 1);
 yTcima = ypagina;
 ypagina -= 1;
 ypagina +=2;
@@ -381,10 +379,10 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 2);
 if(ypagina<140){
     ypagina = 140;
 }
@@ -467,6 +465,7 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
+doc.line(9, ypagina-10, 200, ypagina-10);
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
@@ -528,4 +527,4 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
   </script>
 </body>
 
-</html>
+</html> 
