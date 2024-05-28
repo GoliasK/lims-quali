@@ -1,6 +1,6 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
-Sendo Analizado: 0
+Sendo Analizado: ok
 -->
 
 <?php
@@ -237,7 +237,8 @@ $conn->close();
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
   <script>
-    function converterImagem(){
+  
+  function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
@@ -343,15 +344,15 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     }}
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
-addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 1);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
+addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;
 }
@@ -366,7 +367,7 @@ doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 1);
 yTcima = ypagina;
 ypagina -= 1;
 ypagina +=2;
@@ -380,8 +381,8 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('          Laudo: '+ <?php echo json_encode(htmlspecialchars($laudo)); ?>, 1, ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('          Laudo: '+ <?php echo json_encode(htmlspecialchars($laudo)); ?>, 1, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited(' Observação: '    + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 2);
 if(ypagina<140){
     ypagina = 140;
 }
@@ -396,15 +397,14 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addText2WithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
-addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
+addText2WithLineBreakAndStyleLimited('Conclusão: <?php  echo $conclusao   ?>',9,ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-ypagina +=5;
+ypagina += 6;
 doc.setFontSize(10);
-doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
@@ -451,11 +451,12 @@ doc.setFontStyle('normal');
     <?php if (!empty($prioridade_4)): ?>
         addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
+
 if(ypagina <272){
     ypagina = 272;
 }
 ypagina +=1;
-doc.line(9, ypagina-9, 200, ypagina-9);
+// doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -463,6 +464,7 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
+doc.line(9, ypagina-10, 200, ypagina-10);
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
@@ -501,6 +503,7 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
           doc.setTextColor(0, 0, 255); // Vermelho
           doc.text(cabecalhoTexto, 68, 13);
+                  // Adicionar imagens  
           doc.setFontSize(9);  // Definindo o tamanho da fonte
           doc.setFontStyle('normal');
           var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
@@ -516,8 +519,10 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var num_relatorio = '<?php echo $num_relatorio; ?>';
           doc.save(num_relatorio + '.pdf');
         }
+
         lerArquivo.readAsDataURL(carregarImagem);  
        }
+    
   </script>
 </body>
 

@@ -1,6 +1,6 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
-Sendo Analizado: 0
+Sendo Analizado: ok.
 -->
 
 <?php
@@ -238,7 +238,8 @@ $conn->close();
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
   <script>
-    function converterImagem(){
+ 
+ function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
@@ -350,7 +351,7 @@ doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
-addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['    '])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyle1('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
@@ -403,7 +404,7 @@ if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-
+ypagina += 6;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
@@ -451,11 +452,12 @@ doc.setFontStyle('normal');
     <?php if (!empty($prioridade_4)): ?>
         addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
+
 if(ypagina <272){
     ypagina = 272;
 }
 ypagina +=1;
-doc.line(9, ypagina-9, 200, ypagina-9);
+// doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -463,6 +465,7 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
+doc.line(9, ypagina-10, 200, ypagina-10);
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
@@ -486,7 +489,7 @@ var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009
 doc.text(assinatura,150, ypagina);	
 doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
 doc.setFontSize(8);
-ypagina +=6;
+ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 doc.setFontSize(11);  // Definindo o tamanho da fonte
@@ -501,6 +504,7 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
           doc.setTextColor(0, 0, 255); // Vermelho
           doc.text(cabecalhoTexto, 68, 13);
+                  // Adicionar imagens  
           doc.setFontSize(9);  // Definindo o tamanho da fonte
           doc.setFontStyle('normal');
           var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
@@ -516,8 +520,10 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var num_relatorio = '<?php echo $num_relatorio; ?>';
           doc.save(num_relatorio + '.pdf');
         }
+
         lerArquivo.readAsDataURL(carregarImagem);  
        }
+    
   </script>
 </body>
 
