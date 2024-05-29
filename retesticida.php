@@ -181,7 +181,8 @@ switch ($prioridade1) {
         break;
   }
  
-  $sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) VALUES ('$cliente_id', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_tracao (id_cod,       num_relatorio,     Limite_Resistencia,    Limite_Escoamento,    Alongamento,    Reducao_Area,    conclusao,    comentarios,    procediment,    COD,    revisao,    versao,         id,          estadoSql,    ensaio_tracao,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                 VALUES ('$cliente_id', '$num_relatorio',  '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {
