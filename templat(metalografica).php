@@ -1,5 +1,5 @@
 <!--
-     Em analize: 0 
+     Em analize: 0   
 -->
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -191,21 +191,21 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
         <tr>
         <label for= "matrix">Matriz:</label>
-        <input type="text"              id="matrix"           name="matrix"             value="  " ><br>
+        <input type="text"              id="matrix"           name="matrix"             maxlength="102"     value="  " ><br>
         <label for= "particularidades">Particularidades:</label>
-        <input type="text"              id="particularidades" name="particularidades"   value="  " ><br>
+        <input type="text"              id="particularidades" name="particularidades"   maxlength="94"      value="  " ><br>
         <label for= "caracteristicas">Características:</label>
-        <input type="text"              id="caracteristicas"  name="caracteristicas"   value="  " ><br>
+        <input type="text"              id="caracteristicas"  name="caracteristicas"   maxlength="96"       value="  " ><br>
         <label for= "observacao">Observação:</label>
-        <input type="text"              id="observacao"       name="observacao"         value="  " ><br>
+        <input type="text"              id="observacao"       name="observacao"        maxlength="98"       value="  " ><br>
         <label for= "reagente_químico">Reagente Químico:</label>
-        <input type="text"              id="reagente_químico" name="reagente_químico"   value="  " ><br>
+        <input type="text"              id="reagente_químico" name="reagente_químico"  maxlength="16"       value="  " ><br>
         </table>
         <h2>Conclusão/Observação</h2>
         <label for="conclusao">Conclusão:</label><br>
-        <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
+        <input type="text" id="conclusao"   name="conclusao"   maxlength="196"  value="  " ><br>
         <label for="comentarios">Comentários:</label><br>
-        <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+        <input type="text" id="comentarios" name="comentarios" maxlength="196"  value="  " ><br><br>
         <div class="table-container">
         <table class="tabela_maquina">
     <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>

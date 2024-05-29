@@ -1,5 +1,5 @@
 <!--
-     Em analize: 0 
+     Em analize: 0    
 -->
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -190,13 +190,14 @@ if ($result_revisao) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 ?>
+
 <form id="pdfForm" method="POST" action="remetalografoedit.php" enctype="multipart/form-data">
     <h1>Análise Metalográfica</h1>
     <h2>Informações do Cliente</h2>
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao']); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente']); ?></p>
     <label for="endereco">Endereço:</label>
-    <input type="text" id="endereco" name="endereco" value="<?php echo $endereco; ?>"><br>
+    <input type="text" id="endereco" name="endereco" maxlength="113" value="<?php echo $endereco; ?>"><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
     <h2>Teste Solicitado</h2>
     <p>Teste(s)/Análise(s) Solicitado(a): Análise Metalográfica</p>
@@ -212,23 +213,22 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
         <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>"><br>
         
-        material-image
                 <label for= "matrix">Matriz:</label>
-                <input type="text"              id="matrix"           name="matrix"             value=" <?php echo $matrix; ?> " ><br>
+                <input type="text"              id="matrix"           name="matrix"             maxlength="102"         value="<?php echo $matrix; ?>" ><br>
                 <label for= "particularidades">Particularidades:</label>
-                <input type="text"              id="particularidades" name="particularidades"   value=" <?php echo $particularidades; ?> " ><br>
+                <input type="text"              id="particularidades" name="particularidades"   maxlength="94"         value="<?php echo $particularidades; ?>" ><br>
                 <label for= "caracteristicas">Características:</label>
-                <input type="text"              id="caracteristicas" name="caracteristicas"   value=" <?php echo $caracteristicas; ?> " ><br>
+                <input type="text"              id="caracteristicas" name="caracteristicas"     maxlength="96"         value="<?php echo $caracteristicas; ?>" ><br>
                 <label for= "observacao">Observação:</label>
-                <input type="text"              id="observacao"       name="observacao"         value=" <?php echo $observacao; ?> " ><br>
+                <input type="text"              id="observacao"       name="observacao"         maxlength="98"          value="<?php echo $observacao; ?>" ><br>
                 <label for= "reagente_químico">Reagente Químico:</label>
-                <input type="text"              id="reagente_químico" name="reagente_químico"   value=" <?php echo $reagente_químico; ?> " ><br>
+                <input type="text"              id="reagente_químico" name="reagente_químico"   maxlength="16"          value="<?php echo $reagente_químico; ?>" ><br>
     </table>
                 <h2>Conclusão/Observação</h2>
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao"   name="conclusao"   value=" <?php echo $conclusao; ?> " ><br>
+                <input type="text" id="conclusao"   name="conclusao"   maxlength="196"       value="<?php echo $conclusao; ?>" ><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value=" <?php echo $comentarios; ?> " ><br><br>
+                <input type="text" id="comentarios" name="comentarios" maxlength="196"       value="<?php echo $comentarios; ?>" ><br><br>
 <div class="table-container">
                 <table class="tabela_maquina">
             <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
