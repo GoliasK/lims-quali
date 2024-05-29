@@ -238,7 +238,7 @@ $conn->close();
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
   <script>
   
-  function converterImagem(){
+ function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
@@ -255,11 +255,11 @@ function tratarValor(valor) {
           var doc = new jsPDF();
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    var parts = text.split(':'); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -277,11 +277,11 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
         ypagina += 4; // Aumenta a posição y para a próxima linha
     }}
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    var parts = text.split(':'); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -304,11 +304,11 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
         doc.text(textLines[i], x, ypagina);
     }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    var parts = text.split(':'); 
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; 
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
@@ -322,12 +322,12 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     ypagina += (4.5 * linesToAdd); 
 }
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    var parts = text.split(':'); 
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13; 
     var initialMaxWidth = maxWidth - secondPartX; 
     var textLines = doc.splitTextToSize(parts[1], initialMaxWidth); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
@@ -350,7 +350,7 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5;
     }}
-    var marginTop = 2;
+var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 1);
@@ -389,8 +389,8 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('          Laudo: '+ <?php echo json_encode(htmlspecialchars($laudo)); ?>, 1, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited(' Observação: '    + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('          Laudo:'+ <?php echo json_encode(htmlspecialchars($laudo)); ?>, 1, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited(' Observação:'    + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 2);
 if(ypagina<140){
     ypagina = 140;
 }
@@ -405,13 +405,13 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addText2WithLineBreakAndStyleLimited('Conclusão: <?php  echo $conclusao   ?>',9,ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
+addText2WithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao   ?>',9,ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-ypagina += 6;
+ypagina += 3;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);

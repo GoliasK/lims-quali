@@ -261,6 +261,29 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
+            ypagin (valor === "-") ? valor : valor.toString();
+}
+        var ypagina =37;
+        var maxWidth = 200;
+      var receberArquivo = document.getElementById("imagem_usuario").files;
+        var carregarImagem = receberArquivo[0];
+        var lerArquivo = new FileReader();
+        lerArquivo.onloadend = function(arquivoCarregado){
+          var imagemBase64 = arquivoCarregado.target.result;
+          var novaImagem = document.createElement('img');
+          novaImagem.src = imagemBase64;
+          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
+          var doc = new jsPDF();
+doc.setFontSize(10);  // Definindo o tamanho da fonte
+function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
+    var parts = text.split(':'); // Divide o texto em duas partes
+    doc.setFontStyle('bold'); // Define o estilo como negrito
+    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.setFontStyle('normal'); // Define o estilo normal
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
+    for (var i = 0; i < textLines.length; i++) {
+        if (i > 0) {
             ypagina +=4.5;
             y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
         }
@@ -275,11 +298,11 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
         ypagina += 4; // Aumenta a posição y para a próxima linha
     }}
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    var parts = text.split(':'); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -302,11 +325,11 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
         doc.text(textLines[i], x, ypagina);
     }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    var parts = text.split(':'); 
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; 
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
@@ -320,12 +343,12 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     ypagina += (4.5 * linesToAdd); 
 }
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    var parts = text.split(':'); 
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13; 
     var initialMaxWidth = maxWidth - secondPartX; 
     var textLines = doc.splitTextToSize(parts[1], initialMaxWidth); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
