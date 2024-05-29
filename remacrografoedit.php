@@ -478,9 +478,6 @@ if (ypagina >= 272){
 }else{
 doc.line(9, ypagina-10, 200, ypagina-10);
 }
-
-
-
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);

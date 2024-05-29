@@ -425,10 +425,9 @@ if(ypagina+6<220){
     ypagina=220;
 }
 ypagina +=3;
-doc.setFontSize(10);
+doc.setFontSize(9);
 doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
-doc.setFontSize(9);
 doc.setFontStyle('normal');
 <?php if (!empty($procediment_)): ?>
         addTextWithLineBreak1('<?php echo $procediment_; ?>', 9, ypagina, maxWidth);
@@ -449,11 +448,12 @@ doc.setFontStyle('normal');
     <?php if (!empty($prioridade_4)): ?>
         addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
+
 if(ypagina <272){
     ypagina = 272;
 }
 ypagina +=1;
-doc.line(9, ypagina-9, 200, ypagina-9);
+// doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza
 ypagina -=4;
 doc.rect(9,ypagina , 191, 5, 'F'); 
@@ -461,6 +461,12 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
+
+if (ypagina >= 272){
+    doc.line(9, ypagina-5, 200, ypagina-5);
+}else{
+doc.line(9, ypagina-10, 200, ypagina-10);
+}
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
@@ -487,7 +493,7 @@ doc.setFontSize(8);
 ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-doc.setFontSize(11);  // Definindo o tamanho da fonte
+doc.setFontSize(10);  // Definindo o tamanho da fonte
           doc.setFontStyle('bold');
           var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
           doc.setFontStyle('bold');
@@ -499,11 +505,11 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
           doc.setTextColor(0, 0, 255); // Vermelho
           doc.text(cabecalhoTexto, 68, 13);
+                  // Adicionar imagens  
           doc.setFontSize(9);  // Definindo o tamanho da fonte
           doc.setFontStyle('normal');
           var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          // Adicionar cabeçalho
+
           doc.setTextColor(0, 0, 0); 
           doc.text(retocabeçalho, 68, 13);
           var imagem_logo = document.getElementById('imagem_logo');
@@ -514,9 +520,11 @@ doc.setFontSize(11);  // Definindo o tamanho da fonte
           var num_relatorio = '<?php echo $num_relatorio; ?>';
           doc.save(num_relatorio + '.pdf');
         }
+
         lerArquivo.readAsDataURL(carregarImagem);  
        }
+    
   </script>
 </body>
 
-</html>
+</html> 

@@ -472,14 +472,11 @@ ypagina +=4;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 
-if (ypagina >= 274){
+if (ypagina >= 272){
     doc.line(9, ypagina-5, 200, ypagina-5);
 }else{
 doc.line(9, ypagina-10, 200, ypagina-10);
 }
-
-
-
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
