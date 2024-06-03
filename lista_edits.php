@@ -240,7 +240,7 @@ function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     }
 }
 
-$tiposTesteDestacados = [
+$tiposTesteDestacados = [ 
     'analise_macrografica',
     'analise_metalografica',
     'analise_quimica',
@@ -248,6 +248,7 @@ $tiposTesteDestacados = [
     'ensaio_durezaHB',
     'ensaio_durezaHV',
     'ensaio_expansao',
+    'impacto_charpy',
     'ensaio_achatamento',
     'ensaio_flangamento',
     'ensaio_tracao',

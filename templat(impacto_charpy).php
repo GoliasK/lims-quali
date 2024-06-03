@@ -47,14 +47,24 @@ table {
     margin: 0 auto; /* Centraliza a tabela na página */
     border-collapse: collapse;
 }
-table td {
+table td,table th {
     padding: 10px; /* Espaçamento entre as células */
     border: 1px solid #ccc; /* Borda entre as células */
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 10px;
+    height: 30px;
 }
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
     text-align: center; /* Alinha o texto centralmente */
+}
+input[type="number"] {
+    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+     text-align: center; /*Alinha o texto centralmente */
+     align-items: center;
 }
 .titulo-destaque{
     display: flex;
@@ -201,14 +211,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         }
 
         window.onload = function() {//impacdim( variavel da media )
-            setupEventListeners(['ponton1', 'ponton2', 'ponton3'], 'medion');
-            setupEventListeners(['pontos1', 'pontos2', 'pontos3'], 'medios');
+            setupEventListeners(['impaccp1', 'impaccp2', 'impaccp3'], 'impacmed');
+            setupEventListeners(['impaccp1', 'impaccp2', 'impaccp3'], 'medios');
         }
     </script>
 
-<form id="pdfForm" method="POST" action="redureahb.php">
+<form id="pdfForm" method="POST" action="reimpchapi.php">
 
-                <h1>Ensaio de Dureza Brinell (HBw)</h1>
+                <h1>Ensaio de Impacto Charpy</h1>
                 <h2>Informações do Cliente</h2>    
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
@@ -216,41 +226,41 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <input type="text" id="endereco" name="endereco" value="  " required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
-                <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
+                <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Impacto Charpy</p>
         
                 <h2>Resultados</h2>
+                
                 <table>
                     <tr> <?php echo $_SESSION['material']; ?> <th>
-                <p>Região</p>
                 
-                <th class="left-column">Brinell (HBw)</th>
-                <th class="right-column">Especificado pela norma</th>
-                </table>
+                
+                <th>ENERGIA ABSORVIDA <br>(Joules) </th>
                 <table>
                 <tr></tr>   
-                <th></th>
-                        <th>Ponto 01</th>
-                        <th>Ponto 02</th>
-                        <th>Ponto 03</th>
-                        <th>Média</th>
-                        <th>Brinell (HBw)</th>
+                <th>SET</th>
+                        <th>CP 01</th>
+                        <th>CP 02</th>
+                        <th>CP 03</th>
+                        <th>Média<br>(Joules) </th>
+                        <th>DIMENSÕES DOS CP <br>(mm) <br> Entalhe em V </th>
+                        <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
                     </tr>
                     <tr>
-            <td>Núcleo</td>
-            <th><input type="number" id="ponton1" name="nucleo1" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="ponton2" name="nucleo2" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="ponton3" name="nucleo3" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="medion" name="nucleom"  placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontonn" name="nponton" placeholder="-" step="0.001"></th>
+<th><input type="number" id="impacset" name="nimpacset" placeholder="-" step="0.001"></th>
+<th><input type="number" id="impaccp1" name="nimpaccp1" placeholder="-" step="0.001"></th>
+<th><input type="number" id="impaccp2" name="nimpaccp2" placeholder="-" step="0.001"></th>
+<th><input type="number" id="impaccp3" name="nimpaccp3" placeholder="-" step="0.001"></th>
+<th><input type="number" id="impacmed" name="nimpacmed" placeholder="-" step="0.001" readonly></th>
+<th style="display: flex; align-items: center; flex-wrap: wrap;">
+    <input type="number" style="width: 20%; margin-right: 5px;" id="largcp" name="nlargcp" placeholder="-" step="0.001"> X
+    <input type="number" style="width: 20%; margin: 5px;"       id="compcp" name="ncompcp" placeholder="-" step="0.001"> X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="altcp"  name="naltcp" placeholder="-" step="0.001">
+</th> 
+<th><input type="number" id="impacesp" name="nimpacesp" placeholder="-" step="0.001"></th>
+
+
         </tr>
-        <tr>
-            <td>Superficie</td>
-            <th><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="medios"  name="superficiem" placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontons" name="sponton"     placeholder="-" step="0.001"></th>
-        </tr>
+        </table>
                 </table>
         
                 <h2>Conclusão/Observação</h2>
@@ -260,21 +270,28 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <label for="comentarios">Comentários:</label><br>
                 <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
                 
-        
                 <div class="table-container">
         <!-- Tabela de Equipamentos -->
         <table class="tabela_maquina">
             <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
             <tbody>
                 <tr>
-                    <td>▪ Durômetro de Bancada  Modelo:</td>
-                    <td>EQ-QS 002:</td>
-                    <td>Modelo: Fixo-Test 737L </td>
+                    <td>▪ PÍndulo   </td>
+                    <td>EQ-QS: 005:</td>
+                    <td>Modelo PAN 300JB</td>
                 </tr>
                 <tr>
                     <td>Certificado de Calibração n°:</td>
+                    <td> Nº 8671.22</td>
+                </tr>
+                <tr>
+                    <td>▪ PaquÌmetro Universal </td>
+                    <td>EQ-QS: 08</td>
                     <td></td>
-                    <td> C/0535/19</td>
+                </tr>
+                <tr>
+                    <td>Certificado de Calibração n°:</td>
+                    <td>  n° 53150. </td>
                 </tr>
                 <tr>
                     <td>▪ Termohigrômetro </td>
@@ -283,8 +300,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
                 <tr>
                     <td>Certificado de Calibração n°:</td>
-                    <td> </td>
-                    <td> C/0535/19</td>
+                    <td> Nº 56927. </td>
                 </tr>
                 
             </tbody>
@@ -294,7 +310,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <tbody>
                 <tr>
                     <td>Temperatura de realização do ensaio/análise</td>
-                    <td>22°C</td>
+                    <td>0°C</td>
                 </tr>
                 <tr>
                     <td>Condições Ambientais</td>
@@ -316,41 +332,41 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                     <td> <select id="procedimentInput" name="procediment" >
                             <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="1"> Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370</option>
+                            <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+                            <option value="3">3</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade1Input" name="prioridade1" >
                             <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="1"> Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370</option>
+                            <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+                            <option value="3">3</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade2Input" name="prioridade2" >
                             <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="1"> Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370</option>
+                            <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+                            <option value="3">3</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade3Input" name="prioridade3" >
                             <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="1"> Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370</option>
+                            <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+                            <option value="3">3</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td><br>
                         <td> <select id="prioridade4Input" name="prioridade4" >
                             <option value=" ">Selecione o procedimento: </option>
-                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="1"> Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370</option>
+                            <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+                            <option value="3">3</option>
                             <option value="4">4</option>
                             <option value="5">5</option>
                         </select></td>

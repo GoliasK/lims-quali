@@ -120,7 +120,7 @@ if ($ronn->connect_error) {
     die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
 }
 
-// Destacar as opções específicas
+// Destacar as opções específicas templat(impacto_charpy).php
 $opcoesDestacadas = [
     'analise_macrografica',
     'analise_metalografica',
@@ -128,6 +128,7 @@ $opcoesDestacadas = [
     'ensaio_durezaHRC',
     'ensaio_durezaHB',
     'ensaio_durezaHV',
+    'impacto_charpy',
     'ensaio_expansao',
     'ensaio_flangamento',
     'ensaio_achatamento',
