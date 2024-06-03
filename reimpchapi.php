@@ -387,9 +387,9 @@ ypagina += 9; // Ajuste o espaçamento conforme necessário
 // Adicione o segundo conjunto de texto, com quebras de linha
 var cordo = 'CP1                     CP2                             CP3';
 var cordo2='(Joules)';
-var cordo3='Entalhe em V                           (Joules)';
+var cordo3='Entalhe em V                          (Joules)';
 doc.text(cordo, 32, ypagina);
-doc.text(cordo2, 112, ypagina);
+doc.text(cordo2, 113, ypagina);
 doc.text(cordo3, 137, ypagina);
 ypagina += 2;
 
@@ -399,7 +399,7 @@ ypagina += 15;
 
 doc.setFontStyle('normal');
 ypagina -= 2;
-var x = 40;
+var x = 32;
 var y = ypagina-9;
 
 // Adiciona o cabeçalho da tabela
@@ -411,13 +411,22 @@ function tratarValor(valor) {
 // Adiciona os valores mínimos
 ypagina +=10;
 doc.setFontStyle('bold');
-doc.text("Núcleo", 10, y+2);
+
+doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 15, y+2);
 doc.setFontStyle('normal');
 doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 1, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 35, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 107, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 145, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 60, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 83, y + 2);
+doc.text(
+    <?php echo json_encode(htmlspecialchars($largcp)); ?> + ' x ' +
+    <?php echo json_encode(htmlspecialchars($compcp)); ?> + ' x ' +
+    <?php echo json_encode(htmlspecialchars($altcp)); ?>,
+    x + 105,
+    y + 2
+);
+
+
 
 
  yLinha = y+6;
