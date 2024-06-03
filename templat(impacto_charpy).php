@@ -212,7 +212,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
         window.onload = function() {//impacdim( variavel da media )
             setupEventListeners(['impaccp1', 'impaccp2', 'impaccp3'], 'impacmed');
-            setupEventListeners(['impaccp1', 'impaccp2', 'impaccp3'], 'medios');
         }
     </script>
 
@@ -252,9 +251,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <th><input type="number" id="impaccp3" name="nimpaccp3" placeholder="-" step="0.001"></th>
 <th><input type="number" id="impacmed" name="nimpacmed" placeholder="-" step="0.001" readonly></th>
 <th style="display: flex; align-items: center; flex-wrap: wrap;">
-    <input type="number" style="width: 20%; margin-right: 5px;" id="largcp" name="nlargcp" placeholder="-" step="0.001"> X
-    <input type="number" style="width: 20%; margin: 5px;"       id="compcp" name="ncompcp" placeholder="-" step="0.001"> X
-    <input type="number" style="width: 20%; margin-left:  5px;" id="altcp"  name="naltcp" placeholder="-" step="0.001">
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" placeholder="-" step="0.001"> X
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" placeholder="-" step="0.001"> X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp" placeholder="-" step="0.001">
 </th> 
 <th><input type="number" id="impacesp" name="nimpacesp" placeholder="-" step="0.001"></th>
 

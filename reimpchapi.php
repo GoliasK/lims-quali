@@ -53,12 +53,12 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $impacset    = $_POST['nimpacset'];
 $impaccp1    = $_POST['nimpaccp1'];
 $impaccp2    = $_POST['nimpaccp2'];
-$impaccp3    = $_POST['nimpaccp2'];
+$impaccp3    = $_POST['nimpaccp3'];
 $impacmed    = $_POST['nimpacmed'];
 $impacesp    = $_POST['nimpacesp'];
-$largcp      = $_POST['nlargcp'];
-$compcp      = $_POST['ncompcp'];
-$altcp       = $_POST['naltcp'];
+$largcp      = $_POST['largcp'];
+$compcp      = $_POST['compcp'];
+$altcp       = $_POST['altcp'];
 $endereco    = $_POST['endereco'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -82,13 +82,13 @@ $prioridade_3 = '';
 $prioridade_4 = '';
   switch ($procediment) {
   case 1:
-      $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.";
+      $procediment_ = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
       break;
   case 2:
-      $procediment_ = "ASTM E 10, ASTM E 370 e ASTM E 140.";
+      $procediment_ = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A";
       break;
   case 3:
-      $procediment_ = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas";
+      $procediment_ = "3";
       break;
   case 4:
       $procediment_ ="4";
@@ -101,13 +101,13 @@ $prioridade_4 = '';
   }
   switch ($prioridade1) {
     case 1:
-        $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.";
+        $prioridade_1 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
         break;
     case 2:
-        $prioridade_1 = "ASTM E 10, ASTM E 370 e ASTM E 140.";
+        $prioridade_1 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A";
         break;
     case 3:
-        $prioridade_1 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas";
+        $prioridade_1 = "3";
         break;
     case 4:
         $prioridade_1 = "4";
@@ -120,13 +120,13 @@ $prioridade_4 = '';
   }
   switch ($prioridade2) {
     case 1:
-        $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.";
+        $prioridade_2 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
         break;
     case 2:
-        $prioridade_2 = "ASTM E 10, ASTM E 370 e ASTM E 140.";
+        $prioridade_2 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
         break;
     case 3:
-        $prioridade_2 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas";
+        $prioridade_2 = "3";
         break;
     case 4:
         $prioridade_2 = "4";
@@ -139,13 +139,13 @@ $prioridade_4 = '';
   }
   switch ($prioridade3) {
     case 1:
-        $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.";
+        $prioridade_3 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
         break;
     case 2:
-        $prioridade_3 = "ASTM E 10, ASTM E 370 e ASTM E 140.";
+        $prioridade_3 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
         break;
     case 3:
-        $prioridade_3 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas";
+        $prioridade_3 = "3";
         break;
     case 4:
         $prioridade_3 = "4";
@@ -158,13 +158,13 @@ $prioridade_4 = '';
   }
   switch ($prioridade4) {
     case 1:
-        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.";
+        $prioridade_4 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
         break;
     case 2:
-        $prioridade_4 = "ASTM E 10, ASTM E 370 e ASTM E 140.";
+        $prioridade_4 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
         break;
     case 3:
-        $prioridade_4 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas";
+        $prioridade_4 = "3";
         break;
     case 4:
         $prioridade_4 = "4";
@@ -197,17 +197,18 @@ if ($conn->query($sql_insert) === TRUE) {
 }
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS 002: Modelo: Fixo-Test 737L';
-$cert5 ='C/0535/19';
-$text3 ='   Durômetro de Bancada ' . $cert1;
+$cert1 = 'EQ-QS: 005: Modelo PAN 300JB';
+$cert5 =' Nº 8671.22';
+$text3 ='   PÍndulo ' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
 $text5 ='Certificado Calibração n°:          '. $cert5;
 $text6 ='Condições Ambientais';
 $cert2 ='EQ-QS: 008';
-$text7 ='    Termohigrômetro:                  ' .$cert2;
+$text7 ='    PaquÌmetro Universal:                 ' .$cert2;
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+$cert3 =' n° 53150.';
+$text12 ='Certificado Calibração n°	   ' .$cert3;
 $conn->close();
 
 
@@ -251,11 +252,11 @@ function tratarValor(valor) {
           var doc = new jsPDF(); 
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    var parts = text.split(':'); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -274,11 +275,11 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
     }
 }
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    var parts = text.split(':'); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -303,11 +304,11 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
     }
 }
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    var parts = text.split(':'); 
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; 
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
@@ -319,11 +320,11 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     ypagina += (4.5 * linesToAdd); 
 }
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    var parts = text.split(':'); 
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13; 
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
@@ -342,6 +343,7 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
         ypagina += 4.5;
     }
 }
+
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
@@ -368,16 +370,28 @@ ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 12, 'F');
+doc.rect(9, ypagina, 191, 14, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
-ypagina += 6;
- 
-addTextWithLineBreak('Região:                                                                          ENERGIA ABSORVIDO '<br>'(Joules) (HV)                                                                    Especificado', 12, ypagina, maxWidth);
-ypagina +=2;
-addTextWithLineBreak('    CP1                     CP2                             CP3                           Média '<br>'(Joules)                    DIMENSÕES DOS CP '<br>' (mm) '<br>' Entalhe em V	', 32, ypagina, maxWidth);
-ypagina -= 3;
+ypagina += 5;
+var discor = '\nSET                                                 (Joules)';
+var discor2 = '                                           ENERGIA ABSORVIDO                                                    DIMENSÕES DOS CP             ESPECIFICADO';
+var discor3 = '\n   Média                     (mm)                                   MINIMO';
+doc.text(discor, 12, ypagina+1);
+doc.text(discor2, 12, ypagina+1);
+doc.text(discor3, 112, ypagina+1);
+
+ypagina += 9; // Ajuste o espaçamento conforme necessário
+
+// Adicione o segundo conjunto de texto, com quebras de linha
+var cordo = 'CP1                     CP2                             CP3';
+var cordo2='(Joules)';
+var cordo3='Entalhe em V                           (Joules)';
+doc.text(cordo, 32, ypagina);
+doc.text(cordo2, 112, ypagina);
+doc.text(cordo3, 137, ypagina);
+ypagina += 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 15;
@@ -403,6 +417,8 @@ doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 1, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 35, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 75, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 107, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 145, y+2);
+
 
  yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
