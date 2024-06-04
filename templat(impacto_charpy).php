@@ -211,7 +211,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         }
 
         window.onload = function() {//impacdim( variavel da media )
-            setupEventListeners(['impaccp1', 'impaccp2', 'impaccp3'], 'impacmed');
+            setupEventListeners(['nimpaccp1', 'nimpaccp2', 'nimpaccp3'], 'nimpacmed');
         }
     </script>
 
@@ -245,17 +245,17 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
                     </tr>
                     <tr>
-<th><input type="number" id="impacset" name="nimpacset" placeholder="-" step="0.001"></th>
-<th><input type="number" id="impaccp1" name="nimpaccp1" placeholder="-" step="0.001"></th>
-<th><input type="number" id="impaccp2" name="nimpaccp2" placeholder="-" step="0.001"></th>
-<th><input type="number" id="impaccp3" name="nimpaccp3" placeholder="-" step="0.001"></th>
-<th><input type="number" id="impacmed" name="nimpacmed" placeholder="-" step="0.001" readonly></th>
-<th style="display: flex; align-items: center; flex-wrap: wrap;">
+<th><input type="number" id="nimpacset" name="impacset" placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpaccp1" name="impaccp1" placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpaccp2" name="impaccp2" placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpaccp3" name="impaccp3" placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpacmed" name="impacmed" placeholder="-" step="0.001" readonly></th>
+<th>
     <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" placeholder="-" step="0.001"> X
     <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" placeholder="-" step="0.001"> X
     <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp" placeholder="-" step="0.001">
 </th> 
-<th><input type="number" id="impacesp" name="nimpacesp" placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpacesp" name="impacesp" placeholder="-" step="0.001"></th>
 
 
         </tr>

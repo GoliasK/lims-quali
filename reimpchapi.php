@@ -50,12 +50,12 @@ function substituir_php_por_hifen($string) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
-$impacset    = substituir_php_por_hifen($_POST['nimpacset']);
-$impaccp1    = substituir_php_por_hifen($_POST['nimpaccp1']);
-$impaccp2    = substituir_php_por_hifen($_POST['nimpaccp2']);
-$impaccp3    = substituir_php_por_hifen($_POST['nimpaccp3']);
-$impacmed    = substituir_php_por_hifen($_POST['nimpacmed']);
-$impacesp    = substituir_php_por_hifen($_POST['nimpacesp']);
+$impacset    = substituir_php_por_hifen($_POST['impacset']);
+$impaccp1    = substituir_php_por_hifen($_POST['impaccp1']);
+$impaccp2    = substituir_php_por_hifen($_POST['impaccp2']);
+$impaccp3    = substituir_php_por_hifen($_POST['impaccp3']);
+$impacmed    = substituir_php_por_hifen($_POST['impacmed']);
+$impacesp    = substituir_php_por_hifen($_POST['impacesp']);
 $largcp      = substituir_php_por_hifen($_POST['largcp']);
 $compcp      = substituir_php_por_hifen($_POST['compcp']);
 $altcp       = substituir_php_por_hifen($_POST['altcp']);
@@ -188,8 +188,8 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO impacto_charpy  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp )
-                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp')   ";
+  $sql_insert = "INSERT INTO impacto_charpy  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
+                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -524,11 +524,6 @@ if (ypagina >= 270){
 }
 doc.line(9, ypagina-10, 200, ypagina-10);
 }
-    doc.setFontStyle('bold');
-
-
-
-
 ypagina +=1;
 // doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza

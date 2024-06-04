@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gerar PDF com imagem</title>
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 10px;
+    height: 30px;
+}
+
+.table-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    margin-left: 250px;
+    margin-right: 250px;
+    max-width: 1000px; 
+}
+.table-container table {
+    width: 100%;
+}
+input[type="number"] {
+    width: 55px; /* Define a largura desejada */
+    height: 22px; /* Define a altura desejada */
+    border: none; /* Remove a borda */
+    text-align: center; /* Centraliza o texto horizontalmente */
+    padding: 0; /* Remove o preenchimento interno */
+    background-color: #221d1d; /* Define a cor de fundo */
+    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* Defina a cor de fundo da página */
+}
+table {
+    width: 100%;
+    max-width: 1920px; /* Defina o tamanho máximo da tabela */
+    margin: 0 auto; /* Centraliza a tabela na página */
+    border-collapse: collapse;
+}
+table td,table th {
+    padding: 10px; /* Espaçamento entre as células */
+    border: 1px solid #ccc; /* Borda entre as células */
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 10px;
+    height: 30px;
+}
+input[type="text"] {
+    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+    text-align: center; /* Alinha o texto centralmente */
+}
+input[type="number"] {
+    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
+    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
+     text-align: center; /*Alinha o texto centralmente */
+     align-items: center;
+}
+.titulo-destaque{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.left-column, .right-column {
+    width: 50%;
+    text-align: center; /* Centraliza o conteúdo na coluna */
+}
+.bts{
+    background-color: transparent;
+    border: 1px solid #ccc;
+    color: #555;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.escolha_titulo{
+    font-size: 32px;
+}
+.table-container {
+    display: flex;
+    width: 1600px;
+    margin: 10px;
+    align-items: baseline
+}
+.tabela_maquina{
+    border-collapse: collapse;
+    width: 800; /* Ajuste conforme necessário */
+    margin-right: 10px; /* Espaço entre as tabelas */
+    display: inline-block;
+}
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+.ativa{
+    border: 0px;
+}
+    </style>
+</head>
+<body>
+
+<?php
+session_start();
+$ordem_servico = $_SESSION['ordem_servico'];
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "cadastro";
+
+$conn = new mysqli($servername, $username, $password, $database);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$database_relatorios = "relatorios";
+$ronn = new mysqli($servername, $username, $password, $database_relatorios);
+
+if ($ronn->connect_error) {
+    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
+}
+
+$database_material = "material";
+$port = 3306;
+$monn = new mysqli($servername, $username, $password, $database_material, $port);
+
+if ($monn->connect_error) {
+    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
+}
+
+$ano = date("y"); // Obtém o ano atual
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+$cod_teste = 1; // Código do teste (fixo neste caso)
+
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, impacto_charpy, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4,endereco, impacset, impaccp1, impaccp2, impaccp3, impacmed, impacesp, largcp, compcp, altcp
+                FROM impacto_charpy 
+                WHERE id = '$ordem_servico' 
+                AND revisao = (SELECT MAX(revisao) FROM impacto_charpy WHERE id = '$ordem_servico')";
+$result_revisao = $ronn->query($sql_revisao);
+    
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    if ($row['max_revisao'] !== null) {
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        $max_revisao = 1;
+    }
+    $impacto_charpy = $row['impacto_charpy'];
+        $impacset    =  $row['impacset'];
+        $impaccp1    =  $row['impaccp1'];
+        $impaccp2    =  $row['impaccp2'];
+        $impaccp3    =  $row['impaccp3'];
+        $impacmed    =  $row['impacmed'];
+        $impacesp    =  $row['impacesp'];
+        $largcp      =  $row['largcp'];
+        $compcp      =  $row['compcp'];
+        $altcp       =  $row['altcp'];
+        $endereco    =  $row['endereco'];
+        $conclusao   =  $row['conclusao'];
+        $comentarios =  $row['comentarios'];
+        $procediment =  $row['procediment'];
+        $prioridade1 =  $row['prioridade1'];
+        $prioridade2 =  $row['prioridade2'];
+        $prioridade3 =  $row['prioridade3'];
+        $prioridade4 =  $row['prioridade4'];
+    $revisao = $max_revisao;
+} else {
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
+
+$_SESSION['revisao'] = $max_revisao;
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+
+ $procediment_ = '';
+ $prioridade_1 = '';
+ $prioridade_2 = '';
+ $prioridade_3 = '';
+ $prioridade_4 = '';
+
+ switch ($procediment) {
+    case 1:
+        $procediment_ = "Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.";
+        break;
+    case 2:
+        $procediment_ = "Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+        break;
+    case 3:
+        $procediment_ = "3";
+        break;
+    case 4:
+      $procediment_ ="4";
+        break;
+      case 5:
+        $procediment_="5";
+    default:
+        echo  " ";
+        break;
+    }
+  switch ($prioridade1) {
+      case 1:
+          $prioridade_1 = "Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.";
+          break;
+      case 2:
+          $prioridade_1 = "Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+          break;
+      case 3:
+          $prioridade_1 = "3.";
+          break;
+      case 4:
+          $prioridade_1 = "4.";
+          break;
+      case 5:
+          $prioridade_1 = "5.";
+      default:
+          echo " ";
+          break;
+    }
+    switch ($prioridade2) {
+      case 1:
+          $prioridade_2 = "Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.";
+          break;
+      case 2:
+          $prioridade_2 = "Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+          break;
+      case 3:
+          $prioridade_2 = "3.";
+          break;
+      case 4:
+          $prioridade_2 = "4.";
+          break;
+      case 5:
+          $prioridade_2 = "5.";
+      default:
+          echo "";
+          break;
+    }
+    switch ($prioridade3) {
+      case 1:
+          $prioridade_3 = "Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.";
+          break;
+      case 2:
+          $prioridade_3 = "Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+          break;
+      case 3:
+          $prioridade_3 = "3.";
+          break;
+      case 4:
+          $prioridade_3 = "4.";
+          break;
+      case 5:
+          $prioridade_3 = "5.";
+      default:
+          echo "";
+          break;
+    }
+    switch ($prioridade4) {
+      case 1:
+          $prioridade_4 = "Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.";
+          break;
+      case 2:
+          $prioridade_4 = "Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+          break;
+      case 3:
+          $prioridade_4 = "3.";
+          break;
+      case 4:
+          $prioridade_4 = "4.";
+          break;
+      case 5:
+          $prioridade_4 = "5.";
+      default:
+          echo "";
+          break;
+    }
+?>
+ <script>
+        function calculateSumAndAverage(ids, avgId) {
+            let sum = 0;
+            let count = 0;
+            ids.forEach(id => {
+                let value = parseFloat(document.getElementById(id).value);
+                if (!isNaN(value)) {
+                    sum += value;
+                    count++;
+                }
+            });
+            let average = count > 0 ? (sum / count).toFixed(3) : 0;
+            document.getElementById(avgId).value = average;
+        }
+
+        function setupEventListeners(ids, avgId) {
+            ids.forEach(id => {
+                document.getElementById(id).addEventListener('input', () => {
+                    calculateSumAndAverage(ids, avgId);
+                });
+            });
+        }
+
+        window.onload = function() {//impacdim( variavel da media )
+            setupEventListeners(['nimpaccp1', 'nimpaccp2', 'nimpaccp3'], 'nimpacmed');
+        }
+    </script>
+<form id="pdfForm" method="POST" action="reimpcharpiedit.php">
+
+<h1>Ensaio de Impacto Charpy</h1>
+<h2>Informações do Cliente</h2>    
+<p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
+<p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
+<label for="endereco">Endereço:</label>
+<input type="text" id="endereco" name="endereco" value="<?php echo htmlspecialchars($endereco); ?>" required><br>
+<h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
+<h2>Teste Solicitado</h2>  
+<p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Impacto Charpy</p>
+
+<h2>Resultados</h2>
+
+<table>
+    <tr> <?php echo $_SESSION['material']; ?> <th>
+
+
+<th>ENERGIA ABSORVIDA <br>(Joules) </th>
+<table>
+<tr></tr>   
+<th>SET</th>
+        <th>CP 01</th>
+        <th>CP 02</th>
+        <th>CP 03</th>
+        <th>Média<br>(Joules) </th>
+        <th>DIMENSÕES DOS CP <br>(mm) <br> Entalhe em V </th>
+        <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
+    </tr>
+    <tr>
+<th><input type="number" id="nimpacset" name="impacset" placeholder="<?php echo $impacset ?>" step="0.001"></th>
+<th><input type="number" id="nimpaccp1" name="impaccp1" placeholder="<?php echo $impaccp1 ?>" step="0.001"></th>
+<th><input type="number" id="nimpaccp2" name="impaccp2" placeholder="<?php echo $impaccp2 ?>" step="0.001"></th>
+<th><input type="number" id="nimpaccp3" name="impaccp3" placeholder="<?php echo $impaccp3 ?>" step="0.001"></th>
+<th><input type="number" id="nimpacmed" name="impacmed" placeholder="<?php echo $impacmed ?>" step="0.001" readonly></th>
+<th>
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" placeholder="<?php echo $largcp ?>" step="0.001"> X
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" placeholder="<?php echo $compcp ?>" step="0.001"> X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  placeholder="<?php echo $altcp ?>"  step="0.001">
+</th> 
+<th><input type="number" id="nimpacesp" name="impacesp" placeholder="<?php echo $impacesp ?>" step="0.001"></th>
+
+</table>
+
+<h2>Conclusão/Observação</h2>
+
+<label for="conclusao">Conclusão:</label><br>
+<input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao ?>" ><br>
+<label for="comentarios">Comentários:</label><br>
+<input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios ?>" ><br><br>
+
+</tr>
+        </table>
+                </table>
+                <div class="table-container">
+        <!-- Tabela de Equipamentos -->
+        <table class="tabela_maquina">
+            <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
+            <tbody>
+                <tr>
+                    <td>▪ PÍndulo   </td>
+                    <td>EQ-QS: 005:</td>
+                    <td>Modelo PAN 300JB</td>
+                </tr>
+                <tr>
+                    <td>Certificado de Calibração n°:</td>
+                    <td> Nº 8671.22</td>
+                </tr>
+                <tr>
+                    <td>▪ PaquÌmetro Universal </td>
+                    <td>EQ-QS: 08</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Certificado de Calibração n°:</td>
+                    <td>  n° 53150. </td>
+                </tr>
+                <tr>
+                    <td>▪ Termohigrômetro </td>
+                    <td>EQ-QS: 012</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Certificado de Calibração n°:</td>
+                    <td> Nº 56927. </td>
+                </tr>
+                
+            </tbody>
+        </table>
+        <table class="tabela_maquina">
+            <td class="ativa">Condições Ambientais dos Ensaios</td>
+            <tbody>
+                <tr>
+                    <td>Temperatura de realização do ensaio/análise</td>
+                    <td>0°C</td>
+                </tr>
+                <tr>
+                    <td>Condições Ambientais</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Temperatura</td>
+                    <td>22°C</td>
+                </tr>
+                <tr>
+                    <td>Umidade</td>
+                    <td>50%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+<tbody>
+    <tr>
+    <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+    <td> <select id="procedimentInput"    name="procediment" >
+        <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+        <option value="1">Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.</option>
+        <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+        <option value="3">3.</option>
+        <option value="4">4.</option>
+        <option value="5">5.</option>
+</select></td><br>
+    <td> <select id="prioridade1Input" name="prioridade1" >
+        <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+        <option value="1">Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.</option>
+        <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+        <option value="3">3.</option>
+        <option value="4">4.</option>
+        <option value="5">5.</option>
+</select></td><br>
+    <td> <select id="prioridade2Input" name="prioridade2" >
+        <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
+        <option value="1">Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.</option>
+        <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+        <option value="3">3.</option>
+        <option value="4">4.</option>
+        <option value="5">5.</option>
+</select></td><br>
+    <td> <select id="prioridade3Input" name="prioridade3" >
+        <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
+        <option value="1">Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.</option>
+        <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+        <option value="3">3.</option>
+        <option value="4">4.</option>
+        <option value="5">5.</option>
+</select></td><br>
+    <td> <select id="prioridade4Input" name="prioridade4" >
+        <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
+        <option value="1">Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370.</option>
+        <option value="2">Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.</option>
+        <option value="3">3.</option>
+        <option value="4">4.</option>
+        <option value="5">5.</option>
+</select></td>
+    </tr>
+  
+</tbody>
+<table>
+<thead>
+<td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+<tr>
+    <th>Data de Recepção</th>
+    <th>Data de Conclusão</th>
+    <th>Responsáveis Técnicos</th>
+    <th>Responsáveis Técnicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
+    <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
+    <td>"Leonardo Martins T.<br>Técnico de Laboratório"
+    <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
+</tr>
+</tbody>
+</table>
+<h4>
+    Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
+</h4>
+<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
+
+<button class="bts" type="submit" name="submit">Cadastrar</button>
+</form>
+</div>
+
+</body>
+</html>
