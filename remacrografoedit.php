@@ -354,13 +354,13 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra:' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
-addTextWithLineBreakAndStyle1('Material:' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Fornecedor:'+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
+addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;

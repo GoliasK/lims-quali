@@ -50,15 +50,15 @@ function substituir_php_por_hifen($string) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
-$impacset    = $_POST['nimpacset'];
-$impaccp1    = $_POST['nimpaccp1'];
-$impaccp2    = $_POST['nimpaccp2'];
-$impaccp3    = $_POST['nimpaccp3'];
-$impacmed    = $_POST['nimpacmed'];
-$impacesp    = $_POST['nimpacesp'];
-$largcp      = $_POST['largcp'];
-$compcp      = $_POST['compcp'];
-$altcp       = $_POST['altcp'];
+$impacset    = substituir_php_por_hifen($_POST['nimpacset']);
+$impaccp1    = substituir_php_por_hifen($_POST['nimpaccp1']);
+$impaccp2    = substituir_php_por_hifen($_POST['nimpaccp2']);
+$impaccp3    = substituir_php_por_hifen($_POST['nimpaccp3']);
+$impacmed    = substituir_php_por_hifen($_POST['nimpacmed']);
+$impacesp    = substituir_php_por_hifen($_POST['nimpacesp']);
+$largcp      = substituir_php_por_hifen($_POST['largcp']);
+$compcp      = substituir_php_por_hifen($_POST['compcp']);
+$altcp       = substituir_php_por_hifen($_POST['altcp']);
 $endereco    = $_POST['endereco'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -197,18 +197,22 @@ if ($conn->query($sql_insert) === TRUE) {
 }
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 005: Modelo PAN 300JB';
+$cert1 = 'EQ-QS: 005';
 $cert5 =' Nº 8671.22';
-$text3 ='   PÍndulo ' . $cert1;
+$text3 ='   PÍndulo Modelo PAN 300JB:' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:          '. $cert5;
+$text5 ='Certificado Calibração n°:       '. $cert5;
 $text6 ='Condições Ambientais';
 $cert2 ='EQ-QS: 008';
-$text7 ='    PaquÌmetro Universal:                 ' .$cert2;
+$text7 ='    PaquÌmetro Universal:         ' .$cert2;
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$cert3 =' n° 53150.';
-$text12 ='Certificado Calibração n°	   ' .$cert3;
+$cert3 =' N° 53150.';
+$text12 ='Certificado Calibração n°	' .$cert3;
+$cert4 = 'EQ-QS: 012';
+$text13 ='    Termohigrômetro                 '. $cert4;
+$cert6 ='Nº 56927.';
+$text14 ='Certificado de Calibração        '. $cert6;
 $conn->close();
 
 
@@ -347,14 +351,14 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra:' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
-addTextWithLineBreakAndStyle1('Material:' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Fornecedor:'+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                  Ensaio de Impacto Charpy ', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
+addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                               Ensaio de Impacto Charpy ', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
 }
@@ -376,21 +380,21 @@ yTcima = ypagina;
 ypagina -= 2;
 ypagina += 5;
 var discor = '\nSET                                                 (Joules)';
-var discor2 = '                                           ENERGIA ABSORVIDO                                                    DIMENSÕES DOS CP             ESPECIFICADO';
+var discor2 = '                                           ENERGIA ABSORVIDO                                                 DIMENSÕES DOS CP             ESPECIFICADO';
 var discor3 = '\n   Média                     (mm)                                   MINIMO';
 doc.text(discor, 12, ypagina+1);
 doc.text(discor2, 12, ypagina+1);
-doc.text(discor3, 112, ypagina+1);
+doc.text(discor3, 108, ypagina+1);
 
 ypagina += 9; // Ajuste o espaçamento conforme necessário
 
 // Adicione o segundo conjunto de texto, com quebras de linha
-var cordo = 'CP1                     CP2                             CP3';
+var cordo = 'CP1                     CP2                     CP3';
 var cordo2='(Joules)';
 var cordo3='Entalhe em V                          (Joules)';
 doc.text(cordo, 32, ypagina);
-doc.text(cordo2, 113, ypagina);
-doc.text(cordo3, 137, ypagina);
+doc.text(cordo2, 109, ypagina);
+doc.text(cordo3, 133, ypagina);
 ypagina += 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -410,21 +414,21 @@ function tratarValor(valor) {
 }
 // Adiciona os valores mínimos
 ypagina +=10;
-doc.setFontStyle('bold');
 
-doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 15, y+2);
-doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 1, y+2);
+
+doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 13, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 2, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 60, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 83, y + 2);
+doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 51, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 79, y + 2);
 doc.text(
     <?php echo json_encode(htmlspecialchars($largcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($compcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($altcp)); ?>,
-    x + 105,
+    x + 102,
     y + 2
 );
+doc.text(<?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 147, y + 2);
 
 
 
@@ -476,6 +480,12 @@ addNTextWithLineBreak('<?php echo $text8 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text7 ?>',9, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text13 ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text14 ?>',9,  ypagina, maxWidth);
+
+
+
 
 //-----------------
 if(ypagina+6<220){
@@ -505,10 +515,20 @@ doc.setFontStyle('normal');
     <?php if (!empty($prioridade_4)): ?>
         addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
-
-if(ypagina <272){
+doc.setFontStyle('bold');
+if (ypagina >= 270){
+    doc.line(9, ypagina-5, 200, ypagina-5);
+}else{
+    if(ypagina <272){
     ypagina = 272;
 }
+doc.line(9, ypagina-10, 200, ypagina-10);
+}
+    doc.setFontStyle('bold');
+
+
+
+
 ypagina +=1;
 // doc.line(9, ypagina-15, 200, ypagina-15);
 doc.setFillColor(192, 192, 192); // Cinza
@@ -518,12 +538,6 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina +=4;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
-
-if (ypagina >= 272){
-    doc.line(9, ypagina-5, 200, ypagina-5);
-}else{
-doc.line(9, ypagina-10, 200, ypagina-10);
-}
 addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
 addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
 addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
