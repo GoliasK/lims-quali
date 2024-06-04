@@ -130,6 +130,7 @@ $opcoesDestacadas = [
     'ensaio_durezaHV',
     'impacto_charpy',
     'ensaio_expansao',
+    'ensaio_dobramento_lateral_ASME',
     'ensaio_flangamento',
     'ensaio_achatamento',
     'ensaio_tracao'

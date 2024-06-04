@@ -85,6 +85,7 @@
             case 'ensaio_dobramento_lateral_ASME':
                 echo "<h2>Relatório do Teste de Ensaio de Dobramento Lateral ASME</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
+                header("Location: templat(ensaio_dobramento_lateral_ASME).php");
                 break;
             case 'ensaio_dobramento_lateral_AWSD1':
                 echo "<h2>Relatório do Teste de Ensaio de Dobramento Lateral AWS D1</h2>";
