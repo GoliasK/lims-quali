@@ -1,3 +1,221 @@
+<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+<?php
+session_start();
+$ordem_servico = $_SESSION['ordem_servico'] ;
+ini_set('default_charset', 'UTF-8');
+$COD =$_SESSION['cliente']; 
+echo 'cliente ' . $COD. '<br>';
+$versao = $_SESSION['versao'];
+echo $versao . '<br>';
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "relatorios";
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("Conexão falhou: " . $conn->connect_error);
+}
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, impacto_charpy  FROM impacto_charpy WHERE id = '$ordem_servico'";
+$result_revisao = $conn->query($sql_revisao);
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    if ($row['max_revisao'] !== null) {
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        $max_revisao = 1;
+    }
+    $impacto_charpy = $row['impacto_charpy'];
+    $revisao = $max_revisao;
+} else {
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
+if (!file_exists('image-app/uploads/')) {
+    mkdir('image-app/uploads/', 0777, true);
+    echo "The uploads directory was created.";
+} else {
+    echo "The uploads directory already exists.";
+}
+if (is_writable('image-app/uploads/') === false) {
+    echo "The uploads directory is not writable.";
+} else {
+    echo "The uploads directory is writable.";
+}
+$ano = date("y");
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cod_teste = "04";
+function substituir_php_por_hifen($string) {
+    return empty($string) ? '-' : $string;
+}
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+
+$impacset    = substituir_php_por_hifen($_POST['impacset']);
+$impaccp1    = substituir_php_por_hifen($_POST['impaccp1']);
+$impaccp2    = substituir_php_por_hifen($_POST['impaccp2']);
+$impaccp3    = substituir_php_por_hifen($_POST['impaccp3']);
+$impacmed    = substituir_php_por_hifen($_POST['impacmed']);
+$impacesp    = substituir_php_por_hifen($_POST['impacesp']);
+$largcp      = substituir_php_por_hifen($_POST['largcp']);
+$compcp      = substituir_php_por_hifen($_POST['compcp']);
+$altcp       = substituir_php_por_hifen($_POST['altcp']);
+$endereco    = $_POST['endereco'];
+$conclusao   = $_POST['conclusao'];
+$comentarios = $_POST['comentarios'];
+$procediment = $_POST['procediment'];
+$prioridade1 = $_POST['prioridade1'];
+$prioridade2 = $_POST['prioridade2'];
+$prioridade3 = $_POST['prioridade3'];
+$prioridade4 = $_POST['prioridade4'];
+
+echo $num_relatorio . '<br>';
+echo "conclusao: "              . $conclusao               . "<br>";
+echo "comentarios: "            . $comentarios             . "<br>";
+echo "procedimento: "           . $procediment             . "<br>";
+echo "impacto_charpy: "        . $impacto_charpy         . "<br>";
+echo "Codigo"                   . $cliente_id              . "<br>";
+$estadoSql =1;
+$procediment_ = '';
+$prioridade_1 = '';
+$prioridade_2 = '';
+$prioridade_3 = '';
+$prioridade_4 = '';
+  switch ($procediment) {
+  case 1:
+      $procediment_ = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
+      break;
+  case 2:
+      $procediment_ = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A";
+      break;
+  case 3:
+      $procediment_ = "3";
+      break;
+  case 4:
+      $procediment_ ="4";
+      break;
+    case 5:
+      $procediment_ ="5";
+  default:
+      echo  " ";
+      break;
+  }
+  switch ($prioridade1) {
+    case 1:
+        $prioridade_1 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
+        break;
+    case 2:
+        $prioridade_1 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A";
+        break;
+    case 3:
+        $prioridade_1 = "3";
+        break;
+    case 4:
+        $prioridade_1 = "4";
+        break;
+    case 5:
+        $prioridade_1 = "5";
+    default:
+        echo " ";
+        break;
+  }
+  switch ($prioridade2) {
+    case 1:
+        $prioridade_2 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
+        break;
+    case 2:
+        $prioridade_2 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+        break;
+    case 3:
+        $prioridade_2 = "3";
+        break;
+    case 4:
+        $prioridade_2 = "4";
+        break;
+    case 5:
+        $prioridade_2 = "5";
+    default:
+        echo " ";
+        break;
+  }
+  switch ($prioridade3) {
+    case 1:
+        $prioridade_3 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
+        break;
+    case 2:
+        $prioridade_3 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+        break;
+    case 3:
+        $prioridade_3 = "3";
+        break;
+    case 4:
+        $prioridade_3 = "4";
+        break;
+    case 5:
+        $prioridade_3 = "5";
+    default:
+        echo "";
+        break;
+  }
+  switch ($prioridade4) {
+    case 1:
+        $prioridade_4 = " Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370";
+        break;
+    case 2:
+        $prioridade_4 = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A.";
+        break;
+    case 3:
+        $prioridade_4 = "3";
+        break;
+    case 4:
+        $prioridade_4 = "4";
+        break;
+    case 5:
+        $prioridade_4 = "5";
+    default:
+        echo " ";
+        break;
+  }
+if (!file_exists('image-app/uploads/')) {
+    mkdir('image-app/uploads/', 0777, true);
+    echo "The uploads directory was created.";
+} else {
+    echo "The uploads directory already exists.";
+}
+if (is_writable('image-app/uploads/') === false) {
+    echo "The uploads directory is not writable.";
+} else {
+    echo "The uploads directory is writable.";
+}
+$estadoSql = 1;
+$id =$_SESSION['id'];
+  $sql_insert = "INSERT INTO impacto_charpy  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
+                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
+if ($conn->query($sql_insert) === TRUE) {
+    echo "Dados inseridos com sucesso!";
+} else {
+    echo "Erro ao inserir dados: " . $conn->error;
+}
+$text1 = 'Equipamentos utilizados na realização dos ensaios';
+$text2 ='Condições ambientais dos ensaios';
+$cert1 = 'EQ-QS: 005';
+$cert5 =' Nº 8671.22';
+$text3 ='   PÍndulo Modelo PAN 300JB:' . $cert1;
+$text4 ='Temperatura de realização do ensaio/análise';
+$text5 ='Certificado Calibração n°:       '. $cert5;
+$text6 ='Condições Ambientais';
+$cert2 ='EQ-QS: 008';
+$text7 ='    PaquÌmetro Universal:         ' .$cert2;
+$text8 ='Temperatura          22°C';
+$text10 ='Umidade		50%';
+$cert3 =' N° 53150.';
+$text12 ='Certificado Calibração n°	' .$cert3;
+$cert4 = 'EQ-QS: 012';
+$text13 ='    Termohigrômetro                 '. $cert4;
+$cert6 ='Nº 56927.';
+$text14 ='Certificado de Calibração        '. $cert6;
+$conn->close();
+
+?>
 
 
 

@@ -215,17 +215,9 @@ $cert6 ='Nº 56927.';
 $text14 ='Certificado de Calibração        '. $cert6;
 $conn->close();
 
-
-
-// Calculate the value for medios
 $medios = ($impaccp1 + $impaccp2 + $impaccp3) / 3;
 
-
-
-// Calculate the value for pontons
 $pontons = $impaccp1 + $impaccp2 + $impaccp3  + $impacmed;
-
-
 
 ?>
 
@@ -415,7 +407,6 @@ function tratarValor(valor) {
 // Adiciona os valores mínimos
 ypagina +=10;
 
-
 doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 13, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 2, y+2);
 doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
@@ -430,9 +421,6 @@ doc.text(
 );
 doc.text(<?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 147, y + 2);
 
-
-
-
  yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 if(ypagina<140){
@@ -444,9 +432,6 @@ doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, ypagina);
 doc.setFontSize(9);
-
-// Texto de conclusão 
-// s0 funciona e é basicamente acom esse limite 4, 
 
 ypagina += 8;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
@@ -460,7 +445,6 @@ if(ypagina+6 < 179){
 
 const tamanhoQuadradinho = 1;
 
-// Adicionar o texto após o quadradinho
 ypagina +=6
 // Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 doc.setFontSize(10);
@@ -483,9 +467,6 @@ addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text13 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text14 ?>',9,  ypagina, maxWidth);
-
-
-
 
 //-----------------
 if(ypagina+6<220){
