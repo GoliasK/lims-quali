@@ -131,6 +131,7 @@ $opcoesDestacadas = [
     'impacto_charpy',
     'ensaio_expansao',
     'ensaio_dobramento_lateral_asme',
+    'ensaio_dobramento_face_raiz_asme',
     'ensaio_dobramento_face_raiz_awsd1',
     'ensaio_flangamento',
     'ensaio_achatamento',

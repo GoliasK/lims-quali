@@ -46,7 +46,6 @@ body {
 table {
     
     width: 100%;
-    max-width: 920px; /* Defina o tamanho máximo da tabela */
     margin-left: 0 auto; /* Centraliza a tabela na página */
     border-collapse: collapse;
 }
@@ -204,48 +203,65 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <table>
                     <th>CP’s</th>
                     <th>Tipo de Dobramento</th>
-                    <th>Identificação e dimensões das descontinuidades</th>
+                    <th>Dimensões (mm)</th>
+                    <th>Diâmetro do cutelo (mm)</th>
+                    <th>Distáncia entre apoios (mm) </th>
+                    <th>Ángulo de Dobramento (°) </th>
+                    <th>Comentários</th>
                 </tr>
                 <tr>
-        
+        <tr>
         <th>DL <input type="number" id="dlc1"        name="dlc1"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação1"   name="identificação1"   placeholder="-" step="0.001"></th>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp1" name="compcp1" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp1"  name="altcp1" placeholder="-" step="0.001">
         </th> 
+        <th><input type="text" id="diamecut1"   name="diamecut1"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="distapoio1"   name="distapoio1"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="Angapoio1"   name="Angapoio1"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="descontinuidade1"   name="descontinuidade1"   placeholder="-" step="0.001"></th>
     </tr>
+
     <tr>
         <th>DL <input type="number" id="dlc2"        name="dlc2"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação2"   name="identificação2"   placeholder="-" step="0.001"></th>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp2" name="compcp2" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp2"  name="altcp2" placeholder="-" step="0.001">
         </th> 
+        <th><input type="text" id="diamecut2"   name="diamecut2"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="distapoio2"   name="distapoio2"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="Angapoio2"   name="Angapoio2"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="descontinuidade2"   name="descontinuidade2"   placeholder="-" step="0.001"></th>
     </tr>
     <tr>
         <th>DL <input type="number" id="dlc3"        name="dlc3"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação3"   name="identificação3"   placeholder="-" step="0.001"></th>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp3" name="compcp3" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp3"  name="altcp3" placeholder="-" step="0.001">
         </th> 
+        <th><input type="text" id="diamecut3"   name="diamecut3"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="distapoio3"   name="distapoio3"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="Angapoio3"   name="Angapoio3"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="descontinuidade3"   name="descontinuidade3"   placeholder="-" step="0.001"></th>
     </tr>
     <tr>
         <th>DL <input type="number" id="dlc4"        name="dlc4"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação4"   name="identificação4"   placeholder="-" step="0.001"></th>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp4" name="compcp4" placeholder="-" step="0.001"> X
         <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp4"  name="altcp4" placeholder="-" step="0.001">
         </th> 
+        <th><input type="text" id="diamecut4"   name="diamecut4"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="distapoio4"   name="distapoio4"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="Angapoio4"   name="Angapoio4"   placeholder="-" step="0.001"></th>
+        <th><input type="text" id="descontinuidade4"   name="descontinuidade4"   placeholder="-" step="0.001"></th>
     </tr>
 </table>
     <label for="nota">Nota (a):</label><br>
