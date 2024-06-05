@@ -249,6 +249,7 @@ $tiposTesteDestacados = [
     'ensaio_durezaHV',
     'ensaio_expansao',
     'impacto_charpy',
+    'ensaio_dobramento_lateral_ASME',
     'ensaio_achatamento',
     'ensaio_flangamento',
     'ensaio_tracao',

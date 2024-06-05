@@ -183,7 +183,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 <form id="pdfForm" method="POST" action="redobralatasme.php">
 
-            <h1>Ensaio de Microdureeza Vickers (HV)</h1>
+            <h1> Ensaio de Dobramento- Conforme norma ASME IX</h1>
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
@@ -194,7 +194,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
             <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
             <h2>Teste Solicitado</h2>  
-            <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Microdureeza Vickers (HV)</p>
+            <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Dobramento- Conforme norma ASME IX</p>
     
             <h2>Resultados</h2>
             <table>
@@ -208,35 +208,35 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
                 <tr>
         
-        <th><input type="number" id="dlc1"             name="dlc1"             placeholder="-" step="0.001"></th>
-        <th><input type="number" id="tipo_dobramento1" name="tipo_dobramento1" placeholder="-" step="0.001"></th>
-        <th><input type="number" id="identificação1"   name="identificação1"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc1"        name="dlc1"             placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação1"   name="identificação1"   placeholder="-" step="0.001"></th>
         
     </tr>
     <tr>
        
-        <th><input type="number" id="dlc2"             name="dlc2"             placeholder="-" step="0.001"></th>
-        <th><input type="number" id="tipo_dobramento2" name="tipo_dobramento2" placeholder="-" step="0.001"></th>
-        <th><input type="number" id="identificação2"   name="identificação2"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc2"        name="dlc2"             placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação2"   name="identificação2"   placeholder="-" step="0.001"></th>
        
     </tr>
     <tr>
        
-        <th><input type="number" id="dlc3"             name="dlc3"             placeholder="-" step="0.001"></th>
-        <th><input type="number" id="tipo_dobramento3" name="tipo_dobramento3" placeholder="-" step="0.001"></th>
-        <th><input type="number" id="identificação3"   name="identificação3"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc3"        name="dlc3"             placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   placeholder="-" step="0.001"></th>
        
     </tr>
     <tr>
        
-        <th><input type="number" id="dlc4"             name="dlc4"             placeholder="-" step="0.001"></th>
-        <th><input type="number" id="tipo_dobramento4" name="tipo_dobramento4" placeholder="-" step="0.001"></th>
-        <th><input type="number" id="identificação4"   name="identificação4"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc4"        name="dlc4"             placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação4"   name="identificação4"   placeholder="-" step="0.001"></th>
        
     </tr>
     
             </table>
-    <label for="nota">nota:</label><br>
+    <label for="nota">Nota (a):</label><br>
     <input type="text" id="nota"   name="nota"   value="  " ><br>
             <h2>Conclusão/Observação</h2>
     

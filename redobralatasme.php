@@ -30,17 +30,7 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-if (!file_exists('image-app/uploads/')) {
-    mkdir('image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
-if (is_writable('image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
-} else {
-    echo "The uploads directory is writable.";
-}
+
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -59,11 +49,11 @@ $dlc1 = $_POST['dlc1'];
 $dlc2 = $_POST['dlc2'];
 $dlc3 = $_POST['dlc3'];
 $dlc4 = $_POST['dlc4'];
+$nota	 = $_POST['nota'];
 $identificação1 = $_POST['identificação1'];
 $identificação2 = $_POST['identificação2'];
 $identificação3 = $_POST['identificação3'];
 $identificação4 = $_POST['identificação4'];
-$nota	 = $_POST['nota'];
 $endereco    = $_POST['endereco'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -90,10 +80,10 @@ $prioridade_4 = '';
       $procediment_ = "Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2";
       break;
   case 2:
-      $procediment_ = " Preparação dos corpos de prova para o ensaio de impacto conforme procedimento Interno IT 007, ASTM E 23, ASTM A 370 e API-RP-2A";
+      $procediment_ = "Realização dos ensaios conforme ASME Seção IX Edição 2021 - QW-161.2; QW-161.3; QW-162 e QW 163.";
       break;
   case 3:
-      $procediment_ = "3";
+      $procediment_ = "Procedimento interno IT 007";
       break;
   case 4:
       $procediment_ ="4";
@@ -180,21 +170,11 @@ $prioridade_4 = '';
         echo " ";
         break;
   }
-if (!file_exists('image-app/uploads/')) {
-    mkdir('image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
-if (is_writable('image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
-} else {
-    echo "The uploads directory is writable.";
-}
+
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_dobramento_lateral_ASME  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_lateral_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    identificação1,    identificação2,    identificação3,   identificação4)
-                                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_lateral_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$identificação1', '$identificação2', '$identificação3', '$identificação4')   ";
+  $sql_insert = "INSERT INTO ensaio_dobramento_lateral_ASME  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_lateral_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    nota,    metal_solda,     tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    identificação1,    identificação2,    identificação3,   identificação4)
+                                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_lateral_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$nota', '$metal_solda',  '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$identificação1', '$identificação2', '$identificação3', '$identificação4')   ";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -204,7 +184,7 @@ $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $cert1 = 'EQ-QS: 006 Modelo: UPB-20';
 $cert5 =' Nº 8669.22 / 8670.22.';
-$text3 ='  Máquina de Ensaio Universal:' . $cert1;
+$text3 ='    Máquina de Ensaio Universal:' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
 $text5 ='Certificado Calibração n°:       '. $cert5;
 $text6 ='Condições Ambientais';
@@ -303,12 +283,15 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
     }
 }
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(':'); 
-    doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ':', x, y); 
-    doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; 
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    if (parts.length < 2) {
+        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
+    }
+    doc.setFontStyle('bold');
+    doc.text(parts[0] + ':', x, y);
+    doc.setFontStyle('normal');
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
+    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
@@ -316,15 +299,19 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
         }
         doc.text(textLines[i], secondPartX, y);
     }
-    ypagina += (4.5 * linesToAdd); 
+    ypagina += (4.5 * linesToAdd);
 }
+
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(':'); 
-    doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ':', x, y); 
-    doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13; 
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    if (parts.length < 2) {
+        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
+    }
+    doc.setFontStyle('bold');
+    doc.text(parts[0] + ':', x, y);
+    doc.setFontStyle('normal');
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13;
+    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
@@ -332,8 +319,9 @@ function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
         }
         doc.text(textLines[i], secondPartX, y);
     }
-    ypagina += (4.5 * linesToAdd); 
+    ypagina += (4.5 * linesToAdd);
 }
+
 function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
@@ -345,15 +333,17 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
 
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
+// Primeiro cabeçalho diferente.
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
+addTextWithLineBreakAndStyleLimited('Metal de Solda:'+'     '+<?php echo json_encode(htmlspecialchars($metal_solda)); ?>, 10, ypagina, 180, 2);
 addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                               Ensaio de Impacto Charpy ', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                Ensaio de Dobramento - Conforme norma ASME IX', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
 }
@@ -369,29 +359,19 @@ ypagina += 5;
 ytabela = 130;
 
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 14, 'F');
+doc.rect(9, ypagina, 191, 6, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 5;
-var discor = '\nSET                                                 (Joules)';
-var discor2 = '                                           ENERGIA ABSORVIDO                                                 DIMENSÕES DOS CP             ESPECIFICADO';
-var discor3 = '\n   Média                     (mm)                                   MINIMO';
-doc.text(discor, 12, ypagina+1);
-doc.text(discor2, 12, ypagina+1);
+var discor = 'CP’s';
+var discor2 = '                                           Tipo de Dobramento';
+var discor3 = '   Identificação e dimensões das descontinuidades';
+doc.text(discor, 15, ypagina+1);
+doc.text(discor2, 15, ypagina+1);
 doc.text(discor3, 108, ypagina+1);
 
-ypagina += 9; // Ajuste o espaçamento conforme necessário
-
-// Adicione o segundo conjunto de texto, com quebras de linha
-var cordo = 'CP1                     CP2                     CP3';
-var cordo2='(Joules)';
-var cordo3='Entalhe em V                          (Joules)';
-doc.text(cordo, 32, ypagina);
-doc.text(cordo2, 109, ypagina);
-doc.text(cordo3, 133, ypagina);
-ypagina += 2;
-
+ypagina +=3;
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 15;
 // doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
@@ -409,22 +389,29 @@ function tratarValor(valor) {
 }
 // Adiciona os valores mínimos
 ypagina +=10;
+doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 16, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, x + 21, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($identificação1)); ?>, x + 114, y+2);
+y +=8;
+doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 16, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, x + 21, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($identificação2)); ?>, x + 114, y+2);
+y +=8;
+doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 16, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, x + 21, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($identificação3)); ?>, x + 114, y+2);
+y +=8;
+doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 16, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, x + 21, y+2);
+doc.text(<?php echo json_encode(htmlspecialchars($identificação4)); ?>, x + 114, y+2);
+y +=8;
+ypagina += 15;
+yLinha = y;
+doc.line(9, yLinha, 200, yLinha); // Linha inferior
+ypagina += 4;
+addText2WithLineBreakAndStyleLimited('       Nota (a):'+ '<?php echo $nota ?>', 4,ypagina, maxWidth,2);
 
-doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 13, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 2, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 51, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 79, y + 2);
-doc.text(
-    <?php echo json_encode(htmlspecialchars($largcp)); ?> + ' x ' +
-    <?php echo json_encode(htmlspecialchars($compcp)); ?> + ' x ' +
-    <?php echo json_encode(htmlspecialchars($altcp)); ?>,
-    x + 102,
-    y + 2
-);
-doc.text(<?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 147, y + 2);
 
- yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 if(ypagina<140){
     ypagina = 140;
@@ -439,8 +426,8 @@ doc.setFontSize(9);
 ypagina += 8;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 6;
-addText2WithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
-addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
+addText2WithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,2);
+addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 
 if(ypagina+6 < 179){
     ypagina = 179;
