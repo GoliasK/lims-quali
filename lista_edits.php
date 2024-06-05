@@ -150,8 +150,8 @@ $tiposTeste = [
     'ensaio_corrosao_G36',
     'ensaio_corrosão_G48',
     'ensaio_desgaste',
-    'ensaio_dobramento_face_raiz_AWSD1',
-    'ensaio_dobramento_face_raiz_ASME',
+    'ensaio_dobramento_face_raiz_asme',
+    'ensaio_dobramento_face_raiz_awsd1',
     'ensaio_dobramento_lateral_ASME',
     'ensaio_dobramento_lateral_AWSD1',
     'ensaio_durezaHRC',
@@ -191,15 +191,10 @@ foreach ($tiposTeste as $tipoTeste) {
         if (isset($row[$tipoTeste])) {
             $data[$tipoTeste] = $row[$tipoTeste];
             
-        } 
-    }
-}
-
+        }}}
 if (array_key_exists('versao', $data)) {
     $versao = $data['versao'];
-   
 } 
-
 // Função para exibir o estado do teste
 function exibirTeste($tipoTeste, $ordem_servico, $data, $ronn) {
     // Obter o valor do teste
@@ -250,6 +245,7 @@ $tiposTesteDestacados = [
     'ensaio_expansao',
     'impacto_charpy',
     'ensaio_dobramento_lateral_ASME',
+    'ensaio_dobramento_face_raiz_awsd1',
     'ensaio_achatamento',
     'ensaio_flangamento',
     'ensaio_tracao',

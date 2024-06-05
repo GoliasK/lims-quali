@@ -57,7 +57,7 @@ $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 
-switch ($procediment) {
+  switch ($procediment) {
   case 1:
       $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
       break;
@@ -76,7 +76,7 @@ switch ($procediment) {
       echo  " ";
       break;
   }
-switch ($prioridade1) {
+  switch ($prioridade1) {
     case 1:
         $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
         break;
