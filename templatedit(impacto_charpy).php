@@ -163,15 +163,15 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
     $impacto_charpy = $row['impacto_charpy'];
-        $impacset    =  $row['impacset'];
-        $impaccp1    =  $row['impaccp1'];
-        $impaccp2    =  $row['impaccp2'];
-        $impaccp3    =  $row['impaccp3'];
-        $impacmed    =  $row['impacmed'];
-        $impacesp    =  $row['impacesp'];
-        $largcp      =  $row['largcp'];
-        $compcp      =  $row['compcp'];
-        $altcp       =  $row['altcp'];
+        $impacset    =  substituir_php_por_hifen($row['impacset']);
+        $impaccp1    =  substituir_php_por_hifen($row['impaccp1']);
+        $impaccp2    =  substituir_php_por_hifen($row['impaccp2']);
+        $impaccp3    =  substituir_php_por_hifen($row['impaccp3']);
+        $impacmed    =  substituir_php_por_hifen($row['impacmed']);
+        $impacesp    =  substituir_php_por_hifen($row['impacesp']);
+        $largcp      =  substituir_php_por_hifen($row['largcp']);
+        $compcp      =  substituir_php_por_hifen($row['compcp']);
+        $altcp       =  substituir_php_por_hifen($row['altcp']);
         $endereco    =  $row['endereco'];
         $conclusao   =  $row['conclusao'];
         $comentarios =  $row['comentarios'];

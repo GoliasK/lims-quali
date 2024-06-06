@@ -183,10 +183,10 @@ if ($result_revisao) {
         $prioridade2  =  $row['prioridade2'];
         $prioridade3  =  $row['prioridade3'];
         $prioridade4  =  $row['prioridade4'];
-        $Alongamento  =  $row['Alongamento'];
-        $Reducao_Area = $row['Reducao_Area'];
-        $Limite_Resistencia = $row['Limite_Resistencia'];
-        $Limite_Escoamento  =  $row['Limite_Escoamento'];
+        $Alongamento  =  substituir_php_por_hifen($row['Alongamento']);
+        $Reducao_Area = substituir_php_por_hifen($row['Reducao_Area']);
+        $Limite_Resistencia =  substituir_php_por_hifen($row['Limite_Resistencia']);
+        $Limite_Escoamento  =  substituir_php_por_hifen($row['Limite_Escoamento']);
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;

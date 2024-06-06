@@ -166,12 +166,12 @@ if ($result_revisao) {
         $max_revisao = 1;
     }
     $ensaio_durezahrc = $row['ensaio_durezahrc'];
-        $nucleo1     =  $row['nucleo1'];
-        $nucleo2     =  $row['nucleo2'];
-        $nucleo3     =  $row['nucleo3'];
-        $nucleom     =  $row['nucleom'];
-        $nponton     =  $row['nponton'];
-        $sponton     =  $row['sponton'];
+        $nucleo1     =  substituir_php_por_hifen($row['nucleo1']);
+        $nucleo2     =  substituir_php_por_hifen($row['nucleo2']);
+        $nucleo3     =  substituir_php_por_hifen($row['nucleo3']);
+        $nucleom     =  substituir_php_por_hifen($row['nucleom']);
+        $nponton     =  substituir_php_por_hifen($row['nponton']);
+        $sponton     =  substituir_php_por_hifen($row['sponton']);
         $endereco    =  $row['endereco'];
         $conclusao   =  $row['conclusao'];
         $comentarios =  $row['comentarios'];
@@ -180,10 +180,10 @@ if ($result_revisao) {
         $prioridade2 =  $row['prioridade2'];
         $prioridade3 =  $row['prioridade3'];
         $prioridade4 =  $row['prioridade4'];
-        $superficie1 =  $row['superficie1'];
-        $superficie2 =  $row['superficie2'];
-        $superficie3 =  $row['superficie3'];
-        $superficiem =  $row['superficiem'];
+        $superficie1 =  substituir_php_por_hifen($row['superficie1']);
+        $superficie2 =  substituir_php_por_hifen($row['superficie2']);
+        $superficie3 =  substituir_php_por_hifen($row['superficie3']);
+        $superficiem =  substituir_php_por_hifen($row['superficiem']);
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;

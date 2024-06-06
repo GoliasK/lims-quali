@@ -166,10 +166,10 @@ if ($result_revisao) {
         $tipo_dobramento2 =  $row['tipo_dobramento2'];
         $tipo_dobramento3 =  $row['tipo_dobramento3'];
         $tipo_dobramento4 =  $row['tipo_dobramento4'];
-        $dlc1 =  $row['dlc1'];
-        $dlc2 =  $row['dlc2'];
-        $dlc3 =  $row['dlc3'];
-        $dlc4 =  $row['dlc4'];
+        $dlc1 =  substituir_php_por_hifen($row['dlc1']);
+        $dlc2 =  substituir_php_por_hifen($row['dlc2']);
+        $dlc3 =  substituir_php_por_hifen($row['dlc3']);
+        $dlc4 =  substituir_php_por_hifen($row['dlc4']);
         $identificação1 =  $row['identificação1'];
         $identificação2 =  $row['identificação2'];
         $identificação3 =  $row['identificação3'];
