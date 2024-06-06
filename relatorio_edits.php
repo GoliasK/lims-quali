@@ -75,7 +75,7 @@
                 echo "<h2>Relatório do Teste de Ensaio de Desgaste</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 break;
-            case 'ensaio_dobramento_face_raiz_ASME':
+            case 'ensaio_dobramento_face_raiz_asme':
                 echo "<h2>Relatório do Teste de Ensaio de Dobramento Face Raiz ASME</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 header("Location: templatedit(ensaio_dobramento_face_raiz_asme).php");

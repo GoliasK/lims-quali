@@ -1,4 +1,6 @@
- <!-- lembrar de colocar  Especificação: SFA-5.18/SFA-5.18M Classificação: ER70S-6 -->
+ <!-- lembrar de colocar  Especificação: SFA-5.18/SFA-5.18M Classificação: ER70S-6 
+ bem seguinte ainda hoje ainda tenho uqe dar uma olhada em algumas coisas, se conseguir eu poderia ir  
+ -->
 
  <!DOCTYPE html>
 <html lang="pt-br">
@@ -154,6 +156,69 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, largcp1, largcp2, largcp3, largcp4, compcp1, compcp2, compcp3, compcp4, altcp1, altcp2, altcp3, altcp4, diamecut1, diamecut2, diamecut3, diamecut4, distapoio1, distapoio2, distapoio3, distapoio4, Angapoio1, Angapoio2, Angapoio3, Angapoio4, descontinuidade1, descontinuidade2, descontinuidade3, descontinuidade4
+                FROM ensaio_dobramento_face_raiz_ASME 
+                WHERE id = '$ordem_servico' 
+                AND revisao = (SELECT MAX(revisao) FROM ensaio_dobramento_face_raiz_ASME WHERE id = '$ordem_servico')";
+$result_revisao = $ronn->query($sql_revisao);
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    if ($row['max_revisao'] !== null) {
+        $max_revisao = $row['max_revisao'] + 1;
+    } else {
+        $max_revisao = 1;
+    }
+    $ensaio_dobramento_face_raiz_ASME = $row['ensaio_dobramento_face_raiz_ASME'];
+
+        $endereco    =  $row['endereco'];
+        $conclusao   =  $row['conclusao'];
+        $comentarios =  $row['comentarios'];
+        $procediment =  $row['procediment'];
+        $prioridade1 =  $row['prioridade1'];
+        $prioridade2 =  $row['prioridade2'];
+        $prioridade3 =  $row['prioridade3'];
+        $prioridade4 =  $row['prioridade4'];
+        $dlc1 =  substituir_php_por_hifen($row['dlc1']);
+        $dlc2 =  substituir_php_por_hifen($row['dlc2']);
+        $dlc3 =  substituir_php_por_hifen($row['dlc3']);
+        $dlc4 =  substituir_php_por_hifen($row['dlc4']);
+        $tipo_dobramento1 =  $row['tipo_dobramento1'];
+        $tipo_dobramento2 =  $row['tipo_dobramento2'];
+        $tipo_dobramento3 =  $row['tipo_dobramento3'];
+        $tipo_dobramento4 =  $row['tipo_dobramento4'];
+        $largcp1 =  substituir_php_por_hifen($row['largcp1']);
+        $largcp2 =  substituir_php_por_hifen($row['largcp2']);
+        $largcp3 =  substituir_php_por_hifen($row['largcp3']);
+        $largcp4 =  substituir_php_por_hifen($row['largcp4']);
+        $compcp1 =  substituir_php_por_hifen($row['compcp1']);
+        $compcp2 =  substituir_php_por_hifen($row['compcp2']);
+        $compcp3 =  substituir_php_por_hifen($row['compcp3']);
+        $compcp4 =  substituir_php_por_hifen($row['compcp4']);        
+        $altcp1  =  substituir_php_por_hifen($row['altcp1']);
+        $altcp2  =  substituir_php_por_hifen($row['altcp2']);
+        $altcp3  =  substituir_php_por_hifen($row['altcp3']);        
+        $altcp4  =  substituir_php_por_hifen($row['altcp4']);
+        $diamecut1 =  substituir_php_por_hifen($row['diamecut1']);
+        $diamecut2 =  substituir_php_por_hifen($row['diamecut2']);
+        $diamecut3 =  substituir_php_por_hifen($row['diamecut3']);
+        $diamecut4 =  substituir_php_por_hifen($row['diamecut4']);
+        $distapoio1 =  substituir_php_por_hifen($row['distapoio1']);
+        $distapoio2 =  substituir_php_por_hifen($row['distapoio2']);
+        $distapoio3 =  substituir_php_por_hifen($row['distapoio3']);
+        $distapoio4 =  substituir_php_por_hifen($row['distapoio4']);
+        $Angapoio1 =  substituir_php_por_hifen($row['Angapoio1']);
+        $Angapoio2 =  substituir_php_por_hifen($row['Angapoio2']);
+        $Angapoio3 =  substituir_php_por_hifen($row['Angapoio3']);
+        $Angapoio4 =  substituir_php_por_hifen($row['Angapoio4']);
+        $descontinuidade1 =  $row['descontinuidade1'];
+        $descontinuidade2 =  $row['descontinuidade2'];
+        $descontinuidade3 =  $row['descontinuidade3'];
+        $descontinuidade4 =  $row['descontinuidade4'];
+
+    $revisao = $max_revisao;
+} else {
+    echo "Erro ao executar a consulta: " . $conn->error;
+}
 
 if ($max_revisao > 2) {
       $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
@@ -182,6 +247,107 @@ if ($result_revisao) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
+$procediment_ = '';
+$prioridade_1 = '';
+$prioridade_2 = '';
+$prioridade_3 = '';
+$prioridade_4 = '';
+
+switch ($procediment) {
+   case 1:
+       $procediment_ = "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+       break;
+   case 2:
+       $procediment_ = "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+       break;
+   case 3:
+       $procediment_ = "Procedimento interno IT 002.";
+       break;
+   case 4:
+     $procediment_ ="4.";
+       break;
+     case 5:
+       $procediment_="5.";
+   default:
+       echo  " ";
+       break;
+ }
+ switch ($prioridade1) {
+     case 1:
+         $prioridade_1 = "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_1 = "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_1 = "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_1 = "4.";
+         break;
+     case 5:
+         $prioridade_1 = "5.";
+     default:
+         echo " ";
+         break;
+   }
+   switch ($prioridade2) {
+     case 1:
+         $prioridade_2 =  "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_2 =  "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_2 =  "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_2 = "4.";
+         break;
+     case 5:
+         $prioridade_2 = "5.";
+     default:
+         echo "";
+         break;
+   }
+   switch ($prioridade3) {
+     case 1:
+         $prioridade_3 =  "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_3 = "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_3 = "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_3 = "4.";
+         break;
+     case 5:
+         $prioridade_3 = "5.";
+     default:
+         echo "";
+         break;
+   }
+   switch ($prioridade4) {
+     case 1:
+         $prioridade_4 =  "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_4 =  "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_4 =  "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_4 = "4.";
+         break;
+     case 5:
+         $prioridade_4 = "5.";
+     default:
+         echo "";
+         break;
+   }
 ?>
 
 <form id="pdfForm" method="POST" action="redobrafacasme.php">
@@ -269,13 +435,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao; ?>" ><br>
+            <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao;?>" ><br>
             <label for="comentarios">Comentários:</label><br>
             <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios; ?>" ><br><br>
             
     
             <div class="table-container">
-    <!-- Tabela de Equipamentos -->
+    <!-- Tabela de Equipamentos 
+    -->
     <table class="tabela_maquina">
         <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
         <tbody>
