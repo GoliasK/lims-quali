@@ -9,12 +9,14 @@
 table {
     width: 100%;
     border-collapse: collapse;
+    text-align: center; /* Centraliza o texto horizontalmente */
 }
 th, td {
     border: 1px solid #dddddd;
     text-align: center;
     padding: 10px;
     height: 30px;
+    text-align: center; /* Centraliza o texto horizontalmente */
 }
 
 .table-container {
@@ -48,6 +50,7 @@ table {
     width: 100%;
     margin-left: 0 auto; /* Centraliza a tabela na página */
     border-collapse: collapse;
+    text-align: center; /* Centraliza o texto horizontalmente */
 }
 table td {
     padding: 10px; /* Espaçamento entre as células */
@@ -99,6 +102,7 @@ th, td {
     border: 1px solid black;
     padding: 8px;
     text-align: left;
+    text-align: center; /* Centraliza o texto horizontalmente */
 }
 .ativa{
     border: 0px;
@@ -180,20 +184,18 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 ?>
 
-<form id="pdfForm" method="POST" action="redobralatasme.php">
+<form id="pdfForm" method="POST" action="redobrafacasme.php">
 
-            <h1> Ensaio de Dobramento- Conforme norma ASME IX</h1>
+            <h1>  Ensaio de Dobramento – Conforme norma CSA W47.1-09.</h1>
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
             <label for="endereco">Endereço:</label>
             <input type="text" id="endereco" name="endereco" value="  " required><br>
-            <label for="metal_solda">Metal de Solda:</label>
-            <input type="text" id="metal_solda" name="metal_solda" value="  " required><br>
 
             <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
             <h2>Teste Solicitado</h2>  
-            <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Dobramento- Conforme norma ASME IX</p>
+            <p>Teste(s)/Análise(s) Solicitado(a):  Ensaio de Dobramento – Conforme norma CSA W47.1-09.</p>
     
             <h2>Resultados</h2>
             <table>
@@ -211,61 +213,60 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
                 <tr>
         <tr>
-        <th>DL <input type="number" id="dlc1"        name="dlc1"             placeholder="-" step="0.001"></th>
+        <th>CP<input type="number" id="dlc1"        name="dlc1"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" placeholder="-" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp1" name="compcp1" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp1"  name="altcp1" placeholder="-" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="larg" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp1" name="compcp1" placeholder="comp" step="0.001"> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp1"  name="altcp1" placeholder="altura" step="0.001">
         </th> 
-        <th><input type="text" id="diamecut1"   name="diamecut1"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="distapoio1"   name="distapoio1"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="Angapoio1"   name="Angapoio1"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="descontinuidade1"   name="descontinuidade1"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="diamecut1"   name="diamecut1"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="distapoio1"  name="distapoio1"  placeholder="-" step="0.001"></th>
+        <th><input type="number" id="Angapoio1"   name="Angapoio1"   placeholder="-" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade1"   name="descontinuidade1"   placeholder="-" step="0.001"></th>
     </tr>
 
     <tr>
-        <th>DL <input type="number" id="dlc2"        name="dlc2"             placeholder="-" step="0.001"></th>
+        <th>CP<input type="number" id="dlc2"        name="dlc2"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" placeholder="-" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp2" name="compcp2" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp2"  name="altcp2" placeholder="-" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" placeholder="larg" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp2" name="compcp2" placeholder="comp" step="0.001"> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp2"  name="altcp2" placeholder="altura" step="0.001">
         </th> 
-        <th><input type="text" id="diamecut2"   name="diamecut2"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="distapoio2"   name="distapoio2"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="Angapoio2"   name="Angapoio2"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="descontinuidade2"   name="descontinuidade2"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="diamecut2"   name="diamecut2"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="distapoio2"  name="distapoio2"  placeholder="-" step="0.001"></th>
+        <th><input type="number" id="Angapoio2"   name="Angapoio2"   placeholder="-" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade2"   name="descontinuidade2"   placeholder="-" step="0.001"></th>
     </tr>
     <tr>
-        <th>DL <input type="number" id="dlc3"        name="dlc3"             placeholder="-" step="0.001"></th>
+        <th>CP<input type="number" id="dlc3"        name="dlc3"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" placeholder="-" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp3" name="compcp3" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp3"  name="altcp3" placeholder="-" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" placeholder="larg" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp3" name="compcp3" placeholder="comp" step="0.001"> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp3"  name="altcp3" placeholder="altura" step="0.001">
         </th> 
-        <th><input type="text" id="diamecut3"   name="diamecut3"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="distapoio3"   name="distapoio3"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="Angapoio3"   name="Angapoio3"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="descontinuidade3"   name="descontinuidade3"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="diamecut3"   name="diamecut3"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="distapoio3"  name="distapoio3"  placeholder="-" step="0.001"></th>
+        <th><input type="number" id="Angapoio3"   name="Angapoio3"   placeholder="-" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade3"   name="descontinuidade3"   placeholder="-" step="0.001"></th>
     </tr>
     <tr>
-        <th>DL <input type="number" id="dlc4"        name="dlc4"             placeholder="-" step="0.001"></th>
+        <th>CP<input type="number" id="dlc4"        name="dlc4"             placeholder="-" step="0.001"></th>
         <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" placeholder="-" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp4" name="compcp4" placeholder="-" step="0.001"> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp4"  name="altcp4" placeholder="-" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" placeholder="larg" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp4" name="compcp4" placeholder="comp" step="0.001"> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp4"  name="altcp4" placeholder="altura" step="0.001">
         </th> 
-        <th><input type="text" id="diamecut4"   name="diamecut4"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="distapoio4"   name="distapoio4"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="Angapoio4"   name="Angapoio4"   placeholder="-" step="0.001"></th>
-        <th><input type="text" id="descontinuidade4"   name="descontinuidade4"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="diamecut4"   name="diamecut4"   placeholder="-" step="0.001"></th>
+        <th><input type="number" id="distapoio4"  name="distapoio4"  placeholder="-" step="0.001"></th>
+        <th><input type="number" id="Angapoio4"   name="Angapoio4"   placeholder="-" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade4"   name="descontinuidade4"   placeholder="-" step="0.001"></th>
     </tr>
 </table>
-    <label for="nota">Nota (a):</label><br>
-    <input type="text" id="nota"   name="nota"   value="  " ><br>
+
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
@@ -280,7 +281,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
         <tbody>
             <tr>
-                <td>▪ 	Máquina de Ensaio Universal  </td>
+                <td>▪ Máquina de Ensaio Universal  </td>
                 <td>EQ-QS: 006 </td>
                 <td>Modelo: UPB-20</td>
             </tr>
@@ -299,7 +300,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <td> </td>
                 <td> N° 53150</td>
             </tr> 
-<tr>
+            <tr>
                 <td>▪Termohigrômetro  </td>
                 <td>EQ-QS: 012 </td>
                 <td></td>
@@ -344,41 +345,41 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
                 <td> <select id="procedimentInput" name="procediment" >
                         <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">	Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2.</option>
-                        <option value="2">	Realização dos ensaios conforme ASME Seção IX Edição 2021 - QW-161.2; QW-161.3; QW-162 e QW 163.</option>
-                        <option value="3">	Procedimento interno IT 007.</option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select></td><br>
                     <td> <select id="prioridade1Input" name="prioridade1" >
-                        <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">	Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2.</option>
-                        <option value="2">	Realização dos ensaios conforme ASME Seção IX Edição 2021 - QW-161.2; QW-161.3; QW-162 e QW 163.</option>
-                        <option value="3">	Procedimento interno IT 007.</option>
+                    <option value=" ">Selecione o procedimento: </option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select></td><br>
                     <td> <select id="prioridade2Input" name="prioridade2" >
-                        <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">	Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2.</option>
-                        <option value="2">	Realização dos ensaios conforme ASME Seção IX Edição 2021 - QW-161.2; QW-161.3; QW-162 e QW 163.</option>
-                        <option value="3">	Procedimento interno IT 007.</option>
+                    <option value=" ">Selecione o procedimento: </option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select></td><br>
                     <td> <select id="prioridade3Input" name="prioridade3" >
-                        <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">	Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2.</option>
-                        <option value="2">	Realização dos ensaios conforme ASME Seção IX Edição 2021 - QW-161.2; QW-161.3; QW-162 e QW 163.</option>
-                        <option value="3">	Procedimento interno IT 007.</option>
+                    <option value=" ">Selecione o procedimento: </option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select></td><br>
                     <td> <select id="prioridade4Input" name="prioridade4" >
-                        <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">	Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2.</option>
-                        <option value="2">	Realização dos ensaios conforme ASME Seção IX Edição 2021 - QW-161.2; QW-161.3; QW-162 e QW 163.</option>
-                        <option value="3">	Procedimento interno IT 007.</option>
+                    <option value=" ">Selecione o procedimento: </option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select></td>
