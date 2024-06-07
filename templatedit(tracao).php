@@ -184,7 +184,7 @@ if ($result_revisao) {
         $prioridade3  =  $row['prioridade3'];
         $prioridade4  =  $row['prioridade4'];
         $Alongamento  =  substituir_php_por_hifen($row['Alongamento']);
-        $Reducao_Area = substituir_php_por_hifen($row['Reducao_Area']);
+        $Reducao_Area =  substituir_php_por_hifen($row['Reducao_Area']);
         $Limite_Resistencia =  substituir_php_por_hifen($row['Limite_Resistencia']);
         $Limite_Escoamento  =  substituir_php_por_hifen($row['Limite_Escoamento']);
     $revisao = $max_revisao;

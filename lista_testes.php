@@ -131,8 +131,9 @@ $opcoesDestacadas = [
     'impacto_charpy',
     'ensaio_expansao',
     'ensaio_dobramento_face_raiz_asme',
+    'ensaio_tracao_solda_ASME_IX',
     'ensaio_dobramento_lateral_ASME',
-    'ensaio_flangamento',
+    'ensaio_flangamento', 
     'ensaio_achatamento',
     'ensaio_tracao'
 ];
