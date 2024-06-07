@@ -38,7 +38,6 @@ $cod_teste = "04";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-$ensaio_tracao_solda_ASME_IX = $_POST['ensaio_tracao_solda_ASME_IX'];
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 $dlc1 = substituir_php_por_hifen($_POST['dlc1']);
@@ -82,7 +81,7 @@ echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
 echo "procedimento: "           . $procediment             . "<br>";
-echo "ensaio_dobramento_face_raiz_ASME: "        . $ensaio_dobramento_face_raiz_ASME         . "<br>";
+echo "ensaio_tracao_solda_ASME_IX: "        . $ensaio_tracao_solda_ASME_IX         . "<br>";
 echo "Codigo"                   . $cliente_id              . "<br>";
 $estadoSql =1;
 $procediment_ = '';
@@ -217,6 +216,9 @@ $cert6 = ': EQ-QS: 012  ';
 $text15 ='	Paquímetro Universal:       '. $cert6;
 $conn->close();
 
+function is_filled($value) {
+    return $value !== null && $value !== '' && $value !== '-';
+}
 ?>
 
   <div id="header">
@@ -378,19 +380,19 @@ yTcima = ypagina;
 ypagina -= 2;
 ypagina += 5;
 var discor = 'CP’s';
-var discor2 = 'L x E \n  (mm) ';
-var discor3 = 'Área \n  (mm²) ';
-var discor4 = 'Força Máxima\n      (N)'
-var discor5 = 'Limite de Resistência\n          (MPa)'
-var discor6 = 'Local da Fratura /\n        Tipo'
+var discor2 = 'L x E \n(mm) ';
+var discor3 = ' Área \n(mm²) ';
+var discor4 = 'Força Máxima\n          (N)'
+var discor5 = 'Limite de Resistência\n              (MPa)'
+var discor6 = 'Local da Fratura /\n          Tipo'
 
 doc.setFontSize(8);
-doc.text(discor, 10, ypagina+2);
-doc.text(discor2, 20, ypagina+2);
-doc.text(discor3, 52, ypagina+2);
-doc.text(discor4, 78, ypagina+1);
-doc.text(discor5, 107, ypagina+1);
-doc.text(discor6, 144, ypagina+1);
+doc.text(discor, 13, ypagina+2);
+doc.text(discor2, 34, ypagina+2);
+doc.text(discor3, 64, ypagina+2);
+doc.text(discor4, 87, ypagina+1);
+doc.text(discor5, 120, ypagina+1);
+doc.text(discor6, 170, ypagina+1);
 // doc.text(discor7, 178, ypagina+2);
 ypagina += 3;
 ypagina +=3;
@@ -411,55 +413,67 @@ function tratarValor(valor) {
 }
 // Adiciona os valores mínimos
 ypagina +=10;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 12, y+2);
-doc.text(
-    <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
-    <?php echo json_encode(htmlspecialchars($especp1)); ?>
-    x+22,
-    y+2
-);
-doc.text(<?php echo json_encode(htmlspecialchars($area1)); ?>, x + 57, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($formax1)); ?>, x + 89, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($limtresis1)); ?>, x + 127, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($localfrat1)); ?>, x + 155, y+2);
-y +=8;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 12, y+2);
-doc.text(
-    <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
-    <?php echo json_encode(htmlspecialchars($especp2)); ?>
-    x+22,
-    y+2
-);
-doc.text(<?php echo json_encode(htmlspecialchars($area2)); ?>, x + 57, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($formax2)); ?>, x + 89, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($limtresis2)); ?>, x + 127, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($localfrat2)); ?>, x + 155, y+2);
-y +=8;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 12, y+2);
-doc.text(
-    <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
-    <?php echo json_encode(htmlspecialchars($especp3)); ?>
-    x+22,
-    y+2
-);
-doc.text(<?php echo json_encode(htmlspecialchars($area3)); ?>, x + 57, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($formax3)); ?>, x + 89, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($limtresis3)); ?>, x + 127, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($localfrat3)); ?>, x + 155, y+2);
-y +=8;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 12, y+2);
-doc.text(
-    <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
-    <?php echo json_encode(htmlspecialchars($especp4)); ?>
-    x+22,
-    y+2
-);
-doc.text(<?php echo json_encode(htmlspecialchars($area4)); ?>, x + 57, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($formax4)); ?>, x + 89, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($limtresis4)); ?>, x + 127, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($localfrat4)); ?>, x + 155, y+2);
-y +=8;
-ypagina += 15;
+
+<?php if (is_filled($dlc1) || is_filled($largcp1) || is_filled($especp1) || is_filled($area1) || is_filled($formax1) || is_filled($limtresis1) || is_filled($localfrat1)): ?>
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 15, y+2);
+        doc.text(
+            <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($especp1)); ?>,
+            x,
+            y+2
+        );
+        doc.text(<?php echo json_encode(htmlspecialchars($area1)); ?>, x + 34, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($formax1)); ?>, x + 62, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($limtresis1)); ?>, x + 100, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($localfrat1)); ?>, x + 146, y+2);
+        y +=8;
+    <?php endif; ?>
+
+    <?php if (is_filled($dlc2) || is_filled($largcp2) || is_filled($especp2) || is_filled($area2) || is_filled($formax2) || is_filled($limtresis2) || is_filled($localfrat2)): ?>
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 12, y+2);
+        doc.text(
+            <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($especp2)); ?>,
+            x,
+            y+2
+        );
+        doc.text(<?php echo json_encode(htmlspecialchars($area2)); ?>, x + 34, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($formax2));?>, x + 62, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($limtresis2));?>, x + 100, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($localfrat2));?>, x + 147, y+2);
+        y +=8;
+    <?php endif; ?>
+
+    <?php if (is_filled($dlc3) || is_filled($largcp3) || is_filled($especp3) || is_filled($area3) || is_filled($formax3) || is_filled($limtresis3) || is_filled($localfrat3)): ?>
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 12, y+2);
+        doc.text(
+            <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($especp3)); ?>,
+            x,
+            y+2
+        );
+        doc.text(<?php echo json_encode(htmlspecialchars($area3)); ?>, x + 34, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($formax3)); ?>, x + 62, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($limtresis3)); ?>, x + 100, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($localfrat3)); ?>, x + 146, y+2);
+        y +=8;
+    <?php endif; ?>
+
+    <?php if (is_filled($dlc4) || is_filled($largcp4) || is_filled($especp4) || is_filled($area4) || is_filled($formax4) || is_filled($limtresis4) || is_filled($localfrat4)): ?>
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 12, y+2);
+        doc.text(
+            <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($especp4)); ?>,
+            x,
+            y+2
+        );
+        doc.text(<?php echo json_encode(htmlspecialchars($area4));  ?>, x + 34, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($formax4)); ?>, x + 62, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($limtresis4));?>, x + 88, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($localfrat4)); ?>, x + 146, y+2);
+        y +=8;
+    <?php endif; ?>
+
 yLinha = y;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 ypagina += 4;
@@ -468,7 +482,6 @@ doc.line(9, yLinha, 200, yLinha); // Linha inferior
 if(ypagina<140){
     ypagina = 140;
 }
-ypagina += 4;
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'

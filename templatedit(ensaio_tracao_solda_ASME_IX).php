@@ -138,10 +138,10 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_dobramento_lateral_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, dlc1, dlc2, dlc3, dlc4, identificação1, identificação2, identificação3, identificação4, metal_solda, nota 
-                FROM ensaio_dobramento_lateral_ASME 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao_solda_ASME_IX, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4
+                FROM ensaio_tracao_solda_ASME_IX 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_dobramento_lateral_ASME WHERE id = '$ordem_servico')";
+                AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao_solda_ASME_IX WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -150,7 +150,6 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $ensaio_tracao_solda_ASME_IX = $_POST['ensaio_tracao_solda_ASME_IX'];
     $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
     
     $dlc1 = substituir_php_por_hifen($_POST['dlc1']);
@@ -194,7 +193,7 @@ if ($result_revisao) {
     echo "conclusao: "              . $conclusao               . "<br>";
     echo "comentarios: "            . $comentarios             . "<br>";
     echo "procedimento: "           . $procediment             . "<br>";
-    echo "ensaio_dobramento_face_raiz_ASME: "        . $ensaio_dobramento_face_raiz_ASME         . "<br>";
+    echo "ensaio_tracao_solda_ASME_IX: "        . $ensaio_tracao_solda_ASME_IX         . "<br>";
     echo "Codigo"                   . $cliente_id              . "<br>";
     $estadoSql =1;
     $procediment_ = '';
@@ -298,21 +297,31 @@ if ($result_revisao) {
             break;
       }
     
-
- ?>
+    $estadoSql = 1;
+    $id =$_SESSION['id'];
+      $sql_insert = "INSERT INTO ensaio_tracao_solda_ASME_IX         (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_tracao_solda_ASME_IX,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    especp1,     especp2,    especp3,       especp4,     dlc1,    dlc2,    dlc3,    dlc4,    area1,    area2,    area3,    area4,    formax1,     formax2,    formax3,     formax4,    limtresis1,    limtresis2,    limtresis3,     limtresis4,    localfrat1,    localfrat2,    localfrat3,    localfrat4)
+                                                            VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_tracao_solda_ASME_IX', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$especp1',  '$especp2', '$especp3',    '$especp4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$area1', '$area2', '$area3', '$area4', '$formax1',   '$formax2', '$formax3', '$formax4', '$limtresis1', '$limtresis2', '$limtresis3',  '$limtresis4', '$localfrat1', '$localfrat2', '$localfrat3', '$localfrat4')";
+    if ($conn->query($sql_insert) === TRUE) {
+        echo "Dados inseridos com sucesso!";
+    } else {
+        echo "Erro ao inserir dados: " . $conn->error;
+    }
+}
+  
+?>
 
 <form id="pdfForm" method="POST" action="retrasolasmeix.php">
 
-            <h1>  Ensaio de Tração - Conforme norma ASME IX Edição 2023.</h1>
+            <h1>  Ensaio de Dobramento – Conforme norma CSA W47.1-09.</h1>
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
             <label for="endereco">Endereço:</label>
-            <input type="text" id="endereco" name="endereco" value="  " required><br>
+            <input type="text" id="endereco" name="endereco" value="<?php echo $endereco; ?>" required><br>
 
             <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
             <h2>Teste Solicitado</h2>  
-            <p>Teste(s)/Análise(s) Solicitado(a):  Ensaio de Tração - Conforme norma ASME IX Edição 2023.</p>
+            <p>Teste(s)/Análise(s) Solicitado(a):  Ensaio de Dobramento – Conforme norma CSA W47.1-09.</p>
     
             <h2>Resultados</h2>
             <table>
@@ -328,57 +337,57 @@ if ($result_revisao) {
                     <th>Local da Fratura / Tipo:</th>
                 </tr>
                 <tr>
-        <th>TR<input type="number" id="dlc1"        name="dlc1"             placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc1"        name="dlc1"             placeholder="<?php echo $dlc1; ?>" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp1" name="especp1" placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="<?php echo $largcp1; ?>" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp1" name="especp1" placeholder="<?php echo $especp1; ?>" step="0.001">
         </th>  
-        <th><input type="number" id="area1"      name="area1"      placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax1"    name="formax1"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis1" name="limtresis1" placeholder="-" step="0.001"></th>
-        <th><input type="text"   id="localfrat1" name="localfrat1" placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area1"      name="area1"      placeholder="<?php echo $area1; ?>"    step="0.001"></th>
+        <th><input type="number" id="formax1"    name="formax1"    placeholder="<?php echo $formax1; ?>"  step="0.001"></th>
+        <th><input type="number" id="limtresis1" name="limtresis1" placeholder="<?php echo $limtresis1; ?>" step="0.001"></th>
+        <th><input type="text"   id="localfrat1" name="localfrat1" placeholder="<?php echo $localfrat1; ?>" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc2"        name="dlc2"             placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc2"        name="dlc2"             placeholder="<?php echo $dlc2; ?>" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp2" name="especp2" placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" placeholder="<?php echo $largcp2; ?>" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp2" name="especp2" placeholder="<?php echo $especp2; ?>" step="0.001">
         </th>  
-        <th><input type="number" id="area2"      name="area2"      placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax2"    name="formax2"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis2" name="limtresis2" placeholder="-" step="0.001"></th>
-        <th><input type="text"   id="localfrat2" name="localfrat2" placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area2"      name="area2"      placeholder="<?php echo $area2; ?>"    step="0.001"></th>
+        <th><input type="number" id="formax2"    name="formax2"    placeholder="<?php echo $formax2; ?>"  step="0.001"></th>
+        <th><input type="number" id="limtresis2" name="limtresis2" placeholder="<?php echo $limtresis2; ?>" step="0.001"></th>
+        <th><input type="text"   id="localfrat2" name="localfrat2" placeholder="<?php echo $localfrat2; ?>" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc3"        name="dlc3"             placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc3"        name="dlc3"             placeholder="<?php echo $dlc3; ?>" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp3" name="especp3" placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" placeholder="<?php echo $largcp3; ?>" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp3" name="especp3" placeholder="<?php echo $especp3; ?>" step="0.001">
         </th>  
-        <th><input type="number" id="area3"      name="area3"      placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax3"    name="formax3"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis3" name="limtresis3" placeholder="-" step="0.001"></th>
-        <th><input type="text"   id="localfrat3" name="localfrat3" placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area3"      name="area3"      placeholder="<?php echo $area3; ?>"   step="0.001"></th>
+        <th><input type="number" id="formax3"    name="formax3"    placeholder="<?php echo $formax3; ?>" step="0.001"></th>
+        <th><input type="number" id="limtresis3" name="limtresis3" placeholder="<?php echo $limtresis3; ?>" step="0.001"></th>
+        <th><input type="text"   id="localfrat3" name="localfrat3" placeholder="<?php echo $localfrat3; ?>" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc4"        name="dlc4"             placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc4"        name="dlc4"             placeholder="<?php echo $dlc4; ?>" step="0.001"></th>
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp4" name="especp4" placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" placeholder="<?php echo $largcp4; ?>" step="0.001"> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp4" name="especp4" placeholder="<?php echo $especp4; ?>" step="0.001">
         </th>  
-        <th><input type="number" id="area4"      name="area4"      placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax4"    name="formax4"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis4" name="limtresis4" placeholder="-" step="0.001"></th>
-        <th><input type="text"   id="localfrat4" name="localfrat4" placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area4"      name="area4"      placeholder="<?php echo $area4; ?>"   step="0.001"></th>
+        <th><input type="number" id="formax4"    name="formax4"    placeholder="<?php echo $formax4; ?>" step="0.001"></th>
+        <th><input type="number" id="limtresis4" name="limtresis4" placeholder="<?php echo $limtresis4; ?>" step="0.001"></th>
+        <th><input type="text"   id="localfrat4" name="localfrat4" placeholder="<?php echo $localfrat4; ?>" step="0.001"></th>
     </tr>
 </table>
 
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
+            <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao; ?>" ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+            <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios; ?>" ><br><br>
             
     
             <div class="table-container">
