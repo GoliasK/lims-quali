@@ -291,7 +291,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <option value="4">4</option>
                     <option value="5">5</option>
                 </select></td><br>
-                <td> <select id="prioridade3Input" name="prioridade3" >
+                <!-- <td> <select id="prioridade3Input" name="prioridade3" >
                 <option value=" ">Selecione o procedimento: </option>
                     <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
                     <option value="2">ASTM E 3 e ASTM E 112.</option>
@@ -306,7 +306,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <option value="3">3</option>
                     <option value="4">4</option>
                     <option value="5">5</option>
-                </select></td>
+                </select></td> -->
                 </tr>
         </tbody>
         <h2>Data de Recebimento & Responsabilidade Técnica</h2>
