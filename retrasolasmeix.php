@@ -94,7 +94,7 @@ $prioridade_4 = '';
       $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
       break;
   case 2:
-      $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+      $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
       break;
   case 3:
       $procediment_ = " Procedimento interno IT 001";
@@ -113,7 +113,7 @@ $prioridade_4 = '';
         $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 2:
-        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
         break;
     case 3:
         $prioridade_1 = "Procedimento interno IT 001";
@@ -132,7 +132,7 @@ $prioridade_4 = '';
         $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 2:
-        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
         break;
     case 3:
         $prioridade_2 = "Procedimento interno IT 001";
@@ -151,7 +151,7 @@ $prioridade_4 = '';
         $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 2:
-        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
         break;
     case 3:
         $prioridade_3 = "Procedimento interno IT 001";
@@ -170,7 +170,7 @@ $prioridade_4 = '';
         $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
         break;
     case 2:
-        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
         break;
     case 3:
         $prioridade_4 = "Procedimento interno IT 002";
@@ -312,12 +312,15 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
-            y += 4.5;
+            y +=4.5;
+            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
         }
         doc.text(textLines[i], secondPartX, y);
+        secondPartX = 10; // Redefine x para a margem inicial após a primeira linha
     }
     ypagina += (4.5 * linesToAdd);
 }
+
 
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
@@ -333,6 +336,7 @@ function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
             y += 4.5;
+            x = 10;
         }
         doc.text(textLines[i], secondPartX, y);
     }
@@ -350,13 +354,13 @@ var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 // Primeiro cabeçalho diferente.
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('     Endereço:  ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 5, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 2);
-addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 3);
+addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Ensaio de Dobramento – Conforme norma CSA W47.1-09.', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
@@ -430,7 +434,7 @@ ypagina +=10;
     <?php endif; ?>
 
     <?php if (is_filled($dlc2) || is_filled($largcp2) || is_filled($especp2) || is_filled($area2) || is_filled($formax2) || is_filled($limtresis2) || is_filled($localfrat2)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 12, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 15, y+2);
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($especp2)); ?>,
@@ -440,12 +444,12 @@ ypagina +=10;
         doc.text(<?php echo json_encode(htmlspecialchars($area2)); ?>, x + 34, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($formax2));?>, x + 62, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($limtresis2));?>, x + 100, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($localfrat2));?>, x + 147, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($localfrat2));?>, x + 146, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc3) || is_filled($largcp3) || is_filled($especp3) || is_filled($area3) || is_filled($formax3) || is_filled($limtresis3) || is_filled($localfrat3)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 12, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 15, y+2);
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($especp3)); ?>,
@@ -460,7 +464,7 @@ ypagina +=10;
     <?php endif; ?>
 
     <?php if (is_filled($dlc4) || is_filled($largcp4) || is_filled($especp4) || is_filled($area4) || is_filled($formax4) || is_filled($limtresis4) || is_filled($localfrat4)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 12, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 15, y+2);
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($especp4)); ?>,
@@ -469,12 +473,13 @@ ypagina +=10;
         );
         doc.text(<?php echo json_encode(htmlspecialchars($area4));  ?>, x + 34, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($formax4)); ?>, x + 62, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($limtresis4));?>, x + 88, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($limtresis4));?>, x + 100, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($localfrat4)); ?>, x + 146, y+2);
         y +=8;
     <?php endif; ?>
 
 yLinha = y;
+ypagina = y;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
 ypagina += 4;
 
@@ -482,6 +487,7 @@ doc.line(9, yLinha, 200, yLinha); // Linha inferior
 if(ypagina<140){
     ypagina = 140;
 }
+ypagina += 4;
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
@@ -491,7 +497,7 @@ doc.setFontSize(9);
 ypagina += 8;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 6;
-addText2WithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,2);
+addTextWithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,2);
 addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 
 if(ypagina+6 < 179){

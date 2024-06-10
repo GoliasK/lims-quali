@@ -138,7 +138,7 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao_solda_ASME_IX, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao_solda_ASME_IX, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, largcp1, largcp2, largcp3, largcp4, especp1, especp2, especp3, especp4, area1, area2, area3, area4, formax1, formax2, formax3, formax4, limtresis1, limtresis2, limtresis3, limtresis4, localfrat1, localfrat2, localfrat3, localfrat4
                 FROM ensaio_tracao_solda_ASME_IX 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao_solda_ASME_IX WHERE id = '$ordem_servico')";
@@ -150,44 +150,49 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
+    $revisao = $max_revisao;
     $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+    function substituir_php_por_hifen($string) {
+        return empty($string) ? '-' : $string;
+    }
     
-    $dlc1 = substituir_php_por_hifen($_POST['dlc1']);
-    $dlc2 = substituir_php_por_hifen($_POST['dlc2']);
-    $dlc3 = substituir_php_por_hifen($_POST['dlc3']);
-    $dlc4 = substituir_php_por_hifen($_POST['dlc4']);
-    $area1   = substituir_php_por_hifen($_POST['area1']);
-    $area2   = substituir_php_por_hifen($_POST['area2']);
-    $area3   = substituir_php_por_hifen($_POST['area3']);
-    $area4   = substituir_php_por_hifen($_POST['area4']);
-    $largcp1 = substituir_php_por_hifen($_POST['largcp1']);
-    $largcp2 = substituir_php_por_hifen($_POST['largcp2']);
-    $largcp3 = substituir_php_por_hifen($_POST['largcp3']);
-    $largcp4 = substituir_php_por_hifen($_POST['largcp4']);
-    $especp1 = substituir_php_por_hifen($_POST['especp1']);
-    $especp2 = substituir_php_por_hifen($_POST['especp2']);
-    $especp3 = substituir_php_por_hifen($_POST['especp3']);
-    $especp4 = substituir_php_por_hifen($_POST['especp4']);
-    $formax1 = substituir_php_por_hifen($_POST['formax1']);
-    $formax2 = substituir_php_por_hifen($_POST['formax2']);
-    $formax3 = substituir_php_por_hifen($_POST['formax3']);
-    $formax4 = substituir_php_por_hifen($_POST['formax4']);
-    $limtresis1 = substituir_php_por_hifen($_POST['limtresis1']);
-    $limtresis2 = substituir_php_por_hifen($_POST['limtresis2']);
-    $limtresis3 = substituir_php_por_hifen($_POST['limtresis3']);
-    $limtresis4 = substituir_php_por_hifen($_POST['limtresis4']);
-    $localfrat1 = $_POST['localfrat1'];
-    $localfrat2 = $_POST['localfrat2'];
-    $localfrat3 = $_POST['localfrat3'];
-    $localfrat4 = $_POST['localfrat4'];
-    $endereco    = $_POST['endereco'];
-    $conclusao   = $_POST['conclusao'];
-    $comentarios = $_POST['comentarios'];
-    $procediment = $_POST['procediment'];
-    $prioridade1 = $_POST['prioridade1'];
-    $prioridade2 = $_POST['prioridade2'];
-    $prioridade3 = $_POST['prioridade3'];
-    $prioridade4 = $_POST['prioridade4'];
+    $dlc1 = substituir_php_por_hifen($row['dlc1']);
+    $dlc2 = substituir_php_por_hifen($row['dlc2']);
+    $dlc3 = substituir_php_por_hifen($row['dlc3']);
+    $dlc4 = substituir_php_por_hifen($row['dlc4']);
+    $area1   = substituir_php_por_hifen($row['area1']);
+    $area2   = substituir_php_por_hifen($row['area2']);
+    $area3   = substituir_php_por_hifen($row['area3']);
+    $area4   = substituir_php_por_hifen($row['area4']);
+    $largcp1 = substituir_php_por_hifen($row['largcp1']);
+    $largcp2 = substituir_php_por_hifen($row['largcp2']);
+    $largcp3 = substituir_php_por_hifen($row['largcp3']);
+    $largcp4 = substituir_php_por_hifen($row['largcp4']);
+    $especp1 = substituir_php_por_hifen($row['especp1']);
+    $especp2 = substituir_php_por_hifen($row['especp2']);
+    $especp3 = substituir_php_por_hifen($row['especp3']);
+    $especp4 = substituir_php_por_hifen($row['especp4']);
+    $formax1 = substituir_php_por_hifen($row['formax1']);
+    $formax2 = substituir_php_por_hifen($row['formax2']);
+    $formax3 = substituir_php_por_hifen($row['formax3']);
+    $formax4 = substituir_php_por_hifen($row['formax4']);
+    $limtresis1 = substituir_php_por_hifen($row['limtresis1']);
+    $limtresis2 = substituir_php_por_hifen($row['limtresis2']);
+    $limtresis3 = substituir_php_por_hifen($row['limtresis3']);
+    $limtresis4 = substituir_php_por_hifen($row['limtresis4']);
+    $localfrat1 = $row['localfrat1'];
+    $localfrat2 = $row['localfrat2'];
+    $localfrat3 = $row['localfrat3'];
+    $localfrat4 = $row['localfrat4'];
+    $endereco    = $row['endereco'];
+    $conclusao   = $row['conclusao'];
+    $comentarios = $row['comentarios'];
+    $procediment = $row['procediment'];
+    $prioridade1 = $row['prioridade1'];
+    $prioridade2 = $row['prioridade2'];
+    $prioridade3 = $row['prioridade3'];
+    $prioridade4 = $row['prioridade4'];
+    $ensaio_tracao_solda_ASME_IX = $row['ensaio_tracao_solda_ASME_IX'];
     
     echo $num_relatorio . '<br>';
     echo "conclusao: "              . $conclusao               . "<br>";
@@ -206,7 +211,7 @@ if ($result_revisao) {
           $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
           break;
       case 2:
-          $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+          $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
           break;
       case 3:
           $procediment_ = " Procedimento interno IT 001";
@@ -225,7 +230,7 @@ if ($result_revisao) {
             $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
             break;
         case 2:
-            $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+            $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
             break;
         case 3:
             $prioridade_1 = "Procedimento interno IT 001";
@@ -244,7 +249,7 @@ if ($result_revisao) {
             $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
             break;
         case 2:
-            $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+            $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
             break;
         case 3:
             $prioridade_2 = "Procedimento interno IT 001";
@@ -263,7 +268,7 @@ if ($result_revisao) {
             $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
             break;
         case 2:
-            $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+            $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
             break;
         case 3:
             $prioridade_3 = "Procedimento interno IT 001";
@@ -282,7 +287,7 @@ if ($result_revisao) {
             $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
             break;
         case 2:
-            $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).";
+            $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)";
             break;
         case 3:
             $prioridade_4 = "Procedimento interno IT 002";
@@ -299,14 +304,14 @@ if ($result_revisao) {
     
     $estadoSql = 1;
     $id =$_SESSION['id'];
-      $sql_insert = "INSERT INTO ensaio_tracao_solda_ASME_IX         (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_tracao_solda_ASME_IX,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    especp1,     especp2,    especp3,       especp4,     dlc1,    dlc2,    dlc3,    dlc4,    area1,    area2,    area3,    area4,    formax1,     formax2,    formax3,     formax4,    limtresis1,    limtresis2,    limtresis3,     limtresis4,    localfrat1,    localfrat2,    localfrat3,    localfrat4)
-                                                            VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_tracao_solda_ASME_IX', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$especp1',  '$especp2', '$especp3',    '$especp4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$area1', '$area2', '$area3', '$area4', '$formax1',   '$formax2', '$formax3', '$formax4', '$limtresis1', '$limtresis2', '$limtresis3',  '$limtresis4', '$localfrat1', '$localfrat2', '$localfrat3', '$localfrat4')";
-    if ($conn->query($sql_insert) === TRUE) {
-        echo "Dados inseridos com sucesso!";
-    } else {
-        echo "Erro ao inserir dados: " . $conn->error;
-    }
-}
+//       $sql_insert = "INSERT INTO ensaio_tracao_solda_ASME_IX         (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_tracao_solda_ASME_IX,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    especp1,     especp2,    especp3,       especp4,     dlc1,    dlc2,    dlc3,    dlc4,    area1,    area2,    area3,    area4,    formax1,     formax2,    formax3,     formax4,    limtresis1,    limtresis2,    limtresis3,     limtresis4,    localfrat1,    localfrat2,    localfrat3,    localfrat4)
+//                                                             VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_tracao_solda_ASME_IX', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$especp1',  '$especp2', '$especp3',    '$especp4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$area1', '$area2', '$area3', '$area4', '$formax1',   '$formax2', '$formax3', '$formax4', '$limtresis1', '$limtresis2', '$limtresis3',  '$limtresis4', '$localfrat1', '$localfrat2', '$localfrat3', '$localfrat4')";
+//     if ($conn->query($sql_insert) === TRUE) {
+//         echo "Dados inseridos com sucesso!";
+//     } else {
+//         echo "Erro ao inserir dados: " . $conn->error;
+//     }
+ }
   
 ?>
 
@@ -453,52 +458,52 @@ if ($result_revisao) {
         </tbody>
     </table>
 </div>
-            <tbody>
-                <tr>
-            <!-- <h2>Procedimentos/Métodos</h2>
-            <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
-            <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-                <td> <select id="procedimentInput" name="procediment" >
-                        <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                        <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a) </option>
-                        <option value="3">Procedimento interno IT 001</option>
-                        <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                        <option value="5">5</option>
-                    </select></td><br>
-                    <td> <select id="prioridade1Input" name="prioridade1" >
-                    <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                        <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a) </option>
-                        <option value="3">Procedimento interno IT 001</option>
-                        <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                        <option value="5">5</option>
-                    </select></td><br>
-                    <td> <select id="prioridade2Input" name="prioridade2" >
-                    <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                        <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a) </option>
-                        <option value="3">Procedimento interno IT 001</option>
-                        <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                        <option value="5">5</option>
-                    </select></td><br>
-                    <td> <select id="prioridade3Input" name="prioridade3" >
-                    <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                        <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a) </option>
-                        <option value="3">Procedimento interno IT 001</option>
-                        <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                        <option value="5">5</option>
-                    </select></td><br>
-                    <td> <select id="prioridade4Input" name="prioridade4" >
-                    <option value=" ">Selecione o procedimento: </option>
-                        <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
-                        <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a) </option>
-                        <option value="3">Procedimento interno IT 001</option>
-                        <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
-                        <option value="5">5</option>
-                    </select></td>
-                    </tr>
+        <tbody>
+            <tr>
+        <!-- <h2>Procedimentos/Métodos</h2>
+        <p>As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</p> -->
+        <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+        <td> <select id="procedimentInput"    name="procediment" >
+        <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+                    <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                    <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)</option>
+                    <option value="3">Procedimento interno IT 001</option>
+                    <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                    <option value="5">5</option>
+                </select></td><br>
+                <td> <select id="prioridade1Input" name="prioridade1" >
+                <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+                    <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                    <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)</option>
+                    <option value="3">Procedimento interno IT 001</option>
+                    <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                    <option value="5">5</option>
+                </select></td><br>
+                <td> <select id="prioridade2Input" name="prioridade2" >
+                <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?></option>
+                    <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                    <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)</option>
+                    <option value="3">Procedimento interno IT 001</option>
+                    <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                    <option value="5">5</option>
+                </select></td><br>
+                <td> <select id="prioridade3Input" name="prioridade3" >
+                <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?></option>
+                    <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                    <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)</option>
+                    <option value="3">Procedimento interno IT 001</option>
+                    <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                    <option value="5">5</option>
+                </select></td><br>
+                <td> <select id="prioridade4Input" name="prioridade4" >
+                <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?></option>
+                    <option value="1">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                    <option value="2">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a)</option>
+                    <option value="3">Procedimento interno IT 001</option>
+                    <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                    <option value="5">5</option>
+                </select></td>
+                </tr>
             </tbody>
             <table>
             <thead>
