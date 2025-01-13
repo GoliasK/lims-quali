@@ -85,16 +85,21 @@ input[type="text"] {
     font-size: 32px;
 }
 .table-container {
-    display: flex;
-    width: 1600px;
-    margin: 10px;
-    align-items: baseline
+    display: flex; /* Organiza tabelas em linha */
+    justify-content: space-between; /* Espaçamento uniforme entre tabelas */
+    width: 100%; /* Ocupa toda a largura do container */
+    margin: 20px auto; /* Centraliza o container horizontalmente */
+    gap: 20px; /* Espaço entre as tabelas */
+    padding: 10px; /* Espaço interno opcional */
+    box-sizing: border-box; /* Inclui padding no tamanho total */
 }
-.tabela_maquina{
-    border-collapse: collapse;
-    width: 800; /* Ajuste conforme necessário */
-    margin-right: 10px; /* Espaço entre as tabelas */
-    display: inline-block;
+
+.tabela_maquina {
+    border-collapse: collapse; /* Remove espaçamento interno das células */
+    width: 45%; /* Largura proporcional para ocupar mais da página */
+    margin: 0; /* Remove margens extras */
+    border: 1px solid #ccc; /* Borda para visibilidade */
+    text-align: left; /* Alinhamento de texto */
 }
 th, td {
     border: 1px solid black;

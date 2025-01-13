@@ -83,14 +83,15 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <th>Ensaio Flangamento</th>
         <th>Ensaio Nick Breack</th>
         <th>Ensaio Traçâo</th>
-        <th>Ensaio Traçâo Solda AWSD1</th>
-        <th>Ensaio Solda ASME IX</th>
         <th>Test de Fratura ASME IX</th>
         <th>Teste Fratura AWS1</th>
         <th>Tratamento Térmico CPS</th>
         <th>Medicao Camada Endurecimento</th>
+        <th>Ensaio Traçâo Solda AWSD1</th>
+        <th>Ensaio Solda ASME IX</th>
         <th>Qualificação de Soldador</th>
         <th>Especificação de Soldador</th>
+
 
 
 
@@ -163,14 +164,15 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             echo "<td>" . $row["ensaio_flangamento"] . "</td>";
             echo "<td>" . $row["ensaio_nick_breack"] . "</td>";
             echo "<td>" . $row["ensaio_tracao"] . "</td>";
-            echo "<td>" . $row["ensaio_tracao_solda_AWSD1"] . "</td>";
-            echo "<td>" . $row["ensaio_tracao_solda_ASME_IX"] . "</td>";
             echo "<td>" . $row["teste_de_fratura_ASME_IX"] . "</td>";
             echo "<td>" . $row["teste_fratura_AWS1"] . "</td>";
             echo "<td>" . $row["tratamento_térmico_CPS"] . "</td>";
             echo "<td>" . $row["medicao_camada_endurecimento"] . "</td>";
+            echo "<td>" . $row["ensaio_tracao_solda_AWSD1"] . "</td>";
+            echo "<td>" . $row["ensaio_tracao_solda_ASME_IX"] . "</td>";
             echo "<td>" . $row["qualificação"] . "</td>";
             echo "<td>" . $row["especificacao"] . "</td>";
+
 
 
             echo "<td>" . $row["prioridade"] . "</td>";
