@@ -303,7 +303,7 @@ var parts = text.split(': ');
 doc.setFontStyle('bold'); 
 doc.text(parts[0] + ': ', x, y); 
 doc.setFontStyle('normal'); 
-var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
+var secondPartX = x + doc.getStringUnitWidth(parts  [0] + ': ') + 13; 
 var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
 var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
 for (var i = 0; i < linesToAdd; i++) {
@@ -325,10 +325,10 @@ ypagina += (4.5 * linesToAdd);
        function addNTextWithLineBreak(text, x, y, maxWidth) {
            var textLines = doc.splitTextToSize(text, maxWidth);
            for (var i = 0; i < textLines.length; i++) {
-               doc.text(textLines[i], x, ypagina);
+               doc.text(textLines[i], x, ypagina);                                                                                                             
            }
        }
-       function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
+       function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) { 
            var parts = text.split(': '); 
            doc.setFontStyle('bold'); 
            doc.text(parts[0] + ': ', x, y); 
