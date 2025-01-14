@@ -87,30 +87,39 @@ input[type="text"] {
     font-size: 32px;
 }
 .table-container {
-    display: flex; /* Organiza tabelas em linha */
-    justify-content: space-between; /* Espaçamento uniforme entre tabelas */
-    width: 100%; /* Ocupa toda a largura do container */
-    margin: 20px auto; /* Centraliza o container horizontalmente */
-    gap: 20px; /* Espaço entre as tabelas */
-    padding: 10px; /* Espaço interno opcional */
-    box-sizing: border-box; /* Inclui padding no tamanho total */
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
-.tabela_maquina {
-    border-collapse: collapse; /* Remove espaçamento interno das células */
-    width: 45%; /* Largura proporcional para ocupar mais da página */
-    margin: 0; /* Remove margens extras */
-    border: 1px solid #ccc; /* Borda para visibilidade */
-    text-align: left; /* Alinhamento de texto */
+.tabela_maquina td {
+    white-space: nowrap; /* Garante que o conteúdo fique em uma única linha */
+    overflow: hidden;    /* Impede o conteúdo de ultrapassar os limites da célula */
+    text-overflow: ellipsis; /* Adiciona "..." caso o texto exceda o espaço */
 }
+
+.tabela_maquina td, .tabela_maquina th {
+    word-wrap: normal; /* Impede a quebra automática de palavras */
+}
+
+
 th, td {
     border: 1px solid black;
     padding: 8px;
     text-align: left;
-    text-align: center; /* Centraliza o texto horizontalmente */
 }
-.ativa{
-    border: 0px;
+
+.tabela-titulo {
+    text-align: center;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border: 1px solid black;
+    font-size: 16px;
 }
     </style>
 </head>
@@ -283,7 +292,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <div class="table-container">
     <!-- Tabela de Equipamentos -->
     <table class="tabela_maquina">
-        <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
+    <thead>
+            <tr>
+                <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
+            </tr>
+        </thead>
         <tbody>
             <tr>
                 <td>▪ Máquina de Ensaio Universal  </td>
@@ -322,7 +335,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <!-- Tabela de Condições Ambientais -->
 
     <table class="tabela_maquina">
-        <td class="ativa">Condições Ambientais dos Ensaios</td>
+    <thead>
+            <tr>
+                <th colspan="2" class="tabela-titulo">Condições Ambientais dos Ensaios</th>
+            </tr>
+        </thead>
         <tbody>
             <tr>
                 <td>Temperatura de realização do ensaio/análise</td>
