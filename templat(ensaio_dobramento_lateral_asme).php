@@ -17,17 +17,7 @@ th, td {
     height: 30px;
 }
 
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
+
 input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
@@ -43,17 +33,7 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    
-    width: 100%;
-    max-width: 920px; /* Defina o tamanho máximo da tabela */
-    margin-left: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
@@ -118,6 +98,38 @@ th, td {
     padding: 10px;
     border: 1px solid black;
     font-size: 16px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    text-align: center;
+}
+
+table thead td {
+    font-weight: bold;
+        text-align: center;
+    padding: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #ddd;
+}
+
+table td[colspan] {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
 }
     </style>
 </head>
@@ -380,21 +392,22 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     </tr>
             </tbody>
             <table>
-            <thead>
-            <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-
+    <thead>
+        <tr>
+            <td class="ativa" colspan="4">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+        </tr>
         <tr>
             <th>Data de Recepção</th>
             <th>Data de Conclusão</th>
-            <th>Responsáveis Técnicos</th>
-            <th>Responsáveis Técnicos</th>
+            <th>Responsável Técnico 1</th>
+            <th>Responsável Técnico 2</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
             <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
-            <td>"Leonardo Martins T.<br>Técnico de Laboratório"
+            <td>"Leonardo Martins T.<br>Técnico de Laboratório"</td>
             <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
         </tr>
     </tbody>

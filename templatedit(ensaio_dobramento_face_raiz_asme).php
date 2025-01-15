@@ -123,6 +123,38 @@ th, td {
     border: 1px solid black;
     font-size: 16px;
 }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    text-align: center;
+}
+
+table thead td {
+    font-weight: bold;
+        text-align: center;
+    padding: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #ddd;
+}
+
+table td[colspan] {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
     </style>
 </head>
 <body>
@@ -577,21 +609,22 @@ switch ($procediment) {
                     </tr>
             </tbody>
             <table>
-            <thead>
-            <td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-
+    <thead>
+        <tr>
+            <td class="ativa" colspan="4">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+        </tr>
         <tr>
             <th>Data de Recepção</th>
             <th>Data de Conclusão</th>
-            <th>Responsáveis Técnicos</th>
-            <th>Responsáveis Técnicos</th>
+            <th>Responsável Técnico 1</th>
+            <th>Responsável Técnico 2</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
             <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
-            <td>"Leonardo Martins T.<br>Técnico de Laboratório"
+            <td>"Leonardo Martins T.<br>Técnico de Laboratório"</td>
             <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
         </tr>
     </tbody>

@@ -4,10 +4,7 @@
 <meta charset="UTF-8">
 <title>Gerar PDF com imagem</title>
 <style>
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
+
 th, td {
     border: 1px solid #dddddd;
     text-align: center;
@@ -41,16 +38,7 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
@@ -116,6 +104,39 @@ th, td {
     border: 1px solid black;
     font-size: 16px;
 }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    text-align: center;
+}
+
+table thead td {
+    font-weight: bold;
+        text-align: center;
+    padding: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tr:hover {
+    background-color: #ddd;
+}
+
+table td[colspan] {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
     </style>
 </head>
 <body>
@@ -505,24 +526,25 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
   
 </tbody>
 <table>
-<thead>
-<td class="ativa">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-
-<tr>
-<th>Data de Recepção</th>
-<th>Data de Conclusão</th>
-<th>Responsáveis Técnicos</th>
-<th>Responsáveis Técnicos</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
-<td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
-<td>"Leonardo Martins T.<br>Técnico de Laboratório"
-<td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
-</tr>
-</tbody>
+    <thead>
+        <tr>
+            <td class="ativa" colspan="4">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
+        </tr>
+        <tr>
+            <th>Data de Recepção</th>
+            <th>Data de Conclusão</th>
+            <th>Responsável Técnico 1</th>
+            <th>Responsável Técnico 2</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
+            <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
+            <td>"Leonardo Martins T.<br>Técnico de Laboratório"</td>
+            <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
+        </tr>
+    </tbody>
 </table>
 <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
 
