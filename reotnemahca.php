@@ -17,24 +17,23 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento, image1_path,  image2_path FROM ensaio_achatamento WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_reverso, image_path FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
         $max_revisao = $row['max_revisao'] + 1;
-        $image1_path =$row['image1_path'];
-        $image2_path =$row['image2_path'];
-
+        $image_path =$row['image_path'];
+        
     } else {
         $max_revisao = 1;
     }
-    $ensaio_achatamento = $row['ensaio_achatamento'];
+    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-echo "se houver um caminho :" . $image1_path . '<br>';
+echo "se houver um caminho :" . $image_path . '<br>';
 if (!file_exists('image1-app/uploads/')) {
     mkdir('image1-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -46,13 +45,7 @@ if (is_writable('image1-app/uploads/') === false) {
 } else {
     echo "The uploads directory is writable.";
 }
-echo "se houver um caminho :" . $image2_path . '<br>';
-if (!file_exists('image1-app/uploads/')) {
-    mkdir('image1-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
+
 if (is_writable('image1-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
@@ -81,11 +74,11 @@ $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
-echo "conclusao: "              . $conclusao               . "<br>";
-echo "comentarios: "            . $comentarios             . "<br>";
-echo "procedimento: "           . $procediment             . "<br>";
-echo "ensaio_achatamento: "  . $ensaio_achatamento   . "<br>";
-echo "Codigo"                   . $cliente_id              . "<br>";
+echo "conclusao: "                   . $conclusao               . "<br>";
+echo "comentarios: "                 . $comentarios             . "<br>";
+echo "procedimento: "                . $procediment             . "<br>";
+echo "ensaio_achatamento_reverso: "  . $ensaio_achatamento_reverso   . "<br>";
+echo "Codigo"                        . $cliente_id              . "<br>";
 $estadoSql =1;
 $procediment_ = '';
 $prioridade_1 = '';
@@ -188,8 +181,8 @@ switch ($prioridade1) {
         break;
   }
 
-  $tmp_name = $_FILES["image1"]["tmp_name"];
-  $image1FileType = strtolower(pathinfo($_FILES["image1"]["name"], PATHINFO_EXTENSION));
+  $tmp_name = $_FILES["image"]["tmp_name"];
+  $image1FileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
   $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
   $target_file = $target_dir. $num_relatorio. "-01.". $image1FileType;
   if (!move_uploaded_file($tmp_name, $target_file)) {
@@ -197,20 +190,11 @@ switch ($prioridade1) {
   }
   $image1_path = $target_file;
   $image1_date = base64_encode(file_get_contents($image1_path));
-  // imagem 2 
-  $tmp_name = $_FILES["image2"]["tmp_name"];
-  $image2FileType = strtolower(pathinfo($_FILES["image2"]["name"], PATHINFO_EXTENSION));
-  $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-  $target_file = $target_dir. $num_relatorio. "-02.". $image2FileType;
-  if (!move_uploaded_file($tmp_name, $target_file)) {
-      echo "Sorry, there was an error uploading your file.";
-  }
-  $image2_path = $target_file;
-  $image2_date = base64_encode(file_get_contents($image2_path));
+
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_achatamento    (COD,    conclusao,    comentarios,     image1_path,     image2_path,     estadoSql,    versao,    id,    ensaio_achatamento,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD', '$conclusao', '$comentarios',  '$image1_path',  '$image2_path',  '$estadoSql', '$versao', '$id', '$ensaio_achatamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_achatamento_reverso    (COD,    conclusao,    comentarios,     image_path,       estadoSql,    versao,    id,    ensaio_achatamento_reverso,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                                  VALUES ('$COD', '$conclusao', '$comentarios',  '$image1_path',   '$estadoSql', '$versao', '$id', '$ensaio_achatamento_reverso', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -250,13 +234,14 @@ function is_filled($value) {
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
   <script>
-    function converterImagem(){
+ 
+ function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
         var ypagina =37;
         var maxWidth = 200;
-        var receberArquivo = document.getElementById("imagem_usuario").files;
+      var receberArquivo = document.getElementById("imagem_usuario").files;
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
         lerArquivo.onloadend = function(arquivoCarregado){
@@ -264,7 +249,7 @@ function tratarValor(valor) {
           var novaImagem = document.createElement('img');
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-          var doc = new jsPDF(); 
+          var doc = new jsPDF();
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     var parts = text.split(':'); // Divide o texto em duas partes
@@ -287,85 +272,72 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
-
-    function addTextWithLineBreakAndStyle(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
+    }}
+function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
+    var parts = text.split(':'); // Divide o texto em duas partes
+    doc.setFontStyle('bold'); // Define o estilo como negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.setFontStyle('normal'); // Define o estilo normal
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
+    for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
-            y +=4.5;
-            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
+            ypagina +=4.5;
+            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
         }
-        doc.text(textLines[i], secondPartX, y);
-        secondPartX = x; // Redefine x para a margem inicial após a primeira linha
+        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
     }
-    ypagina += (4.5 * linesToAdd);
+    ypagina +=4.5;
 }
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-    }
-}
+    }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y +=4.5;
-            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
-        }
-        doc.text(textLines[i], secondPartX, y);
-        secondPartX = 10; // Redefine x para a margem inicial após a primeira linha
-    }
-    ypagina += (4.5 * linesToAdd);
-}
-
-
-function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
+    var parts = text.split(':'); 
+    doc.setFontStyle('bold'); 
+    doc.text(parts[0] + ':', x, y); 
+    doc.setFontStyle('normal'); 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; 
+    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
             y += 4.5;
-            x = 10;
+            secondPartX = 9; // Altera o valor de x para 9 a partir da segunda linha
         }
         doc.text(textLines[i], secondPartX, y);
     }
-    ypagina += (4.5 * linesToAdd);
+
+    ypagina += (4.5 * linesToAdd); 
+}
+function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
+    var parts = text.split(':'); 
+    doc.setFontStyle('bold'); 
+    doc.text(parts[0] + ':', x, y); 
+    doc.setFontStyle('normal'); 
+
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13; 
+    var initialMaxWidth = maxWidth - secondPartX; 
+    var textLines = doc.splitTextToSize(parts[1], initialMaxWidth); 
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+
+    for (var i = 0; i < linesToAdd; i++) {
+        if (i > 0) {
+            y += 4.5;
+            secondPartX = 9; // Altera o valor de x para 9 a partir da segunda linha
+        }
+        doc.text(textLines[i], secondPartX, y);
+    }
+
+    ypagina += (4.5 * linesToAdd); 
 }
 
 function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
@@ -377,16 +349,15 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     }}
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
-// Primeiro cabeçalho diferente.
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('     Endereço:  ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 5, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
-addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 1);
+addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 2);
-addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Ensaio de Achatamento', 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
+addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;
 }
@@ -400,61 +371,59 @@ ypagina -= 1;
 doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina += 5.5;
+ypag = (ypagina+4);
+yTcima = ypagina;
+ypagina -= 1;
+ypagina +=6.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 1;
-doc.addImage('<?php echo $image1_date;?>', 'JPEG', 15, ypagina, 85, 75);
-doc.addImage('<?php echo $image2_date;?>', 'JPEG', 110, ypagina, 85, 75);
+ypagina += 3.5   ;
+doc.addImage('<?php echo $image1_date;?>', 'JPEG', 55, ypagina, 90, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-ypagina = yTbaixo-5.4;
-ypagina +=3.5; 
-ypagina += 8;
+ypagina = yTbaixo-5.4; 
+ypagina += 9;
+addTextWithLineBreakAndStyleLimited('Foto 01:Aspectos visual do corpo de prova após o ensaio de achatamento', 10, ypagina, 150, 3);
+
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Foto 01:Aspectos visual do corpo de prova após o ensaio de achatamento (1ª Etapa)', 10, ypagina, 100, 3);
-ypagina -= 9;
-addTextWithLineBreakAndStyle('Foto 02:Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)', 110, ypagina, maxWidth, 3);
-ypagina -=2;
 if(ypagina<140){
     ypagina = 140;
 }
 doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina += 6;
+ypagina += 4;
+ypag = ypagina + 2; 
 doc.setFontSize(12); 
 doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
-doc.text(conclu,70, ypagina);
+doc.text(conclu,70, ypag);
 doc.setFontSize(9);
-ypagina += 4;
+ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addTextWithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
-addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
+addText2WithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao   ?>',9,ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-ypagina +=5;
+ypagina += 3;
 doc.setFontSize(10);
-doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3 ?>', 9, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $fabricante ?>',9, ypagina,maxWidth);
+addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-addNTextWithLineBreak('<?php echo $text5 ?>', 9, ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text9 ?>',  9,  ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){

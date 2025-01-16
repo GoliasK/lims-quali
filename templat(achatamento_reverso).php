@@ -203,7 +203,7 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 4; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica  FROM analise_macrografica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_reverso  FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -213,14 +213,14 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $analise_macrografica = $row['analise_macrografica'];
+    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 ?>
-<form id="pdfForm" method="POST" action="remacrografo.php"  enctype="multipart/form-data">
+<form id="pdfForm" method="POST" action="reotnemahca.php"  enctype="multipart/form-data">
     <h1> Ensaio de Achatamento Reverso</h1>
     <h2>Informações do Cliente</h2>    
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
@@ -241,7 +241,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
     <tr>
     <label for= "Foto1:">Foto1:</label>
-    <input type="text"              id="foto"            name="foto"              value="  " ><br>
+    <input type="text"              id="Observacao"            name="Observacao"              value="  " ><br>
 
     </table>
     <h2>Conclusão/Observação</h2>
