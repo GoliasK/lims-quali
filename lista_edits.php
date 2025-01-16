@@ -248,8 +248,10 @@ $tiposTesteDestacados = [
     'ensaio_dobramento_lateral_ASME',
     'ensaio_tracao_solda_ASME_IX',
     'ensaio_achatamento',
+    'ensaio_achatamento_reverso',
     'ensaio_flangamento',
     'ensaio_tracao',
+    
 ];
 
 foreach ($tiposTesteDestacados as $tipoTeste) {

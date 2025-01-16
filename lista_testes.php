@@ -135,7 +135,8 @@ $opcoesDestacadas = [
     'ensaio_dobramento_lateral_ASME',
     'ensaio_flangamento', 
     'ensaio_achatamento',
-    'ensaio_tracao'
+    'ensaio_tracao',
+    'ensaio_achatamento_reverso'
 ];
 
 echo "<table>";
