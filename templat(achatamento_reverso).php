@@ -383,6 +383,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         </tr>
     </tbody>
 </table>
+
 <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
 </h4>
 <h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>

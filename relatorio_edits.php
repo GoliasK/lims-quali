@@ -60,6 +60,7 @@
                 break;
             case 'ensaio_achatamento_reverso':
                 echo "<h2>Relatório do Teste de Ensaio de Achatamento Reverso</h2>";
+                header("Location: templatedit(achatamento_reverso).php");
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
                 
                 break;

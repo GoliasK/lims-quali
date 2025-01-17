@@ -188,13 +188,13 @@ switch ($prioridade1) {
   if (!move_uploaded_file($tmp_name, $target_file)) {
       echo "Sorry, there was an error uploading your file.";
   }
-  $image1_path = $target_file;
-  $image1_date = base64_encode(file_get_contents($image1_path));
+  $image_path = $target_file;
+  $image1_date = base64_encode(file_get_contents($image_path));
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_achatamento_reverso    (COD,    conclusao,    comentarios,     image_path,       estadoSql,    versao,    id,    ensaio_achatamento_reverso,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                                  VALUES ('$COD', '$conclusao', '$comentarios',  '$image1_path',   '$estadoSql', '$versao', '$id', '$ensaio_achatamento_reverso', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_achatamento_reverso    (COD,    conclusao,    comentarios,     image_path,      estadoSql,    versao,    id,    ensaio_achatamento_reverso,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                                  VALUES ('$COD', '$conclusao', '$comentarios',  '$image_path',   '$estadoSql', '$versao', '$id', '$ensaio_achatamento_reverso', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -357,7 +357,7 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
 addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Análise Macrográfica', 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Ensaio de Achatamento Reverso', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;
 }
