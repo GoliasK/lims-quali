@@ -392,6 +392,8 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
+addTextWithLineBreakAndStyleLimited('Foto 01:Aspectos visual do corpo de prova após o ensaio de achatamento', 10, ypagina, 150, 3);
+
 if(ypagina<140){
     ypagina = 140;
 }

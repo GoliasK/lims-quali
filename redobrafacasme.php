@@ -428,7 +428,7 @@ doc.setFontSize(9);
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
-// Adiciona os valores mínimos
+// Adiciona os valores mínimos(145, ypag, maxWidth, 1);
 ypagina +=10;
 <?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($largcp1) || is_filled($compcp1) || is_filled($altcp1) || is_filled($diamecut1) || is_filled($distapoio1) || is_filled($Angapoio1) || is_filled($descontinuidade1)): ?>
         doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 12, y+2);
@@ -436,10 +436,7 @@ ypagina +=10;
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp1)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,
-            x+22,
-            y+2
-        );
+            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,x+22,y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($diamecut1)); ?>, x + 57, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($distapoio1)); ?>, x + 89, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($Angapoio1)); ?>, x + 127, y+2);
@@ -453,10 +450,7 @@ ypagina +=10;
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp2)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,
-            x+22,
-            y+2
-        );
+            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,x+22,y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($diamecut2)); ?>, x + 57, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($distapoio2)); ?>, x + 89, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($Angapoio2)); ?>, x + 127, y+2);
@@ -470,14 +464,11 @@ ypagina +=10;
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp3)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,
-            x+22,
-            y+2
-        );
+            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,x+22,y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($diamecut3)); ?>, x + 57, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($distapoio3)); ?>, x + 89, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($Angapoio3)); ?>, x + 127, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, x + 155, y+2);
+        doc.text(<?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, x + 155, y+2,);
         y +=8;
     <?php endif; ?>
 
@@ -487,10 +478,7 @@ ypagina +=10;
         doc.text(
             <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp4)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,
-            x+22,
-            y+2
-        );
+            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,x+22, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($diamecut4)); ?>, x + 57, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($distapoio4)); ?>, x + 89, y+2);
         doc.text(<?php echo json_encode(htmlspecialchars($Angapoio4)); ?>, x + 127, y+2);

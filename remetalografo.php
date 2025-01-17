@@ -68,8 +68,7 @@ $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
-$prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
+
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
@@ -140,44 +139,7 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-  switch ($prioridade3) {
-    case 1:
-        $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_3 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_3 = "3";
-        break;
-    case 4:
-        $prioridade_3 = "4";
-        break;
-    case 5:
-        $prioridade_3 = "5";
-    default:
-        echo "";
-        break;
-  }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_4 = "3";
-        break;
-    case 4:
-        $prioridade_4 = "4";
-        break;
-    case 5:
-        $prioridade_4 = "5";
-    default:
-        echo " ";
-        break;
-  }
+
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -200,8 +162,8 @@ $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO analise_metalografica (COD,      image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD',   '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_metalografica (COD,      image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    endereco,   procediment_,    prioridade_1,    prioridade_2)
+                                          VALUES ('$COD',   '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
