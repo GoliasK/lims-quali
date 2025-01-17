@@ -19,7 +19,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_revers FROM ensaio_achatamento_revers WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_reverso FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -28,7 +28,7 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $ensaio_achatamento_revers = $row['ensaio_achatamento_revers'];
+    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
@@ -61,11 +61,11 @@ $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
-echo "conclusao: "             . $conclusao             . "<br>";
-echo "comentarios: "           . $comentarios           . "<br>";
-echo "procedimento: "          . $procediment           . "<br>";
-echo "ensaio_achatamento_revers: " . $ensaio_achatamento_revers . "<br>";
-echo "Codigo"                  . $cliente_id            . "<br>";
+echo "conclusao: "                  . $conclusao             . "<br>";
+echo "comentarios: "                . $comentarios           . "<br>";
+echo "procedimento: "               . $procediment           . "<br>";
+echo "ensaio_achatamento_reverso: " . $ensaio_achatamento_reverso . "<br>";
+echo "Codigo"                       . $cliente_id            . "<br>";
 $estadoSql =1;
 $procediment_ = '';
 $prioridade_1 = '';
@@ -221,8 +221,8 @@ $text11 ='    Termohigrômetro                    '. $cert4;
 $cert5 ='C/0535/19';
 $text12 ='Certificado Calibração n°	   ' .$cert5;
 
-$sql_insert = "INSERT INTO ensaio_achatamento_revers  (estadoSql,    COD,   versao,         id,          ensaio_achatamento_revers,   revisao,      id_cod,      num_relatorio,         procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path,    observacao)
-               VALUES                               ('$estadoSql', '$COD','$versao', '$ordem_servico', '$ensaio_achatamento_revers','$revisao', '$cliente_id', '$num_relatorio',      '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path', '$observacao')";
+$sql_insert = "INSERT INTO ensaio_achatamento_reverso  (estadoSql,    COD,   versao,         id,          ensaio_achatamento_reverso,   revisao,      id_cod,      num_relatorio,         procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path    )
+               VALUES                               ('$estadoSql', '$COD','$versao', '$ordem_servico', '$ensaio_achatamento_reverso','$revisao', '$cliente_id', '$num_relatorio',      '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path')";
 if ($conn->query($sql_insert) === TRUE) {
 echo "Dados inseridos com sucesso!";
 } else {
@@ -379,12 +379,11 @@ doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico:       ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 1);
 yTcima = ypagina;
 ypagina -= 1;
-ypagina +=2;
+ypagina +=6.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 1;
+ypagina += 3.5;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
@@ -393,10 +392,6 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('         Matriz: '           + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 2, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Particularidades:      ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Características:   '  + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited(' Observação: '       + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 1);
 if(ypagina<140){
     ypagina = 140;
 }

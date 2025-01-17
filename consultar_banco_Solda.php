@@ -46,7 +46,11 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             background-color: #ddd;
             
         }
-        
+        th {
+    white-space: nowrap; /* Impede que o texto quebre em várias linhas */
+    overflow: hidden;    /* Oculta o excesso de texto */
+    text-overflow: ellipsis; /* Adiciona "..." ao final se o texto for muito longo */
+}
     </style>
 </head>
 <body>
