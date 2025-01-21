@@ -397,26 +397,26 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
     </tr>
     <tr>
-<th><input type="number" id="nimpacset" name="impacset" placeholder="<?php echo $impacset ?>" step="0.001"></th>
-<th><input type="number" id="nimpaccp1" name="impaccp1" placeholder="<?php echo $impaccp1 ?>" step="0.001"></th>
-<th><input type="number" id="nimpaccp2" name="impaccp2" placeholder="<?php echo $impaccp2 ?>" step="0.001"></th>
-<th><input type="number" id="nimpaccp3" name="impaccp3" placeholder="<?php echo $impaccp3 ?>" step="0.001"></th>
-<th><input type="number" id="nimpacmed" name="impacmed" placeholder="<?php echo $impacmed ?>" step="0.001" readonly></th>
+<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="<?php echo $impacset ?>" step="0.001"></th>
+<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="<?php echo $impaccp1 ?>" step="0.001"></th>
+<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="<?php echo $impaccp2 ?>" step="0.001"></th>
+<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="<?php echo $impaccp3 ?>" step="0.001"></th>
+<th><input type="number" id="nimpacmed" name="impacmed" maxlength="6"   placeholder="<?php echo $impacmed ?>" step="0.001" readonly></th>
 <th>
-    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" placeholder="<?php echo $largcp ?>" step="0.001"> X
-    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" placeholder="<?php echo $compcp ?>" step="0.001"> X
-    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  placeholder="<?php echo $altcp ?>"  step="0.001">
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="<?php echo $largcp ?>" step="0.001"> X
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="<?php echo $compcp ?>" step="0.001"> X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="<?php echo $altcp ?>"  step="0.001">
 </th> 
-<th><input type="number" id="nimpacesp" name="impacesp" placeholder="<?php echo $impacesp ?>" step="0.001"></th>
+<th><input type="number" id="nimpacesp" name="impacesp" maxlength="6"   placeholder="<?php echo $impacesp ?>" step="0.001"></th>
 
 </table>
 
 <h2>Conclusão/Observação</h2>
 
 <label for="conclusao">Conclusão:</label><br>
-<input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao ?>" ><br>
+<input type="text" id="conclusao"   name="conclusao"   maxlength="196"    value="<?php echo $conclusao ?>" ><br>
 <label for="comentarios">Comentários:</label><br>
-<input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios ?>" ><br><br>
+<input type="text" id="comentarios" name="comentarios" maxlength="196"    value="<?php echo $comentarios ?>" ><br><br>
 
 </tr>
         </table>

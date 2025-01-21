@@ -261,18 +261,18 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
         <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
         <label for= "Laudo:">Laudo:</label>
-    <input type="text"              id="laudo"            name="laudo"              value="<?php echo $laudo; ?>" ><br>
+    <input type="text"              id="laudo"            name="laudo"              maxlength="96"   value="<?php echo $laudo; ?>" ><br>
     <label for= "observacao">Observação:</label>
-    <input type="text"              id="observacao"       name="observacao"         value="<?php echo $observacao; ?>" ><br>
+    <input type="text"              id="observacao"       name="observacao"         maxlength="96"   value="<?php echo $observacao; ?>" ><br>
     <label for= "reagente_químico">Reagente Químico:</label>
-    <input type="text"              id="reagente_químico" name="reagente_químico"   value="<?php echo $reagente_químico; ?>" ><br>
+    <input type="text"              id="reagente_químico" name="reagente_químico"   maxlength="12"   value="<?php echo $reagente_químico; ?>" ><br>
     </table>
     </table>
             <h2>Conclusão/Observação</h2>
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao; ?>" ><br>
+            <input type="text" id="conclusao"   name="conclusao"   maxlength="196"    value="<?php echo $conclusao; ?>" ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios;?>" ><br><br>
+            <input type="text" id="comentarios" name="comentarios" maxlength="196"    value="<?php echo $comentarios;?>" ><br><br>
             <div class="table-container">
             <table class="tabela_maquina">
             <thead>

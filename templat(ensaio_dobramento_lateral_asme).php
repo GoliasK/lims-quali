@@ -235,42 +235,42 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
                 <tr>
         
-        <th>DL <input type="number" id="dlc1"        name="dlc1"             placeholder="-" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação1"   name="identificação1"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc1"        name="dlc1"             maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação1"   name="identificação1"   maxlength="6"      placeholder="-" step="0.001"></th>
         
     </tr>
     <tr>
        
-        <th>DL <input type="number" id="dlc2"        name="dlc2"             placeholder="-" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação2"   name="identificação2"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc2"        name="dlc2"             maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação2"   name="identificação2"   maxlength="6"      placeholder="-" step="0.001"></th>
        
     </tr>
     <tr>
        
-        <th>DL <input type="number" id="dlc3"        name="dlc3"             placeholder="-" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação3"   name="identificação3"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc3"        name="dlc3"             maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="6"      placeholder="-" step="0.001"></th>
        
     </tr>
     <tr>
        
-        <th>DL <input type="number" id="dlc4"        name="dlc4"             placeholder="-" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação4"   name="identificação4"   placeholder="-" step="0.001"></th>
+        <th>DL <input type="number" id="dlc4"        name="dlc4"             maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação4"   name="identificação4"   maxlength="6"      placeholder="-" step="0.001"></th>
        
     </tr>
     
             </table>
     <label for="nota">Nota (a):</label><br>
-    <input type="text" id="nota"   name="nota"   value="  " ><br>
+    <input type="text" id="nota"   name="nota"   maxlength="32"     value="  " ><br>
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
+            <input type="text" id="conclusao"   name="conclusao"   maxlength="196"        value="  " ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+            <input type="text" id="comentarios" name="comentarios" maxlength="196"        value="  " ><br><br>
             
     
             <div class="table-container">

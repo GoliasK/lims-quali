@@ -350,19 +350,19 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 
                 <tr>
 <td>Obtido.</td>
-                    <td><input type="number" id="C"  name="C"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Mn" name="Mn" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="P"  name="P"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="S"  name="S"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Si" name="Si" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Cr" name="Cr" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Ni" name="Ni" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Mo" name="Mo" placeholder="-" step="0.001" ></td>                       
-                    <td><input type="number" id="Cu" name="Cu" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="N"  name="N"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Al" name="Al" placeholder="-" step="0.001" ></td>     
-                    <td><input type="number" id="V"  name="V"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="W"  name="W"  placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="C"  name="C"  maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Mn" name="Mn" maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="P"  name="P"  maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="S"  name="S"  maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Si" name="Si" maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Cr" name="Cr" maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Ni" name="Ni" maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Mo" name="Mo" maxlength="6"    placeholder="-" step="0.001" ></td>                       
+                    <td><input type="number" id="Cu" name="Cu" maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="N"  name="N"  maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Al" name="Al" maxlength="6"    placeholder="-" step="0.001" ></td>     
+                    <td><input type="number" id="V"  name="V"  maxlength="6"    placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="W"  name="W"  maxlength="6"    placeholder="-" step="0.001" ></td>
         
                 </tr>
             </table>
@@ -412,16 +412,16 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 <tr>
 <td>Obtido.</td>
-                    <td><input type="number" id="Co"  name="Co"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Ti"  name="Ti"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Pb"  name="Pb"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="B"   name="B"   placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Ca"  name="Ca"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Mg"  name="Mg"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Ce"  name="Ce"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Zr"  name="Zr"  placeholder="-" step="0.001" ></td>                       
-                    <td><input type="number" id="Ta"  name="Ta"  placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Sn"  name="Sn"  placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Co"  name="Co"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Ti"  name="Ti"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Pb"  name="Pb"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="B"   name="B"   maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Ca"  name="Ca"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Mg"  name="Mg"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Ce"  name="Ce"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Zr"  name="Zr"  maxlength="6"   placeholder="-" step="0.001" ></td>                       
+                    <td><input type="number" id="Ta"  name="Ta"  maxlength="6"   placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Sn"  name="Sn"  maxlength="6"   placeholder="-" step="0.001" ></td>
                     
                 </tr>
             </table>
@@ -429,9 +429,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao" name="conclusao" value="  " ><br>
+            <input type="text" id="conclusao"   name="conclusao"    maxlength="196"    value="  " ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+            <input type="text" id="comentarios" name="comentarios"  maxlength="196"    value="  " ><br><br>
             
     
             <div class="table-container">

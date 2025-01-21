@@ -254,9 +254,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </table>
             <h2>Conclusão/Observação</h2>
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao; ?>" ><br>
+            <input type="text" id="conclusao"   name="conclusao"   maxlength="196"    value="<?php echo $conclusao; ?>" ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios;?>" ><br><br>
+            <input type="text" id="comentarios" name="comentarios" maxlength="196"    value="<?php echo $comentarios;?>" ><br><br>
             <div class="table-container">
             <table class="tabela_maquina">
             <thead>

@@ -284,26 +284,26 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     </tr>
                     <tr>
             <td>Núcleo</td>
-            <th><input type="number" id="ponton1" name="nucleo1" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="ponton2" name="nucleo2" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="ponton3" name="nucleo3" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="medion" name="nucleom"  placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontonn" name="nponton" placeholder="-" step="0.001"></th>
+            <th><input type="number" id="ponton1" name="nucleo1" maxlength="6"    placeholder="-" step="0.001"></th>
+            <th><input type="number" id="ponton2" name="nucleo2" maxlength="6"    placeholder="-" step="0.001"></th>
+            <th><input type="number" id="ponton3" name="nucleo3" maxlength="6"    placeholder="-" step="0.001"></th>
+            <th><input type="number" id="medion" name="nucleom"  maxlength="6"    placeholder="-" step="0.001" readonly></th>
+            <th><input type="number" id="pontonn" name="nponton" maxlength="6"    placeholder="-" step="0.001"></th>
         </tr>
         <tr>
             <td>Superficie</td>
-            <th><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="medios"  name="superficiem" placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontons" name="sponton"     placeholder="-" step="0.001"></th>
+            <th><input type="number" id="pontos1" name="superficie1" maxlength="6"  placeholder="-" step="0.001"></th>
+            <th><input type="number" id="pontos2" name="superficie2" maxlength="6"  placeholder="-" step="0.001"></th>
+            <th><input type="number" id="pontos3" name="superficie3" maxlength="6"  placeholder="-" step="0.001"></th>
+            <th><input type="number" id="medios"  name="superficiem" maxlength="6"  placeholder="-" step="0.001" readonly></th>
+            <th><input type="number" id="pontons" name="sponton"     maxlength="6"  placeholder="-" step="0.001"></th>
         </tr>
                 </table>
                 <h2>Conclusão/Observação</h2>
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
+                <input type="text" id="conclusao"   name="conclusao"   maxlength="196"  value="  " ><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+                <input type="text" id="comentarios" name="comentarios" maxlength="196"  value="  " ><br><br>
                 <div class="table-container">
         <!-- Tabela de Equipamentos -->
         <table class="tabela_maquina">

@@ -387,19 +387,19 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         
         <tr>
             <td>Obtido.</td>
-            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="<?php echo $Limite_Resistencia; ?> "  step="0.001" ></td>
-            <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento"  placeholder="<?php echo $Limite_Escoamento; ?>"    step="0.001" ></td>
-            <td><input type="number" id="Alongamento"        name="Alongamento"        placeholder="<?php echo $Alongamento; ?>"          step="0.001" ></td>
-            <td><input type="number" id="Reducao_Area"       name="Reducao_Area"       placeholder="<?php echo $Reducao_Area; ?>"         step="0.001" ></td>
+            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" maxlength="6"    placeholder="<?php echo $Limite_Resistencia; ?> "  step="0.001" ></td>
+            <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento"  maxlength="6"    placeholder="<?php echo $Limite_Escoamento; ?>"    step="0.001" ></td>
+            <td><input type="number" id="Alongamento"        name="Alongamento"        maxlength="6"    placeholder="<?php echo $Alongamento; ?>"          step="0.001" ></td>
+            <td><input type="number" id="Reducao_Area"       name="Reducao_Area"       maxlength="6"    placeholder="<?php echo $Reducao_Area; ?>"         step="0.001" ></td>
         </tr>
     </table>
 
     <h2>Conclusão/Observação</h2>
 
     <label for="conclusao">Conclusão:</label><br>
-    <input type="text" id="conclusao" name="conclusao"     value="<?php echo $conclusao; ?>" required><br>
+    <input type="text" id="conclusao"   name="conclusao"   maxlength="6"  value="<?php echo $conclusao; ?>" required><br>
     <label for="comentarios">Comentários:</label><br>
-    <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios; ?> " ><br><br>
+    <input type="text" id="comentarios" name="comentarios" maxlength="6"  value="<?php echo $comentarios; ?> " ><br><br>
     
         
 <div class="table-container">

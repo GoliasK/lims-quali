@@ -365,30 +365,30 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
                 <tr>
         
-        <th>DL <input type="number" id="dlc1"        name="dlc1"             placeholder="<?php echo $dlc1 ?>" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" placeholder="<?php echo $tipo_dobramento1 ?>" step="0.001"></th>
-        <th><input type="text" id="identificação1"   name="identificação1"   placeholder="<?php echo $identificação1 ?>" step="0.001"></th>
+        <th>DL <input type="number" id="dlc1"        name="dlc1"             maxlength="6"  placeholder="<?php echo $dlc1 ?>" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6"  placeholder="<?php echo $tipo_dobramento1 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação1"   name="identificação1"   maxlength="6"  placeholder="<?php echo $identificação1 ?>" step="0.001"></th>
         
     </tr>
     <tr>
        
-        <th>DL <input type="number" id="dlc2"        name="dlc2"             placeholder="<?php echo $dlc2 ?>" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" placeholder="<?php echo $tipo_dobramento2 ?>" step="0.001"></th>
-        <th><input type="text" id="identificação2"   name="identificação2"   placeholder="<?php echo $identificação2 ?>" step="0.001"></th>
+        <th>DL <input type="number" id="dlc2"        name="dlc2"             maxlength="6"  placeholder="<?php echo $dlc2 ?>" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="6"  placeholder="<?php echo $tipo_dobramento2 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação2"   name="identificação2"   maxlength="6"  placeholder="<?php echo $identificação2 ?>" step="0.001"></th>
        
     </tr>
     <tr>
        
-        <th>DL <input type="number" id="dlc3"        name="dlc3"             placeholder="<?php echo $dlc3 ?>" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" placeholder="<?php echo $tipo_dobramento3 ?>" step="0.001"></th>
-        <th><input type="text" id="identificação3"   name="identificação3"   placeholder="<?php echo $identificação3 ?>" step="0.001"></th>
+        <th>DL <input type="number" id="dlc3"        name="dlc3"             maxlength="6"  placeholder="<?php echo $dlc3 ?>" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="6"  placeholder="<?php echo $tipo_dobramento3 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="6"  placeholder="<?php echo $identificação3 ?>" step="0.001"></th>
        
     </tr>
     <tr>
        
-        <th>DL <input type="number" id="dlc4"        name="dlc4"             placeholder="<?php echo $dlc4 ?>" step="0.001"></th>
-        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" placeholder="<?php echo $tipo_dobramento4 ?>" step="0.001"></th>
-        <th><input type="text" id="identificação4"   name="identificação4"   placeholder="<?php echo $identificação4 ?>" step="0.001"></th>
+        <th>DL <input type="number" id="dlc4"        name="dlc4"             maxlength="6"  placeholder="<?php echo $dlc4 ?>" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="6"  placeholder="<?php echo $tipo_dobramento4 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação4"   name="identificação4"   maxlength="6"  placeholder="<?php echo $identificação4 ?>" step="0.001"></th>
        
     </tr>
     
@@ -398,9 +398,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   value="<?php echo $conclusao ?>" ><br>
+            <input type="text" id="conclusao"   name="conclusao"   maxlength="196"    value="<?php echo $conclusao ?>" ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="<?php echo $comentarios ?>" ><br><br>
+            <input type="text" id="comentarios" name="comentarios" maxlength="196"    value="<?php echo $comentarios ?>" ><br><br>
             
     
             <div class="table-container">

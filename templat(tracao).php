@@ -284,19 +284,19 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 
                 <tr>
                     <td>Obtido.</td>
-                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" placeholder="-" step="0.001"     ></td>
-                    <td><input type="number" id="Limite_Escoamento" name="Limite_Escoamento" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Alongamento" name="Alongamento" placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Reducao_Area" name="Reducao_Area" placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia"maxlength="6"     placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento" maxlength="6"     placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Alongamento"        name="Alongamento"       maxlength="6"     placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Reducao_Area"       name="Reducao_Area"      maxlength="6"     placeholder="-" step="0.001" ></td>
                 </tr>
             </table>
     
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao" name="conclusao" value="  " ><br>
+            <input type="text" id="conclusao" name="conclusao"     maxlength="196"    value="  " ><br>
             <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+            <input type="text" id="comentarios" name="comentarios" maxlength="196"    value="  " ><br><br>
             
     
             <div class="table-container">

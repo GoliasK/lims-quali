@@ -292,17 +292,17 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
                     </tr>
                     <tr>
-<th><input type="number" id="nimpacset" name="impacset" placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpaccp1" name="impaccp1" placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpaccp2" name="impaccp2" placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpaccp3" name="impaccp3" placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpacmed" name="impacmed" placeholder="-" step="0.001" readonly></th>
+<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpacmed" name="impacmed" maxlength="6"   placeholder="-" step="0.001" readonly></th>
 <th>
-    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" placeholder="-" step="0.001"> X
-    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" placeholder="-" step="0.001"> X
-    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp" placeholder="-" step="0.001">
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="-" step="0.001"> X
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="-" step="0.001"> X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="-" step="0.001">
 </th> 
-<th><input type="number" id="nimpacesp" name="impacesp" placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpacesp" name="impacesp" maxlength="6"   placeholder="-" step="0.001"></th>
 
 
         </tr>
@@ -312,9 +312,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <h2>Conclusão/Observação</h2>
         
                 <label for="conclusao">Conclusão:</label><br>
-                <input type="text" id="conclusao"   name="conclusao"   value="  " ><br>
+                <input type="text" id="conclusao"   name="conclusao"   maxlength="196"        value="  " ><br>
                 <label for="comentarios">Comentários:</label><br>
-                <input type="text" id="comentarios" name="comentarios" value="  " ><br><br>
+                <input type="text" id="comentarios" name="comentarios" maxlength="196"        value="  " ><br><br>
                 
                 <div class="table-container">
         <!-- Tabela de Equipamentos -->
