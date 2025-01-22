@@ -227,7 +227,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
     <p>Nome do Fornecedor: <?php echo htmlspecialchars($_SESSION['fornecedor'] ); ?></p>
     <label for="endereco">Endereço:</label>
-    <input type="text" id="endereco" name="endereco" value="  " ><br>
+    <input type="text" id="endereco" name="endereco" maxlength="196" value="  " ><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
     <h2>Teste Solicitado</h2>  
     <p>Teste(s)/Análise(s) Solicitado(a):  Análise Macrográfica</p>
@@ -241,11 +241,11 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     </tr>
     <tr>
     <label for= "Laudo:">Laudo:</label>
-    <input type="text"              id="laudo"            name="laudo"              value="  " ><br>
+    <input type="text"              id="laudo"            name="laudo"              maxlength="196"  value="  " ><br>
     <label for= "observacao">Observação:</label>
-    <input type="text"              id="observacao"       name="observacao"         value="  " ><br>
+    <input type="text"              id="observacao"       name="observacao"         maxlength="196"  value="  " ><br>
     <label for= "reagente_químico">Reagente Químico:</label>
-    <input type="text"              id="reagente_químico" name="reagente_químico"   maxlength="16"  value="  " ><br>
+    <input type="text"              id="reagente_químico" name="reagente_químico"   maxlength="14"  value="  " ><br>
     </table>
     <h2>Conclusão/Observação</h2>
     <label for="conclusao">Conclusão:</label><br>
@@ -355,14 +355,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <option value="4">4</option>
             <option value="5">5</option>
         </select></td><br>
-        <td> <select id="prioridade4Input" name="prioridade4" >
-        <option value=" ">Selecione o procedimento: </option>
-            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-            <option value="2">ASTM E 3 e ASTM E 112.</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-        </select></td>
+        
         </tr>
 </tbody>
 <table>
