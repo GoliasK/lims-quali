@@ -559,7 +559,7 @@ drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Ta));    ?>, x + 
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Sn));    ?>, x + 116.25,y);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 127.5, y);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 138.75,y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 149,   y);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 149,   y);  
 
 
 yTbaixo = y+2;

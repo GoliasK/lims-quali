@@ -427,67 +427,73 @@ doc.setFontSize(9);
 // Função para exibir "-" quando o valor for "-"
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
-}
+} 
 // Adiciona os valores mínimos(145, ypag, maxWidth, 1);
 ypagina +=10;
+
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
 <?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($largcp1) || is_filled($compcp1) || is_filled($altcp1) || is_filled($diamecut1) || is_filled($distapoio1) || is_filled($Angapoio1) || is_filled($descontinuidade1)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 12, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, x -6, y+2);
-        doc.text(
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 13, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, x, y+2);
+    drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp1)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,x+22,y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($diamecut1)); ?>, x + 57, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($distapoio1)); ?>, x + 89, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($Angapoio1)); ?>, x + 127, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($descontinuidade1)); ?>, x + 155, y+2);
+            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,x+31.5,y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1)); ?>, x + 59, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio1)); ?>, x + 91.5, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1)); ?>, x + 128, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade1)); ?>, x + 155, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc2) || is_filled($tipo_dobramento2) || is_filled($largcp2) || is_filled($compcp2) || is_filled($altcp2) || is_filled($diamecut2) || is_filled($distapoio2) || is_filled($Angapoio2) || is_filled($descontinuidade2)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 12, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, x -6, y+2);
-        doc.text(
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, x, y+2);
+        drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp2)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,x+22,y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($diamecut2)); ?>, x + 57, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($distapoio2)); ?>, x + 89, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($Angapoio2)); ?>, x + 127, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($descontinuidade2)); ?>, x + 155, y+2);
+            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,x+31.5,y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2)); ?>, x + 59, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio2)); ?>, x + 91.5, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2)); ?>, x + 128, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade2)); ?>, x + 155, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc3) || is_filled($tipo_dobramento3) || is_filled($largcp3) || is_filled($compcp3) || is_filled($altcp3) || is_filled($diamecut3) || is_filled($distapoio3) || is_filled($Angapoio3) || is_filled($descontinuidade3)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 12, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, x -6, y+2);
-        doc.text(
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, x , y+2);
+        drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp3)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,x+22,y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($diamecut3)); ?>, x + 57, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($distapoio3)); ?>, x + 89, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($Angapoio3)); ?>, x + 127, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, x + 155, y+2,);
+            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,x+31.5,y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3)); ?>, x + 59, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio3)); ?>, x + 91.5, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3)); ?>, x + 128, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, x + 155, y+2,);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc4) || is_filled($tipo_dobramento4) || is_filled($largcp4) || is_filled($compcp4) || is_filled($altcp4) || is_filled($diamecut4) || is_filled($distapoio4) || is_filled($Angapoio4) || is_filled($descontinuidade4)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 12, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, x -6, y+2);
-        doc.text(
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, x , y+2);
+        drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp4)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,x+22, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($diamecut4)); ?>, x + 57, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($distapoio4)); ?>, x + 89, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($Angapoio4)); ?>, x + 127, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($descontinuidade4)); ?>, x + 155, y+2);
+            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,x+31.5,y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4)); ?>, x + 59, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio4)); ?>, x + 91.5, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4)); ?>, x + 128, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade4)); ?>, x + 155, y+2);
         y +=8;
     <?php endif; ?>
 ypagina += 15;
 yLinha = y;
-doc.line(9, yLinha, 200, yLinha); // Linha inferior
+doc.line(9, yLinha, 200, yLinha); // Linha inferior 
 ypagina += 4;
 
 doc.line(9, yLinha, 200, yLinha); // Linha inferior

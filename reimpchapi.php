@@ -392,19 +392,19 @@ ypagina -= 2;
 ypagina += 5;
 var discor = '\nSET                                                 (Joules)';
 var discor2 = '                                           ENERGIA ABSORVIDO                                                 DIMENSÕES DOS CP             ESPECIFICADO';
-var discor3 = '\n   Média                     (mm)                                   MINIMO';
+var discor3 = '\nMédia                             (mm)                                   MINIMO';
 doc.text(discor, 12, ypagina+1);
 doc.text(discor2, 12, ypagina+1);
-doc.text(discor3, 108, ypagina+1);
+doc.text(discor3, 105, ypagina+1);
 
 ypagina += 9; // Ajuste o espaçamento conforme necessário
 
 // Adicione o segundo conjunto de texto, com quebras de linha
-var cordo = 'CP1                     CP2                     CP3';
+var cordo = 'CP1                       CP2                  CP3';
 var cordo2='(Joules)';
-var cordo3='Entalhe em V                          (Joules)';
-doc.text(cordo, 32, ypagina);
-doc.text(cordo2, 109, ypagina);
+var cordo3='Entalhe em V                            (Joules)';
+doc.text(cordo, 30, ypagina);
+doc.text(cordo2, 103.5, ypagina);
 doc.text(cordo3, 133, ypagina);
 ypagina += 2;
 
@@ -425,20 +425,24 @@ function tratarValor(valor) {
 }
 // Adiciona os valores mínimos
 ypagina +=10;
-
-doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 13, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 2, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 51, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 79, y + 2);
-doc.text(
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacset)); ?>, 16, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x , y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 49.5, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 78, y + 2);
+drawCenteredText(doc, 
     <?php echo json_encode(htmlspecialchars($largcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($compcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($altcp)); ?>,
-    x + 102,
+    x + 112,
     y + 2
 );
-doc.text(<?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 147, y + 2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 152, y + 2);
 
  yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior
@@ -463,7 +467,7 @@ if(ypagina+6 < 179){
 }
 
 const tamanhoQuadradinho = 1;
-
+ 
 ypagina +=6
 // Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 doc.setFontSize(10);

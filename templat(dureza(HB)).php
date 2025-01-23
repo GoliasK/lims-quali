@@ -289,19 +289,27 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     </tr>
                     <tr>
             <td>Núcleo</td>
-            <th><input type="number" id="ponton1" name="nucleo1" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="ponton2" name="nucleo2" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="ponton3" name="nucleo3" placeholder="-" step="0.001"></th>
+            <th><input type="number" id="ponton1" name="nucleo1" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <th><input type="number" id="ponton2" name="nucleo2" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <th><input type="number" id="ponton3" name="nucleo3" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
             <th><input type="number" id="medion" name="nucleom"  placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontonn" name="nponton" placeholder="-" step="0.001"></th>
+            <th><input type="number" id="pontonn" name="nponton" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </tr>
         <tr>
             <td>Superficie</td>
-            <th><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001"></th>
-            <th><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001"></th>
+            <th><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <th><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <th><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
             <th><input type="number" id="medios"  name="superficiem" placeholder="-" step="0.001" readonly></th>
-            <th><input type="number" id="pontons" name="sponton"     placeholder="-" step="0.001"></th>
+            <th><input type="number" id="pontons" name="sponton"     placeholder="-" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </tr>
                 </table>
         

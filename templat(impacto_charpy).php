@@ -269,7 +269,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
                 <label for="endereco">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value="  " required><br>
+                <input type="text" id="endereco" name="endereco" maxlength="196"  value="  " required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
                 <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Impacto Charpy</p>
@@ -277,7 +277,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <h2>Resultados</h2>
                 
                 <table>
-                    <tr> <?php echo $_SESSION['material']; ?> <th>
+                    <tr> <?php echo $_SESSION['material']; ?> </tr>
                 
                 
                 <th>ENERGIA ABSORVIDA <br>(Joules) </th>
@@ -292,17 +292,25 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                         <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
                     </tr>
                     <tr>
-<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="-" step="0.001"></th>
-<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
 <th><input type="number" id="nimpacmed" name="impacmed" maxlength="6"   placeholder="-" step="0.001" readonly></th>
 <th>
-    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="-" step="0.001"> X
-    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="-" step="0.001"> X
-    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="-" step="0.001">
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="-" step="0.001"max="9999.99" 
+    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="-" step="0.001"max="9999.99" 
+    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="-" step="0.001"max="9999.99" 
+    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
 </th> 
-<th><input type="number" id="nimpacesp" name="impacesp" maxlength="6"   placeholder="-" step="0.001"></th>
+<th><input type="number" id="nimpacesp" name="impacesp" maxlength="9"   placeholder="-" step="0.001"max="999999.99" 
+oninput="if(this.value > 999999.99) this.value = 999999.99; if(this.value < 0) this.value = '';"></td> 
 
 
         </tr>

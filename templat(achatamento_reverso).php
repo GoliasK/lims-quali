@@ -240,9 +240,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <input type="file" name="image"  ><br>
     </tr>
     <tr>
-    <label for= "Foto1:">Foto1:</label>
-    <input type="text"              id="Observacao"            name="Observacao"              value="  " ><br>
-
+  
     </table>
     <h2>Conclusão/Observação</h2>
     <label for="conclusao">Conclusão:</label><br>

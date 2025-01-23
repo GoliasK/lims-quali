@@ -351,31 +351,31 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <tr>
 <td>Obtido.</td>
                     <td><input type="number" id="C"  name="C"  maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Mn" name="Mn" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="P"  name="P"  maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="S"  name="S"  maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Si" name="Si" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Cr" name="Cr" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Ni" name="Ni" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Mo" name="Mo" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>                       
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>                       
                     <td><input type="number" id="Cu" name="Cu" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="N"  name="N"  maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Al" name="Al" maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>     
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>     
                     <td><input type="number" id="V"  name="V"  maxlength="5"    placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"> ></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="W"  name="W"  maxlength="5"    placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
         
                 </tr>
             </table>
@@ -426,25 +426,25 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <tr>
 <td>Obtido.</td>
                     <td><input type="number" id="Co"  name="Co"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Ti"  name="Ti"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Pb"  name="Pb"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="B"   name="B"   maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Ca"  name="Ca"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Mg"  name="Mg"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Ce"  name="Ce"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Zr"  name="Zr"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>                       
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>                       
                     <td><input type="number" id="Ta"  name="Ta"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     <td><input type="number" id="Sn"  name="Sn"  maxlength="5"   placeholder="-" step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">></td>
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
                     
                 </tr>
             </table>

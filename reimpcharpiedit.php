@@ -407,19 +407,25 @@ function tratarValor(valor) {
 ypagina +=10;
 
 
-doc.text(<?php echo json_encode(htmlspecialchars($impacset)); ?>, 13, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x + 2, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 51, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 79, y + 2);
-doc.text(
+ypagina +=10;
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacset)); ?>, 16, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x , y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 49.5, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 78, y + 2);
+drawCenteredText(doc, 
     <?php echo json_encode(htmlspecialchars($largcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($compcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($altcp)); ?>,
-    x + 102,
+    x + 112,
     y + 2
 );
-doc.text(<?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 147, y + 2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 152, y + 2);
 
 
 
