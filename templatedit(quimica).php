@@ -478,19 +478,32 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         </tr>
         <tr>
                 <td>Obtido.</td>
-                    <td><input type="number" id="C"  name="C"  maxlength="6"    placeholder="<?php echo $C;  ?> " step="0.001" ></td>
-                    <td><input type="number" id="Mn" name="Mn" maxlength="6"    placeholder="<?php echo $Mn; ?> " step="0.001" ></td>
-                    <td><input type="number" id="P"  name="P"  maxlength="6"    placeholder="<?php echo $P;  ?> " step="0.001" ></td>
-                    <td><input type="number" id="S"  name="S"  maxlength="6"    placeholder="<?php echo $S;  ?> " step="0.001" ></td>
-                    <td><input type="number" id="Si" name="Si" maxlength="6"    placeholder="<?php echo $Si; ?> " step="0.001" ></td>
-                    <td><input type="number" id="Cr" name="Cr" maxlength="6"    placeholder="<?php echo $Cr; ?> " step="0.001" ></td>
-                    <td><input type="number" id="Ni" name="Ni" maxlength="6"    placeholder="<?php echo $Ni; ?> " step="0.001" ></td>
-                    <td><input type="number" id="Mo" name="Mo" maxlength="6"    placeholder="<?php echo $Mo; ?> " step="0.001" ></td>                       
-                    <td><input type="number" id="Cu" name="Cu" maxlength="6"    placeholder="<?php echo $Cu  ?> " step="0.001" ></td>
-                    <td><input type="number" id="N"  name="N"  maxlength="6"    placeholder="<?php echo $N;  ?> " step="0.001" ></td>
-                    <td><input type="number" id="Al" name="Al" maxlength="6"    placeholder="<?php echo $Al; ?> " step="0.001" ></td>     
-                    <td><input type="number" id="V"  name="V"  maxlength="6"    placeholder="<?php echo $V;  ?> " step="0.001" ></td>
-                    <td><input type="number" id="W"  name="W"  maxlength="6"    placeholder="<?php echo $W;  ?> " step="0.001" ></td>
+                    <td><input type="number" id="C"  name="C"  maxlength="6"    placeholder="<?php echo $C;  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Mn" name="Mn" maxlength="6"    placeholder="<?php echo $Mn; ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="P"  name="P"  maxlength="6"    placeholder="<?php echo $P;  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="S"  name="S"  maxlength="6"    placeholder="<?php echo $S;  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Si" name="Si" maxlength="6"    placeholder="<?php echo $Si; ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Cr" name="Cr" maxlength="6"    placeholder="<?php echo $Cr; ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Ni" name="Ni" maxlength="6"    placeholder="<?php echo $Ni; ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Mo" name="Mo" maxlength="6"    placeholder="<?php echo $Mo; ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>                        
+                    <td><input type="number" id="Cu" name="Cu" maxlength="6"    placeholder="<?php echo $Cu  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="N"  name="N"  maxlength="6"    placeholder="<?php echo $N;  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Al" name="Al" maxlength="6"    placeholder="<?php echo $Al; ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>     
+                    <td><input type="number" id="V"  name="V"  maxlength="6"    placeholder="<?php echo $V;  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="W"  name="W"  maxlength="6"    placeholder="<?php echo $W;  ?> " step="0.001" max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         
                 </tr>
             </table>
@@ -540,16 +553,26 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 <tr>
 <td>Obtido.     </td>
-            <td><input type="number" id="Co"  name="Co"  maxlength="6"  placeholder="<?php echo $Co; ?>" step="0.001" ></td>
-            <td><input type="number" id="Ti"  name="Ti"  maxlength="6"  placeholder="<?php echo $Ti; ?>" step="0.001" ></td>
-            <td><input type="number" id="Pb"  name="Pb"  maxlength="6"  placeholder="<?php echo $Pb; ?>" step="0.001" ></td>
-            <td><input type="number" id="B"   name="B"   maxlength="6"  placeholder="<?php echo $B; ?>"  step="0.001" ></td>
-            <td><input type="number" id="Ca"  name="Ca"  maxlength="6"  placeholder="<?php echo $Ca; ?>" step="0.001" ></td>
-            <td><input type="number" id="Mg"  name="Mg"  maxlength="6"  placeholder="<?php echo $Mg; ?>" step="0.001" ></td>
-            <td><input type="number" id="Ce"  name="Ce"  maxlength="6"  placeholder="<?php echo $Ce; ?>" step="0.001" ></td>
-            <td><input type="number" id="Zr"  name="Zr"  maxlength="6"  placeholder="<?php echo $Zr; ?>" step="0.001" ></td>                       
-            <td><input type="number" id="Ta"  name="Ta"  maxlength="6"  placeholder="<?php echo $Ta; ?>" step="0.001" ></td>
-            <td><input type="number" id="Sn"  name="Sn"  maxlength="6"  placeholder="<?php echo $Sn; ?>" step="0.001" ></td> 
+            <td><input type="number" id="Co"  name="Co"  maxlength="6"  placeholder="<?php echo $Co; ?>" step="0.001"  max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Ti"  name="Ti"  maxlength="6"  placeholder="<?php echo $Ti; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Pb"  name="Pb"  maxlength="6"  placeholder="<?php echo $Pb; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="B"   name="B"   maxlength="6"  placeholder="<?php echo $B;  ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Ca"  name="Ca"  maxlength="6"  placeholder="<?php echo $Ca; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Mg"  name="Mg"  maxlength="6"  placeholder="<?php echo $Mg; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Ce"  name="Ce"  maxlength="6"  placeholder="<?php echo $Ce; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Zr"  name="Zr"  maxlength="6"  placeholder="<?php echo $Zr; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>                        
+            <td><input type="number" id="Ta"  name="Ta"  maxlength="6"  placeholder="<?php echo $Ta; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Sn"  name="Sn"  maxlength="6"  placeholder="<?php echo $Sn; ?>" step="0.001" max="999.99" 
+            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </tr>
         </table>
         <h2>Conclusão/Observação</h2>

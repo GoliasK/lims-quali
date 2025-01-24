@@ -397,17 +397,25 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
     </tr>
     <tr>
-<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="<?php echo $impacset ?>" step="0.001"></th>
-<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="<?php echo $impaccp1 ?>" step="0.001"></th>
-<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="<?php echo $impaccp2 ?>" step="0.001"></th>
-<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="<?php echo $impaccp3 ?>" step="0.001"></th>
+<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="<?php echo $impacset ?>" step="0.001" max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="<?php echo $impaccp1 ?>" step="0.001" max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="<?php echo $impaccp2 ?>" step="0.001" max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="<?php echo $impaccp3 ?>" step="0.001" max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 <th><input type="number" id="nimpacmed" name="impacmed" maxlength="6"   placeholder="<?php echo $impacmed ?>" step="0.001" readonly></th>
 <th>
-    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="<?php echo $largcp ?>" step="0.001"> X
-    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="<?php echo $compcp ?>" step="0.001"> X
-    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="<?php echo $altcp ?>"  step="0.001">
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="<?php echo $largcp ?>" step="0.001" max="999.99" 
+    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  X
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="<?php echo $compcp ?>" step="0.001" max="999.99" 
+    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  X
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="<?php echo $altcp ?>"  step="0.001" max="999.99" 
+    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 </th> 
-<th><input type="number" id="nimpacesp" name="impacesp" maxlength="6"   placeholder="<?php echo $impacesp ?>" step="0.001"></th>
+<th><input type="number" id="nimpacesp" name="impacesp" maxlength="6"   placeholder="<?php echo $impacesp ?>" step="0.001" max="999.99" 
+oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 
 </table>
 
