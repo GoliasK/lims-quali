@@ -284,10 +284,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 
                 <tr>
                     <td>Obtido.</td>
-                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia"maxlength="6"     placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento" maxlength="6"     placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Alongamento"        name="Alongamento"       maxlength="6"     placeholder="-" step="0.001" ></td>
-                    <td><input type="number" id="Reducao_Area"       name="Reducao_Area"      maxlength="6"     placeholder="-" step="0.001" ></td>
+                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia"maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento" maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Alongamento"        name="Alongamento"       maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Reducao_Area"       name="Reducao_Area"      maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
                 </tr>
             </table>
     

@@ -261,8 +261,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <tr>
         <th>CP<input type="number"  id="dlc1"             name="dlc1"             maxlength="2" placeholder="-" step="0.001"    max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"    id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6" placeholder="-" step="0.001"    max="999.99" 
-        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"    id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6" placeholder="-" step="0.001"        ></td>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="larg"   maxlength="6" step="0.001"    max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> X
@@ -284,8 +283,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <tr>
         <th>CP<input type="number" id="dlc2"             name="dlc2"             maxlength="2"  placeholder="-" step="0.001"max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"   id="tipo_dobramento2" name="tipo_dobramento2" maxlength="6"  placeholder="-" step="0.001"max="999.99" 
-        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"   id="tipo_dobramento2" name="tipo_dobramento2" maxlength="6"  placeholder="-" step="0.001"></td>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="6"  placeholder="larg" step="0.001"max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> X
@@ -305,8 +303,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <tr>
         <th>CP<input type="number" id="dlc3"             name="dlc3"             maxlength="2"  placeholder="-" step="0.001"max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"   id="tipo_dobramento3" name="tipo_dobramento3" maxlength="6"  placeholder="-" step="0.001"max="999.99" 
-        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"   id="tipo_dobramento3" name="tipo_dobramento3" maxlength="6"  placeholder="-" step="0.001" ></td>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" maxlength="6"  placeholder="larg" step="0.001"max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> X
@@ -326,8 +323,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <tr>
         <th>CP<input type="number" id="dlc4"             name="dlc4"             maxlength="2"   placeholder="-" step="0.001"max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"   id="tipo_dobramento4" name="tipo_dobramento4" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
-        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"   id="tipo_dobramento4" name="tipo_dobramento4" maxlength="6"   placeholder="-" step="0.001" ></td>
         <th>
         <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" maxlength="6"  placeholder="larg" step="0.001"max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> X

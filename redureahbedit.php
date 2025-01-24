@@ -204,13 +204,13 @@ $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
  
 
 <script>
-    function converterImagem(){
+ function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
         var ypagina =37;
         var maxWidth = 200;
-        var receberArquivo = document.getElementById("imagem_usuario").files;
+      var receberArquivo = document.getElementById("imagem_usuario").files;
         var carregarImagem = receberArquivo[0];
         var lerArquivo = new FileReader();
         lerArquivo.onloadend = function(arquivoCarregado){
@@ -218,14 +218,20 @@ function tratarValor(valor) {
           var novaImagem = document.createElement('img');
           novaImagem.src = imagemBase64;
           document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-          var doc = new jsPDF(); 
+          var doc = new jsPDF();
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    if (text && text.includes(':')) {
+    var parts = text.split(':');
+} else {
+    console.error('Texto inválido:', text);
+    var parts = ['', '']; // Previne erros
+}
+ // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -241,14 +247,19 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    if (text && text.includes(':')) {
+    var parts = text.split(':');
+} else {
+    console.error('Texto inválido:', text);
+    var parts = ['', '']; // Previne erros
+}
+ // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -264,64 +275,81 @@ function addTextWithLineBreak(text, x, y, maxWidth) {
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
+    }}
 function addNTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     for (var i = 0; i < textLines.length; i++) {
         doc.text(textLines[i], x, ypagina);
-    }
-}
+    }}
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    if (text && text.includes(':')) {
+    var parts = text.split(':');
+} else {
+    console.error('Texto inválido:', text);
+    var parts = ['', '']; // Previne erros
+}
+
     doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
+    doc.text(parts[0] + ':', x, y); 
     doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; 
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
             y += 4.5;
+            secondPartX = 9; // Altera o valor de x para 9 a partir da segunda linha
         }
         doc.text(textLines[i], secondPartX, y);
     }
+
     ypagina += (4.5 * linesToAdd); 
 }
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
+    if (text && text.includes(':')) {
+    var parts = text.split(':');
+} else {
+    console.error('Texto inválido:', text);
+    var parts = ['', '']; // Previne erros
+}
+
     doc.setFontStyle('bold'); 
     doc.text(parts[0] + ': ', x, y); 
     doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13; 
+    var initialMaxWidth = maxWidth - secondPartX; 
+    var textLines = doc.splitTextToSize(parts[1], initialMaxWidth); 
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
             y += 4.5;
+            secondPartX = 9; // Altera o valor de x para 9 a partir da segunda linha
         }
         doc.text(textLines[i], secondPartX, y);
     }
+
     ypagina += (4.5 * linesToAdd); 
 }
+
 function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5;
-    }
-}
+    }}
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('     Endereço:  ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 5, ypagina, maxWidth, 3);
 doc.setFontStyle('bold');
-addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 1);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
-addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 3);
+addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Ensaio de Dureza Brinell (HBw)', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
@@ -346,7 +374,7 @@ ypagina += 6;
  
 addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                           Especificado', 12, ypagina, maxWidth);
 ypagina +=2;
-addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 003                           Média                     Brinell (HBw)	', 32, ypagina, maxWidth);
+addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 03                           Média                     Brinell (HBw)	', 32, ypagina, maxWidth);
 ypagina -= 3;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -360,23 +388,28 @@ function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
 ypagina +=10;
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
 doc.setFontStyle('bold');
 doc.text("Núcleo", 10, y+2);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($nucleo1)); ?>, x + 1, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 35, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 107, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleo1)); ?>, x + 2, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 36, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 110, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
 doc.setFontStyle('bold');
 y += 6; 
 doc.text("Superficie", 10, y+2);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 1, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficie2)); ?>, x + 35, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 107, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 2, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficie2)); ?>, x + 36, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 110, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
 
  yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior

@@ -363,7 +363,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             setupEventListeners(['pontos1', 'pontos2', 'pontos3'], 'medios');
         }
     </script>
-<form id="pdfForm" method="POST" action="redureahrcedit.php">
+<form id="pdfForm" method="POST" action="redureahbedit.php">
 
 <h1>Ensaio de Dureza Brinell (HBw)</h1>
 <h2>Informações do Cliente</h2>    

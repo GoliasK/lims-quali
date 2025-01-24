@@ -257,47 +257,71 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     <th>Local da Fratura / Tipo:</th>
                 </tr>
                 <tr>
-        <th>TR<input type="number" id="dlc1"        name="dlc1"     maxlength="6"             placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc1"        name="dlc1"     maxlength="6"             placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" maxlength="6"  placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp1" name="especp1" maxlength="6"  placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" maxlength="6"  placeholder="larg" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp1" name="especp1" maxlength="6"  placeholder="espe" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area1"      name="area1"      maxlength="6"        placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax1"    name="formax1"    maxlength="6"        placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis1" name="limtresis1" maxlength="6"        placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area1"      name="area1"      maxlength="6"        placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax1"    name="formax1"    maxlength="6"        placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis1" name="limtresis1" maxlength="6"        placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="text"   id="localfrat1" name="localfrat1" maxlength="6"        placeholder="-" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc2"        name="dlc2"     maxlength="6"             placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc2"        name="dlc2"     maxlength="6"             placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="6"      placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp2" name="especp2" maxlength="6"      placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="6"      placeholder="larg" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp2" name="especp2" maxlength="6"      placeholder="espe" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area2"      name="area2"      maxlength="6"        placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax2"    name="formax2"    maxlength="6"        placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis2" name="limtresis2" maxlength="6"        placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area2"      name="area2"      maxlength="6"        placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax2"    name="formax2"    maxlength="6"        placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis2" name="limtresis2" maxlength="6"        placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="text"   id="localfrat2" name="localfrat2" maxlength="6"        placeholder="-" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc3"        name="dlc3"         maxlength="6"            placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc3"        name="dlc3"         maxlength="6"            placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" maxlength="6"  placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp3" name="especp3" maxlength="6"  placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" maxlength="6"  placeholder="larg" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp3" name="especp3" maxlength="6"  placeholder="espe" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area3"      name="area3"      maxlength="6"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax3"    name="formax3"    maxlength="6"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis3" name="limtresis3" maxlength="6"    placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area3"      name="area3"      maxlength="6"    placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax3"    name="formax3"    maxlength="6"    placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis3" name="limtresis3" maxlength="6"    placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="text"   id="localfrat3" name="localfrat3" maxlength="6"    placeholder="-" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc4"        name="dlc4"     maxlength="6"            placeholder="-" step="0.001"></th>
+        <th>TR<input type="number" id="dlc4"        name="dlc4"     maxlength="6"            placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" maxlength="6"      placeholder="larg" step="0.001"> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp4" name="especp4" maxlength="6"      placeholder="espe" step="0.001">
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" maxlength="6"      placeholder="larg" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp4" name="especp4" maxlength="6"      placeholder="espe" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area4"      name="area4"      maxlength="6"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="formax4"    name="formax4"    maxlength="6"    placeholder="-" step="0.001"></th>
-        <th><input type="number" id="limtresis4" name="limtresis4" maxlength="6"    placeholder="-" step="0.001"></th>
+        <th><input type="number" id="area4"      name="area4"      maxlength="6"    placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax4"    name="formax4"    maxlength="6"    placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis4" name="limtresis4" maxlength="6"    placeholder="-" step="0.001"  max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="text"   id="localfrat4" name="localfrat4" maxlength="6"    placeholder="-" step="0.001"></th>
     </tr>
 </table>
