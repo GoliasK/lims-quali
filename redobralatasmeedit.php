@@ -1,4 +1,5 @@
 
+
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
 <?php
@@ -75,7 +76,7 @@ $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
-$prioridade_4 = '';
+$prioridade_4 = ''; 
   switch ($procediment) {
   case 1:
       $procediment_ = "Preparação das amostras conforme ASME Seção IX Edição 2021 QW-462.2";

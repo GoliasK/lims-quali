@@ -368,7 +368,7 @@ yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
  
-addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                           Especificado', 12, ypagina, maxWidth);
+addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                         Especificado', 12, ypagina, maxWidth);
 ypagina +=2;
 addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 03                           Média                     Brinell (HBw)	', 32, ypagina, maxWidth);
 ypagina -= 3;
