@@ -394,7 +394,7 @@ oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.va
 <th><input type="number" id="ponton3" name="nucleo3" maxlength="6"      placeholder="<?php echo $nucleo3 ?>" step="0.001" max="999.99" 
 oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 <th><input type="number" id="medion"  name="nucleom" maxlength="6"      placeholder="<?php echo $nucleom ?>" step="0.001" readonly></th>
-<th><input type="" id="pontonn" name="nponton" maxlength="6"      placeholder="<?php echo $nponton ?>" step="0.001" max="999.99" 
+<th><input type="number" id="pontonn" name="nponton" maxlength="6"      placeholder="<?php echo $nponton ?>" step="0.001" max="999.99" 
 oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 </tr>
 <tr>
