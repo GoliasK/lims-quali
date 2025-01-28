@@ -368,7 +368,11 @@ doc.setFontSize(9);
 
 ypagina += 5;
 ytabela = 130;
-
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
 doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 6, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
@@ -376,11 +380,11 @@ yTcima = ypagina;
 ypagina -= 2;
 ypagina += 5;
 var discor = 'CP’s';
-var discor2 = '                                           Tipo de Dobramento';
-var discor3 = '   Identificação e dimensões das descontinuidades';
-doc.text(discor, 15, ypagina+1);
-doc.text(discor2, 15, ypagina+1);
-doc.text(discor3, 108, ypagina+1);
+var discor2 = 'Tipo de Dobramento';
+var discor3 = 'Identificação e dimensões das descontinuidades';
+drawCenteredText(doc, discor, 21.5, ypagina+1);
+drawCenteredText(doc, discor2, 65, ypagina+1);
+drawCenteredText(doc, discor3, 140, ypagina+1);
 
 ypagina +=3;
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -389,7 +393,7 @@ ypagina += 15;
 
 doc.setFontStyle('normal');
 ypagina -= 2;
-var x = 32;
+
 var y = ypagina-9;
 
 // Adiciona o cabeçalho da tabela
@@ -400,21 +404,22 @@ function tratarValor(valor) {
 }
 // Adiciona os valores mínimos
 ypagina +=10;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 16, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, x + 21, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($identificação1)); ?>, x + 114, y+2);
+
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>,65 , y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação1)); ?>,140, y+2);
 y +=8;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 16, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, x + 21, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($identificação2)); ?>, x + 114, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, 65, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação2)); ?>, 140, y+2);
 y +=8;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 16, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, x + 21, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($identificação3)); ?>, x + 114, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>,  65, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação3)); ?>,  140, y+2);
 y +=8;
-doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 16, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, x + 21, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($identificação4)); ?>, x + 114, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>,  65, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação4)); ?>, 140, y+2);
 y +=8;
 ypagina += 15;
 yLinha = y;

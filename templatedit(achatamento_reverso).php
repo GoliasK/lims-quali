@@ -244,7 +244,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente']); ?></p>
     <p>Nome do Fornecedor: <?php echo htmlspecialchars($_SESSION['fornecedor'] ); ?></p>
     <label for="endereco">Endereço:</label>
-    <input type="text" id="endereco" name="endereco" value="<?php echo $endereco; ?>"><br>
+    <input type="text" id="endereco" name="endereco" maxlength="196" value="<?php echo $endereco; ?>"><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
     <h2>Teste Solicitado</h2>
     <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Achatamento Reverso</p>

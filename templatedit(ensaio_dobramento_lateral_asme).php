@@ -346,9 +346,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
             <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
             <label for="endereco">Endereço:</label>
-            <input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
+            <input type="text" id="endereco"    name="endereco"    maxlength="196"    value="<?php echo $endereco ?>" required><br>
             <label for="metal_solda">Metal de Solda:</label>
-            <input type="text" id="metal_solda" name="metal_solda" value="<?php echo $metal_solda ?>" required><br>
+            <input type="text" id="metal_solda" name="metal_solda" maxlength="196"    value="<?php echo $metal_solda ?>" required><br>
 
             <h2>Teste Solicitado</h2>  
             <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Dobramento- Conforme norma ASME IX</p>
@@ -365,14 +365,15 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 </tr>
                 <tr>
         
-        <>DL <input type="number" id="dlc1"        name="dlc1"             maxlength="6"  placeholder="<?php echo $dlc1 ?>" step="0.001" max="999.99" 
-        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6"  placeholder="<?php echo $tipo_dobramento1 ?>" step="0.001"></th>
-        <th><input type="text" id="identificação1"   name="identificação1"   maxlength="6"  placeholder="<?php echo $identificação1 ?>" step="0.001"></th>
-        
-    </tr>
+                <tr>
+    <td>DL <input type="number" id="dlc1" name="dlc1" maxlength="6" placeholder="<?php echo $dlc1 ?>" step="0.001" max="999.99" 
+        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
+    <td><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6" placeholder="<?php echo $tipo_dobramento1 ?>"></td>
+    <td><input type="text" id="identificação1" name="identificação1" maxlength="6" placeholder="<?php echo $identificação1 ?>"></td>
+</tr>
+
     <tr>
-       
+    
         <th>DL <input type="number" id="dlc2"        name="dlc2"             maxlength="6"  placeholder="<?php echo $dlc2 ?>" step="0.001" max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="6"  placeholder="<?php echo $tipo_dobramento2 ?>" step="0.001"></th>
