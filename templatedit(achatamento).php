@@ -371,14 +371,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select></td><br>
-            <td> <select id="prioridade3Input" name="prioridade3" >
-            <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
+
             <td> <select id="prioridade4Input" name="prioridade4" >
             <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
                 <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>

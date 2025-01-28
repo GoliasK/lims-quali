@@ -399,7 +399,7 @@ ypagina += 6;
  
 addTextWithLineBreak('Região:                                                                          Vickers (HV)                                                                             Especificado', 12, ypagina, maxWidth);
 ypagina +=2;
-addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 003                           Média                     Vickers (HV)	', 32, ypagina, maxWidth);
+addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 03                           Média                     Vickers (HV)	', 32, ypagina, maxWidth);
 ypagina -= 3;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -422,20 +422,25 @@ ypagina +=10;
 doc.setFontStyle('bold');
 doc.text("Núcleo", 10, y+2);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($nucleo1)); ?>, x + 1, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 35, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 107, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleo1)); ?>, x + 2, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleo2)); ?>, x + 36, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleo3)); ?>, x + 75, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nucleom)); ?>, x + 110, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($nponton)); ?>, x + 145, y+2);
 doc.setFontStyle('bold');
 y += 6; 
 doc.text("Superficie", 10, y+2);
 doc.setFontStyle('normal');
-doc.text(<?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 1, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficie2)); ?>, x + 35, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 107, y+2);
-doc.text(<?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficie1)); ?>, x + 2, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficie2)); ?>, x + 36, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficie3)); ?>, x + 75, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($superficiem)); ?>, x + 110, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($sponton));     ?>, x + 145, y+2);
 
  yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior

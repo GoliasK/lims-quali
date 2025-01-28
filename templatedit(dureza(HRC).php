@@ -379,7 +379,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
                 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
                 <label for="endereco">Endereço:</label>
-                <input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
+                <input type="text" id="endereco" name="endereco" maxlength="196"  value="<?php echo $endereco ?>" required><br>
                 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
                 <h2>Teste Solicitado</h2>  
                 <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
@@ -403,7 +403,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                     </tr>
                     <tr>
             <td>Núcleo</td>
-            <th><input type="number" id="ponton1" name="nucleo1" maxlength="6"      placeholder="<?php echo $nucleo1 ?>" step="0.001"> max="999.99" 
+            <th><input type="number" id="ponton1" name="nucleo1" maxlength="6"      placeholder="<?php echo $nucleo1 ?>" step="0.001" max="999.99" 
             oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
             <th><input type="number" id="ponton2" name="nucleo2" maxlength="6"      placeholder="<?php echo $nucleo2 ?>" step="0.001" max="999.99" 
             oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
@@ -419,7 +419,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
             <th><input type="number" id="pontos2" name="superficie2" maxlength="6"  placeholder="<?php echo $superficie2 ?>" step="0.001" max="999.99" 
             oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-            <th><input type="number" id="pontos3" name="superficie3" maxlength="6"  placeholder="<?php echo $superficie3 ?>" step="0.001">< max="999.99" 
+            <th><input type="number" id="pontos3" name="superficie3" maxlength="6"  placeholder="<?php echo $superficie3 ?>" step="0.001" max="999.99" 
             oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
             <th><input type="number" id="medios"  name="superficiem" maxlength="6"  placeholder="<?php echo $superficiem ?>" step="0.001" readonly></th>
             <th><input type="number" id="pontons" name="sponton"     maxlength="6"  placeholder="<?php echo $sponton     ?>" step="0.001" max="999.99" 

@@ -363,7 +363,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
 <label for="endereco">Endereço:</label>
-<input type="text" id="endereco" name="endereco" value="<?php echo $endereco ?>" required><br>
+<input type="text" id="endereco" name="endereco" maxlength="196" value="<?php echo $endereco ?>" required><br>
 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
 <h2>Teste Solicitado</h2>  
 <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Microdureeza Vickers (HV)</p>
@@ -394,7 +394,7 @@ oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.va
 <th><input type="number" id="ponton3" name="nucleo3" maxlength="6"      placeholder="<?php echo $nucleo3 ?>" step="0.001" max="999.99" 
 oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 <th><input type="number" id="medion"  name="nucleom" maxlength="6"      placeholder="<?php echo $nucleom ?>" step="0.001" readonly></th>
-<th><input type="number" id="pontonn" name="nponton" maxlength="6"      placeholder="<?php echo $nponton ?>" step="0.001" max="999.99" 
+<th><input type="" id="pontonn" name="nponton" maxlength="6"      placeholder="<?php echo $nponton ?>" step="0.001" max="999.99" 
 oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
 </tr>
 <tr>
