@@ -29,7 +29,7 @@ if ($result_revisao) {
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
-}
+} 
 
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -378,6 +378,11 @@ ytabela = 130;
 ypagina += 3;
 doc.setFillColor(192, 192, 192); // Cinza
 doc.rect(9, ypagina, 191, 9, 'F');
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
 
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
@@ -391,12 +396,13 @@ var discor5 = 'Limite de Resistência\n              (MPa)'
 var discor6 = 'Local da Fratura /\n          Tipo'
 
 doc.setFontSize(8);
-doc.text(discor, 13, ypagina+2);
-doc.text(discor2, 34, ypagina+2);
-doc.text(discor3, 64, ypagina+2);
-doc.text(discor4, 87, ypagina+1);
-doc.text(discor5, 120, ypagina+1);
-doc.text(discor6, 170, ypagina+1);
+drawCenteredText(doc, discor, 15, ypagina+2);
+drawCenteredText(doc, discor2, 49, ypagina+2);
+drawCenteredText(doc, discor3, 84, ypagina+2);
+drawCenteredText(doc, discor4, 119, ypagina+1);
+drawCenteredText(doc, discor5, 156, ypagina+1);
+drawCenteredText(doc, discor6, 190, ypagina+1);
+
 // doc.text(discor7, 178, ypagina+2);
 ypagina += 3;
 ypagina +=3;
@@ -406,7 +412,7 @@ ypagina += 15;
 
 doc.setFontStyle('normal');
 ypagina -= 2;
-var x = 32;
+
 var y = ypagina-9;
 
 // Adiciona o cabeçalho da tabela
@@ -419,62 +425,42 @@ function tratarValor(valor) {
 ypagina +=10;
 
 <?php if (is_filled($dlc1) || is_filled($largcp1) || is_filled($especp1) || is_filled($area1) || is_filled($formax1) || is_filled($limtresis1) || is_filled($localfrat1)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc1)); ?>, 15, y+2);
-        doc.text(
-            <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($especp1)); ?>,
-            x,
-            y+2
-        );
-        doc.text(<?php echo json_encode(htmlspecialchars($area1)); ?>, x + 34, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($formax1)); ?>, x + 62, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($limtresis1)); ?>, x + 100, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($localfrat1)); ?>, x + 146, y+2);
+drawCenteredText(doc, <?php echo json_encode($dlc1); ?>, 15, y+2);
+drawCenteredText(doc, <?php echo json_encode($largcp1 . ' x ' . $especp1); ?>, 44, y+2);
+drawCenteredText(doc, <?php echo json_encode($area1); ?>,  78, y+2);
+drawCenteredText(doc, <?php echo json_encode($formax1); ?>,  113, y+2);
+drawCenteredText(doc, <?php echo json_encode($limtresis1); ?>,  146, y+2);
+drawCenteredText(doc, <?php echo json_encode($localfrat1); ?>,  182, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc2) || is_filled($largcp2) || is_filled($especp2) || is_filled($area2) || is_filled($formax2) || is_filled($limtresis2) || is_filled($localfrat2)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc2)); ?>, 15, y+2);
-        doc.text(
-            <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($especp2)); ?>,
-            x,
-            y+2
-        );
-        doc.text(<?php echo json_encode(htmlspecialchars($area2)); ?>, x + 34, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($formax2));?>, x + 62, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($limtresis2));?>, x + 100, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($localfrat2));?>, x + 146, y+2);
+drawCenteredText(doc, <?php echo json_encode($dlc2); ?>, 15, y+2);
+drawCenteredText(doc, <?php echo json_encode($largcp2 . ' x ' . $especp2); ?>, 44, y+2);
+drawCenteredText(doc, <?php echo json_encode($area2); ?>,  78, y+2);
+drawCenteredText(doc, <?php echo json_encode($formax2); ?>,  113, y+2);
+drawCenteredText(doc, <?php echo json_encode($limtresis2); ?>,  146, y+2);
+drawCenteredText(doc, <?php echo json_encode($localfrat2); ?>,  182, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc3) || is_filled($largcp3) || is_filled($especp3) || is_filled($area3) || is_filled($formax3) || is_filled($limtresis3) || is_filled($localfrat3)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc3)); ?>, 15, y+2);
-        doc.text(
-            <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($especp3)); ?>,
-            x,
-            y+2
-        );
-        doc.text(<?php echo json_encode(htmlspecialchars($area3)); ?>, x + 34, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($formax3)); ?>, x + 62, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($limtresis3)); ?>, x + 100, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($localfrat3)); ?>, x + 146, y+2);
+drawCenteredText(doc, <?php echo json_encode($dlc3); ?>, 15, y+2);
+drawCenteredText(doc, <?php echo json_encode($largcp3 . ' x ' . $especp3); ?>, 44, y+2);
+drawCenteredText(doc, <?php echo json_encode($area3); ?>,  78, y+2);
+drawCenteredText(doc, <?php echo json_encode($formax3); ?>,  113, y+2);
+drawCenteredText(doc, <?php echo json_encode($limtresis3); ?>,  146, y+2);
+drawCenteredText(doc, <?php echo json_encode($localfrat3); ?>,  182, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc4) || is_filled($largcp4) || is_filled($especp4) || is_filled($area4) || is_filled($formax4) || is_filled($limtresis4) || is_filled($localfrat4)): ?>
-        doc.text(<?php echo json_encode(htmlspecialchars($dlc4)); ?>, 15, y+2);
-        doc.text(
-            <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($especp4)); ?>,
-            x,
-            y+2
-        );
-        doc.text(<?php echo json_encode(htmlspecialchars($area4));  ?>, x + 34, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($formax4)); ?>, x + 62, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($limtresis4));?>, x + 100, y+2);
-        doc.text(<?php echo json_encode(htmlspecialchars($localfrat4)); ?>, x + 146, y+2);
+drawCenteredText(doc, <?php echo json_encode($dlc4); ?>, 15, y+2);
+drawCenteredText(doc, <?php echo json_encode($largcp4 . ' x ' . $especp4); ?>, 44, y+2);
+drawCenteredText(doc, <?php echo json_encode($area4); ?>,  78, y+2);
+drawCenteredText(doc, <?php echo json_encode($formax4); ?>,  113, y+2);
+drawCenteredText(doc, <?php echo json_encode($limtresis4); ?>,  146, y+2);
+drawCenteredText(doc, <?php echo json_encode($localfrat4); ?>,  182, y+2);
         y +=8;
     <?php endif; ?>
 

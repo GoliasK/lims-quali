@@ -355,7 +355,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
     <label for="endereso">Endereço:</label>
-    <input type="text" id="endereco" name="endereco" value="<?php echo $endereco; ?> " required><br>
+    <input type="text" id="endereco" name="endereco"  maxlength="196"     value="<?php echo $endereco; ?> " required><br>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
     <h2>Teste Solicitado</h2>  
     <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>
