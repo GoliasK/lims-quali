@@ -63,13 +63,18 @@ WHERE versao = (
                 echo "<tr>";
 
                echo "<td> Cliente: </td>";
-                echo "<td><input type='text' name='cliente' value='" . $row["cliente"] . "'></td>";
+                echo "<td class='input-group'><input type='text' id='client'. value='" . $row["cliente"] . "' . ' name='cliente' required>";
+                echo "<select id='clientDropdown'></select>";
+                echo "<span id='clientDropdown' . value='" . $row["cliente"] . "' .name='clientDropdown'></span></td>";
                 echo "<td> Amostra: </td>";
                 echo "<td><input type='text' name='amostra' value='" . $row["amostra"] . "'></td>";
                 echo "<td> Fornecedor: </td>";
                 echo "<td><input type='text' name='fornecedor' value='" . $row["fornecedor"] . "'></td>";
                 echo "<td> Material: </td>";
-                echo "<td><input type='text' name='material' value='" . $row["material"] . "'></td>";
+                echo "<td class='input-group'> <input type='text' id='material' value='" . $row["material"] . "' name='material'>";
+                echo "<input type='hidden' id='materialNomeInput' value='" . $row["material"] ."'name='materialNomeInput'>";
+                echo "<select id='materialDropdown' name='materialDropdown' ></select>";
+                echo "<input type='hidden' id='materialNomeInput' name='materialNomeInput'></td>";
                 echo "<td> Código do Cliente: </td>";
                 echo "<td><input type='text' name='cliente_id' value='" . $row["cliente_id"] . "'></td>";
                 
@@ -280,5 +285,92 @@ WHERE versao = (
 echo "<input type='hidden' name='numeroversao' value='" . $numeroversao . "'>"; // Adicione um campo oculto para armazenar a versão atual
 echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
 echo "</form>"; 
+echo '<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>'; // Carregar jQuery antes de tudo
 
+echo '<script>';
+echo '$(document).ready(function() {';
+echo '    var selectedClientId;';
+echo '    $("#clientDropdown").change(function(){';
+echo '        selectedClientId = $(this).find(":selected").data("client-id");';
+echo '        $("#clientCode").text(selectedClientId);';
+echo '        $("#numOsInput").val(selectedClientId);';
+echo '    });';
+echo '    $("#client").on("input", function() {';
+echo '        const searchTerm = $(this).val();';
+echo '        if (searchTerm.length >= 1) {';
+echo '            $.ajax({';
+echo '                url: "select_clients.php",';
+echo '                type: "GET",';
+echo '                data: { search: searchTerm, clientId: selectedClientId },';
+echo '                success: function(response) {';
+echo '                    $("#clientDropdown").html(response);';
+echo '                    selectedClientId = $("#clientDropdown").find(":selected").data("client-id");';
+echo '                    $("#clientCode").text(selectedClientId);';
+echo '                    $("#numOsInput").val(selectedClientId);';
+echo '                },';
+echo '                error: function(jqXHR, textStatus, errorThrown) {';
+echo '                    console.log(textStatus, errorThrown);';
+echo '                }';
+echo '            });';
+echo '        } else {';
+echo '            $("#clientDropdown").empty();';
+echo '            $("#clientCode").empty();';
+echo '            $("#numOsInput").val("");';
+echo '        }';
+echo '    });';
+echo '});';
+echo '</script>';
+
+echo '<script>';
+echo '$(document).ready(function() {';
+echo "    var selectedMaterialId;"; // Defina a variável fora do escopo das funções";
+echo "    $('#materialDropdown').change(function() {";
+echo "        selectedMaterialId = $(this).find(':selected').data('material-id');";
+echo "        $('#IdmaterialInput').text(selectedMaterialId);";//18 ";
+echo "        $('#Idmaterial_').val(selectedMaterialId);";
+echo "        $('#idMaterial').text(selectedMaterialId);";
+echo "        $('#IdmaterialInput_').val(selectedMaterialId);";
+echo "    });";
+echo "    $('#material').on('input', function() {";
+echo "        const searchTerm = $(this).val();";
+echo "        if (searchTerm.length >= 1) {";
+echo "            $.ajax({";
+echo "                url: 'select_metais.php',";
+echo "                type: 'GET',";
+echo "                data: {";
+echo "                    search: searchTerm,";
+echo "                    materialId: selectedMaterialId";
+echo "                },";
+echo "                success: function(response) {";
+echo "                    $('#materialDropdown').html(response);";
+echo "                    selectedMaterialId = $('#materialDropdown').find(':selected').data('material-id');";
+echo "                    $('#IdmaterialInput').text(selectedMaterialId);";//18 ";
+echo "                    $('#Idmaterial_').val(selectedMaterialId);";
+echo "                    $('#idMaterial').text(selectedMaterialId);";
+echo "                    $('#materialIdInput').text(selectedMaterialId);";
+echo "                    $('#Idmaterial').val(selectedMaterialId);";
+echo "                    $('#secreto').val(selectedMaterialId);";
+echo "                },";
+echo "                error: function(jqXHR, textStatus, errorThrown) {";
+echo "                    console.log(textStatus, errorThrown);";
+echo "                }";
+echo "            });";
+echo "        } else {";
+echo "            $('#IdmaterialInput').val('');"; // aqui acontece ";
+echo "            $('#Idmaterial_').val('');";
+echo "            $('#materialDropdown').empty();";
+echo "            $('#idMaterial').text(''); ";// Limpar o ID do material no formulário quando a pesquisa está vazia";
+echo "        }";
+echo "    });";
+echo "    $('#material').keypress(function(event) {";
+echo "        if (event.which === 13) {"; // Verifica se a tecla pressionada foi Enter";
+echo "            $(this).text(selectedMaterialId);";
+echo "        }";
+echo "    });";
+echo "    $('#material').blur(function() {";
+echo "        $(this).text(selectedMaterialId);";
+echo "    });";
+echo "});";
+
+echo "</script>";
 ?>

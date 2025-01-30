@@ -259,7 +259,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     
             <h2>Resultados</h2>
             <table>
-                <tr> <?php echo $_SESSION['material']; ?> <tr>
+                <tr> <?php echo $_SESSION['material']; ?> <tr> 
             <th></th>
 
                 <th>Limite de Resistência (MPa)</th>
