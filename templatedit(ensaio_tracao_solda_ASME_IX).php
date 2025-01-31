@@ -231,12 +231,6 @@ if ($result_revisao) {
     $prioridade4 = $row['prioridade4'];
     $ensaio_tracao_solda_ASME_IX = $row['ensaio_tracao_solda_ASME_IX'];
     
-    echo $num_relatorio . '<br>';
-    echo "conclusao: "              . $conclusao               . "<br>";
-    echo "comentarios: "            . $comentarios             . "<br>";
-    echo "procedimento: "           . $procediment             . "<br>";
-    echo "ensaio_tracao_solda_ASME_IX: "        . $ensaio_tracao_solda_ASME_IX         . "<br>";
-    echo "Codigo"                   . $cliente_id              . "<br>";
     $estadoSql =1;
     $procediment_ = '';
     $prioridade_1 = '';
@@ -341,13 +335,7 @@ if ($result_revisao) {
     
     $estadoSql = 1;
     $id =$_SESSION['id'];
-//       $sql_insert = "INSERT INTO ensaio_tracao_solda_ASME_IX         (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_tracao_solda_ASME_IX,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    especp1,     especp2,    especp3,       especp4,     dlc1,    dlc2,    dlc3,    dlc4,    area1,    area2,    area3,    area4,    formax1,     formax2,    formax3,     formax4,    limtresis1,    limtresis2,    limtresis3,     limtresis4,    localfrat1,    localfrat2,    localfrat3,    localfrat4)
-//                                                             VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_tracao_solda_ASME_IX', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$especp1',  '$especp2', '$especp3',    '$especp4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$area1', '$area2', '$area3', '$area4', '$formax1',   '$formax2', '$formax3', '$formax4', '$limtresis1', '$limtresis2', '$limtresis3',  '$limtresis4', '$localfrat1', '$localfrat2', '$localfrat3', '$localfrat4')";
-//     if ($conn->query($sql_insert) === TRUE) {
-//         echo "Dados inseridos com sucesso!";
-//     } else {
-//         echo "Erro ao inserir dados: " . $conn->error;
-//     }
+
  }
   
 ?>

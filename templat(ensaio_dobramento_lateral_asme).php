@@ -237,7 +237,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         
         <th>DL <input type="number" id="dlc1"        name="dlc1"             maxlength="6"      placeholder="-" step="0.001"  max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="16"      placeholder="-" step="0.001"></th>
         <th><input type="text" id="identificação1"   name="identificação1"   maxlength="6"      placeholder="-" step="0.001"></th>
         
     </tr>
@@ -245,7 +245,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
        
         <th>DL <input type="number" id="dlc2"        name="dlc2"             maxlength="6"      placeholder="-" step="0.001"  max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="26"      placeholder="-" step="0.001"></th>
         <th><input type="text" id="identificação2"   name="identificação2"   maxlength="6"      placeholder="-" step="0.001"></th>
        
     </tr>
@@ -253,16 +253,16 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
        
         <th>DL <input type="number" id="dlc3"        name="dlc3"             maxlength="6"      placeholder="-" step="0.001"  max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="6"      placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="16"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="26"      placeholder="-" step="0.001"></th>
        
     </tr>
     <tr>
        
         <th>DL <input type="number" id="dlc4"        name="dlc4"             maxlength="6"      placeholder="-" step="0.001"  max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="6"      placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação4"   name="identificação4"   maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="16"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação4"   name="identificação4"   maxlength="26"      placeholder="-" step="0.001"></th>
        
     </tr>
     

@@ -203,8 +203,7 @@ $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
  
-
-<script>
+  <script>
     function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
@@ -222,11 +221,11 @@ function tratarValor(valor) {
           var doc = new jsPDF(); 
 doc.setFontSize(10);  // Definindo o tamanho da fonte
 function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
+    var parts = text.split(':'); // Divide o texto em duas partes
     doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
+    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -244,21 +243,27 @@ function addTextWithLineBreak1(text, x, y, maxWidth) {
         ypagina += 4; // Aumenta a posição y para a próxima linha
     }
 }
-function addTextWithLineBreakAndStyle(text, x, y, maxWidth) {
-    var parts = text.split(': '); // Divide o texto em duas partes
-    doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ': ', x, y); // Adiciona a primeira parte com estilo negrito
-    doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; // Define a posição X para a segunda parte
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
-    for (var i = 0; i < textLines.length; i++) {
-        if (i > 0) {
-            ypagina +=4.5;
-            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
-        }
-        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
+
+    function addTextWithLineBreakAndStyle(text, x, y, maxWidth, maxLines) {
+    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    if (parts.length < 2) {
+        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
     }
-    ypagina +=4.5;
+    doc.setFontStyle('bold');
+    doc.text(parts[0] + ':', x, y);
+    doc.setFontStyle('normal');
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
+    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    for (var i = 0; i < linesToAdd; i++) {
+        if (i > 0) {
+            y +=4.5;
+            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
+        }
+        doc.text(textLines[i], secondPartX, y);
+        secondPartX = x; // Redefine x para a margem inicial após a primeira linha
+    }
+    ypagina += (4.5 * linesToAdd);
 }
 function addTextWithLineBreak(text, x, y, maxWidth) {
     var textLines = doc.splitTextToSize(text, maxWidth);
@@ -274,55 +279,68 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
     }
 }
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
-    doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
-    doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 15; 
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    if (parts.length < 2) {
+        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
+    }
+    doc.setFontStyle('bold');
+    doc.text(parts[0] + ':', x, y);
+    doc.setFontStyle('normal');
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
+    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
-            y += 4.5;
+            y +=4.5;
+            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
         }
         doc.text(textLines[i], secondPartX, y);
+        secondPartX = 10; // Redefine x para a margem inicial após a primeira linha
     }
-    ypagina += (4.5 * linesToAdd); 
+    ypagina += (4.5 * linesToAdd);
 }
+
+
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(': '); 
-    doc.setFontStyle('bold'); 
-    doc.text(parts[0] + ': ', x, y); 
-    doc.setFontStyle('normal'); 
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ': ') + 13; 
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); 
+    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    if (parts.length < 2) {
+        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
+    }
+    doc.setFontStyle('bold');
+    doc.text(parts[0] + ':', x, y);
+    doc.setFontStyle('normal');
+    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13;
+    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         if (i > 0) {
             y += 4.5;
+            x = 10;
         }
         doc.text(textLines[i], secondPartX, y);
     }
-    ypagina += (4.5 * linesToAdd); 
+    ypagina += (4.5 * linesToAdd);
 }
+
 function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
     var textLines = doc.splitTextToSize(text, maxWidth);
     var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
     for (var i = 0; i < linesToAdd; i++) {
         doc.text(textLines[i], x, ypagina);
         ypagina += 4.5;
-    }
-}
+    }}
 var marginTop = 2;
-addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
+var yStart = ypagina; // Salva a posição y inicial
+// Primeiro cabeçalho diferente.
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 3);
 doc.setFontStyle('bold');
-addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 1);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 1);
-addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Ensaio de Dureza Brinell (HBw)', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Amostra: '+ <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
+addTextWithLineBreakAndStyleLimited('Material: '+ <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+' Ensaio de Microdureeza Vickers (HV)', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
 }
@@ -346,19 +364,25 @@ ypagina += 6;
  
 addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                         Especificado', 12, ypagina, maxWidth);
 ypagina +=2;
-addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 003                           Média                     Brinell (HBw)	', 32, ypagina, maxWidth);
+addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 03                           Média                     Vickers (HV)	', 32, ypagina, maxWidth);
 ypagina -= 3;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 15;
+// doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
+
 doc.setFontStyle('normal');
 ypagina -= 2;
 var x = 40;
 var y = ypagina-9;
+
+// Adiciona o cabeçalho da tabela
 doc.setFontSize(9);
+// Função para exibir "-" quando o valor for "-"
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
+// Adiciona os valores mínimos
 ypagina +=10;
 doc.setFontStyle('bold');
 doc.text("Núcleo", 10, y+2);
@@ -394,10 +418,14 @@ doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, ypagina);
 doc.setFontSize(9);
+
+// Texto de conclusão 
+// s0 funciona e é basicamente acom esse limite 4, 
+
 ypagina += 8;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 6;
-addText2WithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
+addTextWithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
 addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
 
 if(ypagina+6 < 179){
@@ -405,8 +433,12 @@ if(ypagina+6 < 179){
 }
 
 const tamanhoQuadradinho = 1;
+
+// Adicionar o texto após o quadradinho
 ypagina +=6
+// Posteriormente preciso adptar essa parte, pra poder alterar e colocar nas variaveis 
 doc.setFontSize(10);
+// AGORA DEIXAR EM BOLD
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
@@ -422,6 +454,8 @@ addNTextWithLineBreak('<?php echo $text8 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text7 ?>',9, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+
+//-----------------
 if(ypagina+6<220){
     ypagina=220;
 }

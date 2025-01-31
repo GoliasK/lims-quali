@@ -368,24 +368,24 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <tr>
     <td>DL <input type="number" id="dlc1"             name="dlc1"             maxlength="6" value="<?php echo $dlc1 ?>" step="0.001" max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-    <td><input    type="text"   id="tipo_dobramento1" name="tipo_dobramento1" maxlength="6" value="<?php echo $tipo_dobramento1 ?>"></td>
-    <td><input    type="text"   id="identificação1"   name="identificação1"   maxlength="6" value="<?php echo $identificação1 ?>"></td>
+    <td><input    type="text"   id="tipo_dobramento1" name="tipo_dobramento1" maxlength="16" value="<?php echo $tipo_dobramento1 ?>"></td>
+    <td><input    type="text"   id="identificação1"   name="identificação1"   maxlength="26" value="<?php echo $identificação1 ?>"></td>
 </tr>
 
     <tr>
     
         <th>DL <input type="number" id="dlc2"         name="dlc2"             maxlength="6"  value="<?php echo $dlc2 ?>"             step="0.001" max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento2"  name="tipo_dobramento2" maxlength="6"  value="<?php echo $tipo_dobramento2 ?>" step="0.001"></th>
-        <th><input type="text" id="identificação2"    name="identificação2"   maxlength="6"  value="<?php echo $identificação2 ?>"   step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2"  name="tipo_dobramento2" maxlength="16"  value="<?php echo $tipo_dobramento2 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação2"    name="identificação2"   maxlength="26"  value="<?php echo $identificação2 ?>"   step="0.001"></th>
        
     </tr>
     <tr>
        
         <th>DL <input type="number" id="dlc3"        name="dlc3"             maxlength="6"  value="<?php echo $dlc3 ?>"              step="0.001" max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="6"  value="<?php echo $tipo_dobramento3 ?>"  step="0.001"></th>
-        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="6"  value="<?php echo $identificação3 ?>"    step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="16"  value="<?php echo $tipo_dobramento3 ?>"  step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="26"  value="<?php echo $identificação3 ?>"    step="0.001"></th>
        
     </tr>
     <tr>

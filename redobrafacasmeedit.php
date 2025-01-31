@@ -272,7 +272,7 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     doc.setFontStyle('bold'); // Define o estilo como negrito
     doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getTextWidth(parts[0]); // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -326,26 +326,42 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
     }
 }
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    var parts = text.split(/:(.+)/); // Divide a string no primeiro ':'
     if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
+        parts.push('');  // Garante que existam duas partes
     }
+
     doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
+    var title = parts[0] + ':'; 
+    doc.text(title, x, y);
+
     doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    
+    // Calcula a largura do título em unidades de string e converte para posição real
+    var titleWidth = doc.getTextWidth(title)
+    
+    // Ajusta a posição da segunda parte do texto para seguir imediatamente após o título
+    var secondPartX = x + titleWidth + 2; 
+    var availableWidth = maxWidth - secondPartX; 
+
+    var textLines = doc.splitTextToSize(parts[1], availableWidth);
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita as linhas a serem adicionadas
+
     for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y +=4.5;
-            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
+        if (i === 0) {
+            // Primeira linha continua na mesma linha do título
+            doc.text(textLines[i], secondPartX, y);
+        } else {
+            // Linhas seguintes começam na margem inicial
+            y += 4.5;
+            doc.text(textLines[i], x, y);
         }
-        doc.text(textLines[i], secondPartX, y);
-        secondPartX = 10; // Redefine x para a margem inicial após a primeira linha
     }
-    ypagina += (4.5 * linesToAdd);
+
+    ypagina += (4.5 * linesToAdd); // Atualiza a posição da página corretamente
 }
+
+
 
 
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
@@ -379,15 +395,15 @@ function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
 var marginTop = 2;
 var yStart = ypagina; // Salva a posição y inicial
 // Primeiro cabeçalho diferente.
-addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('     Endereço:  ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 5, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Solicitante: ' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
 doc.setFontStyle('bold');
 addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 1);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('   Amostra:'+<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 7, ypagina, 180, 2);
-addTextWithLineBreakAndStyle1('    Material:'+<?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 6, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'                                 Ensaio de Dobramento – Conforme norma CSA W47.1-09.', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 2);
+addTextWithLineBreakAndStyleLimited('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Fornecedor: ' + <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + '    Ensaio de Dobramento – Conforme norma CSA W47.1-09.', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
 }
@@ -417,12 +433,12 @@ var discor5 = 'Distáncia entre apoios\n                (mm)'
 var discor6 = 'Ángulo de Dobramento\n                   (°)'
 var discor7 = 'Comentários'
 doc.setFontSize(8)  ;
-doc.text(discor, 10, ypagina+2);
+doc.text(discor, 12, ypagina+2);
 doc.text(discor2, 20, ypagina+2);
-doc.text(discor3, 52, ypagina+2);
+doc.text(discor3, 50, ypagina+2);
 doc.text(discor4, 78, ypagina+1);
 doc.text(discor5, 107, ypagina+1);
-doc.text(discor6, 144, ypagina+1);
+doc.text(discor6, 140, ypagina+1);
 doc.text(discor7, 178, ypagina+2);
 ypagina += 3;
 ypagina +=3;
@@ -450,57 +466,57 @@ function drawCenteredText(doc, text, xCenter, y) {
     doc.text(text, startX, y);
 }
 <?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($largcp1) || is_filled($compcp1) || is_filled($altcp1) || is_filled($diamecut1) || is_filled($distapoio1) || is_filled($Angapoio1) || is_filled($descontinuidade1)): ?>
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 13, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 15, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, x, y+2);
     drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp1)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,x+31.5,y+2);
+            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,x+29.5,y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1)); ?>, x + 59, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio1)); ?>, x + 91.5, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1)); ?>, x + 128, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1)); ?>, x + 125, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade1)); ?>, x + 155, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc2) || is_filled($tipo_dobramento2) || is_filled($largcp2) || is_filled($compcp2) || is_filled($altcp2) || is_filled($diamecut2) || is_filled($distapoio2) || is_filled($Angapoio2) || is_filled($descontinuidade2)): ?>
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 15, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, x, y+2);
         drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp2)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,x+31.5,y+2);
+            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,x+29.5,y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2)); ?>, x + 59, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio2)); ?>, x + 91.5, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2)); ?>, x + 128, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2)); ?>, x + 125, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade2)); ?>, x + 155, y+2);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc3) || is_filled($tipo_dobramento3) || is_filled($largcp3) || is_filled($compcp3) || is_filled($altcp3) || is_filled($diamecut3) || is_filled($distapoio3) || is_filled($Angapoio3) || is_filled($descontinuidade3)): ?>
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 15, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, x , y+2);
         drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp3)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,x+31.5,y+2);
+            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,x+29.5,y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3)); ?>, x + 59, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio3)); ?>, x + 91.5, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3)); ?>, x + 128, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3)); ?>, x + 125, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, x + 155, y+2,);
         y +=8;
     <?php endif; ?>
 
     <?php if (is_filled($dlc4) || is_filled($tipo_dobramento4) || is_filled($largcp4) || is_filled($compcp4) || is_filled($altcp4) || is_filled($diamecut4) || is_filled($distapoio4) || is_filled($Angapoio4) || is_filled($descontinuidade4)): ?>
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 15, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, x , y+2);
         drawCenteredText(doc, 
             <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp4)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,x+31.5,y+2);
+            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,x+29.5,y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4)); ?>, x + 59, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio4)); ?>, x + 91.5, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4)); ?>, x + 128, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4)); ?>, x + 125, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade4)); ?>, x + 155, y+2);
         y +=8;
     <?php endif; ?>
