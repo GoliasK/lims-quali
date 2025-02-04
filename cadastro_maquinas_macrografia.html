@@ -1,0 +1,94 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Maquinas</title>
+    <link rel="stylesheet" href="./css/stylec.css">
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        .bts {
+            background-color: rgb(15, 15, 37);
+        }
+    </style>
+</head>
+
+    <body>
+        <header class="cabecalho">
+            <nav class="cabecalho__menu">
+                <a class="cabecalho__menu__link" href="index.html">Home</a>
+                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+                <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
+                <a href="selecionaros.html" class ="btn">Relatórios</a>
+            </nav>
+</header>
+
+
+
+    <h1>
+        Formulário de Cadastro de Maquinas - Macrografia !
+    </h1>
+    <h2>
+        Lembre de preencher os campos de forma uniforme 
+    </h2>
+
+    <!-- Formulário para cadastro dos clientes -->
+    <form action="cadastrar_maquinas_macrografia.php" method="post" id="formulario"> 
+        <!------------------------------ DADOS PESSOAIS --------------------------->
+        
+        <div class="tabela-container">
+            <h3>Dados da Maquina</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><label for="maquina_de_ensaio_universal">Máquina de Ensaio Universal:</label></td>
+                        <td><input type="text" id="maquina_de_ensaio_universal" name="maquina_de_ensaio_universal"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="modelo_maquina_de_ensaio">Modelo:</label></td>
+                        <td><input type="text" id="modelo_maquina_de_ensaio" name="modelo_maquina_de_ensaio"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="certificado_de_calibracao_maquina_de_ensaio	">Certificado de Calibração n°:</label></td>
+                        <td><input type="text" id="certificado_de_calibracao_maquina_de_ensaio	" name="certificado_de_calibracao_maquina_de_ensaio	"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="paquimetro_universal"> Paquímetro Universal:</label></td>
+                        <td><input type="text" id="paquimetro_universal" name="paquimetro_universal"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="certificado_de_calibracao_paquimetro_universal">Certificado de Calibração n°:</label></td>
+                        <td><input type="text" id="certificado_de_calibracao_paquimetro_universal" name="certificado_de_calibracao_paquimetro_universal"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="termohigrometro">Termohigrometro:</label></td>
+                        <td><input type="text" id="termohigrometro" name="termohigrometro"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="certificado_de_calibracao_termohigrometro">Certificado de Calibração n°:</label></td>
+                        <td><input type="text" id="certificado_de_calibracao_termohigrometro" name="certificado_de_calibracao_termohigrometro"></td>
+                    </tr>
+                   
+                </tbody>
+                
+            </table>
+            <button class="bts" type="submit" name="submit">Cadastrar</button>
+        </div>
+        
+    
+    
+    </form>
+
+</body>

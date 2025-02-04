@@ -421,22 +421,32 @@ function tratarValor(valor) {
 // Adiciona os valores mínimos
 ypagina +=10;
 
+
+    <?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($identificação1)): ?>
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 21, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>,65 , y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação1)); ?>,140, y+2);
 y +=8;
+<?php endif; ?> 
+
+<?php if (is_filled($dlc2) || is_filled($tipo_dobramento2) || is_filled($identificação2)): ?>
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 21, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, 65, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação2)); ?>, 140, y+2);
 y +=8;
+<?php endif; ?> 
+<?php if (is_filled($dlc3) || is_filled($tipo_dobramento3) || is_filled($identificação3)): ?>
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 21, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>,  65, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação3)); ?>,  140, y+2);
 y +=8;
+<?php endif; ?> 
+<?php if (is_filled($dlc4) || is_filled($tipo_dobramento4) || is_filled($identificação4)): ?>
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 21, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>,  65, y+2);
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação4)); ?>, 140, y+2);
 y +=8;
+<?php endif; ?> 
 ypagina += 15;
 yLinha = y;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior

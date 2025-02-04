@@ -180,7 +180,7 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb FROM ensaio_durezahb WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahrc FROM ensaio_durezahrc WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {

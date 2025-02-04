@@ -24,7 +24,7 @@ if ($result_revisao) {
     if ($row['max_revisao'] !== null) {
         $max_revisao = $row['max_revisao'] + 1;
         $image_path =$row['image_path'];
-        
+            
     } else {
         $max_revisao = 1;
     }

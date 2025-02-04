@@ -238,15 +238,15 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         <th>DL <input type="number" id="dlc1"        name="dlc1"             maxlength="6"      placeholder="-" step="0.001"  max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="16"      placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação1"   name="identificação1"   maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação1"   name="identificação1"   maxlength="26"      placeholder="-" step="0.001"></th>
         
     </tr>
     <tr>
        
         <th>DL <input type="number" id="dlc2"        name="dlc2"             maxlength="6"      placeholder="-" step="0.001"  max="999.99" 
         oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="26"      placeholder="-" step="0.001"></th>
-        <th><input type="text" id="identificação2"   name="identificação2"   maxlength="6"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="16"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação2"   name="identificação2"   maxlength="26"      placeholder="-" step="0.001"></th>
        
     </tr>
     <tr>
@@ -268,7 +268,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     
             </table>
     <label for="nota">Nota (a):</label><br>
-    <input type="text" id="nota"   name="nota"   maxlength="32"     value="  " ><br>
+    <input type="text" id="nota"   name="nota"   maxlength="196"     value="  " ><br>
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>
