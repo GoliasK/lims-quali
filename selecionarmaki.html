@@ -4,6 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Selecionar Maquina</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("osForm");
+      const selectInput = document.getElementById("ordem_makiinput");
+
+      form.addEventListener("submit", function(e) {
+        // Verifica se o valor selecionado é vazio
+        if (selectInput.value === "") {
+          // Impede o envio do formulário
+          e.preventDefault();
+          alert("Por favor, selecione uma máquina válida antes de enviar.");
+        }
+      });
+    });
+  </script>
 </head>
 <body>
   <div id="header">
@@ -12,26 +27,25 @@
     <h1>Selecionar Maquina</h1>
   </div>
 
-  <!-- Exemplo usando GET e campo nome "tipo_teste" -->
   <form id="osForm" action="maquina_teste.php" method="GET">
     <label class="escolha_titulo" for="ordem_makiinput">Procedimentos/Métodos:</label><br>
     <select id="ordem_makiinput" name="tipo_teste">
       <option value="">Selecione a Maquina que vai atualizar: </option>
-      <option value="analise_macrografica">Maquinas de Macrográfica</option>
-      <option value="analise_metalografica">Maquina de Metalográfica</option>
-      <option value="analise_quimica">Maquina de Química</option>
-      <option value="ensaio_achatamento">Maquina de Achatamento</option>
-      <option value="ensaio_achatamento_reverso">Maquina de Achatamento Reverso</option>
+      <option value="analise_macrografica"            >Maquina de Macrográfica</option>
+      <option value="analise_metalografica"           >Maquina de Metalográfica</option>
+      <option value="analise_quimica"                 >Maquina de Química</option>
+      <option value="ensaio_achatamento"              >Maquina de Achatamento</option>
+      <option value="ensaio_achatamento_reverso"      >Maquina de Achatamento Reverso</option>
       <option value="ensaio_dobramento_face_raiz_asme">Maquina de Dobramento Face Raiz ASME</option>
-      <option value="ensaio_dobramento_lateral_asme">Maquina de Dobramento Lateral ASME</option>
-      <option value="ensaio_durezahb">Maquina de Dureza HB</option>
-      <option value="ensaio_durezahrc">Maquina de Dureza HRC</option>
-      <option value="ensaio_durezahv">Maquina de Dureza HV</option>
-      <option value="ensaio_expansao">Maquina de Expansão</option>
-      <option value="ensaio_flangamento">Maquina de Flagamento</option>
-      <option value="ensaio_tracao">Maquina de Tração</option>
-      <option value="ensaio_tracao_solda_asme_ix">Maquina de Tração de Solda ASME IX</option>
-      <option value="impacto_charpy">Maquina de Impacto Charpy</option>
+      <option value="ensaio_dobramento_lateral_asme"  >Maquina de Dobramento Lateral ASME</option>
+      <option value="ensaio_durezahb"                 >Maquina de Dureza HB</option>
+      <option value="ensaio_durezahrc"                >Maquina de Dureza HRC</option>
+      <option value="ensaio_durezahv"                 >Maquina de Dureza HV</option>
+      <option value="ensaio_expansao"                 >Maquina de Expansão</option>
+      <option value="ensaio_flangamento"              >Maquina de Flagamento</option>
+      <option value="ensaio_tracao"                   >Maquina de Tração</option>
+      <option value="ensaio_tracao_solda_asme_ix"     >Maquina de Tração de Solda ASME IX</option>
+      <option value="impacto_charpy"                  >Maquina de Impacto Charpy</option>
     </select><br><br>
     <button type="submit">Enviar</button>
   </form>
