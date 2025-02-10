@@ -41,8 +41,8 @@ if ($result && $result->num_rows > 0) {
 
     $codm                                     = $row['CODM'];
     $codm =0;
-    $versao_maquina                           = $row['maquina_de_ensaio_universal_analise_metalografica'];
-    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_metalografica'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
     $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal                     = $row['paquimetro_universal'];
@@ -228,7 +228,7 @@ table td[colspan] {
     </style>
 </head>
 <body>
-    <h1>Atualizar Máquinas da Analise Macrografica</h1>
+    <h1>Atualizar Máquinas da Analise Metalografica</h1>
 
     <!-- Exibe os dados atuais do registro -->
     <h2>Dados Atuais</h2>
@@ -236,6 +236,10 @@ table td[colspan] {
         <tr>
             <td><strong>CODM:</strong></td>
             <td><?php echo htmlspecialchars($codm); ?></td>
+        </tr>
+        <tr>
+            <td><strong>Versão da Máquina:</strong></td>
+            <td><?php echo htmlspecialchars($versao_maquina); ?></td>
         </tr>
         <tr>
             <td><strong>Máquina de Ensaio Universal:</strong></td>
@@ -246,17 +250,11 @@ table td[colspan] {
             <td><?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?></td>
         </tr>
         <tr>
-            <td><strong>Versão da Máquina:</strong></td>
-            <td><?php echo htmlspecialchars($versao_maquina); ?></td>
-        </tr>
-        
-        
-        <tr>
             <td><strong>Certificado de Calibração da Máquina:</strong></td>
             <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?></td>
         </tr>
         <tr>
-            <td><strong>Paquímetro Universal:</strong></td>
+            <td><strong>Paquímetro:</strong></td>
             <td><?php echo htmlspecialchars($paquimetro_universal); ?></td>
         </tr>
         <tr>
@@ -280,13 +278,14 @@ table td[colspan] {
         <h2>Dados que serão Atualizados</h2>
         <table>
         <tr>
-            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br></strong></td>
-            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br></td>
-        </tr>
-        <tr>
             <td><strong><label for="versao_maquinaN">Versão da Maquina:</label><br></strong></td>
             <td><input type="text" id="versao_maquinaN" name="versao_maquinaN" maxlength="188"          value="<?php echo htmlspecialchars($versao_maquina); ?>" ><br><br></td>
         </tr>
+        <tr>
+            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br></strong></td>
+            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br></td>
+        </tr>
+        
         <tr>
             <td><strong><label for="modelo_maquina_de_ensaioN">Modelo da Maquina do Ensaio:</label><br></strong></td>
             <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br></td>

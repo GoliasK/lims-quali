@@ -276,13 +276,14 @@ table td[colspan] {
         <h2>Dados que serão Atualizados</h2>
         <table>
         <tr>
-            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br></strong></td>
-            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br></td>
-        </tr>
-        <tr>
             <td><strong><label for="versao_maquinaN">Versão da Maquina:</label><br></strong></td>
             <td><input type="text" id="versao_maquinaN" name="versao_maquinaN" maxlength="188"          value="<?php echo htmlspecialchars($versao_maquina); ?>" ><br><br></td>
         </tr>
+        <tr>
+            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br></strong></td>
+            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br></td>
+        </tr>
+       
         <tr>
             <td><strong><label for="modelo_maquina_de_ensaioN">Modelo da Maquina do Ensaio:</label><br></strong></td>
             <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br></td>
