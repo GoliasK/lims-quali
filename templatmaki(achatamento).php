@@ -20,14 +20,14 @@ $versao_maquina_param = $conn->real_escape_string($versao_maquina_param);
 $sql = "SELECT 
             CODM,
             versao_maquina,
-            maquina_de_ensaio_universal,
+            maquina_de_ensaio_universal_ensaio_achatamento,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
             certificado_de_calibracao_paquimetro_universal,
             termohigrometro,
             certificado_de_calibracao_termohigrometro
-        FROM analise_macrografica
+        FROM ensaio_achatamento
         
         ORDER BY CODM DESC
         LIMIT 1";
@@ -39,21 +39,24 @@ if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
     $row = $result->fetch_assoc();
 
-    $codm                                     = $row['CODM'];
-    $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal'];
-    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
-    $termohigrometro                          = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+    $codm                                           = $row['CODM'];
+    $versao_maquina                                 = $row['versao_maquina'];
+    $maquina_de_ensaio_universal                    = $row['maquina_de_ensaio_universal_ensaio_achatamento'];
+    $modelo_maquina_de_ensaio                       = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio    = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $paquimetro_universal                           = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                                = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro      = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
     $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    
+
     echo "<p>Registro não encontrado.</p>";
 }
 ?>
@@ -69,7 +72,7 @@ table {
 }
 th, td {
     border: 1px solid #dddddd;
-    text-align: center;
+    text-align: left;
     padding: 10px;
     height: 30px;
 }
@@ -109,11 +112,12 @@ table {
 table td {
     padding: 10px; /* Espaçamento entre as células */
     border: 1px solid #ccc; /* Borda entre as células */
+    text-align: left;
 }
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-    text-align: center; /* Alinha o texto centralmente */
+    background-color:rgb(22, 20, 20); /* Defina a cor de fundo dos campos de entrada */
+    text-align: left; /* Alinha o texto centralmente */
 }
 .titulo-destaque{
     display: flex;
@@ -166,9 +170,20 @@ th, td {
     padding: 8px;
     text-align: left;
 }
+button {
+  float: left;         /* Alinha o botão à esquerda */
+  font-size: 1.2em;     /* Aumenta o tamanho da fonte em 20% */
+  padding: 10px 20px;   /* Ajusta o espaçamento interno para deixar o botão maior */
+ 
+  float: right;
+  background-color:rgb(22, 20, 20); 
+}
+
+
+
 
 .tabela-titulo {
-    text-align: left;
+    text-align: center;
     font-weight: bold;
     background-color: #f0f0f0;
     padding: 10px;
@@ -207,7 +222,7 @@ table tr:hover {
 }
 
 table td[colspan] {
-    text-align: center;
+    text-align: left;
     font-size: 18px;
     font-weight: bold;
 }
@@ -215,7 +230,7 @@ table td[colspan] {
     </style>
 </head>
 <body>
-    <h1>Atualizar Máquinas</h1>
+    <h1>Atualizar Máquinas da Analise Achatamento</h1>
 
     <!-- Exibe os dados atuais do registro -->
     <h2>Dados Atuais</h2>
@@ -263,22 +278,40 @@ table td[colspan] {
 
 
         <h2>Dados que serão Atualizados</h2>
-    <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br>
-    <input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br>
-    <label for="versao_maquinaN">Versão da Maquina:</label><br>
-    <input type="text" id="versao_maquinaN" name="versao_maquinaN" maxlength="188"          value="<?php echo htmlspecialchars($versao_maquina); ?>" ><br><br>
-    <label for="modelo_maquina_de_ensaioN">Modelo da Maquina do Ensaio:</label><br>
-    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br>
-    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina::</label><br>
-    <input type="text" id="certificado_de_calibracao_maquina_de_ensaioN" name="certificado_de_calibracao_maquina_de_ensaioN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>" ><br><br>
-    <label for="paquimetro_universalN">Paquimetro:</label><br>
-    <input type="text" id="paquimetro_universalN"   name="paquimetro_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($paquimetro_universal); ?>" ><br>
-    <label for="certificado_de_calibracao_paquimetro_universalN">Certificado do Paquimetro:</label><br>
-    <input type="text" id="certificado_de_calibracao_paquimetro_universalN" name="certificado_de_calibracao_paquimetro_universalN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?>" ><br><br>
-    <label for="termohigrometroN">Termohigrometro:</label><br>
-    <input type="text" id="termohigrometroN"   name="termohigrometroN"   maxlength="194"          value="<?php echo htmlspecialchars($termohigrometro); ?>" ><br>
-    <label for="certificado_de_calibracao_termohigrometroN">Certificado do Termohigrometro:</label><br>
-    <input type="text" id="certificado_de_calibracao_termohigrometroN" name="certificado_de_calibracao_termohigrometroN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?>" ><br><br>
+        <table>
+        <tr>
+            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br></strong></td>
+            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br></td>
+        </tr>
+        <tr>
+            <td><strong><label for="versao_maquinaN">Versão da Maquina:</label><br></strong></td>
+            <td><input type="text" id="versao_maquinaN" name="versao_maquinaN" maxlength="188"          value="<?php echo htmlspecialchars($versao_maquina); ?>" ><br><br></td>
+        </tr>
+        <tr>
+            <td><strong><label for="modelo_maquina_de_ensaioN">Modelo da Maquina do Ensaio:</label><br></strong></td>
+            <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br></td>
+        </tr>
+        <tr>
+            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina::</label><br></strong></td>
+            <td>    <input type="text" id="certificado_de_calibracao_maquina_de_ensaioN" name="certificado_de_calibracao_maquina_de_ensaioN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>" ><br><br></td>
+        </tr>
+        <tr>
+            <td><strong><label for="paquimetro_universalN">Paquimetro:</label><br></strong></td>
+            <td>    <input type="text" id="paquimetro_universalN"   name="paquimetro_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($paquimetro_universal); ?>" ><br></td>
+        </tr>
+        <tr>
+            <td><strong><label for="certificado_de_calibracao_paquimetro_universalN">Certificado do Paquimetro:</label><br></strong></td>
+            <td>    <input type="text" id="certificado_de_calibracao_paquimetro_universalN" name="certificado_de_calibracao_paquimetro_universalN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?>" ><br><br></td>
+        </tr>
+        <tr>
+            <td><strong> <label for="termohigrometroN">Termohigrometro:</label><br></strong></td>
+            <td>    <input type="text" id="termohigrometroN"   name="termohigrometroN"   maxlength="194"          value="<?php echo htmlspecialchars($termohigrometro); ?>" ><br></td>
+        </tr>
+        <tr>
+            <td><strong>   <label for="certificado_de_calibracao_termohigrometroN">Certificado do Termohigrometro:</label><br></strong></td>
+            <td><input type="text" id="certificado_de_calibracao_termohigrometroN" name="certificado_de_calibracao_termohigrometroN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?>" ><br><br>            </td>
+        </tr>
+        </table>
 
 
         <!-- Campos ocultos para enviar os dados atuais (caso precise usá-los na atualização) -->
