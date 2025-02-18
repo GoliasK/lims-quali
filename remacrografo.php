@@ -69,7 +69,7 @@ $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
+//$prioridade4 = $_POST['prioridade4'];
 $endereco    = $_POST['endereco'];
 $laudo       = $_POST['laudo'];
 echo $num_relatorio . '<br>';
@@ -160,25 +160,7 @@ switch ($prioridade1) {
         echo "";
         break;
   }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_4 = "3";
-        break;
-    case 4:
-        $prioridade_4 = "4";
-        break;
-    case 5:
-        $prioridade_4 = "5";
-    default:
-        echo " ";
-        break;
-  }
+ 
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -201,31 +183,91 @@ $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO analise_macrografica  (COD,    laudo,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD', '$laudo', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_macrografica  (COD,    laudo,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$COD', '$laudo', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            paquimetro_universal,
+            certificado_de_calibracao_paquimetro_universal,
+            maquina_auxiliar,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM analise_macrografica
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $maquina_auxiliar                         = $row['maquina_auxiliar'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+
+
+
+$cert1 ='Modelo: ' . $modelo_maquina_de_ensaio;
+$cert3 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert4 = $termohigrometro;
+$cert5 =$certificado_de_calibracao_paquimetro_universal;
+$cert6 =$certificado_de_calibracao_termohigrometro;
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal ' . $cert1;
+$text3 ='  ' . $maquina_de_ensaio_universal . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert1;
+$text5 ='Certificado Calibração n°:             '. $cert3;
 $text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
+$text7 ='  ' . $paquimetro_universal;
 $text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	    '.$cert3;
+$text9 ='Certificado Calibração n°:             '.$cert5;
 $text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                    '. $cert4;
-$cert5 ='C/0535/19';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+$text11 ='  Termohigrômetro ' . $cert4;
+$text12 ='Certificado Calibração n°:             '.$cert6;
+$text13 ='  '.$maquina_auxiliar;
+
+
 $conn->close();
 ?>
   <div id="header">
@@ -431,7 +473,7 @@ doc.setFontStyle('bold');
 var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
 doc.text(conclu,70, ypag);
 doc.setFontSize(9);
-ypagina += 6;
+ypagina += 5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
 addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao?>',9,ypagina, maxWidth, 2);
@@ -440,7 +482,7 @@ if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-ypagina += 3;
+ypagina += 1;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
@@ -458,12 +500,13 @@ addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text13 ?>',9, ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text11 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-if(ypagina+6<220){
-    ypagina=220;
+if(ypagina+6<218){
+    ypagina=218;
 }
-ypagina +=3;
 doc.setFontSize(9);
 doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);

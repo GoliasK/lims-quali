@@ -15,17 +15,7 @@ th, td {
     height: 30px;
 }
 
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
+
 input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
@@ -41,16 +31,7 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
@@ -82,29 +63,39 @@ input[type="text"] {
     font-size: 32px;
 }
 .table-container {
-    display: flex; /* Organiza tabelas em linha */
-    justify-content: space-between; /* Espaçamento uniforme entre tabelas */
-    width: 100%; /* Ocupa toda a largura do container */
-    margin: 20px auto; /* Centraliza o container horizontalmente */
-    gap: 20px; /* Espaço entre as tabelas */
-    padding: 10px; /* Espaço interno opcional */
-    box-sizing: border-box; /* Inclui padding no tamanho total */
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
-.tabela_maquina {
-    border-collapse: collapse; /* Remove espaçamento interno das células */
-    width: 45%; /* Largura proporcional para ocupar mais da página */
-    margin: 0; /* Remove margens extras */
-    border: 1px solid #ccc; /* Borda para visibilidade */
-    text-align: left; /* Alinhamento de texto */
+.tabela_maquina td {
+    white-space: nowrap; /* Garante que o conteúdo fique em uma única linha */
+    overflow: hidden;    /* Impede o conteúdo de ultrapassar os limites da célula */
+    text-overflow: ellipsis; /* Adiciona "..." caso o texto exceda o espaço */
 }
+
+.tabela_maquina td, .tabela_maquina th {
+    word-wrap: normal; /* Impede a quebra automática de palavras */
+}
+
+
 th, td {
     border: 1px solid black;
     padding: 8px;
     text-align: left;
 }
-.ativa{
-    border: 0px;
+
+.tabela-titulo {
+    text-align: center;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border: 1px solid black;
+    font-size: 16px;
 }
 table {
     width: 100%;
@@ -337,7 +328,58 @@ if ($result_revisao) {
     $id =$_SESSION['id'];
 
  }
-  
+ $database   = "maquinas";
+
+ $ronn = new mysqli($servername, $username, $password, $database);
+ if ($ronn->connect_error) {
+     die("Connection failed: " . $ronn->connect_error);
+ }
+ 
+ // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+ $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+ $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+ 
+ // Query para buscar o registro atual na tabela 'analise_macrografica'
+ $sql = "SELECT 
+             CODM,
+             versao_maquina,
+             maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix,
+             modelo_maquina_de_ensaio,
+             certificado_de_calibracao_maquina_de_ensaio,
+             paquimetro_universal,
+             certificado_de_calibracao_paquimetro_universal,
+             termohigrometro,
+             certificado_de_calibracao_termohigrometro
+         FROM ensaio_tracao_solda_asme_ix
+         
+         ORDER BY CODM DESC
+         LIMIT 1";
+ 
+ 
+ $result = $ronn->query($sql);
+ 
+ if ($result && $result->num_rows > 0) {
+     // Se encontrou, armazena os dados do registro
+     $row = $result->fetch_assoc();
+ 
+     $codm                                     = $row['CODM'];
+     $versao_maquina                           = $row['versao_maquina'];
+     $maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix              = $row['maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix'];
+     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+     $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+     $paquimetro_universal                     = $row['paquimetro_universal'];
+     $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+     $termohigrometro                          = $row['termohigrometro'];
+     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+ } else {
+     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+     $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_dobramento_lateral_ASME = $modelo_maquina_de_ensaio =
+     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+     $certificado_calibracao_termohigrometro = "";
+     $certificado_de_calibracao_termohigrometro = "";
+     echo "<p>Registro não encontrado.</p>";
+ } 
 ?>
 
 <form id="pdfForm" method="POST" action="retrasolasmeix.php">
@@ -447,46 +489,49 @@ if ($result_revisao) {
             <div class="table-container">
     <!-- Tabela de Equipamentos -->
     <table class="tabela_maquina">
-        <td class="ativa">Equipamentos Utilizados na Realização dos Ensaios</td>
+    <thead>
+            <tr>
+                <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
+            </tr>
+        </thead>
         <tbody>
-            <tr>
-                <td>▪ Máquina de Ensaio Universal  </td>
-                <td>EQ-QS: 006 </td>
-                <td>Modelo: UPB-20</td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração n°:</td>
-                <td></td>
-                <td> 8669.22 / 8670.22</td>
-            </tr>
-            <tr>
-                <td>▪ Paquímetro Universal:  </td>
-                <td>EQ-QS: 008</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração:</td>
-                <td> </td>
-                <td> N° 67882</td>
-            </tr> 
-            <tr>
-                <td>▪ Termohigrômetro  </td>
-                <td>EQ-QS: 012 </td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração:</td>
-                <td> </td>
-                <td>Nº 53151</td>
-            </tr>
+
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix ); ?></td>
+            <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
             
-        </tbody>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio ); ?></td>
+        </tr>
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($paquimetro_universal ); ?></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal ); ?></td>
+        </tr>
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
+        </tr>
+    </tbody>
     </table>
 
     <!-- Tabela de Condições Ambientais -->
 
     <table class="tabela_maquina">
-        <td class="ativa">Condições Ambientais dos Ensaios</td>
+    <thead>
+            <tr>
+                <th colspan="2" class="tabela-titulo">Condições Ambientais dos Ensaios</th>
+            </tr>
+        </thead>
         <tbody>
             <tr>
                 <td>Temperatura de realização do ensaio/análise</td>

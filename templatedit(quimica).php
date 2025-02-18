@@ -408,6 +408,47 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
           echo "";
           break;
     } 
+    $database   = "maquinas";
+
+    $ronn = new mysqli($servername, $username, $password, $database);
+    if ($ronn->connect_error) {
+        die("Connection failed: " . $ronn->connect_error);
+    }
+    $sql = "SELECT 
+                CODM,
+                versao_maquina,
+                maquina_de_ensaio_universal_analise_quimica,
+                modelo_maquina_de_ensaio,
+                certificado_de_calibracao_maquina_de_ensaio,
+                termohigrometro,
+                certificado_de_calibracao_termohigrometro
+            FROM analise_quimica
+            
+            ORDER BY CODM DESC
+            LIMIT 1";
+    
+    
+    $result = $ronn->query($sql);
+    
+    if ($result && $result->num_rows > 0) {
+        // Se encontrou, armazena os dados do registro
+        $row = $result->fetch_assoc();
+    
+        $codm                                     = $row['CODM'];
+        $versao_maquina                           = $row['versao_maquina'];
+        $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_quimica'];
+        $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+        $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+        $termohigrometro                          = $row['termohigrometro'];
+        $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+    } else {
+        // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+        $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
+        $certificado_de_calibracao_maquina_de_ensaio                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        = $termohigrometro =
+        $certificado_calibracao_termohigrometro = "";
+        $certificado_de_calibracao_termohigrometro = "";
+        echo "<p>Registro não encontrado.</p>";
+    }
 ?>
 
 <form id="pdfForm" method="POST" action="requinstidaedits.php">
@@ -477,31 +518,31 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         </tr>
         <tr>
                 <td>Obtido.</td>
-                    <td><input type="number" id="C"  name="C"  maxlength="6"    value="<?php echo $C;  ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="C"  name="C"  maxlength="6"  value="<?php echo $C; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Mn" name="Mn" maxlength="6"    value="<?php echo $Mn; ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="Mn"  name="Mn"  maxlength="6"  value="<?php echo $Mn; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="P"  name="P"  maxlength="6"    value="<?php echo $P;  ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="P"  name="P"  maxlength="6"  value="<?php echo $P; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="S"  name="S"  maxlength="6"    value="<?php echo $S;  ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="S"  name="S"  maxlength="6"  value="<?php echo $S; ?>" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  
+                    <td><input type="number" id="Si"  name="Si"  maxlength="6"  value="<?php echo $Si; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Si" name="Si" maxlength="6"    value="<?php echo $Si; ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="Cr"  name="Cr"  maxlength="6"  value="<?php echo $Cr; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Cr" name="Cr" maxlength="6"    value="<?php echo $Cr; ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="S"  name="Ni"  maxlength="Ni"  value="<?php echo $Ni; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Ni" name="Ni" maxlength="6"    value="<?php echo $Ni; ?> " step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Mo" name="Mo" maxlength="6"    value="<?php echo $Mo; ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="Mo"  name="Mo"  maxlength="6"  value="<?php echo $Mo; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>                        
-                    <td><input type="number" id="Cu" name="Cu" maxlength="6"    value="<?php echo $Cu  ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="Cu"  name="Cu"  maxlength="6"  value="<?php echo $Cu; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="N"  name="N"  maxlength="6"    value="<?php echo $N;  ?> " step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Al" name="Al" maxlength="6"    value="<?php echo $Al; ?> " step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>     
-                    <td><input type="number" id="V"  name="V"  maxlength="6"    value="<?php echo $V;  ?> " step="0.001" max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="W"  name="W"  maxlength="6"    value="<?php echo $W;  ?> " step="0.001" max="999.99" 
+                    <td><input type="number" id="N"  name="N"  maxlength="6"  value="<?php echo $N; ?>" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  
+                    <td><input type="number" id="Al"  name="Al"  maxlength="6"  value="<?php echo $Al; ?>" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>      
+                    <td><input type="number" id="V"  name="V"  maxlength="6"  value="<?php echo $V; ?>" step="0.001"  max="999.99" 
+                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>  
+                    <td><input type="number" id="W"  name="W"  maxlength="6"  value="<?php echo $W; ?>" step="0.001"  max="999.99" 
                     oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
         
                 </tr>
@@ -589,35 +630,22 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         </thead>
         <tbody>
             <tr>
-                <td>▪ Máquina de Ensaio Universal</td>
-                <td>EQ-QS: 006</td>
-                <td>Modelo: UPB-20</td>
+                <td>▪ <?php echo $maquina_de_ensaio_universal ;?></td>
+                <td><?php echo $modelo_maquina_de_ensaio ;?></td>
             </tr>
             <tr>
                 <td>Certificado de Calibração n°</td>
-                <td></td>
-                <td></td>
+                <td><?php echo $certificado_de_calibracao_maquina_de_ensaio ;?></td>
             </tr>
             <tr>
-                <td>▪ Paquímetro Universal</td>
-                <td>EQ-QS: 008</td>
+                <td>▪ <?php echo $termohigrometro ;?></td>
                 <td></td>
             </tr>
             <tr>
                 <td>Certificado de Calibração n°</td>
-                <td></td>
-                <td>35929</td>
+                <td><?php echo $certificado_de_calibracao_termohigrometro ;?></td>
             </tr>
-            <tr>
-                <td>▪ Termohigrômetro</td>
-                <td>EQ-QS: 012</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>Certificado de Calibração n°</td>
-                <td></td>
-                <td>C/0535/19</td>
-            </tr>
+
         </tbody>
     </table>
 

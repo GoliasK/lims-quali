@@ -15,17 +15,7 @@ th, td {
     height: 30px;
 }
 
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
+
 input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
@@ -41,16 +31,7 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
@@ -83,7 +64,7 @@ input[type="text"] {
 }
 .table-container {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     width: 100%;
     margin: 20px auto;
     gap: 20px;
@@ -235,7 +216,58 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = 8;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$database   = "maquinas";
 
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_ensaio_achatamento,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            paquimetro_universal,
+            certificado_de_calibracao_paquimetro_universal,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM ensaio_achatamento
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal_ensaio_achatamento              = $row['maquina_de_ensaio_universal_ensaio_achatamento'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_achatamento = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
 ?>
 
 <form id="pdfForm" action="reachamentoedit.php" method="post" enctype="multipart/form-data">
@@ -284,36 +316,31 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
             </tr>
         </thead>
-    <tbody>
+        <tbody>
         <tr>
-            <td>▪ Máquina de Ensaio Universal</td>
-            <td>EQ-QS:0020 </td>
-            <td>Fabricante Wolpert-Werke GMBH TestA 600KN</td>
+            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_ensaio_achatamento ); ?></td>
+            <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
         </tr>
         <tr>
             <td>Certificado de Calibração n°</td>
-            <td></td>
-            <td></td>
+            
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio ); ?></td>
         </tr>
         <tr>
-            <td>▪ Paquímetro Universal</td>
-            <td>EQ-QS: 008</td>
+            <td>▪ <?php echo htmlspecialchars($paquimetro_universal ); ?></td>
             <td></td>
         </tr>
         <tr>
             <td>Certificado de Calibração n°</td>
-            <td></td>
-            <td>35929</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal ); ?></td>
         </tr>
         <tr>
-            <td>▪ Termohigrômetro</td>
-            <td>EQ-QS: 012</td>
+            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
             <td></td>
         </tr>
         <tr>
             <td>Certificado de Calibração n°</td>
-            <td></td>
-            <td>C/0535/19</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
         </tr>
     </tbody>
 </table>

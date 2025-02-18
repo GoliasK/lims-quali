@@ -202,40 +202,78 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
+
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_analise_quimica,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM analise_quimica
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_quimica'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+$cert1 = $modelo_maquina_de_ensaio;
+$cert2 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert4 = $certificado_de_calibracao_termohigrometro;
+$cert5 ='C/0535/19';
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal ' . $cert1;
+$text3 ='    ' . $maquina_de_ensaio_universal . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert1;
+$text5 ='Certificado Calibração n°:           '. $cert2;
 $text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
 $text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	    '.$cert3;
 $text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                    '. $cert4;
-$cert5 ='C/0535/19';
+$text11 ='    ' . $termohigrometro ;
 $text12 ='Certificado Calibração n°	   ' .$cert5;
 $traço = '-';
 $conn->close();
+function is_filled($value) {
+    return $value !== null && $value !== '' && $value !== '-';
+}
 ?>
+
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>
-
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
-  
   <div id="apresentar-imagem"></div>
-
-  <!-- biblioteca para gerar pdf  -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
-
   <script>
     function converterImagem(){
 function tratarValor(valor) {
@@ -388,7 +426,7 @@ addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, yp
 doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 2);
 addTextWithLineBreakAndStyleLimited('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Fornecedor: ' + <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
 addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'   Análise Química', 10, ypagina, maxWidth, 3);
 
 if (ypagina < 76) {
@@ -615,13 +653,11 @@ addTextWithLineBreak1('<?php echo $text4  ?>',118,ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text5  ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text6  ?>',118,ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7  ?>',9,  ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text11 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text8  ?>',118,ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text9  ?>',9,  ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118,ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+
 
 //-----------------
 if(ypagina+6<220){

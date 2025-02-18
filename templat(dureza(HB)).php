@@ -15,17 +15,7 @@ th, td {
     height: 30px;
 }
 
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
+
 input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
@@ -41,16 +31,7 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
@@ -116,29 +97,24 @@ th, td {
     border: 1px solid black;
     font-size: 16px;
 }
-
 table {
     width: 100%;
     border-collapse: collapse;
     margin: 20px 0;
     font-size: 16px;
-    text-align: center; /* Centraliza o texto horizontalmente */
+    text-align: center;
+}
+
+table thead td {
+    font-weight: bold;
+        text-align: center;
+    padding: 10px;
 }
 
 table th, table td {
     border: 1px solid #ddd;
     padding: 8px;
-    text-align: center; /* Centraliza o texto horizontalmente */
-    vertical-align: middle; /* Centraliza o texto verticalmente */
 }
-
-table thead td {
-    font-weight: bold;
-    text-align: center;
-    padding: 10px;
-}
-
-
 
 table tr:nth-child(even) {
     background-color: #f2f2f2;
@@ -227,6 +203,54 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_durometro_de_bancada_modelo,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM ensaio_durezahb
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal_durometro_de_bancada_modelo              = $row['maquina_de_ensaio_universal_durometro_de_bancada_modelo'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_de_bancada_modelo = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
 
 ?>
  <script>
@@ -328,30 +352,28 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <tr>
                 <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
             </tr>
+ 
         </thead>
-            <tbody>
-                <tr>
-                    <td>▪ Durômetro de Bancada  Modelo:</td>
-                    <td>EQ-QS 002:</td>
-                    <td>Modelo: Fixo-Test 737L </td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td></td>
-                    <td> C/0535/19</td>
-                </tr>
-                <tr>
-                    <td>▪ Termohigrômetro </td>
-                    <td>EQ-QS: 012</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td> </td>
-                    <td> C/0535/19</td>
-                </tr>
-                
-            </tbody>
+        <tbody>
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_durometro_de_bancada_modelo ); ?></td>
+            <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio	 ); ?></td>
+        </tr>
+
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
+        </tr>
+    </tbody>
         </table>
         <table class="tabela_maquina">
         <thead>

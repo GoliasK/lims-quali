@@ -40,13 +40,13 @@ if ($result && $result->num_rows > 0) {
     $row = $result->fetch_assoc();
 
     $codm                                     = $row['CODM'];
-    $codm =0;
     $versao_maquina                           = $row['versao_maquina'];
     $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_metalografica'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
     $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal                     = $row['paquimetro_universal'];
     $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $maquina_auxiliar                         = $row['maquina_auxiliar'];
     $termohigrometro                          = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
@@ -63,7 +63,7 @@ if ($result && $result->num_rows > 0) {
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Atualizar Máquinas</title>
+    <title>Atualizar Máquinas Analise Macrografica</title>
     <style>
 table {
     width: 100%;
@@ -254,11 +254,11 @@ table td[colspan] {
             <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?></td>
         </tr>
         <tr>
-            <td><strong>Paquímetro:</strong></td>
+            <td><strong>Maquina Auxiliar:</strong></td>
             <td><?php echo htmlspecialchars($paquimetro_universal); ?></td>
         </tr>
         <tr>
-            <td><strong>Certificado de Calibração do Paquímetro:</strong></td>
+            <td><strong>Certificado de Calibração do Maquina Auxiliar:</strong></td>
             <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?></td>
         </tr>
         <tr>
@@ -291,16 +291,20 @@ table td[colspan] {
             <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br></td>
         </tr>
         <tr>
-            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina::</label><br></strong></td>
+            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina:</label><br></strong></td>
             <td>    <input type="text" id="certificado_de_calibracao_maquina_de_ensaioN" name="certificado_de_calibracao_maquina_de_ensaioN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>" ><br><br></td>
         </tr>
         <tr>
-            <td><strong><label for="paquimetro_universalN">Paquimetro:</label><br></strong></td>
+            <td><strong><label for="paquimetro_universalN">Maquina Auxiliar:</label><br></strong></td>
             <td>    <input type="text" id="paquimetro_universalN"   name="paquimetro_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($paquimetro_universal); ?>" ><br></td>
         </tr>
         <tr>
             <td><strong><label for="certificado_de_calibracao_paquimetro_universalN">Certificado do Paquimetro:</label><br></strong></td>
             <td>    <input type="text" id="certificado_de_calibracao_paquimetro_universalN" name="certificado_de_calibracao_paquimetro_universalN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?>" ><br><br></td>
+        </tr>
+        <tr>
+            <td><strong><label for="maquina_auxiliarN">Equipamento Auxiliar:</label><br></strong></td>
+            <td>    <input type="text" id="maquina_auxiliarN"   name="maquina_auxiliarN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_auxiliar); ?>" ><br></td>
         </tr>
         <tr>
             <td><strong> <label for="termohigrometroN">Termohigrometro:</label><br></strong></td>

@@ -195,32 +195,86 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
+
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            pindulo,
+            modelo_pindulo,
+            certificado_de_calibracao_pindulo,
+            paquimetro_universal,
+            certificado_de_calibracao_paquimetro_universal,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM impacto_charpy
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = 0;
+    $pindulo                                  = $row['pindulo'];
+    $modelo_pindulo                           = $row['modelo_pindulo'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_pindulo'];
+    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $pindulo = $modelo_pindulo =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+$cert1 =$modelo_pindulo; 
+$cert2 =$modelo_pindulo;
+$cert3 =$certificado_de_calibracao_paquimetro_universal;
+$cert4 = 'EQ-QS: 012';
+$cert5 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert6 ='Nº 56927.';
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 005';
-$cert5 =' Nº 8671.22';
-$text3 ='   PÍndulo Modelo PAN 300JB:' . $cert1;
+$text3 ='   ' . $pindulo . '   ' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
 $text5 ='Certificado Calibração n°:       '. $cert5;
 $text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    PaquÌmetro Universal:         ' .$cert2;
+$text7 ='    ' . $paquimetro_universal;
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$cert3 =' N° 53150.';
 $text12 ='Certificado Calibração n°	' .$cert3;
-$cert4 = 'EQ-QS: 012';
-$text13 ='    Termohigrômetro                 '. $cert4;
-$cert6 ='Nº 56927.';
+$text13 ='    ' . $termohigrometro;
 $text14 ='Certificado de Calibração        '. $cert6;
 $conn->close();
 
+$medios = ($impaccp1 + $impaccp2 + $impaccp3) / 3;
+
+$pontons = $impaccp1 + $impaccp2 + $impaccp3  + $impacmed;
+function is_filled($value) {
+    return $value !== null && $value !== '' && $value !== '-';
+}
 ?>
 
-
-
-
-<div id="header">
+  <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 

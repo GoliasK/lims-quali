@@ -280,36 +280,31 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
             </tr>
         </thead>
-    <tbody>
+        <tbody>
         <tr>
-            <td>▪ Máquina de Ensaio Universal</td>
-            <td>EQ-QS: 006</td>
-            <td>Modelo: UPB-20</td>
+            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal ); ?></td>
+            <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
         </tr>
         <tr>
             <td>Certificado de Calibração n°</td>
-            <td></td>
-            <td></td>
+            
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio ); ?></td>
         </tr>
         <tr>
-            <td>▪ Paquímetro Universal</td>
-            <td>EQ-QS: 008</td>
+            <td>▪ <?php echo htmlspecialchars($paquimetro_universal ); ?></td>
             <td></td>
         </tr>
         <tr>
             <td>Certificado de Calibração n°</td>
-            <td></td>
-            <td>35929</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal ); ?></td>
         </tr>
         <tr>
-            <td>▪ Termohigrômetro</td>
-            <td>EQ-QS: 012</td>
+            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
             <td></td>
         </tr>
         <tr>
             <td>Certificado de Calibração n°</td>
-            <td></td>
-            <td>C/0535/19</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
         </tr>
     </tbody>
 </table>

@@ -25,6 +25,7 @@ $sql = "SELECT
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
             certificado_de_calibracao_paquimetro_universal,
+            maquina_auxiliar,
             termohigrometro,
             certificado_de_calibracao_termohigrometro
         FROM analise_macrografica
@@ -43,17 +44,18 @@ if ($result && $result->num_rows > 0) {
     $versao_maquina                           = $row['versao_maquina'];
     $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio    = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
+    $maquina_auxiliar                         = $row['maquina_auxiliar'];
     $termohigrometro                          = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_paquimetro_universal = $maquina_auxiliar = 
+    $termohigrometro = $certificado_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
 ?>
@@ -260,6 +262,10 @@ table td[colspan] {
             <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?></td>
         </tr>
         <tr>
+            <td><strong>Maquina Auxiliar:</strong></td>
+            <td><?php echo htmlspecialchars($maquina_auxiliar); ?></td>
+        </tr>
+        <tr>
             <td><strong>Termohigrômetro:</strong></td>
             <td><?php echo htmlspecialchars($termohigrometro); ?></td>
         </tr>
@@ -292,13 +298,18 @@ table td[colspan] {
             <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina::</label><br></strong></td>
             <td>    <input type="text" id="certificado_de_calibracao_maquina_de_ensaioN" name="certificado_de_calibracao_maquina_de_ensaioN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>" ><br><br></td>
         </tr>
+        <!-- é isso ficou estranho mas o paquimetro era só a minha referencia na hora  -->
         <tr>
-            <td><strong><label for="paquimetro_universalN">Paquimetro:</label><br></strong></td>
+            <td><strong><label for="paquimetro_universalN">Maquina Auxiliar:</label><br></strong></td>
             <td>    <input type="text" id="paquimetro_universalN"   name="paquimetro_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($paquimetro_universal); ?>" ><br></td>
         </tr>
         <tr>
-            <td><strong><label for="certificado_de_calibracao_paquimetro_universalN">Certificado do Paquimetro:</label><br></strong></td>
+            <td><strong><label for="certificado_de_calibracao_paquimetro_universalN">Certificado da Maquina Auxiliar:</label><br></strong></td>
             <td>    <input type="text" id="certificado_de_calibracao_paquimetro_universalN" name="certificado_de_calibracao_paquimetro_universalN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?>" ><br><br></td>
+        </tr>
+        <tr>
+            <td><strong><label for="maquina_auxiliarN">Equipamento Auxiliar:</label><br></strong></td>
+            <td>    <input type="text" id="maquina_auxiliarN" name="maquina_auxiliarN" maxlength="188"          value="<?php echo htmlspecialchars($maquina_auxiliar); ?>" ><br><br></td>
         </tr>
         <tr>
             <td><strong> <label for="termohigrometroN">Termohigrometro:</label><br></strong></td>

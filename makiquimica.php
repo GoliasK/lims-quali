@@ -19,14 +19,10 @@ if ($conn->connect_error) {
 
 $CODM   = $_POST['CODM'];
 $CODM  += 1; 
-
-
 $versao_maquinaN = $_POST['versao_maquinaN'];
 $maquina_de_ensaio_universalN = $_POST['maquina_de_ensaio_universalN'];
 $modelo_maquina_de_ensaioN = $_POST['modelo_maquina_de_ensaioN'];
 $certificado_de_calibracao_maquina_de_ensaioN = $_POST['certificado_de_calibracao_maquina_de_ensaioN'];
-$paquimetro_universalN = $_POST['paquimetro_universalN'];
-$certificado_de_calibracao_paquimetro_universalN = $_POST['certificado_de_calibracao_paquimetro_universalN'];
 $termohigrometroN    = $_POST['termohigrometroN'];
 $certificado_de_calibracao_termohigrometroN = $_POST['certificado_de_calibracao_termohigrometroN'];
 
@@ -34,8 +30,8 @@ $certificado_de_calibracao_termohigrometroN = $_POST['certificado_de_calibracao_
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO analise_quimica (CODM,    versao_maquina,    maquina_de_ensaio_universal_analise_quimica,     modelo_maquina_de_ensaio,     certificado_de_calibracao_maquina_de_ensaio,     paquimetro_universal,    certificado_de_calibracao_paquimetro_universal,    termohigrometro,    certificado_de_calibracao_termohigrometro)
-                                          VALUES ('$CODM', '$versao_maquinaN', '$maquina_de_ensaio_universalN',  '$modelo_maquina_de_ensaioN',  '$certificado_de_calibracao_maquina_de_ensaioN',  '$paquimetro_universalN', '$certificado_de_calibracao_paquimetro_universalN', '$termohigrometroN', '$certificado_de_calibracao_termohigrometroN')";
+  $sql_insert = "INSERT INTO analise_quimica (CODM,    versao_maquina,    maquina_de_ensaio_universal_analise_quimica,     modelo_maquina_de_ensaio,     certificado_de_calibracao_maquina_de_ensaio,  termohigrometro,    certificado_de_calibracao_termohigrometro)
+                                          VALUES ('$CODM', '$versao_maquinaN', '$maquina_de_ensaio_universalN',  '$modelo_maquina_de_ensaioN',  '$certificado_de_calibracao_maquina_de_ensaioN',     '$termohigrometroN', '$certificado_de_calibracao_termohigrometroN')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

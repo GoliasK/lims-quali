@@ -18,7 +18,7 @@ if ($conn->connect_error) {
 
 
 $CODM   = $_POST['CODM'];
-$CODM   = 1; 
+$CODM   += 1; 
 
 
 $versao_maquinaN = $_POST['versao_maquinaN'];

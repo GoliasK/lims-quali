@@ -34,7 +34,7 @@ $certificado_de_calibracao_termohigrometroN = $_POST['certificado_de_calibracao_
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_durezahb (CODM,    versao_maquina,    maquina_de_ensaio_universal_durometro_de_bancada_modelo,     modelo_maquina_de_ensaio,     certificado_de_calibracao_maquina_de_ensaio,     paquimetro_universal,    certificado_de_calibracao_paquimetro_universal,    termohigrometro,    certificado_de_calibracao_termohigrometro)
+  $sql_insert = "INSERT INTO ensaio_dobramento_lateral_asme (CODM,    versao_maquina,    maquina_de_ensaio_universal_ensaio_dobramento_lateral_ASME,     modelo_maquina_de_ensaio,     certificado_de_calibracao_maquina_de_ensaio,     paquimetro_universal,    certificado_de_calibracao_paquimetro_universal,    termohigrometro,    certificado_de_calibracao_termohigrometro)
                                           VALUES ('$CODM', '$versao_maquinaN', '$maquina_de_ensaio_universalN',  '$modelo_maquina_de_ensaioN',  '$certificado_de_calibracao_maquina_de_ensaioN',  '$paquimetro_universalN', '$certificado_de_calibracao_paquimetro_universalN', '$termohigrometroN', '$certificado_de_calibracao_termohigrometroN')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";

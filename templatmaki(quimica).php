@@ -23,8 +23,6 @@ $sql = "SELECT
             maquina_de_ensaio_universal_analise_quimica,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
-            paquimetro_universal,
-            certificado_de_calibracao_paquimetro_universal,
             termohigrometro,
             certificado_de_calibracao_termohigrometro
         FROM analise_quimica
@@ -44,15 +42,12 @@ if ($result && $result->num_rows > 0) {
     $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_quimica'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
     $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
     $termohigrometro                          = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
-    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_de_calibracao_maquina_de_ensaio =  $termohigrometro =
     $certificado_calibracao_termohigrometro = "";
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
@@ -252,14 +247,7 @@ table td[colspan] {
             <td><strong>Certificado de Calibração da Máquina:</strong></td>
             <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?></td>
         </tr>
-        <tr>
-            <td><strong>Paquímetro:</strong></td>
-            <td><?php echo htmlspecialchars($paquimetro_universal); ?></td>
-        </tr>
-        <tr>
-            <td><strong>Certificado de Calibração do Paquímetro:</strong></td>
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?></td>
-        </tr>
+
         <tr>
             <td><strong>Termohigrômetro:</strong></td>
             <td><?php echo htmlspecialchars($termohigrometro); ?></td>
@@ -290,16 +278,8 @@ table td[colspan] {
             <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br></td>
         </tr>
         <tr>
-            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina::</label><br></strong></td>
+            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina:</label><br></strong></td>
             <td>    <input type="text" id="certificado_de_calibracao_maquina_de_ensaioN" name="certificado_de_calibracao_maquina_de_ensaioN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>" ><br><br></td>
-        </tr>
-        <tr>
-            <td><strong><label for="paquimetro_universalN">Paquimetro:</label><br></strong></td>
-            <td>    <input type="text" id="paquimetro_universalN"   name="paquimetro_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($paquimetro_universal); ?>" ><br></td>
-        </tr>
-        <tr>
-            <td><strong><label for="certificado_de_calibracao_paquimetro_universalN">Certificado do Paquimetro:</label><br></strong></td>
-            <td>    <input type="text" id="certificado_de_calibracao_paquimetro_universalN" name="certificado_de_calibracao_paquimetro_universalN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?>" ><br><br></td>
         </tr>
         <tr>
             <td><strong> <label for="termohigrometroN">Termohigrometro:</label><br></strong></td>

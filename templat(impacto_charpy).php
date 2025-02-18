@@ -15,17 +15,7 @@ th, td {
     height: 30px;
 }
 
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
+
 input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
@@ -41,30 +31,11 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td,table th {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-    border: 1px solid #dddddd;
-    text-align: center;
-    padding: 10px;
-    height: 30px;
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
     text-align: center; /* Alinha o texto centralmente */
-}
-input[type="number"] {
-    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-     text-align: center; /*Alinha o texto centralmente */
-     align-items: center;
 }
 .titulo-destaque{
     display: flex;
@@ -232,7 +203,57 @@ if ($result_revisao) {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$database   = "maquinas";
 
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            pindulo,
+            modelo_pindulo,
+            certificado_de_calibracao_pindulo,
+            paquimetro_universal,
+            certificado_de_calibracao_paquimetro_universal,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM impacto_charpy
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = 0;
+    $pindulo                                  = $row['pindulo'];
+    $modelo_pindulo                           = $row['modelo_pindulo'];
+    $certificado_de_calibracao_pindulo           = $row['certificado_de_calibracao_pindulo'];
+    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $pindulo = $modelo_pindulo =
+    $certificado_de_calibracao_pindulo = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
 ?>
  <script>
         function calculateSumAndAverage(ids, avgId) {
@@ -332,38 +353,32 @@ oninput="if(this.value > 999999.99) this.value = 999999.99; if(this.value < 0) t
                 <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
             </tr>
         </thead>
-            <tbody>
-                <tr>
-                    <td>▪ PÍndulo   </td>
-                    <td>EQ-QS: 005:</td>
-                    <td>Modelo PAN 300JB</td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td></td>
-                    <td> Nº 8671.22</td>
-                    
-                </tr>
-                <tr>
-                    <td>▪ PaquÌmetro Universal </td>
-                    <td>EQ-QS: 08</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td></td>
-                    <td>  n° 53150. </td>
-                </tr>
-                <tr>
-                    <td>▪ Termohigrômetro </td>
-                    <td>EQ-QS: 012</td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>Certificado de Calibração n°:</td>
-                    <td></td>
-                    <td> Nº 56927. </td>
-                </tr>
+            
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($pindulo ); ?></td>
+            <td>Modelo: <?php echo htmlspecialchars($modelo_pindulo ); ?></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_pindulo ); ?></td>
+        </tr>
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($paquimetro_universal ); ?></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal ); ?></td>
+        </tr>
+        <tr>
+            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Certificado de Calibração n°</td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
+        </tr>
                 
             </tbody>
         </table>

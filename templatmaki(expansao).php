@@ -20,7 +20,7 @@ $versao_maquina_param = $conn->real_escape_string($versao_maquina_param);
 $sql = "SELECT 
             CODM,
             versao_maquina,
-            maquina_de_ensaio_universal_de_ensaio_de_tracao,
+            maquina_de_ensaio_universal_de_ensaio_de_expansao,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
@@ -41,7 +41,7 @@ if ($result && $result->num_rows > 0) {
 
     $codm                                           = $row['CODM'];
     $versao_maquina                                 = $row['versao_maquina'];
-    $maquina_de_ensaio_universal                    = $row['maquina_de_ensaio_universal_de_ensaio_de_tracao'];
+    $maquina_de_ensaio_universal                    = $row['maquina_de_ensaio_universal_de_ensaio_de_expansao'];
     $modelo_maquina_de_ensaio                       = $row['modelo_maquina_de_ensaio'];
     $certificado_de_calibracao_maquina_de_ensaio    = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal                           = $row['paquimetro_universal'];

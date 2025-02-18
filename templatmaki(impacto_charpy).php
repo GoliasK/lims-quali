@@ -40,8 +40,8 @@ if ($result && $result->num_rows > 0) {
 
     $codm                                     = $row['CODM'];
     $versao_maquina                           = 0;
-    $maquina_de_ensaio_universal              = $row['pindulo'];
-    $modelo_maquina_de_ensaio                 = $row['modelo_pindulo'];
+    $pindulo                                  = $row['pindulo'];
+    $modelo_pindulo                           = $row['modelo_pindulo'];
     $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_pindulo'];
     $paquimetro_universal                     = $row['paquimetro_universal'];
     $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
@@ -49,7 +49,7 @@ if ($result && $result->num_rows > 0) {
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
+    $codm = $versao_maquina = $pindulo = $modelo_pindulo =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
     $certificado_calibracao_termohigrometro = "";
@@ -58,7 +58,7 @@ if ($result && $result->num_rows > 0) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br"> 
 <head>
     <meta charset="UTF-8">
     <title>Atualizar Máquinas</title>
@@ -69,7 +69,7 @@ table {
 }
 th, td {
     border: 1px solid #dddddd;
-    text-align: center;
+    text-align: left;
     padding: 10px;
     height: 30px;
 }
@@ -113,7 +113,7 @@ table td {
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color:rgb(22, 20, 20); /* Defina a cor de fundo dos campos de entrada */
-    text-align: center; /* Alinha o texto centralmente */
+    text-align: left; /* Alinha o texto centralmente */
 }
 .titulo-destaque{
     display: flex;
@@ -226,7 +226,7 @@ table td[colspan] {
     </style>
 </head>
 <body>
-    <h1>Atualizar Máquinas da Analise Quimica</h1>
+    <h1>Atualizar Máquinas da Impacto Charpy</h1>
 
     <!-- Exibe os dados atuais do registro -->
     <h2>Dados Atuais</h2>
@@ -238,11 +238,11 @@ table td[colspan] {
  
         <tr>
             <td><strong>Pindulo:</strong></td>
-            <td><?php echo htmlspecialchars($maquina_de_ensaio_universal); ?></td>
+            <td><?php echo htmlspecialchars($pindulo); ?></td>
         </tr>
         <tr>
             <td><strong>Modelo Pindulo:</strong></td>
-            <td><?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?></td>
+            <td><?php echo htmlspecialchars($modelo_pindulo); ?></td>
         </tr>
         <tr>
             <td><strong>Certificado de Calibração do Pindulo:</strong></td>
@@ -266,7 +266,7 @@ table td[colspan] {
         </tr>
     </table>
 
-    <form id="pdfForm" method="POST" action="makiquimica.php" enctype="multipart/form-data">
+    <form id="pdfForm" method="POST" action="makiimpcharpy.php" enctype="multipart/form-data">
 
 
 
@@ -274,16 +274,16 @@ table td[colspan] {
         <table>
 
         <tr>
-            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina do Ensaio:</label><br></strong></td>
-            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>" ><br></td>
+            <td><strong> <label for="maquina_de_ensaio_universalN">Maquina:</label><br></strong></td>
+            <td><input type="text" id="maquina_de_ensaio_universalN"   name="maquina_de_ensaio_universalN"   maxlength="194"          value="<?php echo htmlspecialchars($pindulo); ?>" ><br></td>
         </tr>
         
         <tr>
-            <td><strong><label for="modelo_maquina_de_ensaioN">Modelo da Maquina do Ensaio:</label><br></strong></td>
-            <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>" ><br></td>
+            <td><strong><label for="modelo_maquina_de_ensaioN">Modelo da Maquina:</label><br></strong></td>
+            <td>    <input type="text" id="modelo_maquina_de_ensaioN"   name="modelo_maquina_de_ensaioN"   maxlength="194"          value="<?php echo htmlspecialchars($modelo_pindulo); ?>" ><br></td>
         </tr>
         <tr>
-            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina::</label><br></strong></td>
+            <td><strong>    <label for="certificado_de_calibracao_maquina_de_ensaioN">Certificado da Maquina:</label><br></strong></td>
             <td>    <input type="text" id="certificado_de_calibracao_maquina_de_ensaioN" name="certificado_de_calibracao_maquina_de_ensaioN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>" ><br><br></td>
         </tr>
         <tr>
@@ -307,9 +307,8 @@ table td[colspan] {
 
         <!-- Campos ocultos para enviar os dados atuais (caso precise usá-los na atualização) -->
         <input type="hidden" name="CODM" value="<?php echo htmlspecialchars($codm); ?>">
-        <input type="hidden" name="versao_maquina" value="<?php echo htmlspecialchars($versao_maquina); ?>">
-        <input type="hidden" name="maquina_de_ensaio_universal" value="<?php echo htmlspecialchars($maquina_de_ensaio_universal); ?>">
-        <input type="hidden" name="modelo_maquina_de_ensaio" value="<?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?>">
+        <input type="hidden" name="pindulo" value="<?php echo htmlspecialchars($pindulo); ?>">
+        <input type="hidden" name="modelo_pindulo" value="<?php echo htmlspecialchars($modelo_pindulo); ?>">
         <input type="hidden" name="certificado_de_calibracao_maquina_de_ensaio" value="<?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?>">
         <input type="hidden" name="paquimetro_universal" value="<?php echo htmlspecialchars($paquimetro_universal); ?>">
         <input type="hidden" name="certificado_de_calibracao_paquimetro_universal" value="<?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?>">
