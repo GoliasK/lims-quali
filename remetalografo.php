@@ -219,7 +219,7 @@ if ($result && $result->num_rows > 0) {
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
+    $certificado_calibracao_termohigrometro = $maquina_auxiliar = "";
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
@@ -227,22 +227,22 @@ if ($result && $result->num_rows > 0) {
 
 $cert1 ='Modelo: '.$modelo_maquina_de_ensaio;
 $cert3 =$certificado_de_calibracao_maquina_de_ensaio;
-$cert4 = $termohigrometro;
 $cert5 =$certificado_de_calibracao_paquimetro_universal;
 $cert6 =$certificado_de_calibracao_termohigrometro;
+
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
 $text3 ='  '. $maquina_de_ensaio_universal . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:             '. $cert3;
+$text5 ='Certificado Calibração n°:       ' . $cert3;
 $text6 ='Condições Ambientais';
-$text7 ='  '.$paquimetro_universal;
+$text7 ='   ' . $paquimetro_universal;
 $text8 ='Temperatura          22°C';
-$text9 ='Certificado Calibração n°:             '.$cert5;
+$text9 ='Certificado Calibração n°:       ' . $cert5;
 $text10 ='Umidade		50%';
-$text11 ='  Termohigrômetro '. $cert4;
-$text12 ='Certificado Calibração n°:             '.$cert6;
-$text13 ='  '.$maquina_auxiliar;
+$text11 ='   ' . $termohigrometro;
+$text12 ='Certificado Calibração n°:       ' . $cert6;
+$text13 ='   ' . $maquina_auxiliar;
 $conn->close();
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';
@@ -470,6 +470,7 @@ doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
+doc.setFontSize(9);
 doc.setFontStyle('normal');
 addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
@@ -482,7 +483,9 @@ addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text13 ?>',9, ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text11 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){
     ypagina=220;

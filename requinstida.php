@@ -224,17 +224,17 @@ if ($result && $result->num_rows > 0) {
 $cert1 = $modelo_maquina_de_ensaio;
 $cert2 =$certificado_de_calibracao_maquina_de_ensaio;
 $cert4 = $certificado_de_calibracao_termohigrometro;
-$cert5 ='C/0535/19';
+
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$text3 ='    ' . $maquina_de_ensaio_universal . $cert1;
+$text3 ='   ' . $maquina_de_ensaio_universal . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert2;
+$text5 ='Certificado Calibração n°:       '. $cert2;
 $text6 ='Condições Ambientais';
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$text11 ='    ' . $termohigrometro;
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+$text11 ='   ' . $termohigrometro;
+$text12 ='Certificado Calibração n°:       ' .$cert4;
 $traço = '-';
 $conn->close();
 function is_filled($value) {

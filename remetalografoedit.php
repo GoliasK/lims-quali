@@ -212,23 +212,7 @@ $observacao       = $_POST['observacao'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
-$text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal ' . $cert1;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert1;
-$text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
-$text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	    '.$cert3;
-$text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                    '. $cert4;
-$cert5 ='C/0535/19';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+
 
 $sql_insert = "INSERT INTO analise_metalografica (estadoSql,    COD,   versao,         id,          analise_metalografica,   revisao,      id_cod,      num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,       procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path,    observacao)
                VALUES                          ('$estadoSql', '$COD','$versao', '$ordem_servico', '$analise_metalografica','$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico',    '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path', '$observacao')";
@@ -237,10 +221,89 @@ echo "Dados inseridos com sucesso!";
 } else {
 echo "Erro ao inserir dados: " . $conn->error;
 }
+
 $conn->close();
 
+$database   = "maquinas";
 
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_analise_metalografica,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            paquimetro_universal,
+            certificado_de_calibracao_paquimetro_universal,
+            maquina_auxiliar,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM analise_metalografica
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_metalografica'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $maquina_auxiliar                         = $row['maquina_auxiliar'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = $maquina_auxiliar = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+
+
+$cert1 ='Modelo: '.$modelo_maquina_de_ensaio;
+$cert3 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert5 =$certificado_de_calibracao_paquimetro_universal;
+$cert6 =$certificado_de_calibracao_termohigrometro;
+
+$text1 = 'Equipamentos utilizados na realização dos ensaios';
+$text2 ='Condições ambientais dos ensaios';
+$text3 ='  '. $maquina_de_ensaio_universal . $cert1;
+$text4 ='Temperatura de realização do ensaio/análise';
+$text5 ='Certificado Calibração n°:       ' . $cert3;
+$text6 ='Condições Ambientais';
+$text7 ='   ' . $paquimetro_universal;
+$text8 ='Temperatura          22°C';
+$text9 ='Certificado Calibração n°:       ' . $cert5;
+$text10 ='Umidade		50%';
+$text11 ='   ' . $termohigrometro;
+$text12 ='Certificado Calibração n°:       ' . $cert6;
+$text13 ='   ' . $maquina_auxiliar;
+$conn->close();
+function is_filled($value) {
+    return $value !== null && $value !== '' && $value !== '-';
+}
 ?>
+
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -272,7 +335,7 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     doc.setFontStyle('bold'); // Define o estilo como negrito
     doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getTextWidth(parts[0]) +2; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getTextWidth(parts[0]); // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -403,7 +466,7 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Amostra: ' +<?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 2);
 addTextWithLineBreakAndStyleLimited('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + '  Análise Metalográfica', 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): '+ '  Análise Metalográfica', 10, ypagina, maxWidth, 1);
 if (ypagina < 70) {
     ypagina = 70;
 }
@@ -432,7 +495,7 @@ ypagina +=3.5;
 ypagina += 6;
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Matriz: ' + <?php echo json_encode(htmlspecialchars($matrix)); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Matriz: '+ <?php echo json_encode(htmlspecialchars($matrix)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Particularidades: ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Características: ' + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Observação: ' + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 1);
@@ -450,8 +513,8 @@ doc.setFontSize(9);
 ypagina += 6;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 4;
-addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,2);
-addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
+addTextWithLineBreakAndStyleLimited('Conclusão:<?php echo $conclusao ?>', 9,ypagina, maxWidth,2);
+addTextWithLineBreakAndStyleLimited('Comentarios:<?php echo $comentarios ?>',9,ypagina, maxWidth, 2);
 if(ypagina+6 < 179){
     ypagina = 179;
 }
@@ -462,6 +525,7 @@ doc.setFontStyle('bold');
 doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
+doc.setFontSize(9);
 doc.setFontStyle('normal');
 addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
@@ -474,7 +538,9 @@ addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
 addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text13 ?>',9, ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text11 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){
     ypagina=220;

@@ -216,24 +216,76 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
+
+
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_ensaio_achatamento	,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            paquimetro_universal,
+            termohigrometro,
+            certificado_de_calibracao_paquimetro_universal,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM ensaio_achatamento
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $certificado_de_calibracao_maquina_de_ensaio      = $row['certificado_de_calibracao_maquina_de_ensaio'];                   
+    $maquina_de_ensaio_universal_ensaio_achatamento   = $row['maquina_de_ensaio_universal_ensaio_achatamento'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal   = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro        = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $pindulo = $modelo_pindulo =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+$cert1 =' ' . $modelo_maquina_de_ensaio; 
+$cert3 =$certificado_de_calibracao_paquimetro_universal;
+
+$cert5 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert6 =$certificado_de_calibracao_termohigrometro;
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS:0020 ';
-$text3 ='    Máquina Universal de Ensaio de Tração   ' ;
-$fabricante = 'Fabricante Wolpert-Werke GMBH TestA 600KN ';
+$text3 ='   ' . $maquina_de_ensaio_universal_ensaio_achatamento . '   ' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert1;
+$text5 ='Certificado Calibração n°:       ' . $cert5;
 $text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
+$text7 ='    ' . $paquimetro_universal;
 $text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	    '.$cert3;
 $text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                    '. $cert4;
-$cert5 ='C/0535/19';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+$text12 ='Certificado Calibração n°:       ' . $cert3;
+$text13 ='    ' . $termohigrometro;
+$text14 ='Certificado Calibração n°:       ' . $cert6;
 $conn->close();
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';
@@ -459,20 +511,19 @@ addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3 ?>', 9, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $fabricante ?>',9, ypagina,maxWidth);
-addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
+addNTextWithLineBreak('<?php echo $text4 ?>',118, ypagina, maxWidth);
+addTextWithLineBreakLimited('<?php echo $text3 ?>', 9, ypagina,116,4);
 addNTextWithLineBreak('<?php echo $text5 ?>', 9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text12 ?>',  9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text9 ?>',  9,  ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text13 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text14 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){
     ypagina=220;
 }

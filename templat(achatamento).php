@@ -203,23 +203,23 @@ $ronn = new mysqli($servername, $username, $password, $database);
 if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);
 }
-
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
-$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
 $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'analise_macrografica'
 $sql = "SELECT 
             CODM,
             versao_maquina,
-            maquina_de_ensaio_universal_durometro_de_bancada_modelo,
+            maquina_de_ensaio_universal_ensaio_achatamento	,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
+            termohigrometro,
             certificado_de_calibracao_paquimetro_universal,
             termohigrometro,
             certificado_de_calibracao_termohigrometro
-        FROM ensaio_durezahb
+        FROM ensaio_achatamento
         
         ORDER BY CODM DESC
         LIMIT 1";
@@ -232,14 +232,13 @@ if ($result && $result->num_rows > 0) {
     $row = $result->fetch_assoc();
 
     $codm                                     = $row['CODM'];
-    $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_universal_durometro_de_bancada_modelo              = $row['maquina_de_ensaio_universal_durometro_de_bancada_modelo'];
+    $certificado_de_calibracao_maquina_de_ensaio      = $row['certificado_de_calibracao_maquina_de_ensaio'];                   
+    $maquina_de_ensaio_universal_ensaio_achatamento   = $row['maquina_de_ensaio_universal_ensaio_achatamento'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal   = $row['certificado_de_calibracao_paquimetro_universal'];
     $termohigrometro                          = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+    $certificado_de_calibracao_termohigrometro        = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_de_bancada_modelo = $modelo_maquina_de_ensaio =
@@ -288,7 +287,7 @@ if ($result && $result->num_rows > 0) {
         </thead>
         <tbody>
         <tr>
-            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_durometro_de_bancada_modelo ); ?></td>
+            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_ensaio_achatamento ); ?></td>
             <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
         </tr>
         <tr>

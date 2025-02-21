@@ -190,19 +190,69 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_durometro_vickers_marca_microtest,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM ensaio_durezahrc
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_durometro_vickers_marca_microtest              = $row['maquina_de_ensaio_durometro_vickers_marca_microtest'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_durometro_vickers_marca_microtest = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+
+$cert1 =' ' . $modelo_maquina_de_ensaio;
+$cert2 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert5 =$certificado_de_calibracao_termohigrometro;
+
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS 002: Modelo: Fixo-Test 737L';
-$cert5 ='C/0535/19';
-$text3 ='   Durômetro de Bancada ' . $cert1;
+$text3 ='   ' . $maquina_de_ensaio_durometro_vickers_marca_microtest . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:          '. $cert5;
+$text5 ='Certificado Calibração n°:       ' . $cert2;
 $text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Termohigrômetro:                  ' .$cert2;
+$text7 ='   ' . $termohigrometro;
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+$text12 ='Certificado Calibração n°:       ' . $cert5;
 $conn->close();
 
 $superficiem = $_POST['superficiem'];

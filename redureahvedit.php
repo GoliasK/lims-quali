@@ -172,27 +172,88 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
+$database   = "maquinas";
+
+$ronn = new mysqli($servername, $username, $password, $database);
+if ($ronn->connect_error) {
+    die("Connection failed: " . $ronn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_durometro_vickers_marca_microtest,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM ensaio_durezahv
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $ronn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                     = $row['CODM'];
+    $versao_maquina                           = $row['versao_maquina'];
+    $maquina_de_ensaio_universal_durometro_vickers_marca_microtest              = $row['maquina_de_ensaio_universal_durometro_vickers_marca_microtest'];
+    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $termohigrometro                          = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_vickers_marca_microtest = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $termohigrometro =
+    $certificado_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = "";
+    echo "<p>Registro não encontrado.</p>";
+}
+
+$cert1 = ' ' . $modelo_maquina_de_ensaio;
+$cert2 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert5 =$certificado_de_calibracao_termohigrometro;
+
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS 002: Modelo: Fixo-Test 737L';
-$cert5 ='C/0535/19';
-$text3 ='   Durômetro de Bancada ' . $cert1;
+$text3 ='   ' . $maquina_de_ensaio_universal_durometro_vickers_marca_microtest . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:         '. $cert5;
+$text5 ='Certificado Calibração n°:       ' . $cert2;
 $text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Termohigrômetro:                  ' .$cert2;
+$text7 ='   ' . $termohigrometro;
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+$text12 ='Certificado Calibração n°:       ' .$cert5;
 $conn->close();
 
 $superficiem = $_POST['superficiem'];
+$sponton = $_POST['sponton'];
+
+// Calculate the value for medios
 $medios = ($superficie1 + $superficie2 + $superficie3) / 3;
 
+
+
+// Calculate the value for pontons
 $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
 
+
+
+function is_filled($value) {
+    return $value !== null && $value !== '' && $value !== '-';
+}
 ?>
+
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -202,7 +263,6 @@ $pontons = $superficie1 + $superficie2 + $superficie3  + $sponton;
   <input type="file" id="imagem_usuario" onchange="converterImagem()">
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
- 
   <script>
     function converterImagem(){
 function tratarValor(valor) {
@@ -225,7 +285,7 @@ function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
     doc.setFontStyle('bold'); // Define o estilo como negrito
     doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
     doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15; // Define a posição X para a segunda parte
+    var secondPartX = x + doc.getTextWidth(parts[0]); // Define a posição X para a segunda parte
     var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
     for (var i = 0; i < textLines.length; i++) {
         if (i > 0) {
@@ -279,26 +339,42 @@ function addNTextWithLineBreak(text, x, y, maxWidth) {
     }
 }
 function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
+    var parts = text.split(/:(.+)/); // Divide a string no primeiro ':'
     if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
+        parts.push('');  // Garante que existam duas partes
     }
+
     doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
+    var title = parts[0] + ':'; 
+    doc.text(title, x, y);
+
     doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
+    
+    // Calcula a largura do título em unidades de string e converte para posição real
+    var titleWidth = doc.getTextWidth(title)
+    
+    // Ajusta a posição da segunda parte do texto para seguir imediatamente após o título
+    var secondPartX = x + titleWidth + 2; 
+    var availableWidth = maxWidth - secondPartX; 
+
+    var textLines = doc.splitTextToSize(parts[1], availableWidth);
+    var linesToAdd = Math.min(textLines.length, maxLines); // Limita as linhas a serem adicionadas
+
     for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y +=4.5;
-            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
+        if (i === 0) {
+            // Primeira linha continua na mesma linha do título
+            doc.text(textLines[i], secondPartX, y);
+        } else {
+            // Linhas seguintes começam na margem inicial
+            y += 4.5;
+            doc.text(textLines[i], x, y);
         }
-        doc.text(textLines[i], secondPartX, y);
-        secondPartX = 10; // Redefine x para a margem inicial após a primeira linha
     }
-    ypagina += (4.5 * linesToAdd);
+
+    ypagina += (4.5 * linesToAdd); // Atualiza a posição da página corretamente
 }
+
+
 
 
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
@@ -340,7 +416,7 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Amostra: '+ <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 3);
 addTextWithLineBreakAndStyleLimited('Material: '+ <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 2);
 addTextWithLineBreakAndStyleLimited('Fornecedor: '+ <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+' Ensaio de Microdureeza Vickers (HV)', 10, ypagina, maxWidth, 3);
+addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + '    Ensaio de Microdureeza Vickers (HV)', 10, ypagina, maxWidth, 3);
 if (ypagina < 87) {
     ypagina = 87;
 }

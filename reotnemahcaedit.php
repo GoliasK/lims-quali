@@ -203,23 +203,7 @@ switch ($prioridade1) {
 }
 $image_date = base64_encode(file_get_contents($image_path));
 
-$text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$cert1 = 'EQ-QS: 006 Modelo: UPB-20 ';
-$text3 ='    Máquina de Ensaio Universal ' . $cert1;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:           '. $cert1;
-$text6 ='Condições Ambientais';
-$cert2 ='EQ-QS: 008';
-$text7 ='    Paquímetro Universal:            ' .$cert2;
-$text8 ='Temperatura          22°C';
-$cert3 ='35929';
-$text9 = 'Certificado Calibração n°	    '.$cert3;
-$text10 ='Umidade		50%';
-$cert4 = 'EQ-QS: 012';
-$text11 ='    Termohigrômetro                    '. $cert4;
-$cert5 ='C/0535/19';
-$text12 ='Certificado Calibração n°	   ' .$cert5;
+
 
 $sql_insert = "INSERT INTO ensaio_achatamento_reverso  (estadoSql,    COD,   versao,         id,          ensaio_achatamento_reverso,   revisao,      id_cod,      num_relatorio,         procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path    )
                VALUES                               ('$estadoSql', '$COD','$versao', '$ordem_servico', '$ensaio_achatamento_reverso','$revisao', '$cliente_id', '$num_relatorio',      '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path')";
@@ -230,8 +214,86 @@ echo "Erro ao inserir dados: " . $conn->error;
 }
 $conn->close();
 
+$database   = "maquinas";
+
+$conn = new mysqli($servername, $username, $password, $database);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
+$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
+$versao_maquina_param = $conn->real_escape_string($versao_maquina_param);
+
+// Query para buscar o registro atual na tabela 'analise_macrografica'
+$sql = "SELECT 
+            CODM,
+            versao_maquina,
+            maquina_de_ensaio_universal_ensaio_achatamento_reverso,
+            modelo_maquina_de_ensaio,
+            certificado_de_calibracao_maquina_de_ensaio,
+            paquimetro_universal,
+            certificado_de_calibracao_paquimetro_universal,
+            termohigrometro,
+            certificado_de_calibracao_termohigrometro
+        FROM ensaio_achatamento_reverso
+        
+        ORDER BY CODM DESC
+        LIMIT 1";
+
+
+$result = $conn->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    // Se encontrou, armazena os dados do registro
+    $row = $result->fetch_assoc();
+
+    $codm                                           = $row['CODM'];
+    $versao_maquina                                 = $row['versao_maquina'];
+    $maquina_de_ensaio_universal                    = $row['maquina_de_ensaio_universal_ensaio_achatamento_reverso'];
+    $modelo_maquina_de_ensaio                       = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio    = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $paquimetro_universal                           = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                                = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro      = $row['certificado_de_calibracao_termohigrometro'];
+} else {
+    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
+    $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
+    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
+    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
+    $certificado_de_calibracao_termohigrometro = "";
+    
+
+    echo "<p>Registro não encontrado.</p>";
+}
+$cert1 = $certificado_de_calibracao_maquina_de_ensaio;
+$cert2 =' ' . $modelo_maquina_de_ensaio;
+$cert3 =$certificado_de_calibracao_paquimetro_universal;
+$cert5 =$certificado_de_calibracao_termohigrometro;
+
+
+$text1 = 'Equipamentos utilizados na realização dos ensaios';
+$text2 ='Condições ambientais dos ensaios';
+$text3 ='   ' . $maquina_de_ensaio_universal . $cert2;
+$text4 ='Temperatura de realização do ensaio/análise';
+$text5 ='Certificado Calibração n°:           '. $cert1;
+$text6 ='Condições Ambientais';
+$text7 ='   ' . $paquimetro_universal;
+$text8 ='Temperatura          22°C';
+$text9 = 'Certificado Calibração n°:       ' . $cert3;
+$text10 ='Umidade		50%';
+$text11 ='   ' . $termohigrometro;
+$text12 ='Certificado Calibração n°:       ' . $cert5;
+
+$conn->close();
+function is_filled($value) {
+    return $value !== null && $value !== '' && $value !== '-';
+}
+
 
 ?>
+
   <div id="header">
     <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
     <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
@@ -449,10 +511,11 @@ doc.setFontStyle('bold');
 addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
-doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
+doc.setFontStyle('normal'); 
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+  addNTextWithLineBreak('<?php echo $text4 ?>',118, ypagina, maxWidth);
+  addTextWithLineBreakLimited('<?php echo $text3 ?>', 9, ypagina,110,4);
+  addNTextWithLineBreak('<?php echo $text6 ?>',118, ypagina,maxWidth);
 addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');

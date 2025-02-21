@@ -247,23 +247,22 @@ if ($result && $result->num_rows > 0) {
     echo "<p>Registro não encontrado.</p>";
 }
 $cert1 =$modelo_pindulo; 
-$cert2 =$modelo_pindulo;
 $cert3 =$certificado_de_calibracao_paquimetro_universal;
-$cert4 = 'EQ-QS: 012';
 $cert5 =$certificado_de_calibracao_maquina_de_ensaio;
-$cert6 ='Nº 56927.';
+$cert6 =$certificado_de_calibracao_termohigrometro;
+
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
 $text2 ='Condições ambientais dos ensaios';
-$text3 ='   ' . $pindulo . '   ' . $cert1;
+$text3 ='   ' . $pindulo . ' ' . $cert1;
 $text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:       '. $cert5;
+$text5 ='Certificado Calibração n°:       ' . $cert5;
 $text6 ='Condições Ambientais';
-$text7 ='    ' . $paquimetro_universal;
+$text7 ='   ' . $paquimetro_universal;
 $text8 ='Temperatura          22°C';
 $text10 ='Umidade		50%';
-$text12 ='Certificado Calibração n°	' .$cert3;
-$text13 ='    ' . $termohigrometro;
-$text14 ='Certificado de Calibração        '. $cert6;
+$text12 ='Certificado Calibração n°:       ' . $cert3;
+$text13 ='   ' . $termohigrometro;
+$text14 ='Certificado Calibração n°:       ' . $cert6;
 $conn->close();
 
 $medios = ($impaccp1 + $impaccp2 + $impaccp3) / 3;

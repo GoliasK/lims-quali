@@ -25,6 +25,7 @@ $sql = "SELECT
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
             certificado_de_calibracao_paquimetro_universal,
+            maquina_auxiliar,
             termohigrometro,
             certificado_de_calibracao_termohigrometro
         FROM analise_metalografica
@@ -54,7 +55,7 @@ if ($result && $result->num_rows > 0) {
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
+    $certificado_calibracao_termohigrometro = $maquina_auxiliar = "";
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
@@ -260,6 +261,10 @@ table td[colspan] {
         <tr>
             <td><strong>Certificado de Calibração do Maquina Auxiliar:</strong></td>
             <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal); ?></td>
+        </tr>
+        <tr>
+            <td><strong>Equipamento Auxiliar:</strong></td>
+            <td><?php echo htmlspecialchars($maquina_auxiliar); ?></td>
         </tr>
         <tr>
             <td><strong>Termohigrômetro:</strong></td>
