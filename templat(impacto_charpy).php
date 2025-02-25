@@ -236,14 +236,14 @@ if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
     $row = $result->fetch_assoc();
 
-    $codm                                     = $row['CODM'];
-    $versao_maquina                           = 0;
-    $pindulo                                  = $row['pindulo'];
-    $modelo_pindulo                           = $row['modelo_pindulo'];
-    $certificado_de_calibracao_pindulo           = $row['certificado_de_calibracao_pindulo'];
-    $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
-    $termohigrometro                          = $row['termohigrometro'];
+    $codm                              = $row['CODM'];
+    $versao_maquina                    = 0;
+    $pindulo                           = $row['pindulo'];
+    $modelo_pindulo                    = $row['modelo_pindulo'];
+    $certificado_de_calibracao_pindulo = $row['certificado_de_calibracao_pindulo'];
+    $paquimetro_universal              = $row['paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
+    $termohigrometro                   = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem

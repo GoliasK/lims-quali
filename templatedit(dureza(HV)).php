@@ -166,10 +166,10 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
-                FROM ensaio_durezahb 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahv, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
+                FROM ensaio_durezahv 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahb WHERE id = '$ordem_servico')";
+                AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahv WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -199,7 +199,7 @@ if ($result_revisao) {
         $superficie2 =  substituir_php_por_hifen($row['superficie2']);
         $superficie3 =  substituir_php_por_hifen($row['superficie3']);
         $superficiem =  substituir_php_por_hifen($row['superficiem']);
-        $ensaio_durezahb  =$row['ensaio_durezahb'];
+        $ensaio_durezahv  =$row['ensaio_durezahv'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
@@ -341,13 +341,13 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         // Se encontrou, armazena os dados do registro
         $row = $result->fetch_assoc();
     
-        $codm                                     = $row['CODM'];
-        $versao_maquina                           = $row['versao_maquina'];
-        $maquina_de_ensaio_universal_durometro_vickers_marca_microtest              = $row['maquina_de_ensaio_universal_durometro_vickers_marca_microtest'];
-        $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-        $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
-        $termohigrometro                          = $row['termohigrometro'];
-        $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+        $codm                     = $row['CODM'];
+        $versao_maquina           = $row['versao_maquina'];
+        $maquina_de_ensaio_universal_durometro_vickers_marca_microtest = $row['maquina_de_ensaio_universal_durometro_vickers_marca_microtest'];
+        $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
+        $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
+        $termohigrometro          = $row['termohigrometro'];
+        $certificado_de_calibracao_termohigrometro = $row['certificado_de_calibracao_termohigrometro'];
     } else {
         // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
         $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_vickers_marca_microtest = $modelo_maquina_de_ensaio =

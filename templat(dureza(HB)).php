@@ -237,9 +237,9 @@ if ($result && $result->num_rows > 0) {
 
     $codm                                     = $row['CODM'];
     $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_universal_durometro_de_bancada_modelo              = $row['maquina_de_ensaio_universal_durometro_de_bancada_modelo'];
+    $maquina_de_ensaio_universal_durometro_de_bancada_modelo  = $row['maquina_de_ensaio_universal_durometro_de_bancada_modelo'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio              = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $termohigrometro                          = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
@@ -362,7 +362,7 @@ if ($result && $result->num_rows > 0) {
         <tr>
             <td>Certificado de Calibração n°</td>
             
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio	 ); ?></td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio ); ?></td>
         </tr>
 
         <tr>

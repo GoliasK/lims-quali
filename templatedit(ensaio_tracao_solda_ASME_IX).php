@@ -362,13 +362,13 @@ if ($result_revisao) {
      // Se encontrou, armazena os dados do registro
      $row = $result->fetch_assoc();
  
-     $codm                                     = $row['CODM'];
-     $versao_maquina                           = $row['versao_maquina'];
-     $maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix              = $row['maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix'];
-     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-     $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+     $codm                     = $row['CODM'];
+     $versao_maquina           = $row['versao_maquina'];
+     $maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix = $row['maquina_de_ensaio_universal_ensaio_tracao_solda_asme_ix'];
+     $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
+     $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
      $paquimetro_universal                     = $row['paquimetro_universal'];
-     $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+     $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
      $termohigrometro                          = $row['termohigrometro'];
      $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
  } else {

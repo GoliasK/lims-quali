@@ -12,20 +12,10 @@ th, td {
     border: 1px solid #dddddd;
     text-align: center;
     padding: 10px;
-    height: 30px; 
+    height: 30px;
 }
 
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
+
 input[type="number"] {
     width: 55px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
@@ -41,30 +31,11 @@ body {
     padding: 0;
     background-color: #f0f0f0; /* Defina a cor de fundo da página */
 }
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td,table th {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-    border: 1px solid #dddddd;
-    text-align: center;
-    padding: 10px;
-    height: 30px;
-}
+
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
     background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
     text-align: center; /* Alinha o texto centralmente */
-}
-input[type="number"] {
-    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-     text-align: center; /*Alinha o texto centralmente */
-     align-items: center;
 }
 .titulo-destaque{
     display: flex;
@@ -372,14 +343,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         // Se encontrou, armazena os dados do registro
         $row = $result->fetch_assoc();
     
-        $codm                                     = $row['CODM'];
-        $versao_maquina                           = 0;
-        $pindulo                                  = $row['pindulo'];
-        $modelo_pindulo                           = $row['modelo_pindulo'];
-        $certificado_de_calibracao_pindulo           = $row['certificado_de_calibracao_pindulo'];
-        $paquimetro_universal                     = $row['paquimetro_universal'];
-        $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
-        $termohigrometro                          = $row['termohigrometro'];
+        $codm              = $row['CODM'];
+        $versao_maquina    = 0;
+        $pindulo           = $row['pindulo'];
+        $modelo_pindulo    = $row['modelo_pindulo'];
+        $certificado_de_calibracao_pindulo = $row['certificado_de_calibracao_pindulo'];
+        $paquimetro_universal = $row['paquimetro_universal'];
+        $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
+        $termohigrometro    = $row['termohigrometro'];
         $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
     } else {
         // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem

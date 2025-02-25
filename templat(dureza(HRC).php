@@ -191,7 +191,7 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 1; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao FROM ensaio_durezahb WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao FROM ensaio_durezahrc     WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -241,11 +241,11 @@ if ($result && $result->num_rows > 0) {
 
     $codm                                     = $row['CODM'];
     $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_durometro_vickers_marca_microtest              = $row['maquina_de_ensaio_durometro_vickers_marca_microtest'];
+    $maquina_de_ensaio_durometro_vickers_marca_microtest = $row['maquina_de_ensaio_durometro_vickers_marca_microtest'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio         = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $termohigrometro                          = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+    $certificado_de_calibracao_termohigrometro           = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_durometro_vickers_marca_microtest = $modelo_maquina_de_ensaio =

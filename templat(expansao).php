@@ -233,11 +233,11 @@ if ($result && $result->num_rows > 0) {
 
     $codm                                     = $row['CODM'];
     $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_universal_de_ensaio_de_expansao              = $row['maquina_de_ensaio_universal_de_ensaio_de_expansao'];
+    $maquina_de_ensaio_universal_de_ensaio_de_expansao = $row['maquina_de_ensaio_universal_de_ensaio_de_expansao'];
     $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio       = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
+    $certificado_de_calibracao_paquimetro_universal    = $row['certificado_de_calibracao_paquimetro_universal'];
     $termohigrometro                          = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {

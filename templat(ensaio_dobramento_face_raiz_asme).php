@@ -278,7 +278,7 @@ if ($result && $result->num_rows > 0) {
             
             </table>
             <table>
-                    <th>CP’s</th>
+                    <th>CP's</th>
                     <th>Tipo de Dobramento</th>
                     <th>Dimensões (mm)</th>
                     <th>Diâmetro do cutelo (mm)</th>
