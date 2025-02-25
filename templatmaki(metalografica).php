@@ -55,7 +55,7 @@ if ($result && $result->num_rows > 0) {
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = $maquina_auxiliar = "";
+    $certificado_calibracao_termohigrometro = $maquina_auxiliar =
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }

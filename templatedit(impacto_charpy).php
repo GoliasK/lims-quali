@@ -357,8 +357,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         $codm = $versao_maquina = $pindulo = $modelo_pindulo =
         $certificado_de_calibracao_pindulo = $paquimetro_universal =
         $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-        $certificado_calibracao_termohigrometro = "";
-        $certificado_de_calibracao_termohigrometro = "";
+        $certificado_calibracao_termohigrometro = $certificado_de_calibracao_termohigrometro = "";
         echo "<p>Registro não encontrado.</p>";
     }
 ?>

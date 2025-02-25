@@ -218,7 +218,7 @@ if ($ronn->connect_error) {
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
 $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 
-// Query para buscar o registro atual na tabela 'analise_macrografica'
+// Query para buscar o registro atual na tabela 'ensaio_durezahrc'
 $sql = "SELECT 
             CODM,
             versao_maquina,
@@ -239,19 +239,19 @@ if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
     $row = $result->fetch_assoc();
 
-    $codm                                     = $row['CODM'];
-    $versao_maquina                           = $row['versao_maquina'];
+    $codm            = $row['CODM'];
+    $versao_maquina  = $row['versao_maquina'];
     $maquina_de_ensaio_durometro_vickers_marca_microtest = $row['maquina_de_ensaio_durometro_vickers_marca_microtest'];
-    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio         = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $termohigrometro                          = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro           = $row['certificado_de_calibracao_termohigrometro'];
+    $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
+    $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
+    $termohigrometro = $row['termohigrometro'];
+    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_durometro_vickers_marca_microtest = $modelo_maquina_de_ensaio =
-    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
+    $codm = $versao_maquina = $maquina_de_ensaio_durometro_vickers_marca_microtest = 
+    $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = 
+    $paquimetro_universal =   $certificado_de_calibracao_paquimetro_universal = 
+    $termohigrometro = $certificado_calibracao_termohigrometro = 
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }

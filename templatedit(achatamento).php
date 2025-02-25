@@ -250,21 +250,21 @@ if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
     $row = $result->fetch_assoc();
 
-    $codm                                     = $row['CODM'];
-    $versao_maquina                           = $row['versao_maquina'];
+    $codm = $row['CODM'];
+    $versao_maquina = $row['versao_maquina'];
     $maquina_de_ensaio_universal_ensaio_achatamento = $row['maquina_de_ensaio_universal_ensaio_achatamento'];
-    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
+    $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
     $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $paquimetro_universal                     = $row['paquimetro_universal'];
+    $paquimetro_universal = $row['paquimetro_universal'];
     $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
-    $termohigrometro                          = $row['termohigrometro'];
+    $termohigrometro = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_achatamento = $modelo_maquina_de_ensaio =
-    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
+    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_achatamento = 
+    $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = 
+    $paquimetro_universal = $certificado_de_calibracao_paquimetro_universal = 
+    $termohigrometro = $certificado_calibracao_termohigrometro =
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
@@ -398,7 +398,6 @@ if ($result && $result->num_rows > 0) {
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select></td><br>
-
             <td> <select id="prioridade4Input" name="prioridade4" >
             <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
                 <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>

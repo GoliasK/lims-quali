@@ -248,10 +248,10 @@ if ($result && $result->num_rows > 0) {
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_dobramento_lateral_ASME = $modelo_maquina_de_ensaio =
-    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
+    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_dobramento_lateral_ASME = 
+    $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = 
+    $paquimetro_universal = $certificado_de_calibracao_paquimetro_universal = 
+    $termohigrometro = $certificado_calibracao_termohigrometro =
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 } 

@@ -367,10 +367,10 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
     } else {
         // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-        $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_de_bancada_modelo = $modelo_maquina_de_ensaio =
-        $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-        $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-        $certificado_calibracao_termohigrometro = "";
+        $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_de_bancada_modelo = 
+        $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = 
+        $paquimetro_universal = $certificado_de_calibracao_paquimetro_universal = 
+        $termohigrometro = $certificado_calibracao_termohigrometro = 
         $certificado_de_calibracao_termohigrometro = "";
         echo "<p>Registro não encontrado.</p>";
     }
@@ -410,7 +410,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
 <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
 <label for="endereco">Endereço:</label>
-<input type="text" id="endereco" name="endereco" maxlength="196"  value="<?php echo $endereco ?>" required><br>
+<input type="text" id="endereco" name="endereco"     maxlength="196"  value="<?php echo $endereco ?>" required><br>
 <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
 <h2>Teste Solicitado</h2>  
 <p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Dureza Brinell (HBw)</p>
@@ -526,47 +526,47 @@ oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.va
 </div>
 <tbody>
     <tr>
-<td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-<td> <select id="procedimentInput"    name="procediment" >
-<option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
-<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-<option value="4">4</option>
-<option value="5">5</option>
-</select></td><br>
-<td> <select id="prioridade1Input" name="prioridade1" >
-<option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
-<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-<option value="4">4</option>
-<option value="5">5</option>
-</select></td><br>
-<td> <select id="prioridade2Input" name="prioridade2" >
-<option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
-<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-<option value="4">4</option>
-<option value="5">5</option>
-</select></td><br>
-<td> <select id="prioridade3Input" name="prioridade3" >
-<option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-<option value="4">4</option>
-<option value="5">5</option>
-</select></td><br>
-<td> <select id="prioridade4Input" name="prioridade4" >
-<option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
-<option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-<option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-<option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-<option value="4">4</option>
-<option value="5">5</option>
-</select></td>
+    <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
+    <td> <select id="procedimentInput"    name="procediment" >
+    <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
+    <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+    <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+    <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    </select></td><br>
+    <td> <select id="prioridade1Input" name="prioridade1" >
+    <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+    <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+    <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+    <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    </select></td><br>
+    <td> <select id="prioridade2Input" name="prioridade2" >
+    <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
+    <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+    <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+    <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    </select></td><br>
+    <td> <select id="prioridade3Input" name="prioridade3" >
+    <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
+    <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+    <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+    <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    </select></td><br>
+    <td> <select id="prioridade4Input" name="prioridade4" >
+    <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
+    <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+    <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+    <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    </select></td>
     </tr>
   
 </tbody>
