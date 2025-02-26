@@ -211,7 +211,7 @@ if ($ronn->connect_error) {
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
 $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 
-// Query para buscar o registro atual na tabela 'analise_macrografica'
+// Query para buscar o registro atual na tabela 'ensaio_achatamento_reverso'
 $sql = "SELECT 
             CODM,
             versao_maquina,
