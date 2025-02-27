@@ -320,7 +320,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
     $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
     
-    // Query para buscar o registro atual na tabela 'analise_macrografica'
+    // Query para buscar o registro atual na tabela 'ensaio_durezahv'
     $sql = "SELECT 
                 CODM,
                 versao_maquina,
@@ -567,11 +567,9 @@ oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.va
         </tr>
     </tbody>
 </table>
-<h4>
-    Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
-</h4>
-<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
 
+<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
+  
 <button class="bts" type="submit" name="submit">Cadastrar</button>
 </form>
 </div>

@@ -168,7 +168,7 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $analise_macrografica = $row['analise_macrografica'];
+    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
@@ -405,13 +405,12 @@ if ($result && $result->num_rows > 0) {
             <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
             <td>"Leonardo Martins T.<br>Técnico de Laboratório"</td>
             <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
-        </tr>
+        </tr>                                                                   
     </tbody>
 </table>
 
-<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
-</h4>
-<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
+<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
+                         
 <button class="bts" type="submit" name="submit">Cadastrar</button>
 </form>
 </div>

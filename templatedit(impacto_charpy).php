@@ -321,7 +321,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
     $versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
     $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
     
-    // Query para buscar o registro atual na tabela 'analise_macrografica'
+    // Query para buscar o registro atual na tabela 'impacto_charpy'
     $sql = "SELECT 
                 CODM,
                 pindulo,
@@ -343,14 +343,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         // Se encontrou, armazena os dados do registro
         $row = $result->fetch_assoc();
     
-        $codm              = $row['CODM'];
-        $versao_maquina    = 0;
-        $pindulo           = $row['pindulo'];
-        $modelo_pindulo    = $row['modelo_pindulo'];
+        $codm    = $row['CODM'];
+        $versao_maquina = 0;
+        $pindulo = $row['pindulo'];
+        $modelo_pindulo = $row['modelo_pindulo'];
         $certificado_de_calibracao_pindulo = $row['certificado_de_calibracao_pindulo'];
         $paquimetro_universal = $row['paquimetro_universal'];
         $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
-        $termohigrometro    = $row['termohigrometro'];
+        $termohigrometro = $row['termohigrometro'];
         $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
     } else {
         // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
@@ -585,11 +585,9 @@ oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.va
         </tr>
     </tbody>
 </table>
-<h4>
-    Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
-</h4>
-<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
 
+<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
+  
 <button class="bts" type="submit" name="submit">Cadastrar</button>
 </form>
 </div>

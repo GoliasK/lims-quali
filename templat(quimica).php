@@ -299,8 +299,7 @@ if ($result && $result->num_rows > 0) {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
-    $certificado_de_calibracao_termohigrometro = "";
+    $certificado_calibracao_termohigrometro = $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
 ?>
@@ -604,11 +603,8 @@ if ($result && $result->num_rows > 0) {
     </tbody>
 </table>
 
-    <h4>
-        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.																	
-    </h4>
-
-<h5>'Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h5>
+<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
+  
 
 <button class="bts" type="submit" name="submit">Cadastrar</button>
     </form>
