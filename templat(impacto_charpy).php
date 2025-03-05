@@ -17,7 +17,7 @@ th, td {
 
 
 input[type="number"] {
-    width: 55px; /* Define a largura desejada */
+    width: 80px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
@@ -313,21 +313,21 @@ if ($result && $result->num_rows > 0) {
                         <th>ESPECIFICADO <br>MINIMO <br>(Joules)  </th>
                     </tr>
                     <tr>
-<th><input type="number" id="nimpacset" name="impacset" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
-oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
-oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
-oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="6"   placeholder="-" step="0.001"max="999.99" 
-oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td>
-<th><input type="number" id="nimpacmed" name="impacmed" maxlength="6"   placeholder="-" step="0.001" readonly></th>
+<th><input type="number" id="nimpacset" name="impacset" maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpaccp1" name="impaccp1" maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpaccp2" name="impaccp2" maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpaccp3" name="impaccp3" maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+<th><input type="number" id="nimpacmed" name="impacmed" maxlength="7"   placeholder="-" step="0.001" readonly></th>
 <th>
-    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="6"    placeholder="-" step="0.001"max="9999.99" 
+    <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp" name="largcp" maxlength="7"    placeholder="-" step="0.001"max="9999.99" 
     oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="6"    placeholder="-" step="0.001"max="9999.99" 
+    <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp" name="compcp" maxlength="7"    placeholder="-" step="0.001"max="9999.99" 
     oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="6"    placeholder="-" step="0.001"max="9999.99" 
+    <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp"  name="altcp"  maxlength="7"    placeholder="-" step="0.001"max="9999.99" 
     oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
 </th> 
 <th><input type="number" id="nimpacesp" name="impacesp" maxlength="9"   placeholder="-" step="0.001"max="999999.99" 

@@ -319,14 +319,14 @@ if ($result && $result->num_rows > 0) {
                 
                 <tr>
                     <td>Obtido.</td>
-                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia"maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento" maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Alongamento"        name="Alongamento"       maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-                    <td><input type="number" id="Reducao_Area"       name="Reducao_Area"      maxlength="6"     placeholder="-" step="0.001"  max="999.99" 
-                    oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia"maxlength="7"     placeholder="-" step="0.001"  max="9999.99" 
+                    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento" maxlength="7"     placeholder="-" step="0.001"  max="9999.99" 
+                    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Alongamento"        name="Alongamento"       maxlength="7"     placeholder="-" step="0.001"  max="9999.99" 
+                    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+                    <td><input type="number" id="Reducao_Area"       name="Reducao_Area"      maxlength="7"     placeholder="-" step="0.001"  max="9999.99" 
+                    oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
                 </tr>
             </table>
     

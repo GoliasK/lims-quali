@@ -77,14 +77,13 @@ $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
-$prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
+$prioridade3 = $_POST['prioridade3'];                                                       
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
 echo "procedimento: "           . $procediment             . "<br>";
-echo "ensaio_achatamento: "  . $ensaio_achatamento   . "<br>";
+echo "ensaio_achatamento: "  . $ensaio_achatamento         . "<br>";
 echo "Codigo"                   . $cliente_id              . "<br>";
 $estadoSql =1;
 $procediment_ = '';
@@ -165,25 +164,6 @@ switch ($prioridade1) {
     case 5:
         $prioridade_3 = "5";
     default:
-        echo "";
-        break;
-  }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_4 = "3";
-        break;
-    case 4:
-        $prioridade_4 = "4";
-        break;
-    case 5:
-        $prioridade_4 = "5";
-    default:
         echo " ";
         break;
   }
@@ -209,8 +189,8 @@ switch ($prioridade1) {
   $image2_date = base64_encode(file_get_contents($image2_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_achatamento    (COD,    conclusao,    comentarios,     image1_path,     image2_path,     estadoSql,    versao,    id,    ensaio_achatamento,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$COD', '$conclusao', '$comentarios',  '$image1_path',  '$image2_path',  '$estadoSql', '$versao', '$id', '$ensaio_achatamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_achatamento    (COD,    conclusao,    comentarios,     image1_path,     image2_path,     estadoSql,    versao,    id,    ensaio_achatamento,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$COD', '$conclusao', '$comentarios',  '$image1_path',  '$image2_path',  '$estadoSql', '$versao', '$id', '$ensaio_achatamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -232,7 +212,7 @@ $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 $sql = "SELECT 
             CODM,
             versao_maquina,
-            maquina_de_ensaio_universal_ensaio_achatamento	,
+            maquina_de_ensaio_universal_ensaio_achatamento,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
@@ -265,8 +245,7 @@ if ($result && $result->num_rows > 0) {
     $codm = $versao_maquina = $pindulo = $modelo_pindulo =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
-    $certificado_de_calibracao_termohigrometro = "";
+    $certificado_calibracao_termohigrometro = $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
 $cert1 =' ' . $modelo_maquina_de_ensaio; 

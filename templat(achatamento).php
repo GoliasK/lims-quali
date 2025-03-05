@@ -17,7 +17,7 @@ th, td {
 
 
 input[type="number"] {
-    width: 55px; /* Define a largura desejada */
+    width: 80px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
@@ -366,7 +366,7 @@ if ($result && $result->num_rows > 0) {
             <option value="4">4</option>
             <option value="5">5</option>
         </select></td><br>
-             <td> <select id="prioridade4Input" name="prioridade4" >
+        <td> <select id="prioridade4Input" name="prioridade3" >
         <option value=" ">Selecione o procedimento: </option>
             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
             <option value="2">ASTM E 3 e ASTM E 112.</option>

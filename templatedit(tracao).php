@@ -421,14 +421,14 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         
         <tr>
             <td>Obtido.</td>
-            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" maxlength="6"    value="<?php echo $Limite_Resistencia; ?> "  step="0.001" max="999.99" 
-            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-            <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento"  maxlength="6"    value="<?php echo $Limite_Escoamento; ?>"    step="0.001" max="999.99" 
-            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-            <td><input type="number" id="Alongamento"        name="Alongamento"        maxlength="6"    value="<?php echo $Alongamento; ?>"          step="0.001" max="999.99" 
-            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
-            <td><input type="number" id="Reducao_Area"       name="Reducao_Area"       maxlength="6"    value="<?php echo $Reducao_Area; ?>"         step="0.001" max="999.99" 
-            oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" maxlength="7"    value="<?php echo $Limite_Resistencia; ?> "  step="0.001" max="9999.99" 
+            oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento"  maxlength="7"    value="<?php echo $Limite_Escoamento; ?>"    step="0.001" max="9999.99" 
+            oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Alongamento"        name="Alongamento"        maxlength="7"    value="<?php echo $Alongamento; ?>"          step="0.001" max="9999.99" 
+            oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+            <td><input type="number" id="Reducao_Area"       name="Reducao_Area"       maxlength="7"    value="<?php echo $Reducao_Area; ?>"         step="0.001" max="9999.99" 
+            oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
         </tr>
     </table>
 

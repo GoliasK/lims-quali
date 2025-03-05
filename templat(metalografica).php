@@ -20,7 +20,7 @@ th, td {
 
 
 input[type="number"] {
-    width: 55px; /* Define a largura desejada */
+    width: 80px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
@@ -276,9 +276,9 @@ if ($result && $result->num_rows > 0) {
         <label for= "matrix">Matriz:</label>
         <input type="text"              id="matrix"           name="matrix"             maxlength="100"     value="  " ><br>
         <label for= "particularidades">Particularidades:</label>
-        <input type="text"              id="particularidades" name="particularidades"   maxlength="90"      value="  " ><br>
+        <input type="text"              id="particularidades" name="particularidades"   maxlength="92"      value="  " ><br>
         <label for= "caracteristicas">Características:</label>
-        <input type="text"              id="caracteristicas"  name="caracteristicas"   maxlength="92"       value="  " ><br>
+        <input type="text"              id="caracteristicas"  name="caracteristicas"   maxlength="93"       value="  " ><br>
         <label for= "observacao">Observação:</label>
         <input type="text"              id="observacao"       name="observacao"        maxlength="98"       value="  " ><br>
         <label for= "reagente_químico">Reagente Químico:</label>

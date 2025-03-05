@@ -222,7 +222,7 @@ $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 $sql = "SELECT 
             CODM,
             versao_maquina,
-            maquina_de_ensaio_universal_ensaio_achatamento	,
+            maquina_de_ensaio_universal_ensaio_achatamento,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
