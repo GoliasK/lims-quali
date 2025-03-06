@@ -17,7 +17,7 @@ th, td {
 
 
 input[type="number"] {
-    width: 55px; /* Define a largura desejada */
+    width: 80px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
@@ -239,12 +239,11 @@ $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 $sql = "SELECT 
             CODM,
             versao_maquina,
-            maquina_de_ensaio_universal,
+            maquina_de_ensaio_universal_ensaio_tracao,
             modelo_maquina_de_ensaio,
             certificado_de_calibracao_maquina_de_ensaio,
             paquimetro_universal,
             certificado_de_calibracao_paquimetro_universal,
-            maquina_auxiliar,
             termohigrometro,
             certificado_de_calibracao_termohigrometro
         FROM ensaio_tracao
@@ -261,12 +260,11 @@ if ($result && $result->num_rows > 0) {
 
     $codm = $row['CODM'];
     $versao_maquina = $row['versao_maquina'];
-    $maquina_de_ensaio_universal_ensaio_tracao = $row['maquina_de_ensaio_universal'];
+    $maquina_de_ensaio_universal_ensaio_tracao = $row['maquina_de_ensaio_universal_ensaio_tracao'];
     $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
     $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
     $paquimetro_universal = $row['paquimetro_universal'];
     $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
-    $maquina_auxiliar = $row['maquina_auxiliar'];
     $termohigrometro  = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro = $row['certificado_de_calibracao_termohigrometro'];
 } else {

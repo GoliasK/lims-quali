@@ -229,7 +229,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $ronn->query($wfrsql);
+$result = $ronn->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro

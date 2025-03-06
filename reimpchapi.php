@@ -455,22 +455,27 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 5;
-var discor = '\nSET                                                 (Joules)';
-var discor2 = '                                           ENERGIA ABSORVIDO                                                 DIMENSÕES DOS CP             ESPECIFICADO';
-var discor3 = '\nMédia                             (mm)                                   MINIMO';
-doc.text(discor, 12, ypagina+1);
-doc.text(discor2, 12, ypagina+1);
-doc.text(discor3, 105, ypagina+1);
+
+drawCenteredText(doc,'SET',       15,     ypagina+4.5, maxWidth);
+drawCenteredText(doc,'(Joules)',  69, ypagina+5, maxWidth);
+drawCenteredText(doc,'ENERGIA ABSORVIDO',  69, ypagina+1, maxWidth);
+drawCenteredText(doc,'Média',   109, ypagina+5, maxWidth);
+drawCenteredText(doc,'DIMENSÕES DOS CP',   143, ypagina+1, maxWidth);
+drawCenteredText(doc,'(mm)',    143, ypagina+5, maxWidth);
+drawCenteredText(doc,'MINIMO',  183, ypagina+5, maxWidth);
+drawCenteredText(doc,'ESPECIFICADO',  183, ypagina+1, maxWidth);
 
 ypagina += 9; // Ajuste o espaçamento conforme necessário
 
 // Adicione o segundo conjunto de texto, com quebras de linha
-var cordo = 'CP1                       CP2                  CP3';
-var cordo2='(Joules)';
-var cordo3='Entalhe em V                            (Joules)';
-doc.text(cordo, 30, ypagina);
-doc.text(cordo2, 103.5, ypagina);
-doc.text(cordo3, 133, ypagina);
+
+drawCenteredText(doc,'CP1',  33, ypagina, maxWidth);
+drawCenteredText(doc,'CP2',  59.5, ypagina, maxWidth);
+drawCenteredText(doc,'CP3',  81.5, ypagina, maxWidth);
+drawCenteredText(doc,'(Joules)',  109, ypagina, maxWidth);
+drawCenteredText(doc,'Entalhe em V',  143, ypagina, maxWidth);
+drawCenteredText(doc,'(Joules)',  183, ypagina, maxWidth);
+
 ypagina += 2;
 
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -496,18 +501,18 @@ function drawCenteredText(doc, text, xCenter, y) {
     doc.text(text, startX, y);
 }
 drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacset)); ?>, 16, y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp1)); ?>, x , y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp2)); ?>, x + 27, y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp3)); ?>, x + 49.5, y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacmed)); ?>, x + 78, y + 2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp1)); ?>, 33 , y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp2)); ?>, 59.5, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impaccp3)); ?>, 81.5, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacmed)); ?>, 109, y + 2);
 drawCenteredText(doc, 
     <?php echo json_encode(htmlspecialchars($largcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($compcp)); ?> + ' x ' +
     <?php echo json_encode(htmlspecialchars($altcp)); ?>,
-    x + 112,
+    143,
     y + 2
 );
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacesp)); ?>, x + 152, y + 2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($impacesp)); ?>, 183, y + 2);
 
  yLinha = y+6;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior

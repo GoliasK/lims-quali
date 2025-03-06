@@ -462,11 +462,16 @@ yTcima = ypagina;
 ypagina -= 2;
 ypagina += 6;
  
-addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                         Especificado', 12, ypagina, maxWidth);
-ypagina +=2;
-addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 03                           Média                     Vickers (HV)	', 32, ypagina, maxWidth);
-ypagina -= 3;
+drawCenteredText(doc,'Especificado',  185, ypagina, maxWidth);
+addTextWithLineBreak('Região:                                                                          Brinell (HBw)                                                                         ', 12, ypagina, maxWidth);
 
+ypagina +=2;
+drawCenteredText(doc,'Brinell (HBw)',  185, ypagina, maxWidth);
+drawCenteredText(doc,'Média',  150, ypagina, maxWidth);
+
+addTextWithLineBreak('    Ponto 01                       Ponto 02                             Ponto 03', 32, ypagina, maxWidth);
+
+ypagina -= 3;
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 15;
 // doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima

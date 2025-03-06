@@ -459,12 +459,17 @@ addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + 
        yTcima = ypagina;
        ypagina -= 2;
        ypagina += 6;
-        
-       addTextWithLineBreak('      Limite de Resistência    Limite de Escoamento        Alongamento      Redução de Área 	', 60, ypagina, maxWidth);
-       ypagina -= 1;
-       addTextWithLineBreak('  (MPa)                                 (MPa)                             (%)                          (%)		', 75, ypagina, maxWidth);
-       ypagina -= 2;
-       
+       var x = 40;
+drawCenteredText(doc,'Limite de Resistência',  x + 40,     ypagina, maxWidth); 
+drawCenteredText(doc,'(MPa)',  x + 40,     ypagina+4, maxWidth);
+drawCenteredText(doc,'Limite de Escoamento',  x + 78,     ypagina, maxWidth); 
+drawCenteredText(doc,'(MPa)',  x + 78,     ypagina+4, maxWidth);
+drawCenteredText(doc,'Alongamento',  x + 110,     ypagina, maxWidth); 
+drawCenteredText(doc,'(%)',  x + 110,     ypagina+4, maxWidth);
+drawCenteredText(doc,'Redução de Área',  x + 138,     ypagina, maxWidth); 
+drawCenteredText(doc,'(%)',  x + 138,     ypagina+4, maxWidth);
+
+ypagina += 6;
        doc.line(9, ypagina, 200, ypagina); // Linha meio cima
        ypagina += 10;
        // doc.line(58, ypagina-2, 200, ypagina-2); // Linha meio cima
@@ -472,7 +477,7 @@ addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + 
        addTextWithLineBreak('Especificado ', 16, ypagina, maxWidth);
        doc.setFontStyle('normal');
        ypagina -= 2;
-       var x = 40;
+       
        var y = ypagina-9;
        
        // Adiciona o cabeçalho da tabela
