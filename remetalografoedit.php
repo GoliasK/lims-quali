@@ -298,7 +298,7 @@ $text10 ='Umidade		50%';
 $text11 ='   ' . $termohigrometro;
 $text12 ='Certificado Calibração n°:       ' . $cert6;
 $text13 ='   ' . $maquina_auxiliar;
-$conn->close();
+$ronn->close();
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';
 }
