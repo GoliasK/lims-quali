@@ -301,7 +301,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="limtresis1" name="limtresis1" maxlength="7"        placeholder="-" step="0.001"  max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat1" name="localfrat1" maxlength="7"        placeholder="-" step="0.001"></th>
+        <th><input type="text"   id="localfrat1" name="localfrat1" maxlength="20"        placeholder="-" step="0.001"></th>
     </tr>
     <tr>
         <th>TR<input type="number" id="dlc2"        name="dlc2"     maxlength="7"             placeholder="-" step="0.001"  max="9999.99" 
@@ -318,7 +318,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="limtresis2" name="limtresis2" maxlength="7"        placeholder="-" step="0.001"  max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat2" name="localfrat2" maxlength="7"     accept=""      placeholder="-" step="0.001"></th>
+        <th><input type="text"   id="localfrat2" name="localfrat2" maxlength="20"     accept=""      placeholder="-" step="0.001"></th>
     </tr>
     <tr>
         <th>TR<input type="number" id="dlc3"        name="dlc3"         maxlength="7"            placeholder="-" step="0.001"  max="9999.99" 
@@ -335,7 +335,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="limtresis3" name="limtresis3" maxlength="7"    placeholder="-" step="0.001"  max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat3" name="localfrat3" maxlength="7"    placeholder="-" step="0.001"></th>
+        <th><input type="text"   id="localfrat3" name="localfrat3" maxlength="20"    placeholder="-" step="0.001"></th>
     </tr>
     <tr>
         <th>TR<input type="number" id="dlc4"        name="dlc4"     maxlength="7"            placeholder="-" step="0.001"  max="9999.99" 
@@ -352,7 +352,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="limtresis4" name="limtresis4" maxlength="7"    placeholder="-" step="0.001"  max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat4" name="localfrat4" maxlength="7"    placeholder="-" step="0.001"></th>
+        <th><input type="text"   id="localfrat4" name="localfrat4" maxlength="20"    placeholder="-" step="0.001"></th>
     </tr>
 </table>
 

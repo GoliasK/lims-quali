@@ -409,72 +409,72 @@ if ($result_revisao) {
                     <th>Local da Fratura / Tipo:</th>
                 </tr>
                 <tr>
-        <th>TR<input type="number" id="dlc1"     name="dlc1"        maxlength="7"    value="<?php echo $dlc1; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th>TR<input type="number" id="dlc1"     name="dlc1"        maxlength="7"    value="<?php echo $dlc1; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1"    name="largcp1" maxlength="7"  value="<?php echo $largcp1; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp1"    name="especp1" maxlength="7"  value="<?php echo $especp1; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1"    name="largcp1" maxlength="7"  value="<?php echo $largcp1; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp1"    name="especp1" maxlength="7"  value="<?php echo $especp1; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area1"      name="area1"       maxlength="7"    value="<?php echo $area1;      ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="formax1"    name="formax1"     maxlength="7"    value="<?php echo $formax1;    ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="limtresis1" name="limtresis1"  maxlength="7"    value="<?php echo $limtresis1; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat1" name="localfrat1"  maxlength="7"    value="<?php echo $localfrat1; ?>" step="0.001"></th>
+        <th><input type="number" id="area1"      name="area1"       maxlength="7"    value="<?php echo $area1;      ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax1"    name="formax1"     maxlength="7"    value="<?php echo $formax1;    ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis1" name="limtresis1"  maxlength="7"    value="<?php echo $limtresis1; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text"   id="localfrat1" name="localfrat1"  maxlength="20"    value="<?php echo $localfrat1; ?>" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc2"     name="dlc2"        maxlength="7"    value="<?php echo $dlc2; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th>TR<input type="number" id="dlc2"     name="dlc2"        maxlength="7"    value="<?php echo $dlc2; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="7"      value="<?php echo $largcp2; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp2" name="especp2" maxlength="7"      value="<?php echo $especp2; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="7"      value="<?php echo $largcp2; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp2" name="especp2" maxlength="7"      value="<?php echo $especp2; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area2"      name="area2"       maxlength="7"   value="<?php echo $area2;      ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="formax2"    name="formax2"     maxlength="7"   value="<?php echo $formax2;    ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="limtresis2" name="limtresis2"  maxlength="7"   value="<?php echo $limtresis2; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat2" name="localfrat2"  maxlength="7"   value="<?php echo $localfrat2; ?>" step="0.001"></th>
+        <th><input type="number" id="area2"      name="area2"       maxlength="7"   value="<?php echo $area2;      ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax2"    name="formax2"     maxlength="7"   value="<?php echo $formax2;    ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis2" name="limtresis2"  maxlength="7"   value="<?php echo $limtresis2; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text"   id="localfrat2" name="localfrat2"  maxlength="20"   value="<?php echo $localfrat2; ?>" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc3"     name="dlc3"        maxlength="7"   value="<?php echo $dlc3; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th>TR<input type="number" id="dlc3"     name="dlc3"        maxlength="7"   value="<?php echo $dlc3; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3"    name="largcp3" maxlength="7"  value="<?php echo $largcp3; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp3"    name="especp3" maxlength="7"  value="<?php echo $especp3; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3"    name="largcp3" maxlength="7"  value="<?php echo $largcp3; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp3"    name="especp3" maxlength="7"  value="<?php echo $especp3; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area3"      name="area3"       maxlength="7"    value="<?php echo $area3;      ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="formax3"    name="formax3"     maxlength="7"    value="<?php echo $formax3;    ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="limtresis3" name="limtresis3"  maxlength="7"    value="<?php echo $limtresis3; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat3" name="localfrat3"  maxlength="7"    value="<?php echo $localfrat3; ?>" step="0.001"></th>
+        <th><input type="number" id="area3"      name="area3"       maxlength="7"    value="<?php echo $area3;      ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax3"    name="formax3"     maxlength="7"    value="<?php echo $formax3;    ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis3" name="limtresis3"  maxlength="7"    value="<?php echo $limtresis3; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text"   id="localfrat3" name="localfrat3"  maxlength="20"    value="<?php echo $localfrat3; ?>" step="0.001"></th>
     </tr>
     <tr>
-        <th>TR<input type="number" id="dlc4"     name="dlc4"        maxlength="7"    value="<?php echo $dlc4; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th>TR<input type="number" id="dlc4"     name="dlc4"        maxlength="7"    value="<?php echo $dlc4; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4"   name="largcp4" maxlength="7"  value="<?php echo $largcp4; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp4"   name="especp4" maxlength="7"  value="<?php echo $especp4; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4"   name="largcp4" maxlength="7"  value="<?php echo $largcp4; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
+        <input type="number" style="width: 20%; margin: 5px;"       id="nespecp4"   name="especp4" maxlength="7"  value="<?php echo $especp4; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         </th>  
-        <th><input type="number" id="area4"      name="area4"       maxlength="7"   value="<?php echo $area4;      ?>" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="formax4"    name="formax4"     maxlength="7"   value="<?php echo $formax4;    ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="limtresis4" name="limtresis4"  maxlength="7"   value="<?php echo $limtresis4; ?>" step="0.001" max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text"   id="localfrat4" name="localfrat4"  maxlength="7"   value="<?php echo $localfrat4; ?>" step="0.001"></th>
+        <th><input type="number" id="area4"      name="area4"       maxlength="7"   value="<?php echo $area4;      ?>" step="0.001"max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="formax4"    name="formax4"     maxlength="7"   value="<?php echo $formax4;    ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="number" id="limtresis4" name="limtresis4"  maxlength="7"   value="<?php echo $limtresis4; ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text"   id="localfrat4" name="localfrat4"  maxlength="20"   value="<?php echo $localfrat4; ?>" step="0.001"></th>
     </tr>
 </table>
 

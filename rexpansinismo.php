@@ -507,7 +507,7 @@ if(ypagina+6 < 179){
     ypagina = 179;
 }
 const tamanhoQuadradinho = 1;
-ypagina +=5;
+ypagina +=3;
 doc.setFontSize(10);
 doc.setFontStyle('bold');
 doc.setFontStyle('bold');
