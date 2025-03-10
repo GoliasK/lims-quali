@@ -165,7 +165,7 @@ if ($monn->connect_error) {
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 1; // Código do teste (fixo neste caso)
+$cod_teste = 4; // Código do teste (fixo neste caso)
 
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, impacto_charpy, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4,endereco, impacset, impaccp1, impaccp2, impaccp3, impacmed, impacesp, largcp, compcp, altcp
                 FROM impacto_charpy 

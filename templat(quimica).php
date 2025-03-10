@@ -245,7 +245,7 @@ if ($stmtm->fetch()) {
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 2; // Código do teste (fixo neste caso)
+$cod_teste = 3; // Código do teste (fixo neste caso)
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 

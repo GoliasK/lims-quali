@@ -180,7 +180,7 @@ if(isset($_SESSION['mensagem'])){
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 9; // Código do teste (fixo neste caso)
+$cod_teste = 12; // Código do teste (fixo neste caso)
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_expansao  FROM ensaio_expansao WHERE id = '$ordem_servico'";
 $result_revisao = $ronn->query($sql_revisao);
 

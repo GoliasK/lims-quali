@@ -214,7 +214,7 @@ if ($result_revisao) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = 4;
+$cod_teste = 1;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 $database   = "maquinas";
