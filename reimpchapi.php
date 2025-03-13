@@ -16,20 +16,31 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, impacto_charpy  FROM impacto_charpy WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, impacto_charpy  
+                FROM impacto_charpy 
+                WHERE id = ?";
+
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
+    $max_revisao = $row['max_revisao']; // Última revisão registrada
+    $impacto_charpy = $row['impacto_charpy']; // Dados do ensaio
+
+    // Se for a primeira ou segunda revisão, mantém 0
+    if ($total_revisoes < 2) {
+        $revisao = 0;
     } else {
-        $max_revisao = 1;
+        // Se já houver 2 registros ou mais, começa a contar revisão
+        $revisao = $max_revisao + 1;
     }
-    $impacto_charpy = $row['impacto_charpy'];
-    $revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    die("Erro ao executar a consulta: " . $conn->error);
 }
+// Agora, a variável $revisao tem o valor correto
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -44,7 +55,7 @@ if (is_writable('image-app/uploads/') === false) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "14";
+$cod_teste = "04";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }

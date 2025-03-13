@@ -16,20 +16,32 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahb  FROM ensaio_durezahb WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
+// Consulta para obter o número total de revisões e a última revisão da OS
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, ensaio_durezahb  
+                FROM ensaio_durezahb 
+                WHERE id = ?";
+
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
+    $max_revisao = $row['max_revisao']; // Última revisão registrada
+    $ensaio_durezahb = $row['ensaio_durezahb']; // Dados do ensaio
+
+    // Se for a primeira ou segunda revisão, mantém 0
+    if ($total_revisoes < 2) {
+        $revisao = 0;
     } else {
-        $max_revisao = 1;
+        // Se já houver 2 registros ou mais, começa a contar revisão
+        $revisao = $max_revisao + 1;
     }
-    $ensaio_durezahb = $row['ensaio_durezahb'];
-    $revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    die("Erro ao executar a consulta: " . $conn->error);
 }
+// Agora, a variável $revisao tem o valor correto
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";

@@ -51,7 +51,6 @@ if ($uploadOk == 0) {
 } 
 
 
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $tipo_dobramento1 = $_POST['tipo_dobramento1'];
 $tipo_dobramento2 = $_POST['tipo_dobramento2'];
 $tipo_dobramento3 = $_POST['tipo_dobramento3'];

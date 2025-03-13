@@ -48,7 +48,7 @@ if ($result_revisao) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "04";
+$cod_teste = "03";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }

@@ -17,23 +17,37 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento, image1_path,  image2_path FROM ensaio_achatamento WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-        $image1_path =$row['image1_path'];
-        $image2_path =$row['image2_path'];
+// Consulta para obter o número total de revisões e a última revisão da OS
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, 
+                       ensaio_achatamento, image1_path, image2_path 
+                FROM ensaio_achatamento 
+                WHERE id = ?";
 
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
+    $max_revisao = $row['max_revisao']; // Última revisão registrada
+    $image1_path = $row['image1_path']; // Caminho da primira imagem
+    $image2_path = $row['image2_path']; // Caminho da segunda imagem
+    $ensaio_achatamento = $row['ensaio_achatamento']; // Outros dados
+
+    // Se for a primeira ou segunda revisão, mantém 0
+    if ($total_revisoes < 2) {
+        $revisao = 0;
     } else {
-        $max_revisao = 1;
+        // Se já houver 2 registros ou mais, começa a contar revisão
+        $revisao = $max_revisao + 1;
     }
-    $ensaio_achatamento = $row['ensaio_achatamento'];
-    $revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    die("Erro ao executar a consulta: " . $conn->error);
 }
+
+// Agora, a variável $revisao tem o valor correto
+
 echo "se houver um caminho :" . $image1_path . '<br>';
 if (!file_exists('image1-app/uploads/')) {
     mkdir('image1-app/uploads/', 0777, true);
@@ -61,7 +75,7 @@ if (is_writable('image1-app/uploads/') === false) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "07";
+$cod_teste = "05";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }

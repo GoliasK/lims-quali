@@ -161,21 +161,32 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
-$result_revisao = $ronn->query($sql_revisao);
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
+// Consulta para obter o número total de revisões e a última revisão da OS
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao 
+                FROM analise_quimica 
+                WHERE id = ?";
+
+$stmt = $ronn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
+    $max_revisao = $row['max_revisao']; // Última revisão registrada
+
+    // Se for a primeira ou segunda revisão, mantém 0
+    if ($total_revisoes < 2) {
+        $revisao = 0;
     } else {
-        $max_revisao = 1;
+        // Se já houver 2 registros ou mais, começa a contar revisão
+        $revisao = $max_revisao + 1;
     }
-    $analise_quimica = $row['analise_quimica'];
-    $revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $ronn->error;
+    die("Erro ao executar a consulta: " . $ronn->error);
 }
+// Agora, a variável $revisao tem o valor correto
 
 if ($max_revisao > 2) {
       $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
@@ -246,22 +257,8 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 3; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
-$result_revisao = $ronn->query($sql_revisao);
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    $analise_quimica = $row['analise_quimica'];
-    $revisao = $max_revisao;
-} else {
-    echo "Erro ao executar a consulta: " . $conn->error;
-}
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $database   = "maquinas";
 
 $ronn = new mysqli($servername, $username, $password, $database);

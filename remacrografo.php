@@ -19,22 +19,33 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-//
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, image_path FROM analise_macrografica WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-        $image_path =$row['image_path'];
+
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, analise_macrografica, image_path 
+                FROM analise_macrografica 
+                WHERE id = ?";
+
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
+    $max_revisao = $row['max_revisao']; // Última revisão registrada
+    $analise_macrografica = $row['analise_macrografica']; // Dados do ensaio
+    $image_path = $row['image_path']; // Caminho da imagem do ensaio
+
+    // Se for a primeira ou segunda revisão, mantém 0
+    if ($total_revisoes < 2) {
+        $revisao = 0;
     } else {
-        $max_revisao = 1;
+        // Se já houver 2 registros ou mais, começa a contar revisão
+        $revisao = $max_revisao + 1;
     }
-    $analise_macrografica = $row['analise_macrografica'];
-    $revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    die("Erro ao executar a consulta: " . $conn->error);
 }
+// Agora, a variável $revisao tem o valor correto
 echo "se houver um caminho :" . $image_path . '<br>';
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
