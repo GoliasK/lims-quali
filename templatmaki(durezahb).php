@@ -239,8 +239,12 @@ table td[colspan] {
             <td><?php echo htmlspecialchars($maquina_de_ensaio_universal); ?></td>
         </tr>
         <tr>
-            <td><strong>Certificado da Maquina:</strong></td>
+            <td><strong>Modelo da Maquina do Ensaio:</strong></td>
             <td><?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?></td>
+        </tr>
+        <tr>
+            <td><strong>Certificado da Maquina:</strong></td>
+            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio); ?></td>
         </tr>
         <tr>
             <td><strong>Termohigrômetro:</strong></td>

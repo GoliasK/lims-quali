@@ -85,7 +85,7 @@ echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
 echo "procedimento: "           . $procediment             . "<br>";
-echo "ensaio_durezahb: "  . $ensaio_durezahb   . "<br>";
+echo "ensaio_durezahb: "        . $ensaio_durezahb         . "<br>";
 echo "Codigo"                   . $cliente_id              . "<br>";
 $estadoSql =1;
 $procediment_ = '';

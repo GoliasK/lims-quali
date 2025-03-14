@@ -226,15 +226,15 @@ $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'ensaio_achatamento_reverso'
 $sql = "SELECT 
-            CODM,
-            versao_maquina,
-            maquina_de_ensaio_universal_ensaio_achatamento_reverso,
-            modelo_maquina_de_ensaio,
-            certificado_de_calibracao_maquina_de_ensaio,
-            paquimetro_universal,
-            certificado_de_calibracao_paquimetro_universal,
-            termohigrometro,
-            certificado_de_calibracao_termohigrometro
+             CODM,
+             versao_maquina,
+             maquina_de_ensaio_universal_ensaio_achatamento_reverso,
+             modelo_maquina_de_ensaio,
+             certificado_de_calibracao_maquina_de_ensaio,
+             paquimetro_universal,
+             certificado_de_calibracao_paquimetro_universal,
+             termohigrometro,
+             certificado_de_calibracao_termohigrometro
         FROM ensaio_achatamento_reverso
         
         ORDER BY CODM DESC

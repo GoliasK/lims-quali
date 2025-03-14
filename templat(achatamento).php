@@ -278,7 +278,7 @@ if ($result && $result->num_rows > 0) {
         <input type="file" name="image1"  ><br>
         <label for= "foto1:">Foto 01: Aspectos visual do corpo de prova após o ensaio de achatamento (1ª Etapa)</label><br>
     </tr>
-    Imagem 2.<br>
+        Imagem 2.<br>
         <input type="file" name="image2"  ><br>
            <label for= "foto2:">Foto 02: Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)</label><br>
     <tr>

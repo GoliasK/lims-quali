@@ -57,10 +57,10 @@ $tipo_dobramento1 = $_POST['tipo_dobramento1'];
 $tipo_dobramento2 = $_POST['tipo_dobramento2'];
 $tipo_dobramento3 = $_POST['tipo_dobramento3'];
 $tipo_dobramento4 = $_POST['tipo_dobramento4'];
-$dlc1 = substituir_php_por_hifen($_POST['dlc1']);
-$dlc2 = substituir_php_por_hifen($_POST['dlc2']);
-$dlc3 = substituir_php_por_hifen($_POST['dlc3']);
-$dlc4 = substituir_php_por_hifen($_POST['dlc4']);
+$dlc1       = substituir_php_por_hifen($_POST['dlc1']);
+$dlc2       = substituir_php_por_hifen($_POST['dlc2']);
+$dlc3       = substituir_php_por_hifen($_POST['dlc3']);
+$dlc4       = substituir_php_por_hifen($_POST['dlc4']);
 $largcp1    = substituir_php_por_hifen($_POST['largcp1']);
 $largcp2    = substituir_php_por_hifen($_POST['largcp2']);
 $largcp3    = substituir_php_por_hifen($_POST['largcp3']);
@@ -270,22 +270,22 @@ if ($result && $result->num_rows > 0) {
 
 
 $cert1 = ' ' . $modelo_maquina_de_ensaio;
-$cert3 =$certificado_de_calibracao_paquimetro_universal;
-$cert5 =$certificado_de_calibracao_maquina_de_ensaio;
+$cert3 = $certificado_de_calibracao_paquimetro_universal;
+$cert5 = $certificado_de_calibracao_maquina_de_ensaio;
 $cert6 = $certificado_de_calibracao_termohigrometro;
 
 $text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$text3 ='   ' . $maquina_de_ensaio_universal_ensaio_dobramento_face_raiz_asme . $cert1;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:       '. $cert5;
-$text6 ='Condições Ambientais';
-$text7 ='   ' . $paquimetro_universal;
-$text8 ='Temperatura          22°C';
-$text10 ='Umidade		50%';
-$text12 ='Certificado Calibração n°:       ' .$cert3;
-$text13 ='   ' . $termohigrometro;
-$text14 ='Certificado de Calibração        '. $cert6;
+$text2 = 'Condições ambientais dos ensaios';
+$text3 = '   ' . $maquina_de_ensaio_universal_ensaio_dobramento_face_raiz_asme . $cert1;
+$text4 = 'Temperatura de realização do ensaio/análise';
+$text5 = 'Certificado Calibração n°:       '. $cert5;
+$text6 = 'Condições Ambientais';
+$text7 = '   ' . $paquimetro_universal;
+$text8 = 'Temperatura          22°C';
+$text10 = 'Umidade		50%';
+$text12 = 'Certificado Calibração n°:       ' .$cert3;
+$text13 = '   ' . $termohigrometro;
+$text14 = 'Certificado de Calibração        '. $cert6;
 
 $conn->close();
 
