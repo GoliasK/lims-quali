@@ -545,7 +545,7 @@ addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
 if(ypagina+6<220){
     ypagina=220;
 }
-ypagina +=3;
+ypagina +=1.5;
 doc.setFontSize(9);
 doc.setFontStyle('bold');
 addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);

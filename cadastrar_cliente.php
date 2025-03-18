@@ -43,7 +43,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         echo "Não foi possível encontrar um próximo COD_CLIENTE disponível.";
     }
-
+    $sql = "SHOW CREATE TABLE clientes;";
+    // Executando a consulta
+    $sql = "SHOW CREATE TABLE clientes;";
+    $result = $conn->query($sql);
+    
+    if ($result->num_rows > 0) {
+        // Pegando o resultado
+        $row = $result->fetch_assoc();
+        $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
+    
+        // Exibindo formatado no HTML
+        echo "<h3>Comando SQL para criação da tabela:</h3>";
+        echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
+    } else {
+        echo "Nenhum resultado encontrado.";
+    }
     // Fecha a conexão
     $conn->close();
 }

@@ -58,6 +58,7 @@ if (is_writable('image-app/uploads/') === false) {
 } else {
     echo "The uploads directory is writable.";
 }
+
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -87,7 +88,7 @@ echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
 echo "comentarios: "            . $comentarios             . "<br>";
 echo "procedimento: "           . $procediment             . "<br>";
-echo "analise_macrografica: "  . $analise_macrografica   . "<br>";
+echo "analise_macrografica: "   . $analise_macrografica    . "<br>";
 echo "Codigo"                   . $cliente_id              . "<br>";
 $estadoSql =1;
 $procediment_ = '';
@@ -95,6 +96,22 @@ $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
+$sql = "SHOW CREATE TABLE analise_macrografica;";
+// Executando a consulta
+$sql = "SHOW CREATE TABLE analise_macrografica;";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // Pegando o resultado
+    $row = $result->fetch_assoc();
+    $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
+
+    // Exibindo formatado no HTML
+    echo "<h3>Comando SQL para criação da tabela:</h3>";
+    echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
+} else {
+    echo "Nenhum resultado encontrado.";
+}
 switch ($procediment) {
   case 1:
       $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";

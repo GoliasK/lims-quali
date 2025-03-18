@@ -105,6 +105,23 @@ $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
+$sql = "SHOW CREATE TABLE ensaio_achatamento;";
+// Executando a consulta
+$sql = "SHOW CREATE TABLE ensaio_achatamento;";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // Pegando o resultado
+    $row = $result->fetch_assoc();
+    $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
+
+    // Exibindo formatado no HTML
+    echo "<h3>Comando SQL para criação da tabela:</h3>";
+    echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
+} else {
+    echo "Nenhum resultado encontrado.";
+}
+
 switch ($procediment) {
   case 1:
       $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";

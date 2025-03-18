@@ -73,15 +73,15 @@ $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
 $endereco = $_POST['endereco'];
 echo $num_relatorio . '<br>';
-echo "Limite_Resistencia: " . $Limite_Resistencia . "<br>";
-echo "Limite_Escoamento: ". $Limite_Escoamento . "<br>";
-echo "Alongamento: " . $Alongamento . "<br>";
-echo "Reducao_Area: " . $Reducao_Area . "<br>";
-echo "conclusao: " . $conclusao . "<br>";
-echo "comentarios: " . $comentarios . "<br>";
-echo "procedimento: " . $procediment . "<br>";
-echo "ensaio_tracao: " . $ensaio_tracao . "<br>";
-echo "Codigo" . $cliente_id . "<br>";
+echo "Limite_Resistencia: "     . $Limite_Resistencia . "<br>";
+echo "Limite_Escoamento: "      . $Limite_Escoamento  . "<br>";
+echo "Alongamento: "            . $Alongamento        . "<br>";
+echo "Reducao_Area: "           . $Reducao_Area       . "<br>";
+echo "conclusao: "              . $conclusao          . "<br>";
+echo "comentarios: "            . $comentarios        . "<br>";
+echo "procedimento: "           . $procediment        . "<br>";
+echo "ensaio_tracao: "          . $ensaio_tracao      . "<br>";
+echo "Codigo"                   . $cliente_id         . "<br>";
 
 $estadoSql =1;
 
@@ -90,7 +90,22 @@ $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
+$sql = "SHOW CREATE TABLE ensaio_tracao;";
+// Executando a consulta
+$sql = "SHOW CREATE TABLE ensaio_tracao;";
+$result = $conn->query($sql);
 
+if ($result->num_rows > 0) {
+    // Pegando o resultado
+    $row = $result->fetch_assoc();
+    $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
+
+    // Exibindo formatado no HTML
+    echo "<h3>Comando SQL para criação da tabela:</h3>";
+    echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
+} else {
+    echo "Nenhum resultado encontrado.";
+}
 switch ($procediment) {
   case 1:
       $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
