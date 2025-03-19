@@ -510,10 +510,10 @@ ypagina += 6;
        doc.setFontStyle('bold'); 
        doc.text("Obtido", 25, y);
        doc.setFontStyle('normal');
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 41, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 79, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 111, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 139, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 40, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 78, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 110, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 138, y);
        
        
        yTbaixo = y+2;

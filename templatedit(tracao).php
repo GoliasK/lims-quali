@@ -347,7 +347,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 certificado_de_calibracao_maquina_de_ensaio,
                 paquimetro_universal,
                 certificado_de_calibracao_paquimetro_universal,
-                maquina_auxiliar,
                 termohigrometro,
                 certificado_de_calibracao_termohigrometro
             FROM ensaio_tracao
@@ -369,7 +368,6 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
         $paquimetro_universal = $row['paquimetro_universal'];
         $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
-        $maquina_auxiliar = $row['maquina_auxiliar'];
         $termohigrometro  = $row['termohigrometro'];
         $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
     } else {

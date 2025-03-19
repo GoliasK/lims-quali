@@ -547,9 +547,9 @@ function drawCenteredText(doc, text, xCenter, y) {
             <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp1)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($altcp1)); ?>,64.96,y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1)); ?>,  93.94, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1));  ?>,  93.94, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio1)); ?>, 123.92, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1)); ?>,  157.9, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1));  ?>,  157.9, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade1)); ?>, 186.88, y+2);
         y +=8;
     <?php endif; ?>
@@ -561,9 +561,9 @@ function drawCenteredText(doc, text, xCenter, y) {
             <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp2)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($altcp2)); ?>,64.96,y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2)); ?>,  93.94, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2));  ?>,  93.94, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio2)); ?>, 123.92, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2)); ?>,  157.9, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2));  ?>,  157.9, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade2)); ?>, 186.88, y+2);
         y +=8;
     <?php endif; ?>
@@ -575,9 +575,9 @@ function drawCenteredText(doc, text, xCenter, y) {
             <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp3)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($altcp3)); ?>,64.96,y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3)); ?>,  93.94, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3));  ?>,  93.94, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio3)); ?>, 123.92, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3)); ?>,  157.9, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3));  ?>,  157.9, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, 186.88, y+2,);
         y +=8;
     <?php endif; ?>
@@ -589,9 +589,9 @@ function drawCenteredText(doc, text, xCenter, y) {
             <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($compcp4)); ?> + ' x ' +
             <?php echo json_encode(htmlspecialchars($altcp4)); ?>,64.96,y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4)); ?>,  93.94, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4));  ?>,  93.94, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio4)); ?>, 123.92, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4)); ?>,  157.9, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4));  ?>,  157.9, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade4)); ?>, 186.88, y+2);
         y +=8;
     <?php endif; ?>
@@ -632,18 +632,18 @@ addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
 addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
 doc.setFontSize(9);
 doc.setFontStyle('normal');
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addNTextWithLineBreak('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addTextWithLineBreakLimited('<?php echo $text3 ?>',9, ypagina,116,4);
-addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
+addTextWithLineBreakLimited('<?php echo $text3 ?>', 9, ypagina,110,4);
+addNTextWithLineBreak('<?php echo $text5 ?>', 9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text7 ?>',9, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text13 ?>',9,  ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text12 ?>',  9,  ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
+doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+addTextWithLineBreak1('<?php echo $text13 ?>',9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text14 ?>',9,  ypagina, maxWidth);
 
 //-----------------

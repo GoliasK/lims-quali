@@ -470,7 +470,7 @@ doc.setFontStyle('normal');
 addTextWithLineBreakAndStyleLimited('Matriz: '+ <?php echo json_encode(htmlspecialchars($matrix)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Particularidades: ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Características: ' + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Observação: ' + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 9, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Observação: ' + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 10, ypagina, maxWidth, 1);
 if(ypagina<140){
     ypagina = 140;
 }

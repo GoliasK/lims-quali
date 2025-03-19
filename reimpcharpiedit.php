@@ -458,8 +458,8 @@ ypagina -= 2;
 ypagina += 5;
 
 drawCenteredText(doc,'SET',       15,     ypagina+4.5, maxWidth);
-drawCenteredText(doc,'(Joules)',  69, ypagina+5, maxWidth);
-drawCenteredText(doc,'ENERGIA ABSORVIDO',  69, ypagina+1, maxWidth);
+drawCenteredText(doc,'(Joules)',  57.25, ypagina+5, maxWidth);
+drawCenteredText(doc,'ENERGIA ABSORVIDO',  57.25, ypagina+1, maxWidth);
 drawCenteredText(doc,'Média',   109, ypagina+5, maxWidth);
 drawCenteredText(doc,'DIMENSÕES DOS CP',   143, ypagina+1, maxWidth);
 drawCenteredText(doc,'(mm)',    143, ypagina+5, maxWidth);
