@@ -129,6 +129,27 @@ table td[colspan] {
     font-size: 18px;
     font-weight: bold;
 }
+.header-relatorio {
+    display: flex;
+    justify-content: space-between; /* Separa os elementos nas extremidades */
+    align-items: center; /* Alinha verticalmente ao centro */
+    margin-bottom: 20px;
+    padding: 10px;
+    border-bottom: 2px solid #333; /* Linha separadora */
+}
+
+.responsavel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+select {
+    margin-top: 5px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
     </style>
 </head>
 <body>
@@ -433,7 +454,23 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 <form id="pdfForm" method="POST" action="requinstidaedits.php">
 
-            <h1>Ensaio de Tração</h1>
+            <div class="header-relatorio"><h1>Análise Química.</h1>
+
+<div class="responsavel">
+    <label for="responsavel">Responsável pelo Relatório:</label>
+    <select id="responsavel" name="responsavel" required>
+        <option value="">Selecione um responsável</option>
+        <option value="Johnny Pereira">Johnny Pereira</option>
+        <option value="Leonardo Martins">Leonardo Martins</option>
+        <option value="Jean C. Santos">Jean C. Santos</option>
+        <option value="Vinicius Santo">Vinicius Santo</option>
+        <option value="Julia">Julia</option>
+        <option value="Marizete">Marizete</option>
+        <option value="Mateus">Mateus</option>
+        <option value="Marcus P">Marcus P</option>
+    </select>
+</div>
+</div> 
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>

@@ -50,7 +50,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-
+$responsavel = $_POST['responsavel'];
 $dlc1 = substituir_php_por_hifen($_POST['dlc1']);
 $dlc2 = substituir_php_por_hifen($_POST['dlc2']);
 $dlc3 = substituir_php_por_hifen($_POST['dlc3']);
@@ -214,8 +214,8 @@ if ($result->num_rows > 0) {
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_tracao_solda_ASME_IX         (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_tracao_solda_ASME_IX,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    especp1,     especp2,    especp3,       especp4,     dlc1,    dlc2,    dlc3,    dlc4,    area1,    area2,    area3,    area4,    formax1,     formax2,    formax3,     formax4,    limtresis1,    limtresis2,    limtresis3,     limtresis4,    localfrat1,    localfrat2,    localfrat3,    localfrat4)
-                                                        VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_tracao_solda_ASME_IX', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$especp1',  '$especp2', '$especp3',    '$especp4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$area1', '$area2', '$area3', '$area4', '$formax1',   '$formax2', '$formax3', '$formax4', '$limtresis1', '$limtresis2', '$limtresis3',  '$limtresis4', '$localfrat1', '$localfrat2', '$localfrat3', '$localfrat4')";
+  $sql_insert = "INSERT INTO ensaio_tracao_solda_ASME_IX         (responsavel,      COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_tracao_solda_ASME_IX,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    especp1,     especp2,    especp3,       especp4,     dlc1,    dlc2,    dlc3,    dlc4,    area1,    area2,    area3,    area4,    formax1,     formax2,    formax3,     formax4,    limtresis1,    limtresis2,    limtresis3,     limtresis4,    localfrat1,    localfrat2,    localfrat3,    localfrat4)
+                                                        VALUES ('$responsavel',   '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_tracao_solda_ASME_IX', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$especp1',  '$especp2', '$especp3',    '$especp4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$area1', '$area2', '$area3', '$area4', '$formax1',   '$formax2', '$formax3', '$formax4', '$limtresis1', '$limtresis2', '$limtresis3',  '$limtresis4', '$localfrat1', '$localfrat2', '$localfrat3', '$localfrat4')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

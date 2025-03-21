@@ -61,7 +61,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-
+$responsavel  = $_POST['responsavel'];
 $nucleo1     = $_POST['nucleo1'];
 $nucleo2     = $_POST['nucleo2'];
 $nucleo3     = $_POST['nucleo3'];
@@ -217,8 +217,8 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_durezahb (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezahb,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,     superficie2 )
-                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
+  $sql_insert = "INSERT INTO ensaio_durezahb (responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezahb,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,     superficie2 )
+                                    VALUES ('$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

@@ -57,7 +57,7 @@ $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
 $conclusao   = $_POST['conclusao'];
-
+$responsavel  = $_POST['responsavel'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
@@ -214,8 +214,8 @@ $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
 
 
-$sql_insert = "INSERT INTO analise_metalografica (estadoSql,    COD,   versao,         id,          analise_metalografica,   revisao,      id_cod,      num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,       procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path,    observacao)
-               VALUES                          ('$estadoSql', '$COD','$versao', '$ordem_servico', '$analise_metalografica','$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico',    '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path', '$observacao')";
+$sql_insert = "INSERT INTO analise_metalografica (estadoSql,    responsavel,      COD,   versao,         id,          analise_metalografica,   revisao,      id_cod,      num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,       procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path,    observacao)
+               VALUES                          ('$estadoSql', '$responsavel',   '$COD','$versao', '$ordem_servico', '$analise_metalografica','$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico',    '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path', '$observacao')";
 if ($conn->query($sql_insert) === TRUE) {
 echo "Dados inseridos com sucesso!";
 } else {

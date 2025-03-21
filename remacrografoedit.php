@@ -42,6 +42,7 @@ function substituir_php_por_hifen($string) {
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $reagente_químico = $_POST['reagente_químico'];
+$responsavel  = $_POST['responsavel'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -196,8 +197,8 @@ switch ($prioridade1) {
   $laudo            = $_POST['laudo'];
   $observacao       = $_POST['observacao'];
   $reagente_químico = $_POST['reagente_químico'];
-    $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,      image_path)
-                                          VALUES   ('$laudo', '$estadoSql',  '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios',   '$image_path' )";
+    $sql_insert = "INSERT INTO analise_macrografica (laudo,     estadoSql,     responsavel,      COD,    versao,         id,          revisao,    analise_macrografica,     id_cod,       num_relatorio,     reagente_químico,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    observacao,    conclusao,    comentarios,      image_path)
+                                          VALUES   ('$laudo', '$estadoSql',  '$responsavel',   '$COD', '$versao', '$ordem_servico', '$revisao', '$analise_macrografica', '$cliente_id', '$num_relatorio',  '$reagente_químico', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$observacao', '$conclusao', '$comentarios',   '$image_path' )";
   
   if ($conn->query($sql_insert) === TRUE) {
       echo "Dados inseridos com sucesso!";

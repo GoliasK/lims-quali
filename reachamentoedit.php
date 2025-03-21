@@ -49,7 +49,7 @@ $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
 } 
-
+$responsavel  = $_POST['responsavel'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];

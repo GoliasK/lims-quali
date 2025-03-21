@@ -49,7 +49,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-
+$responsavel  = $_POST['responsavel'];
 $impacset    = substituir_php_por_hifen($_POST['impacset']);
 $impaccp1    = substituir_php_por_hifen($_POST['impaccp1']);
 $impaccp2    = substituir_php_por_hifen($_POST['impaccp2']);
@@ -188,8 +188,8 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO impacto_charpy  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
-                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
+  $sql_insert = "INSERT INTO impacto_charpy  (responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
+                                    VALUES ('$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

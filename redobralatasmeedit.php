@@ -41,7 +41,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-
+$responsavel  = $_POST['responsavel'];
 $metal_solda = $_POST['metal_solda'];
 $tipo_dobramento1 = $_POST['tipo_dobramento1'];
 $tipo_dobramento2 = $_POST['tipo_dobramento2'];
@@ -175,8 +175,8 @@ $prioridade_4 = '';
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_dobramento_lateral_ASME  (COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_lateral_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    nota,    metal_solda,     tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    identificação1,    identificação2,    identificação3,   identificação4)
-                                                    VALUES ('$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_lateral_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$nota', '$metal_solda',  '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$identificação1', '$identificação2', '$identificação3', '$identificação4')   ";
+  $sql_insert = "INSERT INTO ensaio_dobramento_lateral_ASME  (responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_lateral_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    nota,    metal_solda,     tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    identificação1,    identificação2,    identificação3,   identificação4)
+                                                    VALUES ('$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_lateral_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$nota', '$metal_solda',  '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$identificação1', '$identificação2', '$identificação3', '$identificação4')   ";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

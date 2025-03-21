@@ -52,6 +52,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+$responsavel = $_POST['responsavel'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
@@ -205,8 +206,8 @@ $image_date = base64_encode(file_get_contents($image_path));
 
 
 
-$sql_insert = "INSERT INTO ensaio_achatamento_reverso  (estadoSql,    COD,   versao,         id,          ensaio_achatamento_reverso,   revisao,      id_cod,      num_relatorio,         procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path    )
-               VALUES                               ('$estadoSql', '$COD','$versao', '$ordem_servico', '$ensaio_achatamento_reverso','$revisao', '$cliente_id', '$num_relatorio',      '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path')";
+$sql_insert = "INSERT INTO ensaio_achatamento_reverso  (  responsavel,    estadoSql,    COD,   versao,         id,          ensaio_achatamento_reverso,   revisao,      id_cod,      num_relatorio,         procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path    )
+               VALUES                               (   '$responsavel', '$estadoSql', '$COD','$versao', '$ordem_servico', '$ensaio_achatamento_reverso','$revisao', '$cliente_id', '$num_relatorio',      '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path')";
 if ($conn->query($sql_insert) === TRUE) {
 echo "Dados inseridos com sucesso!";
 } else {

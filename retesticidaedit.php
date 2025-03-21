@@ -59,6 +59,7 @@ $Limite_Escoamento = substituir_php_por_hifen($_POST['Limite_Escoamento']);
 $Alongamento = substituir_php_por_hifen($_POST['Alongamento']);
 $Reducao_Area = substituir_php_por_hifen($_POST['Reducao_Area']);
 $conclusao = $_POST['conclusao'];
+$responsavel = $_POST['responsavel'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
@@ -180,7 +181,8 @@ switch ($procediment) {
           break;
     }
 
-    $sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, COD, revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco,procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) VALUES ('$cliente_id', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+    $sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio,    Limite_Resistencia,    Limite_Escoamento,    Alongamento,    Reducao_Area,     conclusao, comentarios,      procediment,    responsavel,      COD,    revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco,procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) 
+                             VALUES ('$cliente_id', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$responsavel',   '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
     // Executar a consulta de inserção
     if ($conn->query($sql_insert) === TRUE) {
