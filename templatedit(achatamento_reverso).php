@@ -296,8 +296,8 @@ if ($result && $result->num_rows > 0) {
 
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required>
-        <option value="">Selecione um responsável</option>
+    <select id="responsavel" name="responsavel" required >
+        <option value="<?php echo $endereco; ?>"<?php echo $endereco; ?>></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>
