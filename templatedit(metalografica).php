@@ -194,6 +194,7 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
+    $responsavel  =$row['responsavel'];
     $analise_metalografica = $row['analise_metalografica'];
     $num_relatorio         = $row['num_relatorio'];
     $conclusao             = $row['conclusao'];
@@ -300,7 +301,7 @@ if ($result && $result->num_rows > 0) {
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $endereco; ?>"<?php echo $endereco; ?>></option>
+        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

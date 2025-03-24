@@ -207,7 +207,7 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 14; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao, endereco, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_tracao, endereco, Limite_Resistencia, Limite_Escoamento, Alongamento, Reducao_Area, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4 
                 FROM ensaio_tracao 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao WHERE id = '$ordem_servico')";
@@ -225,6 +225,7 @@ if ($result_revisao) {
     function substituir_php_por_hifen($string) {
         return empty($string) ? '-' : $string;
     }
+    $responsavel      =$row['responsavel'];
     $ensaio_tracao    =$row['ensaio_tracao'];
         $endereco     =     $row['endereco'];
         $conclusao    =    $row['conclusao'];
@@ -408,7 +409,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $endereco; ?>"<?php echo $endereco; ?>></option>
+        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

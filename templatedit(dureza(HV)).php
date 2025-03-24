@@ -202,6 +202,7 @@ if ($result_revisao) {
     function substituir_php_por_hifen($string) {
         return empty($string) ? '-' : $string;
     }
+        $responsavel  =$row['responsavel'];
         $nucleo1     =  substituir_php_por_hifen($row['nucleo1']);
         $nucleo2     =  substituir_php_por_hifen($row['nucleo2']);
         $nucleo3     =  substituir_php_por_hifen($row['nucleo3']);
@@ -412,7 +413,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $endereco; ?>"<?php echo $endereco; ?>></option>
+        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

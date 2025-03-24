@@ -195,7 +195,7 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao,responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
                 FROM analise_macrografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
@@ -208,6 +208,7 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
+    $responsavel  =$row['responsavel'];
     $analise_macrografica = $row['analise_macrografica'];
     $num_relatorio         = $row['num_relatorio'];
     $conclusao    = $row['conclusao'];
@@ -299,7 +300,7 @@ if ($result && $result->num_rows > 0) {
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $endereco; ?>"<?php echo $endereco; ?>></option>
+        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

@@ -217,7 +217,7 @@ if ($result_revisao) {
         return empty($string) ? '-' : $string;
     }
     $ensaio_dobramento_face_raiz_ASME = $row['ensaio_dobramento_face_raiz_ASME'];
-
+        $responsavel  =$row['responsavel'];
         $endereco    =  $row['endereco'];
         $conclusao   =  $row['conclusao'];
         $comentarios =  $row['comentarios'];
@@ -457,7 +457,7 @@ switch ($procediment) {
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $endereco; ?>"<?php echo $endereco; ?>></option>
+        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>
