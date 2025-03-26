@@ -194,7 +194,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $max_revisao = $row['max_revisao']; // Última revisão registrada
 
     // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
+    if ($total_revisoes <= 1) {
         $revisao = 0;
     } else {
         // Se já houver 2 registros ou mais, começa a contar revisão

@@ -33,7 +33,7 @@ $sql = "SELECT
         ORDER BY CODM DESC
         LIMIT 1";
 
-
+$revisao -= 1;
 $result = $conn->query($sql);
 
 if ($result && $result->num_rows > 0) {

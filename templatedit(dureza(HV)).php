@@ -187,7 +187,7 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 11; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_durezahv, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_durezahv, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
                 FROM ensaio_durezahv 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahv WHERE id = '$ordem_servico')";

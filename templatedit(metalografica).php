@@ -179,7 +179,7 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica,num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao,responsavel, responsavel, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico 
                  FROM analise_metalografica 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM analise_metalografica WHERE id = '$ordem_servico')";
@@ -194,7 +194,7 @@ if ($result_revisao) {
         // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
-    $responsavel  =$row['responsavel'];
+    $responsavel           = $row['responsavel'];
     $analise_metalografica = $row['analise_metalografica'];
     $num_relatorio         = $row['num_relatorio'];
     $conclusao             = $row['conclusao'];
@@ -238,7 +238,8 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$revisao -= 1;
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 $database   = "maquinas";
 
@@ -298,10 +299,10 @@ if ($result && $result->num_rows > 0) {
 <form id="pdfForm" method="POST" action="remetalografoedit.php" enctype="multipart/form-data">
     <div class="header-relatorio"><h1> Metalográfica.</h1>
 
-<div class="responsavel">
+    <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
+        <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

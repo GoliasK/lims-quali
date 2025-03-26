@@ -201,7 +201,7 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, largcp1, largcp2, largcp3, largcp4, compcp1, compcp2, compcp3, compcp4, altcp1, altcp2, altcp3, altcp4, diamecut1, diamecut2, diamecut3, diamecut4, distapoio1, distapoio2, distapoio3, distapoio4, Angapoio1, Angapoio2, Angapoio3, Angapoio4, descontinuidade1, descontinuidade2, descontinuidade3, descontinuidade4
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, largcp1, largcp2, largcp3, largcp4, compcp1, compcp2, compcp3, compcp4, altcp1, altcp2, altcp3, altcp4, diamecut1, diamecut2, diamecut3, diamecut4, distapoio1, distapoio2, distapoio3, distapoio4, Angapoio1, Angapoio2, Angapoio3, Angapoio4, descontinuidade1, descontinuidade2, descontinuidade3, descontinuidade4
                 FROM ensaio_dobramento_face_raiz_ASME 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_dobramento_face_raiz_ASME WHERE id = '$ordem_servico')";

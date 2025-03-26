@@ -36,7 +36,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 
     // Se for a primeira ou segunda revisão, mantém 0
     if ($total_revisoes < 2) {
-        $revisao = 0;
+        $revisao = 1;
     } else {
         // Se já houver 2 registros ou mais, começa a contar revisão
         $revisao = $max_revisao + 1;
@@ -62,6 +62,7 @@ $cod_teste = "02";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
+$revisao = 0;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $target_dir = "image-app/uploads/";
 $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
@@ -69,6 +70,7 @@ $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
 } 
+$responsavel      = $_POST['responsavel'];
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
@@ -189,6 +191,8 @@ $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
+
+$revisao += 1;
   $sql_insert = "INSERT INTO analise_metalografica (responsavel,      COD,      image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    endereco,   procediment_,    prioridade_1,    prioridade_2)
                                           VALUES ('$responsavel',   '$COD',   '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2')";
 if ($conn->query($sql_insert) === TRUE) {
@@ -250,7 +254,7 @@ if ($result && $result->num_rows > 0) {
     $certificado_de_calibracao_termohigrometro = "";
     echo "<p>Registro não encontrado.</p>";
 }
-
+ 
 
 $cert1 ='Modelo: '.$modelo_maquina_de_ensaio;
 $cert3 =$certificado_de_calibracao_maquina_de_ensaio;

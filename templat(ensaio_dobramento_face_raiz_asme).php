@@ -297,7 +297,7 @@ if ($result && $result->num_rows > 0) {
 
 <form id="pdfForm" method="POST" action="redobrafacasme.php">
 
-    <div class="header-relatorio"><h1>Ensaio de Dobramento – Conforme norma CSA W47.1-09.</h1>
+    <div class="header-relatorio"><h1>Ensaio de Dobramento Face Raiz – Conforme norma CSA W47.1-09.</h1>
 
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>

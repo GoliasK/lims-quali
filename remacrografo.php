@@ -28,7 +28,7 @@ $stmt = $conn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
-
+ 
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
     $max_revisao = $row['max_revisao']; // Última revisão registrada
@@ -37,7 +37,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 
     // Se for a primeira ou segunda revisão, mantém 0
     if ($total_revisoes < 2) {
-        $revisao = 0;
+        $revisao = 1;
     } else {
         // Se já houver 2 registros ou mais, começa a contar revisão
         $revisao = $max_revisao + 1;
@@ -45,6 +45,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 } else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
+
 // Agora, a variável $revisao tem o valor correto
 echo "se houver um caminho :" . $image_path . '<br>';
 if (!file_exists('image-app/uploads/')) {
@@ -66,6 +67,7 @@ $cod_teste = "01";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
+$revisao = 0;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $target_dir = "image-app/uploads/";
 $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
@@ -76,7 +78,7 @@ if ($uploadOk == 0) {
 $reagente_químico = $_POST['reagente_químico'];
 $responsavel  = $_POST['responsavel'];
 $observacao  = $_POST['observacao'];
-$conclusao   = $_POST['conclusao'];
+$conclusao  = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
@@ -212,6 +214,7 @@ $image_path = $target_file;
 $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
+$revisao += 1;
   $sql_insert = "INSERT INTO analise_macrografica  (responsavel,      COD,    laudo,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
                                           VALUES ('$responsavel',   '$COD', '$laudo', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
@@ -295,7 +298,6 @@ $text10 ='Umidade		50%';
 $text11 ='   ' . $termohigrometro;
 $text12 ='Certificado Calibração n°:       '.$cert6;
 $text13 ='   '.$maquina_auxiliar;
-
 
 $conn->close();
 ?>

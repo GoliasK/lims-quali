@@ -247,7 +247,6 @@ if ($result_revisao) {
 $_SESSION['revisao'] = $max_revisao;
 
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
-
  $procediment_ = '';
  $prioridade_1 = '';
  $prioridade_2 = '';

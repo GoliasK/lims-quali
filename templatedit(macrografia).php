@@ -195,9 +195,10 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao,responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
                 FROM analise_macrografica 
-                WHERE id = '$ordem_servico' 
+                WHERE id = '$ordem_servico'  
                 AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
@@ -208,12 +209,12 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
-    $responsavel  =$row['responsavel'];
+    $responsavel  = $row['responsavel'];
     $analise_macrografica = $row['analise_macrografica'];
-    $num_relatorio         = $row['num_relatorio'];
+    $num_relatorio = $row['num_relatorio'];
     $conclusao    = $row['conclusao'];
     $laudo        = $row['laudo'];
-    $reagente_químico        = $row['reagente_químico'];
+    $reagente_químico = $row['reagente_químico'];
     $image_path   = $row['image_path'];
     $comentarios  = $row['comentarios'];
     $procediment_ = $row['procediment_'];
@@ -232,12 +233,11 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
-
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = 1;
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 $database   = "maquinas";
 
@@ -267,7 +267,7 @@ $sql = "SELECT
         ORDER BY CODM DESC
         LIMIT 1";
 
-
+$revisao -= 1;
 $result = $ronn->query($sql);
 
 if ($result && $result->num_rows > 0) {
@@ -300,7 +300,7 @@ if ($result && $result->num_rows > 0) {
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
+        <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

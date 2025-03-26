@@ -33,6 +33,7 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
+
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -193,7 +194,7 @@ switch ($prioridade1) {
 } else {
     echo "Nenhum arquivo foi enviado.";
 }
-  
+    
   $laudo            = $_POST['laudo'];
   $observacao       = $_POST['observacao'];
   $reagente_químico = $_POST['reagente_químico'];

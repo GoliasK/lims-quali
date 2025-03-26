@@ -196,7 +196,7 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
     }
 }
  
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_reverso, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_achatamento_reverso, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
                 FROM ensaio_achatamento_reverso 
                 WHERE id = '$ordem_servico' 
                 AND revisao = (SELECT MAX(revisao) FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico')";

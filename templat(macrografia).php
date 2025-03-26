@@ -215,16 +215,16 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
     $max_revisao = $row['max_revisao']; // Última revisão registrada
 
-    // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
-        $revisao = 0;
+    // Corrigindo a lógica condicional
+    if ($total_revisoes <= 1) {
+        $revisao = 0; // Se for a primeira ou segunda revisão, mantém 0
     } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
+        $revisao = $max_revisao + 1; // Incrementa a revisão a partir do segundo registro válido
     }
 } else {
     die("Erro ao executar a consulta: " . $ronn->error);
 }
+
 // Agora, a variável $revisao tem o valor correto
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
@@ -262,7 +262,7 @@ $result = $ronn->query($sql);
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
     $row = $result->fetch_assoc();
-
+ 
     $codm           = $row['CODM'];
     $versao_maquina = $row['versao_maquina'];
     $maquina_de_ensaio_universal = $row['maquina_de_ensaio_universal'];
