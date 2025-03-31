@@ -19,20 +19,35 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_reverso FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
-    $revisao = $max_revisao;
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
+                       ensaio_achatamento_reverso, image_path 
+                FROM ensaio_achatamento_reverso 
+                WHERE id = ?";
+
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    $total_revisoes = $row['total_revisoes']; // Total de revisões registradas
+    $max_revisao = $row['max_revisao'] + 1?? 1; // Última revisão registrada (ou 0 se não houver)
+    $max_sequencia = $row['max_sequencia'] + 1  ?? 1; // Última sequência registrada (ou 0 se não houver)
+    
+    $image_path = $row['image_path']; // Caminho da imagem associado
+    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso']; // Outros dados
+
+    // Incrementar a sequência corretamente
+    $sequencia = $max_sequencia + 1;
+
+    // Definir revisão corretamente
+    $revisao = ($total_revisoes <= 1) ? 1 : $max_revisao + 1;
+
+    echo "Revisão: $revisao, Sequência: $sequencia";
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    die("Erro ao executar a consulta: " . $stmt->error);
 }
+
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -203,11 +218,10 @@ switch ($prioridade1) {
     echo "Nenhum arquivo foi enviado.";
 }
 $image_date = base64_encode(file_get_contents($image_path));
+$image1_date = $image_date;
 
-
-
-$sql_insert = "INSERT INTO ensaio_achatamento_reverso  (  responsavel,    estadoSql,    COD,   versao,         id,          ensaio_achatamento_reverso,   revisao,      id_cod,      num_relatorio,         procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path    )
-               VALUES                               (   '$responsavel', '$estadoSql', '$COD','$versao', '$ordem_servico', '$ensaio_achatamento_reverso','$revisao', '$cliente_id', '$num_relatorio',      '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path')";
+$sql_insert = "INSERT INTO ensaio_achatamento_reverso    (sequencia,    responsavel,      COD,    conclusao,    comentarios,     image_path,      estadoSql,    versao,    id,    ensaio_achatamento_reverso,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                                VALUES ('$sequencia', '$responsavel',   '$COD', '$conclusao', '$comentarios',  '$image_path',   '$estadoSql', '$versao', '$id', '$ensaio_achatamento_reverso', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 if ($conn->query($sql_insert) === TRUE) {
 echo "Dados inseridos com sucesso!";
 } else {

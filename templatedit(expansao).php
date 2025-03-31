@@ -197,12 +197,12 @@ if (isset($_FILES['image2']) && $_FILES['image2']['error'] == UPLOAD_ERR_OK) {
     } else {
         echo "Erro ao fazer upload da imagem2.";
     }}
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_expansao, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_expansao, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
                 FROM ensaio_expansao 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_expansao WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM ensaio_expansao WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
-
+ 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
@@ -239,7 +239,7 @@ $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = 12;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 $database   = "maquinas";
-
+$edit = true;
 $ronn = new mysqli($servername, $username, $password, $database);
 if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);

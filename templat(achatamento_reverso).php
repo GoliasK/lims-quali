@@ -180,33 +180,7 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_achatamento_reverso FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico'";
-$result_revisao = $ronn->query($sql_revisao);
-
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
-    $revisao = $max_revisao;
-} else {
-    echo "Erro ao executar a consulta: " . $ronn->error;
-}
-if ($max_revisao > 2) {
-      $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
-      $_SESSION['mensagem'] = $mensagem;
-if(isset($_SESSION['mensagem'])){
-    echo '<div>' . $_SESSION['mensagem'] . '</div>';
-    unset($_SESSION['mensagem']);
-}}
-$ano = date("y"); // Obtém o ano atual
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 6; // Código do teste (fixo neste caso)
-// Consulta para obter o número máximo de revisões da OS
+// Consulta para obter o número total de revisões e a última revisão da OS
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao 
                 FROM ensaio_achatamento_reverso 
                 WHERE id = ?";
@@ -216,13 +190,12 @@ $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
 
-// Definir a revisão corretamente
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
-    $total_revisoes = $row['total_revisoes']; // Quantidade de vezes que já foi registrada
+    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
     $max_revisao = $row['max_revisao']; // Última revisão registrada
 
-    // Se for o primeiro ou segundo registro, mantém revisão 0
-    if ($total_revisoes < 2) {
+    // Se for a primeira ou segunda revisão, mantém 0
+    if ($total_revisoes <= 1) {
         $revisao = 0;
     } else {
         // Se já houver 2 registros ou mais, começa a contar revisão
@@ -231,6 +204,23 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 } else {
     die("Erro ao executar a consulta: " . $ronn->error);
 }
+// Agora, a variável $revisao tem o valor correto
+
+if ($max_revisao > 2) {
+      $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";
+      $_SESSION['mensagem'] = $mensagem;
+if(isset($_SESSION['mensagem'])){
+    // Exibe a mensagem
+    echo '<div>' . $_SESSION['mensagem'] . '</div>';
+    unset($_SESSION['mensagem']);
+}
+
+}
+$ano = date("y"); // Obtém o ano atual
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
+$cod_teste = 6; // Código do teste (fixo neste caso)
+// Consulta para obter o número máximo de revisões da OS
 
 // Agora você pode usar $revisao na inserção/atualização
 

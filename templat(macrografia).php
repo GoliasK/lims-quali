@@ -1,7 +1,7 @@
 <!--
      Sendo Analizado: 0 - em espera 
  -->
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
@@ -219,7 +219,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     if ($total_revisoes <= 1) {
         $revisao = 0; // Se for a primeira ou segunda revisão, mantém 0
     } else {
-        $revisao = $max_revisao + 1; // Incrementa a revisão a partir do segundo registro válido
+        $revisao = $max_revisao ; // Incrementa a revisão a partir do segundo registro válido
     }
 } else {
     die("Erro ao executar a consulta: " . $ronn->error);

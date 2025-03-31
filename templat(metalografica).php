@@ -198,7 +198,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
         $revisao = 0;
     } else {
         // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
+        $revisao = $max_revisao ;
     }
 } else {
     die("Erro ao executar a consulta: " . $ronn->error);

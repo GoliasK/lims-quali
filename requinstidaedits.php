@@ -23,27 +23,29 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_quimica FROM analise_quimica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_quimica 
+                FROM analise_quimica 
+                WHERE id = '$ordem_servico'";
+
 $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
-    if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        // Se não houver registros correspondentes, define a revisão como 1
-        $max_revisao = 1;
-    }
-    // Armazena também o valor de analise_quimica
+
+    // Definir revisão corretamente
+    $max_revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 0;
+
+    // Definir sequência corretamente
+    $max_sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+
+    // Armazena o valor de analise_quimica
     $analise_quimica = $row['analise_quimica'];
-    // Agora você pode usar $max_revisao e $analise_quimica como desejado
-    $revisao = $max_revisao;
+
+    echo "Revisão: $max_revisao, Sequência: $max_sequencia" . '<br>';
 } else {
-    // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
+
 // Variáveis do PHP
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -197,8 +199,8 @@ switch ($prioridade1) {
         break;
   }
   
-  $sql_insert = "INSERT INTO analise_quimica (estadoSql,    responsavel,      COD,    versao,    id,    analise_quimica,    revisao,    id_cod,    num_relatorio,    C,    Mn,    P,    S,    Si,    Cr,    Ni,    Mo,    Cu,    N,    Al,    V,    W,    Co,    Ti,    Pb,    B,    Ca,    Mg,    Ce,    Zr,    Ta,    Sn,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,     endereco,    conclusao,    comentarios)
-                      VALUES               ('$estadoSql', '$responsavel',   '$COD', '$versao', '$id', '$analise_quimica', '$revisao', '$id_cod', '$num_relatorio', '$C', '$Mn', '$P', '$S', '$Si', '$Cr', '$Ni', '$Mo', '$Cu', '$N', '$Al', '$V', '$W', '$Co', '$Ti', '$Pb', '$B', '$Ca', '$Mg', '$Ce', '$Zr', '$Ta', '$Sn', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$procediment_1', '$procediment_2', '$procediment_3', '$procediment_4', '$endereco', '$conclusao', '$comentarios')";
+  $sql_insert = "INSERT INTO analise_quimica (estadoSql,    sequencia,    responsavel,      COD,    versao,    id,    analise_quimica,    revisao,    id_cod,    num_relatorio,    C,    Mn,    P,    S,    Si,    Cr,    Ni,    Mo,    Cu,    N,    Al,    V,    W,    Co,    Ti,    Pb,    B,    Ca,    Mg,    Ce,    Zr,    Ta,    Sn,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,     endereco,    conclusao,    comentarios)
+                      VALUES               ('$estadoSql', '$sequencia', '$responsavel',   '$COD', '$versao', '$id', '$analise_quimica', '$revisao', '$id_cod', '$num_relatorio', '$C', '$Mn', '$P', '$S', '$Si', '$Cr', '$Ni', '$Mo', '$Cu', '$N', '$Al', '$V', '$W', '$Co', '$Ti', '$Pb', '$B', '$Ca', '$Mg', '$Ce', '$Zr', '$Ta', '$Sn', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$procediment_1', '$procediment_2', '$procediment_3', '$procediment_4', '$endereco', '$conclusao', '$comentarios')";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

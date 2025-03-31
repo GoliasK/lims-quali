@@ -19,20 +19,27 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, analise_metalografica FROM analise_metalografica WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_metalografica 
+                FROM analise_metalografica 
+                WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
+
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
+    
+    // Definir revisão
+    $revisao = ($row['max_revisao'] <= 1) ? $row['max_revisao'] + 1 : 1;
+    
+    // Definir sequência
+    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+
     $analise_metalografica = $row['analise_metalografica'];
-    $revisao = $max_revisao;
+    
+    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
+
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -44,6 +51,7 @@ if (is_writable('image-app/uploads/') === false) {
 } else {
     echo "The uploads directory is writable.";
 }
+
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -51,7 +59,6 @@ $cod_teste = "02";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-$revisao -=1;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $matrix           = $_POST['matrix'];
 $particularidades = $_POST['particularidades'];
@@ -216,8 +223,9 @@ $reagente_químico = $_POST['reagente_químico'];
 
 
  
-$sql_insert = "INSERT INTO analise_metalografica (estadoSql,    responsavel,      COD,   versao,         id,          analise_metalografica,   revisao,      id_cod,      num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,       procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,    endereco,    conclusao,    comentarios,    image_path,    observacao)
-               VALUES                          ('$estadoSql', '$responsavel',   '$COD','$versao', '$ordem_servico', '$analise_metalografica','$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico',    '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$prioridade_1',  '$prioridade_2',  '$prioridade_3',  '$prioridade_4', '$endereco', '$conclusao', '$comentarios', '$image_path', '$observacao')";
+$sql_insert = "INSERT INTO analise_macrografica  (sequencia,    responsavel,      COD,    laudo,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                        VALUES ('$sequencia', '$responsavel',   '$COD', '$laudo', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+
 if ($conn->query($sql_insert) === TRUE) {
 echo "Dados inseridos com sucesso!";
 } else {

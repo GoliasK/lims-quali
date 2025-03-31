@@ -23,7 +23,7 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 // Consulta para obter o número total de revisões e a última revisão da OS
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, ensaio_tracao 
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_tracao 
                 FROM ensaio_tracao 
                 WHERE id = ?";
 
@@ -34,17 +34,12 @@ $result_revisao = $stmt->get_result();
 
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
-    $max_revisao = $row['max_revisao']; // Última revisão registrada
     $ensaio_tracao = $row['ensaio_tracao']; // Outros dados
-
+    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
     // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
-        $revisao = 0;
-    } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
+    $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
     }
-} else {
+    else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
 
@@ -53,7 +48,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = "15";
+$cod_teste = "14";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
@@ -202,8 +197,8 @@ switch ($prioridade1) {
         break;
   }
  
-  $sql_insert = "INSERT INTO ensaio_tracao (id_cod,       num_relatorio,     Limite_Resistencia,    Limite_Escoamento,    Alongamento,    Reducao_Area,    conclusao,    comentarios,    procediment,    responsavel,      COD,    revisao,    versao,         id,          estadoSql,    ensaio_tracao,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                 VALUES ('$cliente_id', '$num_relatorio',  '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$responsavel',   '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_tracao (id_cod,       num_relatorio,     Limite_Resistencia,    Limite_Escoamento,    Alongamento,    Reducao_Area,    conclusao,    comentarios,    procediment,    sequencia,    responsavel,      COD,    revisao,    versao,         id,          estadoSql,    ensaio_tracao,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                 VALUES ('$cliente_id', '$num_relatorio',  '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$sequencia', '$responsavel',   '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 // Executar a consulta de inserção
 if ($conn->query($sql_insert) === TRUE) {

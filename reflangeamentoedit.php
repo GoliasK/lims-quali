@@ -21,11 +21,7 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento FROM ensa
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
+    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
     $ensaio_flangamento = $row['ensaio_flangamento'];
     $revisao = $max_revisao;
 } else {
@@ -178,14 +174,14 @@ switch ($prioridade1) {
       $image2_date = base64_encode(file_get_contents($image2_path));
 
 
-    $sql_insert = "INSERT INTO ensaio_flangamento   (     estadoSql,     responsavel,    COD,    versao,         id,          revisao,    ensaio_flangamento,     id_cod,       num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    conclusao,    comentarios,      image1_path,     image2_path)
-                                          VALUES   (    '$estadoSql',  '$responsavel', '$COD', '$versao', '$ordem_servico', '$revisao', '$ensaio_flangamento', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$conclusao', '$comentarios',   '$image1_path',  '$image2_path' )";
-  
-  if ($conn->query($sql_insert) === TRUE) {
-      echo "Dados inseridos com sucesso!";
-  } else {
-      echo "Erro ao inserir dados: " . $conn->error;
-  }
+      $sql_insert = "INSERT INTO ensaio_flangamento    (sequencia,    responsavel,    COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                              VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao',  '$comentarios', '$image1_path',  '$image2_path', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+
+if ($conn->query($sql_insert) === TRUE) {
+echo "Dados inseridos com sucesso!";
+} else {
+echo "Erro ao inserir dados: " . $conn->error;
+}
   $database   = "maquinas";
 
   $ronn = new mysqli($servername, $username, $password, $database);

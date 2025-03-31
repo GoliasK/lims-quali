@@ -196,10 +196,10 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
     }
 }
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, sequencia, responsavel, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
                 FROM analise_macrografica 
                 WHERE id = '$ordem_servico'  
-                AND revisao = (SELECT MAX(revisao) FROM analise_macrografica WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM analise_macrografica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -209,6 +209,7 @@ if ($result_revisao) {
     } else {
         $max_revisao = 1;
     }
+    
     $responsavel  = $row['responsavel'];
     $analise_macrografica = $row['analise_macrografica'];
     $num_relatorio = $row['num_relatorio'];
@@ -267,7 +268,7 @@ $sql = "SELECT
         ORDER BY CODM DESC
         LIMIT 1";
 
-$revisao -= 1;
+
 $result = $ronn->query($sql);
 
 if ($result && $result->num_rows > 0) {

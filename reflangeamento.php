@@ -18,7 +18,7 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, ensaio_flangamento  
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_flangamento  
                 FROM ensaio_flangamento 
                 WHERE id = ?";
 
@@ -32,13 +32,8 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $max_revisao = $row['max_revisao']; // Última revisão registrada
     $ensaio_flangamento = $row['ensaio_flangamento']; // Dados do ensaio
 
-    // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
-        $revisao = 0;
-    } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
-    }
+    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
 } else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
@@ -211,8 +206,8 @@ $image2_path = $target_file;
 $image2_date = base64_encode(file_get_contents($image2_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_flangamento    (responsavel,    COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$responsavel', '$COD', '$conclusao',  '$comentarios', '$image1_path',  '$image2_path', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO ensaio_flangamento    (sequencia,    responsavel,    COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao',  '$comentarios', '$image1_path',  '$image2_path', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";

@@ -22,7 +22,9 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_tracao FROM ensaio_tracao WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_tracao 
+FROM ensaio_tracao 
+WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -181,15 +183,15 @@ switch ($procediment) {
           break;
     }
 
-    $sql_insert = "INSERT INTO ensaio_tracao (id_cod, num_relatorio,    Limite_Resistencia,    Limite_Escoamento,    Alongamento,    Reducao_Area,     conclusao, comentarios,      procediment,    responsavel,      COD,    revisao, versao, id, estadoSql, ensaio_tracao, prioridade1, prioridade2, prioridade3, prioridade4, endereco,procediment_, prioridade_1, prioridade_2,prioridade_3,prioridade_4) 
-                             VALUES ('$cliente_id', '$num_relatorio', '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$responsavel',   '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+    $sql_insert = "INSERT INTO ensaio_tracao (id_cod,       num_relatorio,     Limite_Resistencia,    Limite_Escoamento,    Alongamento,    Reducao_Area,    conclusao,    comentarios,    procediment,    sequencia,    responsavel,      COD,    revisao,    versao,         id,          estadoSql,    ensaio_tracao,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                   VALUES ('$cliente_id', '$num_relatorio',  '$Limite_Resistencia', '$Limite_Escoamento', '$Alongamento', '$Reducao_Area', '$conclusao', '$comentarios', '$procediment', '$sequencia', '$responsavel',   '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$ensaio_tracao', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
-    // Executar a consulta de inserção
-    if ($conn->query($sql_insert) === TRUE) {
-        echo "Dados inseridos com sucesso!";
-    } else {
-        echo "Erro ao inserir dados: " . $conn->error;
-    }
+// Executar a consulta de inserção
+if ($conn->query($sql_insert) === TRUE) {
+echo "Dados inseridos com sucesso!";
+} else {
+echo "Erro ao inserir dados: " . $conn->error;
+}
     $database   = "maquinas";
 
     $conn = new mysqli($servername, $username, $password, $database);

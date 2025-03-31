@@ -31,13 +31,10 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $ensaio_durezahv = $row['ensaio_durezahv']; // Dados do ensaio
 
     // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
-        $revisao = 0;
-    } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
+    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
+        $revisao = $max_revisao ;
     }
-} else {
+ else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
 // Agora, a variável $revisao tem o valor correto
@@ -177,12 +174,12 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_durezahv( responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezahv,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,      superficie2 )
-                                    VALUES ('$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id','$ensaio_durezahv', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
+$sql_insert = "INSERT INTO ensaio_durezahv (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezahv,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,     superficie2 )
+                                  VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahv', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
 if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
+echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+echo "Erro ao inserir dados: " . $conn->error;
 }
 $database   = "maquinas";
 

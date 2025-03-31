@@ -17,7 +17,8 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 // Consulta para obter o número total de revisões e a última revisão da OS
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, ensaio_durezahb  
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
+                       responsavel, ensaio_durezahb
                 FROM ensaio_durezahb 
                 WHERE id = ?";
 
@@ -26,21 +27,19 @@ $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
 
-if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
-    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
-    $max_revisao = $row['max_revisao']; // Última revisão registrada
-    $ensaio_durezahb = $row['ensaio_durezahb']; // Dados do ensaio
+if ($row = $result_revisao->fetch_assoc()) {
+    // Garante que a revisão e sequência sempre aumentem
+    $max_revisao = ($row['max_revisao'] ?? 0) + 1;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
+    $revisao = $max_revisao;
+    $responsavel = $row['responsavel'];
+    $ensaio_durezahb = $row['ensaio_durezahb'];
 
-    // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
-        $revisao = 0;
-    } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
-    }
+    echo "Revisão: $max_revisao, Sequência: $sequencia";
 } else {
-    die("Erro ao executar a consulta: " . $conn->error);
+    echo "Erro ao executar a consulta: " . $stmt->error;
 }
+
 // Agora, a variável $revisao tem o valor correto
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -178,12 +177,12 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_durezahb(responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezahb,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,      superficie2 )
-                                    VALUES ('$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id','$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
+$sql_insert = "INSERT INTO ensaio_durezahb (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_durezahb,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,   nucleo1,    nucleo2,      nucleo3,     nucleom     ,nponton,    superficie1,     superficie3,     superficiem,    sponton,     superficie2 )
+                                  VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_durezahb', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4','$nucleo1', '$nucleo2',   '$nucleo3' , '$nucleom',  '$nponton', '$superficie1',  '$superficie3',  '$superficiem', '$sponton',   '$superficie2')";
 if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
+echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+echo "Erro ao inserir dados: " . $conn->error;
 }
 $database   = "maquinas";
 

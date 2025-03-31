@@ -19,30 +19,25 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, analise_metalografica, image_path 
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_metalografica, image_path 
                 FROM analise_metalografica 
-                WHERE id = ?";
+                WHERE id = '$ordem_servico'";
+$result_revisao = $conn->query($sql_revisao);
 
-$stmt = $conn->prepare($sql_revisao);
-$stmt->bind_param("i", $ordem_servico);
-$stmt->execute();
-$result_revisao = $stmt->get_result();
+if ($result_revisao) {
+    $row = $result_revisao->fetch_assoc();
+    
+    // Definir revisão
+    $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
+    
+    // Definir sequência
+    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
 
-if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
-    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
-    $max_revisao = $row['max_revisao']; // Última revisão registrada
-    $analise_metalografica = $row['analise_metalografica']; // Dados do ensaio
-    $image_path = $row['image_path']; // Caminho da imagem do ensaio
-
-    // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 2) {
-        $revisao = 1;
-    } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
-    }
+    $analise_metalografica = $row['analise_metalografica'];
+    
+    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';;
 } else {
-    die("Erro ao executar a consulta: " . $conn->error);
+    echo "Erro ao executar a consulta: " . $conn->error;
 }
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
@@ -62,7 +57,6 @@ $cod_teste = "02";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-$revisao = 0;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $target_dir = "image-app/uploads/";
 $target_file = $target_dir. $num_relatorio. ".". pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
@@ -192,9 +186,9 @@ $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
 
-$revisao += 1;
-  $sql_insert = "INSERT INTO analise_metalografica (responsavel,      COD,      image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    revisao,    id_cod,        num_relatorio,    matrix,    particularidades,    caracteristicas,    reagente_químico,   procediment,    prioridade1,    prioridade2,    endereco,   procediment_,    prioridade_1,    prioridade_2)
-                                          VALUES ('$responsavel',   '$COD',   '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$revisao', '$cliente_id', '$num_relatorio', '$matrix', '$particularidades', '$caracteristicas', '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2')";
+  $sql_insert = "INSERT INTO analise_macrografica  (sequencia,    responsavel,      COD,    laudo,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                          VALUES ('$sequencia', '$responsavel',   '$COD', '$laudo', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {

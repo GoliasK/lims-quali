@@ -195,48 +195,54 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
- 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_achatamento_reverso, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
-                FROM ensaio_achatamento_reverso 
-                WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_achatamento_reverso WHERE id = '$ordem_servico')";
-$result_revisao = $ronn->query($sql_revisao);
+$sql_revisao = "SELECT revisao AS max_revisao, sequencia AS max_sequencia, 
+responsavel, ensaio_achatamento_reverso, num_relatorio, 
+image_path, conclusao, comentarios, procediment, procediment_, 
+prioridade_1, prioridade_2, prioridade_3, prioridade_4, 
+prioridade1, prioridade2, prioridade3, prioridade4, 
+endereco, observacao
+FROM ensaio_achatamento_reverso 
+WHERE id = ? 
+ORDER BY sequencia DESC, revisao DESC 
+LIMIT 1";
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    $responsavel  =$row['responsavel'];
-    $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
-    $num_relatorio      = $row['num_relatorio'];
-    $conclusao    = $row['conclusao'];
-    $image_path   = $row['image_path'];
-    $comentarios  = $row['comentarios'];
-    $procediment_ = $row['procediment_'];
-    $prioridade_1 = $row['prioridade_1'];
-    $prioridade_2 = $row['prioridade_2'];
-    $prioridade_3 = $row['prioridade_3'];
-    $prioridade_4 = $row['prioridade_4'];
-    $procediment  = $row['procediment'];
-    $prioridade1  = $row['prioridade1'];
-    $prioridade2  = $row['prioridade2'];
-    $prioridade3  = $row['prioridade3'];
-    $prioridade4  = $row['prioridade4'];
-    $endereco     = $row['endereco'];
-    $observacao   = $row['observacao'];
-    $revisao      = $max_revisao;
+$stmt = $ronn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($row = $result_revisao->fetch_assoc()) {
+$max_revisao = $row['max_revisao'] + 1?? 1; // Se não existir, começa em 1
+$responsavel = $row['responsavel'];
+$ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
+$num_relatorio = $row['num_relatorio'];
+$conclusao = $row['conclusao'];
+$image_path = $row['image_path'];
+$comentarios = $row['comentarios'];
+$procediment_ = $row['procediment_'];
+$prioridade_1 = $row['prioridade_1'];
+$prioridade_2 = $row['prioridade_2'];
+$prioridade_3 = $row['prioridade_3'];
+$prioridade_4 = $row['prioridade_4'];
+$procediment = $row['procediment'];
+$prioridade1 = $row['prioridade1'];
+$prioridade2 = $row['prioridade2'];
+$prioridade3 = $row['prioridade3'];
+$prioridade4 = $row['prioridade4'];
+$endereco = $row['endereco'];
+$observacao = $row['observacao'];
+$revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $ronn->error;
+echo "Erro ao executar a consulta: " . $stmt->error;
 }
+
 
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = 6;
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+// $revisao -= 1;
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $database   = "maquinas";
 
 $ronn = new mysqli($servername, $username, $password, $database);
@@ -298,7 +304,7 @@ if ($result && $result->num_rows > 0) {
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required >
-        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
+    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

@@ -187,10 +187,10 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 15; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_tracao_solda_ASME_IX, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, largcp1, largcp2, largcp3, largcp4, especp1, especp2, especp3, especp4, area1, area2, area3, area4, formax1, formax2, formax3, formax4, limtresis1, limtresis2, limtresis3, limtresis4, localfrat1, localfrat2, localfrat3, localfrat4
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_tracao_solda_ASME_IX, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, largcp1, largcp2, largcp3, largcp4, especp1, especp2, especp3, especp4, area1, area2, area3, area4, formax1, formax2, formax3, formax4, limtresis1, limtresis2, limtresis3, limtresis4, localfrat1, localfrat2, localfrat3, localfrat4
                 FROM ensaio_tracao_solda_ASME_IX 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_tracao_solda_ASME_IX WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM ensaio_tracao_solda_ASME_IX WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();

@@ -245,19 +245,16 @@ $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 3; // Código do teste (fixo neste caso)
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao,responsavel, responsavel, analise_quimica, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4, endereco, C, Mn, P, S, Si, Cr, Ni, Mo, Cu, N, Al, V, W, Co, Ti, Pb, B, Ca, Mg, Ce, Zr, Ta, Sn 
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, analise_quimica, conclusao, comentarios, procediment, prioridade, prioridade1, prioridade2, prioridade3, prioridade4, endereco, C, Mn, P, S, Si, Cr, Ni, Mo, Cu, N, Al, V, W, Co, Ti, Pb, B, Ca, Mg, Ce, Zr, Ta, Sn 
                  FROM analise_quimica 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM analise_quimica WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM analise_quimica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
     if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
         $max_revisao = $row['max_revisao'] + 1;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
         $max_revisao = 1;
     }
     function substituir_php_por_hifen($string) {
@@ -305,9 +302,9 @@ if ($result_revisao) {
     // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-
+$revisao -= 1;
 // Número de relatório
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 
  $procediment_ = '';

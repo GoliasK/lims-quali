@@ -18,12 +18,12 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 //
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_dobramento_face_raiz_asme, image1_path, image2_path FROM ensaio_dobramento_face_raiz_asme WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_dobramento_face_raiz_asme, image1_path, image2_path FROM ensaio_dobramento_face_raiz_asme WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
+        $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
         $image1_path = $row['image1_path'];
         $image2_path = $row['image2_path'];
 
@@ -206,12 +206,12 @@ $prioridade_4 = '';
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_dobramento_face_raiz_ASME    (responsavel,      COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_face_raiz_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    compcp1,    compcp2,    compcp3,    compcp4,    altcp1,     altcp2,    altcp3,     altcp4,    diamecut1,    diamecut2,    diamecut3,     diamecut4,    distapoio1,    distapoio2,    distapoio3,    distapoio4,    Angapoio1,    Angapoio2,    Angapoio3,    Angapoio4,     descontinuidade1,    descontinuidade2,    descontinuidade3,    descontinuidade4)
-                                                        VALUES ('$responsavel',   '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_face_raiz_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$compcp1', '$compcp2', '$compcp3', '$compcp4', '$altcp1',   '$altcp2', '$altcp3', '$altcp4', '$diamecut1', '$diamecut2', '$diamecut3',  '$diamecut4', '$distapoio1', '$distapoio2', '$distapoio3', '$distapoio4', '$Angapoio1', '$Angapoio2', '$Angapoio3', '$Angapoio4',  '$descontinuidade1', '$descontinuidade2', '$descontinuidade3', '$descontinuidade4' )";
+$sql_insert = "INSERT INTO ensaio_dobramento_face_raiz_ASME    (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_face_raiz_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    compcp1,    compcp2,    compcp3,    compcp4,    altcp1,     altcp2,    altcp3,     altcp4,    diamecut1,    diamecut2,    diamecut3,     diamecut4,    distapoio1,    distapoio2,    distapoio3,    distapoio4,    Angapoio1,    Angapoio2,    Angapoio3,    Angapoio4,     descontinuidade1,    descontinuidade2,    descontinuidade3,    descontinuidade4)
+                                                      VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_face_raiz_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$compcp1', '$compcp2', '$compcp3', '$compcp4', '$altcp1',   '$altcp2', '$altcp3', '$altcp4', '$diamecut1', '$diamecut2', '$diamecut3',  '$diamecut4', '$distapoio1', '$distapoio2', '$distapoio3', '$distapoio4', '$Angapoio1', '$Angapoio2', '$Angapoio3', '$Angapoio4',  '$descontinuidade1', '$descontinuidade2', '$descontinuidade3', '$descontinuidade4' )";
 if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
+echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+echo "Erro ao inserir dados: " . $conn->error;
 }
 $database   = "maquinas";
 

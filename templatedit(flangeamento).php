@@ -184,10 +184,10 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         echo "Erro ao fazer upload da imagem.";
     }
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_flangamento, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_flangamento, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
                 FROM ensaio_flangamento 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_flangamento WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM ensaio_flangamento WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {

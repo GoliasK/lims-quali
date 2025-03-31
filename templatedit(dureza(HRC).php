@@ -201,10 +201,10 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 9; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_durezahrc, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_durezahrc, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
                 FROM ensaio_durezahrc 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_durezahrc WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM ensaio_durezahrc WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
     
 if ($result_revisao) {
@@ -428,9 +428,9 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
                 <div class="header-relatorio"><h1>Ensaio de Dureza Brinell (HBw).</h1>
 
 <div class="responsavel">
-    <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
+<label for="responsavel">Responsável pelo Relatório:</label>
+    <select id="responsavel" name="responsavel" required >
+    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

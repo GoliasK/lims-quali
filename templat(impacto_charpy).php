@@ -203,12 +203,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $max_revisao = $row['max_revisao']; // Última revisão registrada
 
     // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes < 1) { 
-        $revisao = 0;
-    } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao + 1;
-    }
+    $revisao = ($row['max_revisao'] <= 0) ? 0 : 0;
 } else {
     die("Erro ao executar a consulta: " . $ronn->error);
 }

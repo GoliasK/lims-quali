@@ -16,15 +16,12 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, impacto_charpy  FROM impacto_charpy WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, impacto_charpy  FROM impacto_charpy WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
+    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
     $impacto_charpy = $row['impacto_charpy'];
     $revisao = $max_revisao;
 } else {
@@ -188,12 +185,12 @@ if (is_writable('image-app/uploads/') === false) {
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO impacto_charpy  (responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
-                                    VALUES ('$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
+$sql_insert = "INSERT INTO impacto_charpy  (sequencia,   responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
+                                  VALUES ('$sequencia','$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
 if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
+echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+echo "Erro ao inserir dados: " . $conn->error;
 }
 
 $database   = "maquinas";

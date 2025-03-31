@@ -197,10 +197,10 @@ if (isset($_FILES['image2']) && $_FILES['image2']['error'] == UPLOAD_ERR_OK) {
     } else {
         echo "Erro ao fazer upload da imagem2.";
     }}
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, ensaio_achatamento, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_achatamento, num_relatorio, image1_path, image2_path, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, conclusao, comentarios
                 FROM ensaio_achatamento 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM ensaio_achatamento WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM ensaio_achatamento WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
@@ -297,8 +297,8 @@ if ($result && $result->num_rows > 0) {
 
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
+    <select id="responsavel" name="responsavel" required >
+    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

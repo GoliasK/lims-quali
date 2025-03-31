@@ -188,10 +188,10 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 4; // Código do teste (fixo neste caso)
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, responsavel, impacto_charpy, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4,endereco, impacset, impaccp1, impaccp2, impaccp3, impacmed, impacesp, largcp, compcp, altcp
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, impacto_charpy, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4,endereco, impacset, impaccp1, impaccp2, impaccp3, impacmed, impacesp, largcp, compcp, altcp
                 FROM impacto_charpy 
                 WHERE id = '$ordem_servico' 
-                AND revisao = (SELECT MAX(revisao) FROM impacto_charpy WHERE id = '$ordem_servico')";
+                AND sequencia = (SELECT MAX(sequencia) FROM impacto_charpy WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
     
 if ($result_revisao) {
