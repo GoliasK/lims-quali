@@ -31,17 +31,11 @@ $result_revisao = $stmt->get_result();
 
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Total de revisões registradas
-    $max_revisao = $row['max_revisao'] + 1?? 1; // Última revisão registrada (ou 0 se não houver)
-    $max_sequencia = $row['max_sequencia'] + 1  ?? 1; // Última sequência registrada (ou 0 se não houver)
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
     
     $image_path = $row['image_path']; // Caminho da imagem associado
     $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso']; // Outros dados
-
-    // Incrementar a sequência corretamente
-    $sequencia = $max_sequencia + 1;
-
-    // Definir revisão corretamente
-    $revisao = ($total_revisoes <= 1) ? 1 : $max_revisao + 1;
 
     echo "Revisão: $revisao, Sequência: $sequencia";
 } else {

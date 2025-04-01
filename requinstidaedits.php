@@ -33,15 +33,15 @@ if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
 
     // Definir revisão corretamente
-    $max_revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 0;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
 
     // Definir sequência corretamente
-    $max_sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
 
     // Armazena o valor de analise_quimica
     $analise_quimica = $row['analise_quimica'];
 
-    echo "Revisão: $max_revisao, Sequência: $max_sequencia" . '<br>';
+    echo "Revisão: $revisao, Sequência: $max_sequencia" . '<br>';
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }

@@ -179,53 +179,68 @@ $monn = new mysqli($servername, $username, $password, $database_material, $port)
 if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, , responsavel, responsavel, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico 
-                 FROM analise_metalografica 
-                WHERE id = '$ordem_servico' 
-                AND sequencia = (SELECT MAX(sequencia) FROM analise_metalografica WHERE id = '$ordem_servico')";
-$result_revisao = $ronn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
-    if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
-        $max_revisao = $row['max_revisao'] + 1;
+// Ativa relatórios de erro para facilitar depuração
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+try {
+    // Query SQL com Prepared Statements
+    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico 
+                    FROM analise_metalografica 
+                    WHERE id = ? 
+                    AND sequencia = (SELECT MAX(sequencia) 
+                    FROM analise_metalografica 
+                    WHERE id = ?
+                    )";
+
+    // Prepara a consulta
+    $stmt = $ronn->prepare($sql_revisao);
+    $stmt->bind_param("ii", $ordem_servico, $ordem_servico);
+    $stmt->execute();
+    $result_revisao = $stmt->get_result();
+
+    // Processa os resultados
+    if ($row = $result_revisao->fetch_assoc()) {
+        $max_revisao = $row['max_revisao'] !== null ?  $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
+
+        // Atribuição com verificação de valores nulos
+        
+        $responsavel           = $row['responsavel'] ?? null;
+        $analise_metalografica = $row['analise_metalografica'] ?? null;
+        $num_relatorio         = $row['num_relatorio'] ?? null;
+        $image_path            = $row['image_path'] ?? null;
+        $conclusao             = $row['conclusao'] ?? null;
+        $comentarios           = $row['comentarios'] ?? null;
+        $procediment           = $row['procediment'] ?? null;
+        $procediment_          = $row['procediment_'] ?? null;
+        $prioridade_1          = $row['prioridade_1'] ?? null;
+        $prioridade_2          = $row['prioridade_2'] ?? null;
+        $prioridade_3          = $row['prioridade_3'] ?? null;
+        $prioridade_4          = $row['prioridade_4'] ?? null;
+        $prioridade1           = $row['prioridade1'] ?? null;
+        $prioridade2           = $row['prioridade2'] ?? null;
+        $prioridade3           = $row['prioridade3'] ?? null;
+        $prioridade4           = $row['prioridade4'] ?? null;
+        $endereco              = $row['endereco'] ?? null;
+        $matrix                = $row['matrix'] ?? null;
+        $observacao            = $row['observacao'] ?? null;
+        $particularidades      = $row['particularidades'] ?? null;
+        $caracteristicas       = $row['caracteristicas'] ?? null;
+        $reagente_químico      = $row['reagente_químico'] ?? null;
+
+        $revisao = $max_revisao;
     } else {
-        // Se não houver registros correspondentes, define a revisão como 1
-        $max_revisao = 1;
+        throw new Exception("Nenhum dado encontrado para o ID fornecido.");
     }
-    $responsavel           = $row['responsavel'];
-    $analise_metalografica = $row['analise_metalografica'];
-    $num_relatorio         = $row['num_relatorio'];
-    $conclusao             = $row['conclusao'];
-    $image_path            = $row['image_path'];
-    $comentarios           = $row['comentarios'];
-    $procediment_          = $row['procediment_'];
-    $prioridade_1          = $row['prioridade_1'];
-    $prioridade_2          = $row['prioridade_2'];
-    $prioridade_3          = $row['prioridade_3'];
-    $prioridade_4          = $row['prioridade_4'];
-    $procediment           = $row['procediment'];
-    $prioridade1           = $row['prioridade1'];
-    $prioridade2           = $row['prioridade2'];
-    $prioridade3           = $row['prioridade3'];
-    $prioridade4           = $row['prioridade4'];
-    $endereco              = $row['endereco'];
-    $matrix                = $row['matrix'];
-    $observacao            = $row['observacao'];
-    $particularidades      = $row['particularidades'];
-    $caracteristicas       = $row['caracteristicas'];
-    $reagente_químico      = $row['reagente_químico'];
-    $revisao = $max_revisao;
-} else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+} catch (Exception $e) {
+    error_log("Erro na consulta SQL: " . $e->getMessage());
+    die("Ocorreu um erro ao processar a solicitação. Tente novamente mais tarde.");
 }
+
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
 $cod_teste = 2; // Código do teste (fixo neste caso)
 
-$revisao -= 1;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
 $database   = "maquinas";
@@ -288,8 +303,8 @@ if ($result && $result->num_rows > 0) {
 
     <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
+    <select id="responsavel" name="responsavel" required >
+    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

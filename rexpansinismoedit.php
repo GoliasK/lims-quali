@@ -18,25 +18,30 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 //
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_expansao, image1_path, image2_path 
-FROM ensaio_expansao 
-WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-        $image1_path =$row['image1_path'];
-        $image2_path =$row['image2_path'];
-        $sequencia   =$row['max_sequencia'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
+                       ensaio_expansao, image1_path, image2_path 
+                FROM ensaio_expansao 
+                WHERE id = ?";
+
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($row = $result_revisao->fetch_assoc()) {
+    // Garante que a revisão e sequência sempre aumentem corretamente
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
+
     $ensaio_expansao = $row['ensaio_expansao'];
-    $revisao = $max_revisao;
+    $image1_path = $row['image1_path'];
+    $image2_path = $row['image2_path'];
+
+    echo "Revisão: $revisao, Sequência: $sequencia";
 } else {
-    echo "Erro ao executar a consulta: " . $conn->error;
+    echo "Erro ao executar a consulta: " . $stmt->error;
 }
+
 
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);

@@ -186,8 +186,8 @@ $image_date = base64_encode(file_get_contents($image_path));
 $estadoSql = 1;
 $id =$_SESSION['id'];
 
-  $sql_insert = "INSERT INTO analise_macrografica  (sequencia,    responsavel,      COD,    laudo,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_macrografica,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$sequencia', '$responsavel',   '$COD', '$laudo', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_macrografica', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+  $sql_insert = "INSERT INTO analise_metalografica  (sequencia,    responsavel,      COD,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    particularidades,    caracteristicas,    matrix,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
+                                           VALUES ('$sequencia', '$responsavel',   '$COD', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$particularidades', '$caracteristicas', '$matrix', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";

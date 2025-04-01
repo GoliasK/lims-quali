@@ -23,28 +23,25 @@ if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_tracao 
-FROM ensaio_tracao 
-WHERE id = '$ordem_servico'";
-$result_revisao = $conn->query($sql_revisao);
+                FROM ensaio_tracao 
+                WHERE id = ?";
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    // Verifica se a consulta retornou algum resultado
-    if ($row['max_revisao'] !== null) {
-        // Incrementa o valor máximo da revisão em 1
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        // Se não houver registros correspondentes, define a revisão como 1
-        $max_revisao = 1;
-    }
-    // Armazena também o valor de ensaio_tracao
+$stmt = $conn->prepare($sql_revisao);
+$stmt->bind_param("i", $ordem_servico);
+$stmt->execute();
+$result_revisao = $stmt->get_result();
+
+if ($row = $result_revisao->fetch_assoc()) {
+    // Garante que a revisão e sequência sempre aumentem corretamente
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
     $ensaio_tracao = $row['ensaio_tracao'];
-    // Agora você pode usar $max_revisao e $ensaio_tracao como desejado
-    $revisao = $max_revisao;
+
+    echo "Revisão: $revisao, Sequência: $sequencia";
 } else {
-    // Se houver um erro na consulta
-    echo "Erro ao executar a consulta: " . $conn->error;
+    echo "Erro ao executar a consulta: " . $stmt->error;
 }
+
 
 // Variáveis do PHP
 $ano = date("y");

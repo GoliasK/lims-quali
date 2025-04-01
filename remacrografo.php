@@ -35,11 +35,11 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
   
     $image_path = $row['image_path']; // Caminho da imagem do ensaio
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
-    $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
+    $revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 0;
 } else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
-
+echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 // Agora, a variável $revisao tem o valor correto
 echo "se houver um caminho :" . $image_path . '<br>';
 if (!file_exists('image-app/uploads/')) {

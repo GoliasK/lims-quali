@@ -28,14 +28,14 @@ if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     
     // Definir revisão
-    $revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
-    
-    // Definir sequência
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+
+    // Definir revisão corretamente
+    $revisao = ($total_revisoes <= 1) ? 0 : $max_revisao + 1;
 
     $analise_macrografica = $row['analise_macrografica'];
     
-    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';;
+    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }

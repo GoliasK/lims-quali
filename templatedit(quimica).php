@@ -454,10 +454,10 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
             <div class="header-relatorio"><h1>Análise Química.</h1>
 
-<div class="responsavel">
+            <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"<?php echo $responsavel; ?>></option>
+    <select id="responsavel" name="responsavel" required >
+    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

@@ -20,10 +20,10 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequen
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
-    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 0;
     $impacto_charpy = $row['impacto_charpy'];
-    $revisao = $max_revisao;
+    
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }

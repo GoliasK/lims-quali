@@ -17,13 +17,15 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento FROM ensaio_flangamento WHERE id = '$ordem_servico'";
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_flangamento 
+FROM ensaio_flangamento 
+WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
     $ensaio_flangamento = $row['ensaio_flangamento'];
-    $revisao = $max_revisao;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }

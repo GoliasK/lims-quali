@@ -180,29 +180,34 @@ if ($monn->connect_error) {
 }
 
 // Consulta para obter o número total de revisões e a última revisão da OS
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao 
-                FROM analise_metalografica 
-                WHERE id = ?";
+// Ativa relatórios de erro do MySQL para facilitar depuração
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-$stmt = $ronn->prepare($sql_revisao);
-$stmt->bind_param("i", $ordem_servico);
-$stmt->execute();
-$result_revisao = $stmt->get_result();
+try {
+    // Consulta SQL usando Prepared Statements
+    $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao 
+                    FROM analise_metalografica 
+                    WHERE id = ?";
 
-if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
-    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
-    $max_revisao = $row['max_revisao']; // Última revisão registrada
+    $stmt = $ronn->prepare($sql_revisao);
+    $stmt->bind_param("i", $ordem_servico);
+    $stmt->execute();
+    $result_revisao = $stmt->get_result();
 
-    // Se for a primeira ou segunda revisão, mantém 0
-    if ($total_revisoes <= 1) {
-        $revisao = 0;
+    if ($row = $result_revisao->fetch_assoc()) {
+        $total_revisoes = (int) $row['total_revisoes']; // Número de revisões registradas
+        $max_revisao = $row['max_revisao'] !== null ? (int) $row['max_revisao'] : 0; // Última revisão registrada (evita NULL)
+
+        // Define revisão corretamente
+        $revisao = ($total_revisoes <= 1) ? 0 : $max_revisao;
     } else {
-        // Se já houver 2 registros ou mais, começa a contar revisão
-        $revisao = $max_revisao ;
+        throw new Exception("Nenhum resultado retornado.");
     }
-} else {
-    die("Erro ao executar a consulta: " . $ronn->error);
+} catch (Exception $e) {
+    error_log("Erro na consulta de revisão: " . $e->getMessage());
+    die("Ocorreu um erro ao processar a solicitação. Tente novamente mais tarde.");
 }
+
 // Agora, a variável $revisao tem o valor correto
 if ($max_revisao > 2) {
       $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";

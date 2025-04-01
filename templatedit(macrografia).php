@@ -196,44 +196,47 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
     }
 }
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, sequencia, responsavel, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
                 FROM analise_macrografica 
                 WHERE id = '$ordem_servico'  
                 AND sequencia = (SELECT MAX(sequencia) FROM analise_macrografica WHERE id = '$ordem_servico')";
 $result_revisao = $ronn->query($sql_revisao);
 
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    
-    $responsavel  = $row['responsavel'];
-    $analise_macrografica = $row['analise_macrografica'];
-    $num_relatorio = $row['num_relatorio'];
-    $conclusao    = $row['conclusao'];
-    $laudo        = $row['laudo'];
-    $reagente_químico = $row['reagente_químico'];
-    $image_path   = $row['image_path'];
-    $comentarios  = $row['comentarios'];
-    $procediment_ = $row['procediment_'];
-    $prioridade_1 = $row['prioridade_1'];
-    $prioridade_2 = $row['prioridade_2'];
-    $prioridade_3 = $row['prioridade_3'];
-    $prioridade_4 = $row['prioridade_4'];
-    $procediment  = $row['procediment'];
-    $prioridade1  = $row['prioridade1'];
-    $prioridade2  = $row['prioridade2'];
-    $prioridade3  = $row['prioridade3'];
-    $prioridade4  = $row['prioridade4'];
-    $endereco     = $row['endereco'];
-    $observacao   = $row['observacao'];
-    $revisao      = $max_revisao;
+if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
+    // Incrementa a revisão se houver um valor válido
+    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
+
+    // Atribuição das demais colunas
+    $laudo                 = $row['laudo'];
+    $responsavel           = $row['responsavel'] ?? null;
+    $analise_macrografica = $row['analise_macrografica'] ?? null;
+    $num_relatorio         = $row['num_relatorio'] ?? null;
+    $image_path            = $row['image_path'] ?? null;
+    $conclusao             = $row['conclusao'] ?? null;
+    $comentarios           = $row['comentarios'] ?? null;
+    $procediment_          = $row['procediment_'] ?? null;
+    $prioridade_1          = $row['prioridade_1'] ?? null;
+    $prioridade_2          = $row['prioridade_2'] ?? null;
+    $prioridade_3          = $row['prioridade_3'] ?? null;
+    $prioridade_4          = $row['prioridade_4'] ?? null;
+    $procediment           = $row['procediment'] ?? null;
+    $prioridade1           = $row['prioridade1'] ?? null;
+    $prioridade2           = $row['prioridade2'] ?? null;
+    $prioridade3           = $row['prioridade3'] ?? null;
+    $prioridade4           = $row['prioridade4'] ?? null;
+    $endereco              = $row['endereco'] ?? null;
+    $matrix                = $row['matrix'] ?? null;
+    $observacao            = $row['observacao'] ?? null;
+    $particularidades      = $row['particularidades'] ?? null;
+    $caracteristicas       = $row['caracteristicas'] ?? null;
+    $reagente_químico      = $row['reagente_químico'] ?? null;
+
+    $revisao = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $ronn->error;
+    // Se a consulta falhar ou não houver registros
+    $revisao = 1;
 }
+
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -300,8 +303,8 @@ if ($result && $result->num_rows > 0) {
 
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required>
-        <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
+    <select id="responsavel" name="responsavel" required >
+    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
         <option value="Johnny Pereira">Johnny Pereira</option>
         <option value="Leonardo Martins">Leonardo Martins</option>
         <option value="Jean C. Santos">Jean C. Santos</option>

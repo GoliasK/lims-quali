@@ -23,15 +23,15 @@ $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
-        $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
+        $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
         $image1_path = $row['image1_path'];
         $image2_path = $row['image2_path'];
-
+        $sequencia = ($row['max_sequencia'] ?? 0) + 1;
     } else {
-        $max_revisao = 1;
+        $revisao = 1;
     }
     $ensaio_dobramento_face_raiz_asme = $row['ensaio_dobramento_face_raiz_asme'];
-    $revisao = $max_revisao;
+
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }

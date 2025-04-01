@@ -22,9 +22,9 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequen
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
     $ensaio_dobramento_lateral_ASME = $row['ensaio_dobramento_lateral_ASME'];
-    $revisao = $max_revisao;
+    $sequencia = ($row['max_sequencia'] ?? 0) + 1;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
