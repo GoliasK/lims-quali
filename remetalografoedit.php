@@ -23,10 +23,10 @@ if ($conn->connect_error) {
 // Ativa relatórios de erro para depuração
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-try {
+
     // Query SQL para obter os valores máximos de revisão e sequência
-    $sql_revisao = "SELECT COALESCE(MAX(revisao), 0) AS max_revisao, 
-                           COALESCE(MAX(sequencia), 0) AS max_sequencia, 
+    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, 
+                           MAX(sequencia) AS max_sequencia, 
                            analise_metalografica 
                     FROM analise_metalografica 
                     WHERE id = ?";
@@ -38,29 +38,25 @@ try {
 
     if ($row = $result_revisao->fetch_assoc()) {
         // Garantir que os valores nunca sejam NULL
-        $max_revisao = (int) $row['max_revisao'];
-        $max_sequencia = (int) $row['max_sequencia'];
+        $max_revisao = $row['max_revisao'];
+        $max_sequencia = $row['max_sequencia'];
 
         // Incrementar sequência corretamente
-        $sequencia = $max_sequencia + 1;
 
-        // Definir revisão corretamente
-        $revisao =  $max_revisao + 1;
 
         // Captura o valor da análise metalográfica, se existir
         $analise_metalografica = $row['analise_metalografica'] ?? null;
 
         // Exibe os valores para depuração
-        echo "Nova Revisão: $revisao, Nova Sequência: $sequencia <br>";
     } else {
         throw new Exception("Nenhum dado encontrado para o ID fornecido.");
     }
-} catch (Exception $e) {
-    error_log("Erro na consulta SQL: " . $e->getMessage());
-    die("Ocorreu um erro ao processar a solicitação. Tente novamente mais tarde.");
-}
+$sequencia = $max_sequencia + 1;
+ 
+// Definir revisão corretamente
+$revisao =  $max_revisao + 1;
 
-
+echo "Nova Revisão: $revisao, Nova Sequência: $sequencia <br>";
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
@@ -241,17 +237,20 @@ $observacao       = $_POST['observacao'];
 $particularidades = $_POST['particularidades'];
 $caracteristicas  = $_POST['caracteristicas'];
 $reagente_químico = $_POST['reagente_químico'];
+$id =$_SESSION['id'];
 
+echo "Ordem de serviço recebida: $ordem_servico <br>";
 
- 
 $sql_insert = "INSERT INTO analise_metalografica  (sequencia,    responsavel,      COD,    image_path,    observacao,    conclusao,    comentarios,    estadoSql,    versao,    id,    analise_metalografica,    particularidades,    caracteristicas,    matrix,    revisao,    id_cod,        num_relatorio,     reagente_químico,   procediment,    prioridade1,    prioridade2,    prioridade3,     endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                         VALUES ('$sequencia', '$responsavel',   '$COD', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$particularidades', '$caracteristicas', '$matrix', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+VALUES ('$sequencia', '$responsavel',   '$COD', '$image_path', '$observacao', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$analise_metalografica', '$particularidades', '$caracteristicas', '$matrix', '$revisao', '$cliente_id', '$num_relatorio',  '$reagente_químico','$procediment', '$prioridade1', '$prioridade2', '$prioridade3',  '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 
 if ($conn->query($sql_insert) === TRUE) {
 echo "Dados inseridos com sucesso!";
 } else {
 echo "Erro ao inserir dados: " . $conn->error;
 }
+
+
 
 $conn->close();
 

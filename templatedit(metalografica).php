@@ -182,25 +182,21 @@ if ($monn->connect_error) {
 // Ativa relatórios de erro para facilitar depuração
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-try {
-    // Query SQL com Prepared Statements
-    $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico 
-                    FROM analise_metalografica 
-                    WHERE id = ? 
-                    AND sequencia = (SELECT MAX(sequencia) 
-                    FROM analise_metalografica 
-                    WHERE id = ?
-                    )";
+// Query SQL com Prepared Statements
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, analise_metalografica, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, matrix, observacao, particularidades, caracteristicas, reagente_químico
+FROM analise_metalografica
+WHERE id = ? 
+AND sequencia = (SELECT MAX(sequencia) FROM analise_metalografica WHERE id = ?)";
 
-    // Prepara a consulta
-    $stmt = $ronn->prepare($sql_revisao);
-    $stmt->bind_param("ii", $ordem_servico, $ordem_servico);
-    $stmt->execute();
-    $result_revisao = $stmt->get_result();
+// Prepara a consulta 
+$stmt = $ronn->prepare($sql_revisao);
+$stmt->bind_param("ii", $ordem_servico, $ordem_servico); // Corrigido: "ii" só deve ser usado se forem ambos inteiros
+$stmt->execute();
+$result_revisao = $stmt->get_result();
 
     // Processa os resultados
     if ($row = $result_revisao->fetch_assoc()) {
-        $max_revisao = $row['max_revisao'] !== null ?  $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
+        $max_revisao = $row['max_revisao'] = 0 ?  $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
 
         // Atribuição com verificação de valores nulos
         
@@ -231,10 +227,6 @@ try {
     } else {
         throw new Exception("Nenhum dado encontrado para o ID fornecido.");
     }
-} catch (Exception $e) {
-    error_log("Erro na consulta SQL: " . $e->getMessage());
-    die("Ocorreu um erro ao processar a solicitação. Tente novamente mais tarde.");
-}
 
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos

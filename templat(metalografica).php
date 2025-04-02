@@ -206,7 +206,7 @@ try {
 } catch (Exception $e) {
     error_log("Erro na consulta de revisão: " . $e->getMessage());
     die("Ocorreu um erro ao processar a solicitação. Tente novamente mais tarde.");
-}
+} 
 
 // Agora, a variável $revisao tem o valor correto
 if ($max_revisao > 2) {

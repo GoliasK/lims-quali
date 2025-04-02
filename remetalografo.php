@@ -26,7 +26,7 @@ $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    
+     
     // Definir revisão
     $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
     
