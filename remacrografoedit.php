@@ -26,20 +26,21 @@ $result_revisao = $conn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    
-    // Definir revisão
-    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
-
-    // Definir revisão corretamente
-    $revisao = ($total_revisoes <= 1) ? 0 : $max_revisao + 1;
+     
+    $max_revisao = $row['max_revisao'];
+    $max_sequencia = $row['max_sequencia'];
 
     $analise_macrografica = $row['analise_macrografica'];
     
-    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-$sequencia += 1;
+$sequencia = $max_sequencia + 1;
+ 
+// Definir revisão corretamente
+$revisao =  $max_revisao + 1;
+
+echo "Nova Revisão: $revisao, Nova Sequência: $sequencia <br>";
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -200,7 +201,7 @@ switch ($prioridade1) {
 } else {
     echo "Nenhum arquivo foi enviado.";
 }
-    
+$id =$_SESSION['id'];
   $laudo            = $_POST['laudo'];
   $observacao       = $_POST['observacao'];
   $reagente_químico = $_POST['reagente_químico'];

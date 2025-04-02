@@ -187,7 +187,7 @@ if ($result_revisao) {
     $max_revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 0;
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
-}
+} 
 
 if ($max_revisao > 2) {
       $mensagem = "Aviso: O número máximo de revisões é menor que 2. <a href='index.html'>Ir para o index</a>";

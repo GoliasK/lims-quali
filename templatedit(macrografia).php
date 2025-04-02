@@ -196,20 +196,36 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
     }
 }
 
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+// Query SQL com Prepared Statements
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, analise_macrografica, laudo, reagente_químico, num_relatorio, image_path, conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
 FROM analise_macrografica
 WHERE id = ? 
 AND sequencia = (SELECT MAX(sequencia) FROM analise_macrografica WHERE id = ?)";
-$result_revisao = $ronn->query($sql_revisao);
 
-if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
-    // Incrementa a revisão se houver um valor válido
-    $max_revisao = $row['max_revisao'] = 0 ?  $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
+// Prepara a consulta 
+$stmt = $ronn->prepare($sql_revisao);
+
+// Verifica se a preparação falhou
+if (!$stmt) {
+    die("Erro na preparação da query: " . $ronn->error);
+}
+
+// Passa os parâmetros para a consulta preparada
+$stmt->bind_param("ii", $ordem_servico, $ordem_servico);
+$stmt->execute();
+
+// Obtém o resultado
+$result_revisao = $stmt->get_result();
+
+// Processa os resultados
+if ($row = $result_revisao->fetch_assoc()) {
+    // Se max_revisao for null ou 0, define como 1, senão, incrementa
+        $max_revisao = $row['max_revisao'] = 0 ?  $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
 
     // Atribuição das demais colunas
-    $laudo                 = $row['laudo'];
+    $laudo                 = $row['laudo'] ?? null;
     $responsavel           = $row['responsavel'] ?? null;
-    $analise_macrografica = $row['analise_macrografica'] ?? null;
+    $analise_macrografica  = $row['analise_macrografica'] ?? null;
     $num_relatorio         = $row['num_relatorio'] ?? null;
     $image_path            = $row['image_path'] ?? null;
     $conclusao             = $row['conclusao'] ?? null;

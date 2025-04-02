@@ -28,14 +28,16 @@ $stmt = $conn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
- 
+  
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
     $analise_macrografica = $row['analise_macrografica']; // Dados do ensaio
   
     $image_path = $row['image_path']; // Caminho da imagem do ensaio
+    $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
+    
+    // Definir sequência
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
-    $revisao = ($row['max_revisao'] !== null) ? $row['max_revisao'] + 1 : 0;
 } else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
