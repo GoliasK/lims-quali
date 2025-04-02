@@ -205,11 +205,8 @@ $result_revisao = $ronn->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
+    
+    $max_revisao = $row['max_revisao'] = 0 ?  $row['max_revisao'] + 1 : $row['max_revisao'] + 1;// Incrementa a revisão
     $responsavel  =$row['responsavel'];
     $ensaio_achatamento = $row['ensaio_achatamento'];
     $num_relatorio  = $row['num_relatorio'];
@@ -237,7 +234,7 @@ $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = 5;
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $database   = "maquinas";
 
 $ronn = new mysqli($servername, $username, $password, $database);
@@ -294,7 +291,7 @@ if ($result && $result->num_rows > 0) {
 
 <form id="pdfForm" action="reachamentoedit.php" method="post" enctype="multipart/form-data">
 <div class="header-relatorio"><h1>Ensaio de Achatamento.</h1>
-
+ 
 <div class="responsavel">
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required >

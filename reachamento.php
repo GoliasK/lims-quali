@@ -22,7 +22,7 @@ $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, 
                 FROM ensaio_achatamento 
                 WHERE id = ?";
 
-$stmt = $conn->prepare($sql_revisao);
+$stmt = $conn->prepare($sql_revisao); 
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();

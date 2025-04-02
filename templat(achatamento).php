@@ -153,7 +153,7 @@ select {
     </style>
 </head>
 <body>
-<?php
+<?php 
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'];
 $servername = "localhost";

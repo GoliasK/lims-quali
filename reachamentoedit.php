@@ -25,9 +25,9 @@ if ($result_revisao) {
     if ($row['max_revisao'] !== null) {
         $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
         $image1_path =$row['image1_path'];
-        $image2_path =$row['image2_path'];
+        $image2_path =$row['image2_path']; 
         $sequencia = ($row['max_sequencia'] ?? 0) + 1;
-    } else {
+    } else {    
         $revisao = 1;
     }
     $ensaio_achatamento = $row['ensaio_achatamento'];
