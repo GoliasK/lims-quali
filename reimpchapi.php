@@ -24,7 +24,7 @@ $stmt = $conn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
-
+ 
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
     $max_revisao = $row['max_revisao']; // Última revisão registrada

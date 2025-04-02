@@ -192,7 +192,7 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequen
                 FROM impacto_charpy 
                 WHERE id = '$ordem_servico' 
                 AND sequencia = (SELECT MAX(sequencia) FROM impacto_charpy WHERE id = '$ordem_servico')";
-$result_revisao = $ronn->query($sql_revisao);
+$result_revisao = $ronn->query($sql_revisao); 
     
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -414,7 +414,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 
 <div class="header-relatorio"><h1>Ensaio de Impacto Charpy.</h1>
 
-<div class="responsavel">
+<div class="responsavel"> 
     <label for="responsavel">Responsável pelo Relatório:</label>
     <select id="responsavel" name="responsavel" required >
     <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>

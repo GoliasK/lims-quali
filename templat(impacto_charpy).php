@@ -195,7 +195,7 @@ $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao
 
 $stmt = $ronn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
-$stmt->execute();
+$stmt->execute(); 
 $result_revisao = $stmt->get_result();
 
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
