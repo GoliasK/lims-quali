@@ -183,7 +183,12 @@ if ($monn->connect_error) {
     die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
 }
 
-$stmtm = $monn->prepare("SELECT C_min, Mn_min, P_min, S_min, Si_min, Cr_min, Ni_min, Mo_min, Cu_min, N_min, Al_min, V_min, W_min,  C_max, Mn_max, P_max, S_max, Si_max, Cr_max, Ni_max, Mo_max, Cu_max, N_max, Al_max, V_max, W_max, Co_min, Ti_min, Pb_min, B_min, Ca_min, Mg_min, Ce_min, Zr_min, Ta_min, Sn_min, Co_max, Ti_max, Pb_max, B_max, Ca_max, Mg_max, Ce_max, Zr_max, Ta_max, Sn_max FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");
+$stmtm = $monn->prepare("SELECT C_min, Mn_min, P_min, S_min, Si_min, Cr_min, Ni_min, Mo_min, Cu_min, N_min, Al_min, V_min, W_min,  C_max, Mn_max, P_max, S_max, Si_max, Cr_max, Ni_max, Mo_max, Cu_max, N_max, Al_max, V_max, W_max, Co_min, Ti_min, Pb_min, B_min, Ca_min, Mg_min, Ce_min, Zr_min, Ta_min, Sn_min, Co_max, Ti_max, Pb_max, B_max, Ca_max, Mg_max, Ce_max, Zr_max, Ta_max, Sn_max 
+FROM especificacao 
+WHERE amostra = ? 
+AND versao = (SELECT MAX(versao) 
+FROM especificacao
+ WHERE amostra = ?)");
 $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
 
 $stmtm->execute();
@@ -239,7 +244,7 @@ if ($stmtm->fetch()) {
     $_SESSION['Sn_max'] = $Sn_max;
 
 } else {
-    echo "Error: " . $stmtm->error;
+    echo "Error: " . $stmtm->error; 
 }
 $ano = date("y"); // Obtém o ano atual
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
@@ -271,7 +276,7 @@ if ($result_revisao) {
         $prioridade3 =  $row['prioridade3'];
         $prioridade4 =  $row['prioridade4'];
         $endereco    =     $row['endereco'];
-
+    
         $C  =  substituir_php_por_hifen($row['C']);
         $Mn =  substituir_php_por_hifen($row['Mn']);
         $P  =  substituir_php_por_hifen($row['P']);
@@ -302,7 +307,6 @@ if ($result_revisao) {
     // Se houver um erro na consulta
     echo "Erro ao executar a consulta: " . $conn->error;
 }
-$revisao -= 1;
 // Número de relatório
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 

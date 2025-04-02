@@ -27,13 +27,13 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequen
                 FROM analise_quimica 
                 WHERE id = '$ordem_servico'";
 
-$result_revisao = $conn->query($sql_revisao);
+$result_revisao = $conn->query($sql_revisao);   
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-
+ 
     // Definir revisão corretamente
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
 
     // Definir sequência corretamente
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
@@ -41,7 +41,7 @@ if ($result_revisao) {
     // Armazena o valor de analise_quimica
     $analise_quimica = $row['analise_quimica'];
 
-    echo "Revisão: $revisao, Sequência: $max_sequencia" . '<br>';
+    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }

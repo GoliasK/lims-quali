@@ -32,7 +32,7 @@ if ($row = $result_revisao->fetch_assoc()) {
     $max_revisao = $row['max_revisao'] ?? 0; // Última revisão registrada (ou 0 se não houver)
    
     $analise_quimica = $row['analise_quimica']; // Dados do ensaio
-
+ 
     // Incrementar a sequência corretamente
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
 
