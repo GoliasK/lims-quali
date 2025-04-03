@@ -29,7 +29,7 @@ $result_revisao = $stmt->get_result();
 
 if ($row = $result_revisao->fetch_assoc()) {
     // Garante que a revisão e sequência sempre aumentem
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
     $responsavel = $row['responsavel'];
     $ensaio_durezahb = $row['ensaio_durezahb'];

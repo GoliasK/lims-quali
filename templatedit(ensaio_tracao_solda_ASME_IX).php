@@ -196,7 +196,7 @@ if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
         $max_revisao = $row['max_revisao'] + 1;
-    } else {
+    } else { 
         $max_revisao = 1;
     }
     $revisao = $max_revisao;
@@ -376,7 +376,7 @@ if ($result_revisao) {
          ORDER BY CODM DESC
          LIMIT 1";
  
- 
+ $edic = 1;
  $result = $ronn->query($sql);
  
  if ($result && $result->num_rows > 0) {
@@ -661,6 +661,7 @@ if ($result_revisao) {
 <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
   
 <button class="bts" type="submit" name="submit">Cadastrar</button>
+<input type="hidden" name="edic" value="<?php echo htmlspecialchars($edic); ?>">
     </form>
 </div>
 

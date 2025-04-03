@@ -31,7 +31,7 @@ $result_revisao = $stmt->get_result();
 
 if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Total de revisões registradas
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
     
     $image_path = $row['image_path']; // Caminho da imagem associado

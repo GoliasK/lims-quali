@@ -23,7 +23,7 @@ WHERE id = '$ordem_servico'";
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     $ensaio_flangamento = $row['ensaio_flangamento'];
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
 } else {
@@ -36,6 +36,8 @@ $cod_teste = "13";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
+
+echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $responsavel  = $_POST['responsavel'];
 $conclusao   = $_POST['conclusao'];
@@ -175,7 +177,7 @@ switch ($prioridade1) {
   
       $image2_date = base64_encode(file_get_contents($image2_path));
 
-
+      $id =$_SESSION['id'];
       $sql_insert = "INSERT INTO ensaio_flangamento    (sequencia,    responsavel,    COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
                                               VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao',  '$comentarios', '$image1_path',  '$image2_path', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
 

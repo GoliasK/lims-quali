@@ -154,7 +154,7 @@ select {
 }
     </style>
 </head>
-<body>
+<body> 
 
 <?php
 session_start();
@@ -252,7 +252,7 @@ $sql = "SELECT
 
 
 $result = $ronn->query($sql);
-
+$edic = 0;
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
     $row = $result->fetch_assoc();
@@ -535,6 +535,7 @@ if ($result && $result->num_rows > 0) {
 <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
   
 <button class="bts" type="submit" name="submit">Cadastrar</button>
+<input type="hidden" name="edic" value="<?php echo htmlspecialchars($edic); ?>">
     </form>
 </div>
 

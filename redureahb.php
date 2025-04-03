@@ -48,6 +48,8 @@ if (is_writable('image-app/uploads/') === false) {
 } else {
     echo "The uploads directory is writable.";
 }
+
+echo "Nova Revisão: $revisao, Nova Sequência: $sequencia <br>";
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);

@@ -29,11 +29,13 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
     $ensaio_durezahrc = $row['ensaio_durezahrc']; // Dados do ensaio
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     }
  else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
+
+echo "Nova Revisão: $revisao, Nova Sequência: $sequencia <br>";
 // Agora, a variável $revisao tem o valor correto
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);

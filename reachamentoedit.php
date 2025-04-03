@@ -23,7 +23,7 @@ $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     if ($row['max_revisao'] !== null) {
-        $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+        $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
         $image1_path =$row['image1_path'];
         $image2_path =$row['image2_path']; 
         $sequencia = ($row['max_sequencia'] ?? 0) + 1;

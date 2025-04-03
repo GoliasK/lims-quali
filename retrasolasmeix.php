@@ -15,8 +15,8 @@ $dbname = "relatorios";
 $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Conexão falhou: " . $conn->connect_error);
-}
-
+} 
+$edic = $_POST['edic'];
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_tracao_solda_ASME_IX 
                 FROM ensaio_tracao_solda_ASME_IX 
                 WHERE id = ?";
@@ -31,11 +31,17 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $ensaio_tracao_solda_ASME_IX = $row['ensaio_tracao_solda_ASME_IX']; // Outros dados
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
     // Se for a primeira ou segunda revisão, mantém 0
-    $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
+    if($edic=0){
+        $revisao = ($row['max_revisao'] <= 0) ? 0 :0;   
+    }
+    if($edic=1){
+    $revisao = ($row['max_revisao'] <= 0) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
+    }
 } else {
     die("Erro ao executar a consulta: " . $conn->error);
 }
 
+echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);

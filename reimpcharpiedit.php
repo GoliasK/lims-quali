@@ -21,7 +21,7 @@ $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 0;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     $impacto_charpy = $row['impacto_charpy'];
     
 } else {

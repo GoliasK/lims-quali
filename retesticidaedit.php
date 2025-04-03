@@ -33,11 +33,11 @@ $result_revisao = $stmt->get_result();
 
 if ($row = $result_revisao->fetch_assoc()) {
     // Garante que a revisão e sequência sempre aumentem corretamente
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
     $ensaio_tracao = $row['ensaio_tracao'];
 
-    echo "Revisão: $revisao, Sequência: $sequencia";
+    echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 } else {
     echo "Erro ao executar a consulta: " . $stmt->error;
 }
