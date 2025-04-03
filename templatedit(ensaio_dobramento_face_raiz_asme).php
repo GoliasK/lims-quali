@@ -201,7 +201,7 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, largcp1, largcp2, largcp3, largcp4, compcp1, compcp2, compcp3, compcp4, altcp1, altcp2, altcp3, altcp4, diamecut1, diamecut2, diamecut3, diamecut4, distapoio1, distapoio2, distapoio3, distapoio4, Angapoio1, Angapoio2, Angapoio3, Angapoio4, descontinuidade1, descontinuidade2, descontinuidade3, descontinuidade4
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, largcp1, largcp2, largcp3, largcp4, compcp1, compcp2, compcp3, compcp4, altcp1, altcp2, altcp3, altcp4, diamecut1, diamecut2, diamecut3, diamecut4, distapoio1, distapoio2, distapoio3, distapoio4, Angapoio1, Angapoio2, Angapoio3, Angapoio4, comentarios1, comentarios2, comentarios3, comentarios4
                 FROM ensaio_dobramento_face_raiz_ASME 
                 WHERE id = '$ordem_servico' 
                 AND sequencia = (SELECT MAX(sequencia) FROM ensaio_dobramento_face_raiz_ASME WHERE id = '$ordem_servico')";
@@ -258,10 +258,10 @@ if ($result_revisao) {
         $Angapoio2 =  substituir_php_por_hifen($row['Angapoio2']);
         $Angapoio3 =  substituir_php_por_hifen($row['Angapoio3']);
         $Angapoio4 =  substituir_php_por_hifen($row['Angapoio4']);
-        $descontinuidade1 =  $row['descontinuidade1'];
-        $descontinuidade2 =  $row['descontinuidade2'];
-        $descontinuidade3 =  $row['descontinuidade3'];
-        $descontinuidade4 =  $row['descontinuidade4'];
+        $comentarios1 =  $row['comentarios1'];
+        $comentarios2 =  $row['comentarios2'];
+        $comentarios3 =  $row['comentarios3'];
+        $comentarios4 =  $row['comentarios4'];
 
     $revisao = $max_revisao;
 } else {
@@ -419,7 +419,7 @@ switch ($procediment) {
                termohigrometro,
                certificado_de_calibracao_termohigrometro
            FROM ensaio_dobramento_face_raiz_asme
-           
+            
            ORDER BY CODM DESC
            LIMIT 1";
    
@@ -450,7 +450,7 @@ switch ($procediment) {
    }
 ?>
 
-<form id="pdfForm" method="POST" action="redobrafacasme.php">
+<form id="pdfForm" method="POST" action="redobrafacasmeedit.php">
 
 <div class="header-relatorio"><h1>Ensaio de Dobramento – Conforme norma CSA W47.1-09.</h1>
 
@@ -511,7 +511,7 @@ switch ($procediment) {
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="Angapoio1"   name="Angapoio1"   maxlength="7"  value="<?php echo $Angapoio1; ?>"  step="0.001" max="99999.99" 
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade1"   name="descontinuidade1"   maxlength="7"    value="<?php echo $descontinuidade1; ?>" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios1"   name="comentarios1"   maxlength="7"    value="<?php echo $comentarios1; ?>" step="0.001"></th>
     </tr>
     <tr>
         <th>CP<input type="number" id="dlc2"      name="dlc2"        maxlength="7"  value="<?php echo $dlc2; ?>" step="0.001" max="99999.99" 
@@ -531,7 +531,7 @@ switch ($procediment) {
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="Angapoio2"   name="Angapoio2"   maxlength="7"  value="<?php echo $Angapoio2; ?>"  step="0.001" max="99999.99" 
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade2"   name="descontinuidade2"   maxlength="7"   value="<?php echo $descontinuidade2; ?>" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios2"   name="comentarios2"   maxlength="7"   value="<?php echo $comentarios2; ?>" step="0.001"></th>
     </tr>
     <tr>
         <th>CP<input type="number" id="dlc3"             name="dlc3"             maxlength="7"  value="<?php echo $dlc3; ?>" step="0.001" max="99999.99" 
@@ -551,7 +551,7 @@ switch ($procediment) {
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="Angapoio3"   name="Angapoio3"   maxlength="7"  value="<?php echo $Angapoio3; ?>"  step="0.001" max="99999.99" 
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade3"   name="descontinuidade3"   maxlength="7"    value="<?php echo $descontinuidade3; ?>" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios3"   name="comentarios3"   maxlength="7"    value="<?php echo $comentarios3; ?>" step="0.001"></th>
     </tr>
     <tr>
         <th>CP<input type="number" id="dlc4"         name="dlc4"             maxlength="7"  value="<?php echo $dlc4; ?>" step="0.001" max="99999.99" 
@@ -571,7 +571,7 @@ switch ($procediment) {
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
         <th><input type="number" id="Angapoio4"   name="Angapoio4"   maxlength="7"  value="<?php echo $Angapoio4; ?>"  step="0.001" max="99999.99" 
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade4"   name="descontinuidade4"   maxlength="7"    value="<?php echo $descontinuidade4; ?>" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios4"   name="comentarios4"   maxlength="7"    value="<?php echo $comentarios4; ?>" step="0.001"></th>
     </tr>
 </table>
 

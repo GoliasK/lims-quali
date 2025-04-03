@@ -20,7 +20,7 @@ if ($conn->connect_error) {
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_dobramento_face_raiz_ASME  
                 FROM ensaio_dobramento_face_raiz_ASME 
                 WHERE id = ?";
-
+ 
 $stmt = $conn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
@@ -81,10 +81,10 @@ $Angapoio1  = substituir_php_por_hifen($_POST['Angapoio1']);
 $Angapoio2  = substituir_php_por_hifen($_POST['Angapoio2']);
 $Angapoio3  = substituir_php_por_hifen($_POST['Angapoio3']);
 $Angapoio4  = substituir_php_por_hifen($_POST['Angapoio4']);
-$descontinuidade1 = $_POST['descontinuidade1'];
-$descontinuidade2 = $_POST['descontinuidade2'];
-$descontinuidade3 = $_POST['descontinuidade3'];
-$descontinuidade4 = $_POST['descontinuidade4'];
+$comentarios1 = $_POST['comentarios1'];
+$comentarios2 = $_POST['comentarios2'];
+$comentarios3 = $_POST['comentarios3'];
+$comentarios4 = $_POST['comentarios4'];
 $endereco    = $_POST['endereco'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -220,8 +220,8 @@ if ($result->num_rows > 0) {
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_dobramento_face_raiz_ASME    (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_face_raiz_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    compcp1,    compcp2,    compcp3,    compcp4,    altcp1,     altcp2,    altcp3,     altcp4,    diamecut1,    diamecut2,    diamecut3,     diamecut4,    distapoio1,    distapoio2,    distapoio3,    distapoio4,    Angapoio1,    Angapoio2,    Angapoio3,    Angapoio4,     descontinuidade1,    descontinuidade2,    descontinuidade3,    descontinuidade4)
-                                                        VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_face_raiz_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$compcp1', '$compcp2', '$compcp3', '$compcp4', '$altcp1',   '$altcp2', '$altcp3', '$altcp4', '$diamecut1', '$diamecut2', '$diamecut3',  '$diamecut4', '$distapoio1', '$distapoio2', '$distapoio3', '$distapoio4', '$Angapoio1', '$Angapoio2', '$Angapoio3', '$Angapoio4',  '$descontinuidade1', '$descontinuidade2', '$descontinuidade3', '$descontinuidade4' )";
+  $sql_insert = "INSERT INTO ensaio_dobramento_face_raiz_ASME    (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_face_raiz_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    compcp1,    compcp2,    compcp3,    compcp4,    altcp1,     altcp2,    altcp3,     altcp4,    diamecut1,    diamecut2,    diamecut3,     diamecut4,    distapoio1,    distapoio2,    distapoio3,    distapoio4,    Angapoio1,    Angapoio2,    Angapoio3,    Angapoio4,     comentarios1,    comentarios2,    comentarios3,    comentarios4)
+                                                        VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_face_raiz_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$compcp1', '$compcp2', '$compcp3', '$compcp4', '$altcp1',   '$altcp2', '$altcp3', '$altcp4', '$diamecut1', '$diamecut2', '$diamecut3',  '$diamecut4', '$distapoio1', '$distapoio2', '$distapoio3', '$distapoio4', '$Angapoio1', '$Angapoio2', '$Angapoio3', '$Angapoio4',  '$comentarios1', '$comentarios2', '$comentarios3', '$comentarios4' )";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -546,7 +546,7 @@ function drawCenteredText(doc, text, xCenter, y) {
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1));  ?>,  93.94, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio1)); ?>, 123.92, y+2);
     drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1));  ?>,  157.9, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade1)); ?>, 186.88, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios1)); ?>, 186.88, y+2);
         y +=8;
     <?php endif; ?>
 
@@ -560,7 +560,7 @@ function drawCenteredText(doc, text, xCenter, y) {
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2));  ?>,  93.94, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio2)); ?>, 123.92, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2));  ?>,  157.9, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade2)); ?>, 186.88, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios2)); ?>, 186.88, y+2);
         y +=8;
     <?php endif; ?>
 
@@ -574,7 +574,7 @@ function drawCenteredText(doc, text, xCenter, y) {
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3));  ?>,  93.94, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio3)); ?>, 123.92, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3));  ?>,  157.9, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade3)); ?>, 186.88, y+2,);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios3)); ?>, 186.88, y+2,);
         y +=8;
     <?php endif; ?>
 
@@ -588,7 +588,7 @@ function drawCenteredText(doc, text, xCenter, y) {
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4));  ?>,  93.94, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio4)); ?>, 123.92, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4));  ?>,  157.9, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($descontinuidade4)); ?>, 186.88, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios4)); ?>, 186.88, y+2);
         y +=8;
     <?php endif; ?>
 ypagina += 15;

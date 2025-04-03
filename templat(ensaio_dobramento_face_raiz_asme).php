@@ -245,7 +245,7 @@ $ronn = new mysqli($servername, $username, $password, $database);
 
 if ($ronn->connect_error) {
     die("Connection failed: " . $ronn->connect_error);
-}
+} 
 
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
@@ -358,7 +358,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
         <th><input type="number" id="Angapoio1"   name="Angapoio1"   maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade1"   name="descontinuidade1"  maxlength="20" placeholder="-" step="0.001"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios1"   name="comentarios1"  maxlength="20" placeholder="-" step="0.001"></td>
     </tr>
 
     <tr>
@@ -379,7 +379,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
         <th><input type="number" id="Angapoio2"   name="Angapoio2"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade2"   name="descontinuidade2"   maxlength="20"   placeholder="-" step="0.001"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios2"   name="comentarios2"   maxlength="20"   placeholder="-" step="0.001"></td>
     </tr>
     <tr>
         <th>CP<input type="number" id="dlc3"      name="dlc3"        maxlength="6"  placeholder="-" step="0.001"max="9999.99" 
@@ -399,7 +399,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
         <th><input type="number" id="Angapoio3"   name="Angapoio3"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade3"   name="descontinuidade3"   maxlength="20"   placeholder="-" step="0.001"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios3"   name="comentarios3"   maxlength="20"   placeholder="-" step="0.001"></td>
     </tr>
     <tr>
         <th>CP<input type="number" id="dlc4"      name="dlc4"        maxlength="6"   placeholder="-" step="0.001"max="9999.99" 
@@ -419,7 +419,7 @@ if ($result && $result->num_rows > 0) {
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
         <th><input type="number" id="Angapoio4"   name="Angapoio4"   maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
         oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="descontinuidade4"   name="descontinuidade4"   maxlength="20"   placeholder="-" step="0.001"></th>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios4"   name="comentarios4"   maxlength="20"   placeholder="-" step="0.001"></th>
     </tr>
 </table>
 
