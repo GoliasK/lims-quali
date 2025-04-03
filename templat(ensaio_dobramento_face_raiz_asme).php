@@ -330,99 +330,45 @@ if ($result && $result->num_rows > 0) {
             
             </table>
             <table>
-                    <th>CP's</th>
+                    <th>CP’s</th>
                     <th>Tipo de Dobramento</th>
-                    <th>Dimensões (mm)</th>
-                    <th>Diâmetro do cutelo (mm)</th>
-                    <th>Distáncia entre apoios (mm) </th>
-                    <th>Ángulo de Dobramento (°) </th>
-                    <th>Comentários</th>
+                    <th>Identificação e dimensões das descontinuidades</th>
                 </tr>
                 <tr>
-        <tr>
-        <th>CP<input type="number"  id="dlc1"     name="dlc1"        maxlength="6" placeholder="-" step="0.001"    max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"    id="tipo_dobramento1" name="tipo_dobramento1" maxlength="10" placeholder="-" step="0.001"        ></td>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="larg"   maxlength="7" step="0.001"    max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp1" name="compcp1" placeholder="comp"   maxlength="7" step="0.001"    max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp1"  name="altcp1"  placeholder="altura" maxlength="7" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
         
-        </th> 
-        <th><input type="number" id="diamecut1"   name="diamecut1"   maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="distapoio1"  name="distapoio1"  maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="Angapoio1"   name="Angapoio1"   maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios1"   name="comentarios1"  maxlength="20" placeholder="-" step="0.001"></td>
-    </tr>
-
-    <tr>
-        <th>CP<input type="number" id="dlc2"      name="dlc2"        maxlength="6"      placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"   id="tipo_dobramento2" name="tipo_dobramento2" maxlength="10"  placeholder="-" step="0.001"></td>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="7"  placeholder="larg" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp2" name="compcp2" maxlength="7"  placeholder="comp" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp2"  name="altcp2"  maxlength="7"  placeholder="altura" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        </th> 
-        <th><input type="number" id="diamecut2"   name="diamecut2"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="distapoio2"  name="distapoio2"  maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="Angapoio2"   name="Angapoio2"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios2"   name="comentarios2"   maxlength="20"   placeholder="-" step="0.001"></td>
+        <th>DL <input type="number" id="dlc1"        name="dlc1"             maxlength="7"      placeholder="-" step="0.001"  max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text" id="tipo_dobramento1" name="tipo_dobramento1" maxlength="20"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação1"   name="identificação1"   maxlength="30"      placeholder="-" step="0.001"></th>
+        
     </tr>
     <tr>
-        <th>CP<input type="number" id="dlc3"      name="dlc3"        maxlength="6"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"   id="tipo_dobramento3" name="tipo_dobramento3" maxlength="10"  placeholder="-" step="0.001" ></td>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" maxlength="7"  placeholder="larg" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp3" name="compcp3" maxlength="7"  placeholder="comp" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp3"  name="altcp3"  maxlength="7"  placeholder="altura" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        </th> 
-        <th><input type="number" id="diamecut3"   name="diamecut3"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="distapoio3"  name="distapoio3"  maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="Angapoio3"   name="Angapoio3"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios3"   name="comentarios3"   maxlength="20"   placeholder="-" step="0.001"></td>
+       
+        <th>DL <input type="number" id="dlc2"        name="dlc2"             maxlength="7"      placeholder="-" step="0.001"  max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="20"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação2"   name="identificação2"   maxlength="30"      placeholder="-" step="0.001"></th>
+       
     </tr>
     <tr>
-        <th>CP<input type="number" id="dlc4"      name="dlc4"        maxlength="6"   placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input   type="text"   id="tipo_dobramento4" name="tipo_dobramento4" maxlength="10"   placeholder="-" step="0.001" ></td>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" maxlength="7"  placeholder="larg" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp4" name="compcp4" maxlength="7"  placeholder="comp" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp4"  name="altcp4"  maxlength="7"  placeholder="altura" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        </th> 
-        <th><input type="number" id="diamecut4"   name="diamecut4"   maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="distapoio4"  name="distapoio4"  maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th><input type="number" id="Angapoio4"   name="Angapoio4"   maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
-        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios4"   name="comentarios4"   maxlength="20"   placeholder="-" step="0.001"></th>
+       
+        <th>DL <input type="number" id="dlc3"        name="dlc3"             maxlength="7"      placeholder="-" step="0.001"  max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="20"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="30"      placeholder="-" step="0.001"></th>
+       
+    </tr> 
+    <tr>
+       
+        <th>DL <input type="number" id="dlc4"        name="dlc4"             maxlength="7"      placeholder="-" step="0.001"  max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
+        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="20"      placeholder="-" step="0.001"></th>
+        <th><input type="text" id="identificação4"   name="identificação4"   maxlength="30"      placeholder="-" step="0.001"></th>
+       
     </tr>
-</table>
-
+    
+            </table>
+ 
             <h2>Conclusão/Observação</h2>
     
             <label for="conclusao">Conclusão:</label><br>

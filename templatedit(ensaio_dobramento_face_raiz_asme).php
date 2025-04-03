@@ -201,7 +201,7 @@ if ($result_revisao) {
 } else {
     echo "Erro ao executar a consulta: " . $ronn->error;
 }
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, largcp1, largcp2, largcp3, largcp4, compcp1, compcp2, compcp3, compcp4, altcp1, altcp2, altcp3, altcp4, diamecut1, diamecut2, diamecut3, diamecut4, distapoio1, distapoio2, distapoio3, distapoio4, Angapoio1, Angapoio2, Angapoio3, Angapoio4, comentarios1, comentarios2, comentarios3, comentarios4
+$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_dobramento_face_raiz_ASME, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, dlc1, dlc2, dlc3, dlc4, tipo_dobramento1, tipo_dobramento2, tipo_dobramento3, tipo_dobramento4, altcp1, altcp2, altcp3, altcp4, identificação1, identificação2, identificação3, identificação4
                 FROM ensaio_dobramento_face_raiz_ASME 
                 WHERE id = '$ordem_servico' 
                 AND sequencia = (SELECT MAX(sequencia) FROM ensaio_dobramento_face_raiz_ASME WHERE id = '$ordem_servico')";
@@ -233,35 +233,15 @@ if ($result_revisao) {
         $tipo_dobramento1 =  $row['tipo_dobramento1'];
         $tipo_dobramento2 =  $row['tipo_dobramento2'];
         $tipo_dobramento3 =  $row['tipo_dobramento3'];
-        $tipo_dobramento4 =  $row['tipo_dobramento4'];
-        $largcp1 =  substituir_php_por_hifen($row['largcp1']);
-        $largcp2 =  substituir_php_por_hifen($row['largcp2']);
-        $largcp3 =  substituir_php_por_hifen($row['largcp3']);
-        $largcp4 =  substituir_php_por_hifen($row['largcp4']);
-        $compcp1 =  substituir_php_por_hifen($row['compcp1']);
-        $compcp2 =  substituir_php_por_hifen($row['compcp2']);
-        $compcp3 =  substituir_php_por_hifen($row['compcp3']);
-        $compcp4 =  substituir_php_por_hifen($row['compcp4']);        
+        $tipo_dobramento4 =  $row['tipo_dobramento4'];      
         $altcp1  =  substituir_php_por_hifen($row['altcp1']);
         $altcp2  =  substituir_php_por_hifen($row['altcp2']);
         $altcp3  =  substituir_php_por_hifen($row['altcp3']);        
         $altcp4  =  substituir_php_por_hifen($row['altcp4']);
-        $diamecut1 =  substituir_php_por_hifen($row['diamecut1']);
-        $diamecut2 =  substituir_php_por_hifen($row['diamecut2']);
-        $diamecut3 =  substituir_php_por_hifen($row['diamecut3']);
-        $diamecut4 =  substituir_php_por_hifen($row['diamecut4']);
-        $distapoio1 =  substituir_php_por_hifen($row['distapoio1']);
-        $distapoio2 =  substituir_php_por_hifen($row['distapoio2']);
-        $distapoio3 =  substituir_php_por_hifen($row['distapoio3']);
-        $distapoio4 =  substituir_php_por_hifen($row['distapoio4']);
-        $Angapoio1 =  substituir_php_por_hifen($row['Angapoio1']);
-        $Angapoio2 =  substituir_php_por_hifen($row['Angapoio2']);
-        $Angapoio3 =  substituir_php_por_hifen($row['Angapoio3']);
-        $Angapoio4 =  substituir_php_por_hifen($row['Angapoio4']);
-        $comentarios1 =  $row['comentarios1'];
-        $comentarios2 =  $row['comentarios2'];
-        $comentarios3 =  $row['comentarios3'];
-        $comentarios4 =  $row['comentarios4'];
+        $identificação1 =  $row['identificação1'];
+        $identificação2 =  $row['identificação2'];
+        $identificação3 =  $row['identificação3'];
+        $identificação4 =  $row['identificação4'];
 
     $revisao = $max_revisao;
 } else {
@@ -487,93 +467,43 @@ switch ($procediment) {
             <table>
                     <th>CP’s</th>
                     <th>Tipo de Dobramento</th>
-                    <th>Dimensões (mm)</th>
-                    <th>Diâmetro do cutelo (mm)</th>
-                    <th>Distáncia entre apoios (mm) </th>
-                    <th>Ángulo de Dobramento (°) </th>
-                    <th>Comentários</th>
+                    <th>Identificação e dimensões das descontinuidades</th>
                 </tr>
                 <tr>
-        <tr>
-        <th>CP<input type="number" id="dlc1"      name="dlc1"        maxlength="7"  value="<?php echo $dlc1; ?>" step="0.001" max="99999.99" 
+        
+                <tr>
+    <td>DL <input type="number" id="dlc1"             name="dlc1"             maxlength="7" value="<?php echo $dlc1 ?>" step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>
+    <td><input    type="text"   id="tipo_dobramento1" name="tipo_dobramento1" maxlength="20" value="<?php echo $tipo_dobramento1 ?>"></td>
+    <td><input    type="text"   id="identificação1"   name="identificação1"   maxlength="30" value="<?php echo $identificação1 ?>"></td>
+</tr>
+
+    <tr>
+    
+        <th>DL <input type="number" id="dlc2"         name="dlc2"             maxlength="7"  value="<?php echo $dlc2 ?>"             step="0.001" max="99999.99" 
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input   type="text"   id="tipo_dobramento1" name="tipo_dobramento1" maxlength="10"  value="<?php echo $tipo_dobramento1; ?>" step="0.001"></th>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" maxlength="7" name="largcp1" value="<?php echo $largcp1; ?>" step="0.001" max="99899.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp1" maxlength="7" name="compcp1" value="<?php echo $compcp1; ?>" step="0.001" max="99989.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp1"  maxlength="7" name="altcp1"  value="<?php echo $altcp1; ?>"  step="0.001">
-        </th> 
-        <th><input type="number" id="diamecut1"   name="diamecut1"   maxlength="7"  value="<?php echo $diamecut1; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="distapoio1"  name="distapoio1"  maxlength="7"  value="<?php echo $distapoio1; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="Angapoio1"   name="Angapoio1"   maxlength="7"  value="<?php echo $Angapoio1; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios1"   name="comentarios1"   maxlength="7"    value="<?php echo $comentarios1; ?>" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento2"  name="tipo_dobramento2" maxlength="20"  value="<?php echo $tipo_dobramento2 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação2"    name="identificação2"   maxlength="30"  value="<?php echo $identificação2 ?>"   step="0.001"></th>
+       
     </tr>
     <tr>
-        <th>CP<input type="number" id="dlc2"      name="dlc2"        maxlength="7"  value="<?php echo $dlc2; ?>" step="0.001" max="99999.99" 
+       
+        <th>DL <input type="number" id="dlc3"        name="dlc3"             maxlength="7"  value="<?php echo $dlc3 ?>"              step="0.001" max="99999.99" 
         oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento2" name="tipo_dobramento2" maxlength="10"  value="<?php echo $tipo_dobramento2; ?>" step="0.001"></th>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="7"  value="<?php echo $largcp2; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp2" name="compcp2" maxlength="7"  value="<?php echo $compcp2; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp2"  name="altcp2"  maxlength="7"  value="<?php echo $altcp2; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        </th> 
-        <th><input type="number" id="diamecut2"   name="diamecut2"   maxlength="7"  value="<?php echo $diamecut2; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="distapoio2"  name="distapoio2"  maxlength="7"  value="<?php echo $distapoio2; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="Angapoio2"   name="Angapoio2"   maxlength="7"  value="<?php echo $Angapoio2; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios2"   name="comentarios2"   maxlength="7"   value="<?php echo $comentarios2; ?>" step="0.001"></th>
+        <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="20"  value="<?php echo $tipo_dobramento3 ?>"  step="0.001"></th>
+        <th><input type="text" id="identificação3"   name="identificação3"   maxlength="30"  value="<?php echo $identificação3 ?>"    step="0.001"></th>
+       
     </tr>
     <tr>
-        <th>CP<input type="number" id="dlc3"             name="dlc3"             maxlength="7"  value="<?php echo $dlc3; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input   type="text"   id="tipo_dobramento3" name="tipo_dobramento3" maxlength="10"  value="<?php echo $tipo_dobramento3; ?>" step="0.001"></th>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" maxlength="7"  value="<?php echo $largcp3; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp3" name="compcp3" maxlength="7"  value="<?php echo $compcp3; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp3"  name="altcp3"  maxlength="7"  value="<?php echo $altcp3; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        </th> 
-        <th><input type="number" id="diamecut3"   name="diamecut3"   maxlength="7"  value="<?php echo $diamecut3; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="distapoio3"  name="distapoio3"  maxlength="7"  value="<?php echo $distapoio3; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="Angapoio3"   name="Angapoio3"   maxlength="7"  value="<?php echo $Angapoio3; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios3"   name="comentarios3"   maxlength="7"    value="<?php echo $comentarios3; ?>" step="0.001"></th>
+       
+        <th>DL <input type="number" id="dlc4"        name="dlc4"             maxlength="7"  value="<?php echo $dlc4 ?>"             step="0.001" max="99999.99" 
+        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  
+        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="20"  value="<?php echo $tipo_dobramento4 ?>" step="0.001"></th>
+        <th><input type="text" id="identificação4"   name="identificação4"   maxlength="30"  value="<?php echo $identificação4 ?>"   step="0.001"></th>
+       
     </tr>
-    <tr>
-        <th>CP<input type="number" id="dlc4"         name="dlc4"             maxlength="7"  value="<?php echo $dlc4; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="text" id="tipo_dobramento4" name="tipo_dobramento4" maxlength="10"  value="<?php echo $tipo_dobramento4; ?>" step="0.001"></th>
-        <th>
-        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" maxlength="7"  value="<?php echo $largcp4; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp4" name="compcp4" maxlength="7"  value="<?php echo $compcp4; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td>  X
-        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp4"  name="altcp4"  maxlength="7"  value="<?php echo $altcp4; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        </th> 
-        <th><input type="number" id="diamecut4"   name="diamecut4"   maxlength="7"  value="<?php echo $diamecut4; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="distapoio4"  name="distapoio4"  maxlength="7"  value="<?php echo $distapoio4; ?>" step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th><input type="number" id="Angapoio4"   name="Angapoio4"   maxlength="7"  value="<?php echo $Angapoio4; ?>"  step="0.001" max="99999.99" 
-        oninput="if(this.value > 99999.99) this.value = 99999.99; if(this.value < 0) this.value = '';"></td> 
-        <th>Apresenta descontinuidades:<input type="text" id="comentarios4"   name="comentarios4"   maxlength="7"    value="<?php echo $comentarios4; ?>" step="0.001"></th>
-    </tr>
-</table>
+    
+            </table>
 
             <h2>Conclusão/Observação</h2>
     

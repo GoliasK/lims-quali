@@ -87,6 +87,8 @@ $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
 
+
+
 switch ($procediment) {
     case 1:
         $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
@@ -148,6 +150,100 @@ $conn->close();
 </div>
 <input type="file" id="imagem_usuario" onchange="converterImagem()">
 <div id="apresentar-imagem"></div>
+<table>
+                    <th>CP's</th>
+                    <th>Tipo de Dobramento</th>
+                    <th>Dimensões (mm)</th>
+                    <th>Diâmetro do cutelo (mm)</th>
+                    <th>Distáncia entre apoios (mm) </th>
+                    <th>Ángulo de Dobramento (°) </th>
+                    <th>Comentários</th>
+                </tr>
+                <tr>
+        <tr>
+        <th>CP<input type="number"  id="dlc1"     name="dlc1"        maxlength="6" placeholder="-" step="0.001"    max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"    id="tipo_dobramento1" name="tipo_dobramento1" maxlength="10" placeholder="-" step="0.001"        ></td>
+        <th>
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp1" name="largcp1" placeholder="larg"   maxlength="7" step="0.001"    max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp1" name="compcp1" placeholder="comp"   maxlength="7" step="0.001"    max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp1"  name="altcp1"  placeholder="altura" maxlength="7" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        
+        </th> 
+        <th><input type="number" id="diamecut1"   name="diamecut1"   maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="distapoio1"  name="distapoio1"  maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="Angapoio1"   name="Angapoio1"   maxlength="7"      placeholder="mm" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios1"   name="comentarios1"  maxlength="20" placeholder="-" step="0.001"></td>
+    </tr>
+
+    <tr>
+        <th>CP<input type="number" id="dlc2"      name="dlc2"        maxlength="6"      placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"   id="tipo_dobramento2" name="tipo_dobramento2" maxlength="10"  placeholder="-" step="0.001"></td>
+        <th>
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp2" name="largcp2" maxlength="7"  placeholder="larg" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp2" name="compcp2" maxlength="7"  placeholder="comp" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp2"  name="altcp2"  maxlength="7"  placeholder="altura" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        </th> 
+        <th><input type="number" id="diamecut2"   name="diamecut2"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="distapoio2"  name="distapoio2"  maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="Angapoio2"   name="Angapoio2"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios2"   name="comentarios2"   maxlength="20"   placeholder="-" step="0.001"></td>
+    </tr>
+    <tr>
+        <th>CP<input type="number" id="dlc3"      name="dlc3"        maxlength="6"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"   id="tipo_dobramento3" name="tipo_dobramento3" maxlength="10"  placeholder="-" step="0.001" ></td>
+        <th>
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp3" name="largcp3" maxlength="7"  placeholder="larg" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp3" name="compcp3" maxlength="7"  placeholder="comp" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp3"  name="altcp3"  maxlength="7"  placeholder="altura" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        </th> 
+        <th><input type="number" id="diamecut3"   name="diamecut3"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="distapoio3"  name="distapoio3"  maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="Angapoio3"   name="Angapoio3"   maxlength="7"  placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios3"   name="comentarios3"   maxlength="20"   placeholder="-" step="0.001"></td>
+    </tr>
+    <tr>
+        <th>CP<input type="number" id="dlc4"      name="dlc4"        maxlength="6"   placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input   type="text"   id="tipo_dobramento4" name="tipo_dobramento4" maxlength="10"   placeholder="-" step="0.001" ></td>
+        <th>
+        <input type="number" style="width: 20%; margin-right: 5px;" id="nlargcp4" name="largcp4" maxlength="7"  placeholder="larg" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin: 5px;"       id="ncompcp4" name="compcp4" maxlength="7"  placeholder="comp" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> X
+        <input type="number" style="width: 20%; margin-left:  5px;" id="naltcp4"  name="altcp4"  maxlength="7"  placeholder="altura" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        </th> 
+        <th><input type="number" id="diamecut4"   name="diamecut4"   maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="distapoio4"  name="distapoio4"  maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th><input type="number" id="Angapoio4"   name="Angapoio4"   maxlength="7"   placeholder="-" step="0.001"max="9999.99" 
+        oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td>
+        <th>Apresenta descontinuidades:<input type="text" id="comentarios4"   name="comentarios4"   maxlength="20"   placeholder="-" step="0.001"></th>
+    </tr>
+</table>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
 <script>
     function converterImagem() {
@@ -156,3 +252,68 @@ $conn->close();
 </script>
 </body>
 </html>
+
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
+<?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($largcp1) || is_filled($compcp1) || is_filled($altcp1) || is_filled($diamecut1) || is_filled($distapoio1) || is_filled($Angapoio1) || is_filled($descontinuidade1)): ?>
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 13, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, 31.96, y+2);
+    drawCenteredText(doc, 
+            <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($compcp1)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,64.96,y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1));  ?>,  93.94, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio1)); ?>, 123.92, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1));  ?>,  157.9, y+2);
+    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios1)); ?>, 186.88, y+2);
+        y +=8;
+    <?php endif; ?>
+
+    <?php if (is_filled($dlc2) || is_filled($tipo_dobramento2) || is_filled($largcp2) || is_filled($compcp2) || is_filled($altcp2) || is_filled($diamecut2) || is_filled($distapoio2) || is_filled($Angapoio2) || is_filled($descontinuidade2)): ?>
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, 31.96, y+2);
+        drawCenteredText(doc, 
+            <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($compcp2)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,64.96,y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2));  ?>,  93.94, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio2)); ?>, 123.92, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2));  ?>,  157.9, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios2)); ?>, 186.88, y+2);
+        y +=8;
+    <?php endif; ?>
+
+    <?php if (is_filled($dlc3) || is_filled($tipo_dobramento3) || is_filled($largcp3) || is_filled($compcp3) || is_filled($altcp3) || is_filled($diamecut3) || is_filled($distapoio3) || is_filled($Angapoio3) || is_filled($descontinuidade3)): ?>
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, 31.96 , y+2);
+        drawCenteredText(doc, 
+            <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($compcp3)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,64.96,y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3));  ?>,  93.94, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio3)); ?>, 123.92, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3));  ?>,  157.9, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios3)); ?>, 186.88, y+2,);
+        y +=8;
+    <?php endif; ?>
+
+    <?php if (is_filled($dlc4) || is_filled($tipo_dobramento4) || is_filled($largcp4) || is_filled($compcp4) || is_filled($altcp4) || is_filled($diamecut4) || is_filled($distapoio4) || is_filled($Angapoio4) || is_filled($descontinuidade4)): ?>
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 13, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, 31.96 , y+2);
+        drawCenteredText(doc, 
+            <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($compcp4)); ?> + ' x ' +
+            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,64.96,y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4));  ?>,  93.94, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio4)); ?>, 123.92, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4));  ?>,  157.9, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios4)); ?>, 186.88, y+2);
+        y +=8;
+    <?php endif; ?>
+ypagina += 15;
+yLinha = y;
+doc.line(9, yLinha, 200, yLinha); // Linha inferior 
+ypagina += 4;

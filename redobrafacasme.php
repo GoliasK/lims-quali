@@ -57,34 +57,10 @@ $dlc1       = substituir_php_por_hifen($_POST['dlc1']);
 $dlc2       = substituir_php_por_hifen($_POST['dlc2']);
 $dlc3       = substituir_php_por_hifen($_POST['dlc3']);
 $dlc4       = substituir_php_por_hifen($_POST['dlc4']);
-$largcp1    = substituir_php_por_hifen($_POST['largcp1']);
-$largcp2    = substituir_php_por_hifen($_POST['largcp2']);
-$largcp3    = substituir_php_por_hifen($_POST['largcp3']);
-$largcp4    = substituir_php_por_hifen($_POST['largcp4']);
-$compcp1    = substituir_php_por_hifen($_POST['compcp1']);
-$compcp2    = substituir_php_por_hifen($_POST['compcp2']);
-$compcp3    = substituir_php_por_hifen($_POST['compcp3']);
-$compcp4    = substituir_php_por_hifen($_POST['compcp4']);
-$altcp1     = substituir_php_por_hifen($_POST['altcp1']);
-$altcp2     = substituir_php_por_hifen($_POST['altcp2']);
-$altcp3     = substituir_php_por_hifen($_POST['altcp3']);
-$altcp4     = substituir_php_por_hifen($_POST['altcp4']);
-$diamecut1  = substituir_php_por_hifen($_POST['diamecut1']);
-$diamecut2  = substituir_php_por_hifen($_POST['diamecut2']);
-$diamecut3  = substituir_php_por_hifen($_POST['diamecut3']);
-$diamecut4  = substituir_php_por_hifen($_POST['diamecut4']);
-$distapoio1 = substituir_php_por_hifen($_POST['distapoio1']);
-$distapoio2 = substituir_php_por_hifen($_POST['distapoio2']);
-$distapoio3 = substituir_php_por_hifen($_POST['distapoio3']);
-$distapoio4 = substituir_php_por_hifen($_POST['distapoio4']);
-$Angapoio1  = substituir_php_por_hifen($_POST['Angapoio1']);
-$Angapoio2  = substituir_php_por_hifen($_POST['Angapoio2']);
-$Angapoio3  = substituir_php_por_hifen($_POST['Angapoio3']);
-$Angapoio4  = substituir_php_por_hifen($_POST['Angapoio4']);
-$comentarios1 = $_POST['comentarios1'];
-$comentarios2 = $_POST['comentarios2'];
-$comentarios3 = $_POST['comentarios3'];
-$comentarios4 = $_POST['comentarios4'];
+$identificação1 = $_POST['identificação1'];
+$identificação2 = $_POST['identificação2'];
+$identificação3 = $_POST['identificação3'];
+$identificação4 = $_POST['identificação4'];
 $endereco    = $_POST['endereco'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
@@ -220,8 +196,8 @@ if ($result->num_rows > 0) {
 
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_dobramento_face_raiz_ASME    (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_face_raiz_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    largcp1,    largcp2,    largcp3,    largcp4,    tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,    compcp1,    compcp2,    compcp3,    compcp4,    altcp1,     altcp2,    altcp3,     altcp4,    diamecut1,    diamecut2,    diamecut3,     diamecut4,    distapoio1,    distapoio2,    distapoio3,    distapoio4,    Angapoio1,    Angapoio2,    Angapoio3,    Angapoio4,     comentarios1,    comentarios2,    comentarios3,    comentarios4)
-                                                        VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_face_raiz_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$largcp1', '$largcp2', '$largcp3', '$largcp4', '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4', '$compcp1', '$compcp2', '$compcp3', '$compcp4', '$altcp1',   '$altcp2', '$altcp3', '$altcp4', '$diamecut1', '$diamecut2', '$diamecut3',  '$diamecut4', '$distapoio1', '$distapoio2', '$distapoio3', '$distapoio4', '$Angapoio1', '$Angapoio2', '$Angapoio3', '$Angapoio4',  '$comentarios1', '$comentarios2', '$comentarios3', '$comentarios4' )";
+  $sql_insert = "INSERT INTO ensaio_dobramento_face_raiz_ASME    (sequencia,    responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    ensaio_dobramento_face_raiz_ASME,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,    tipo_dobramento1,     tipo_dobramento2,    tipo_dobramento3,       tipo_dobramento4,     dlc1,    dlc2,    dlc3,    dlc4,      identificação1,    identificação2,    identificação3,    identificação4)
+                                                        VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$ensaio_dobramento_face_raiz_ASME', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4', '$tipo_dobramento1',  '$tipo_dobramento2', '$tipo_dobramento3',    '$tipo_dobramento4',  '$dlc1', '$dlc2', '$dlc3', '$dlc4',   '$identificação1', '$identificação2', '$identificação3', '$identificação4' )";
 if ($conn->query($sql_insert) === TRUE) {
     echo "Dados inseridos com sucesso!";
 } else {
@@ -482,36 +458,24 @@ doc.setFontSize(9);
 
 ypagina += 5;
 ytabela = 130;
-ypagina += 3;
+function drawCenteredText(doc, text, xCenter, y) {
+    const textWidth = doc.getTextWidth(text);
+    const startX = xCenter - (textWidth / 2);
+    doc.text(text, startX, y);
+}
 doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 9, 'F');
-
+doc.rect(9, ypagina, 191, 6, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 yTcima = ypagina;
 ypagina -= 2;
 ypagina += 5;
-var x = 32;
 var discor = 'CP’s';
 var discor2 = 'Tipo de Dobramento';
-var discor3 = 'Dimensões (mm)';
-var discor4 = 'Diâmetro do cutelo';
-var complem = '(mm)';
-var discor5 = 'Distáncia entre apoios';
-var discor6 = 'Ángulo de Dobramento';
-var angular = '(°)'
-var discor7 = 'Comentários';
-doc.setFontSize(8)  ;
-drawCenteredText(doc, discor, 13, ypagina+2);
-drawCenteredText(doc, discor2, 31.96, ypagina+2);
-drawCenteredText(doc, discor3, 64.96, ypagina+2);
-drawCenteredText(doc, discor4, 93.94, ypagina+1);
-drawCenteredText(doc, complem, 93.94, ypagina+5);
-drawCenteredText(doc, discor5, 123.92, ypagina+1);
-drawCenteredText(doc, complem, 123.92, ypagina+5);
-drawCenteredText(doc, discor6, 157.9, ypagina+1);
-drawCenteredText(doc, angular, 157.9, ypagina+5);
-drawCenteredText(doc, discor7, 186.88, ypagina+2);
-ypagina += 3;
+var discor3 = 'Identificação e dimensões das descontinuidades';
+drawCenteredText(doc, discor, 21.5, ypagina+1);
+drawCenteredText(doc, discor2, 65, ypagina+1);
+drawCenteredText(doc, discor3, 140, ypagina+1);
+
 ypagina +=3;
 doc.line(9, ypagina, 200, ypagina); // Linha meio cima
 ypagina += 15;
@@ -527,70 +491,36 @@ doc.setFontSize(9);
 // Função para exibir "-" quando o valor for "-"
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
-} 
-// Adiciona os valores mínimos(145, ypag, maxWidth, 1);
+}
+// Adiciona os valores mínimos
 ypagina +=10;
 
-function drawCenteredText(doc, text, xCenter, y) {
-    const textWidth = doc.getTextWidth(text);
-    const startX = xCenter - (textWidth / 2);
-    doc.text(text, startX, y);
-}
-<?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($largcp1) || is_filled($compcp1) || is_filled($altcp1) || is_filled($diamecut1) || is_filled($distapoio1) || is_filled($Angapoio1) || is_filled($descontinuidade1)): ?>
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 13, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>, 31.96, y+2);
-    drawCenteredText(doc, 
-            <?php echo json_encode(htmlspecialchars($largcp1)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($compcp1)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp1)); ?>,64.96,y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut1));  ?>,  93.94, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio1)); ?>, 123.92, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio1));  ?>,  157.9, y+2);
-    drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios1)); ?>, 186.88, y+2);
-        y +=8;
-    <?php endif; ?>
 
-    <?php if (is_filled($dlc2) || is_filled($tipo_dobramento2) || is_filled($largcp2) || is_filled($compcp2) || is_filled($altcp2) || is_filled($diamecut2) || is_filled($distapoio2) || is_filled($Angapoio2) || is_filled($descontinuidade2)): ?>
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 13, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, 31.96, y+2);
-        drawCenteredText(doc, 
-            <?php echo json_encode(htmlspecialchars($largcp2)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($compcp2)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp2)); ?>,64.96,y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut2));  ?>,  93.94, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio2)); ?>, 123.92, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio2));  ?>,  157.9, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios2)); ?>, 186.88, y+2);
-        y +=8;
-    <?php endif; ?>
+    <?php if (is_filled($dlc1) || is_filled($tipo_dobramento1) || is_filled($identificação1)): ?>
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc1)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento1)); ?>,65 , y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação1)); ?>,140, y+2);
+y +=8;
+<?php endif; ?> 
 
-    <?php if (is_filled($dlc3) || is_filled($tipo_dobramento3) || is_filled($largcp3) || is_filled($compcp3) || is_filled($altcp3) || is_filled($diamecut3) || is_filled($distapoio3) || is_filled($Angapoio3) || is_filled($descontinuidade3)): ?>
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 13, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>, 31.96 , y+2);
-        drawCenteredText(doc, 
-            <?php echo json_encode(htmlspecialchars($largcp3)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($compcp3)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp3)); ?>,64.96,y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut3));  ?>,  93.94, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio3)); ?>, 123.92, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio3));  ?>,  157.9, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios3)); ?>, 186.88, y+2,);
-        y +=8;
-    <?php endif; ?>
-
-    <?php if (is_filled($dlc4) || is_filled($tipo_dobramento4) || is_filled($largcp4) || is_filled($compcp4) || is_filled($altcp4) || is_filled($diamecut4) || is_filled($distapoio4) || is_filled($Angapoio4) || is_filled($descontinuidade4)): ?>
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 13, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>, 31.96 , y+2);
-        drawCenteredText(doc, 
-            <?php echo json_encode(htmlspecialchars($largcp4)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($compcp4)); ?> + ' x ' +
-            <?php echo json_encode(htmlspecialchars($altcp4)); ?>,64.96,y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($diamecut4));  ?>,  93.94, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($distapoio4)); ?>, 123.92, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Angapoio4));  ?>,  157.9, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($comentarios4)); ?>, 186.88, y+2);
-        y +=8;
-    <?php endif; ?>
+<?php if (is_filled($dlc2) || is_filled($tipo_dobramento2) || is_filled($identificação2)): ?>
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc2)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento2)); ?>, 65, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação2)); ?>, 140, y+2);
+y +=8;
+<?php endif; ?> 
+<?php if (is_filled($dlc3) || is_filled($tipo_dobramento3) || is_filled($identificação3)): ?>
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc3)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento3)); ?>,  65, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação3)); ?>,  140, y+2);
+y +=8;
+<?php endif; ?> 
+<?php if (is_filled($dlc4) || is_filled($tipo_dobramento4) || is_filled($identificação4)): ?>
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($dlc4)); ?>, 21, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($tipo_dobramento4)); ?>,  65, y+2);
+drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($identificação4)); ?>, 140, y+2);
+y +=8;
+<?php endif; ?> 
 ypagina += 15;
 yLinha = y;
 doc.line(9, yLinha, 200, yLinha); // Linha inferior 
@@ -636,10 +566,10 @@ addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
 addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text12 ?>',  9,  ypagina, maxWidth);
+addNTextWithLineBreak('<?php echo $text12 ?>',  9, ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
 doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text13 ?>',9, ypagina, maxWidth);
+addTextWithLineBreak1('<?php echo $text13 ?>',9,  ypagina, maxWidth);
 addTextWithLineBreak1('<?php echo $text14 ?>',9,  ypagina, maxWidth);
 
 //-----------------
