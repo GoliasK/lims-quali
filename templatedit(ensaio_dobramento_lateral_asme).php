@@ -392,8 +392,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
 ?>
 
 
-<form id="pdfForm" method="POST" action="redobralatasme.php">
-
+<form id="pdfForm" method="POST" action="redobralatasmeedit.php">
+ 
             <div class="header-relatorio"><h1>Ensaio de Dobramento- Conforme norma ASME IX.</h1>
 
             <div class="responsavel">

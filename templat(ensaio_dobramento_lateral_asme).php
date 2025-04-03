@@ -341,7 +341,7 @@ if ($result && $result->num_rows > 0) {
         <th><input type="text" id="tipo_dobramento3" name="tipo_dobramento3" maxlength="20"      placeholder="-" step="0.001"></th>
         <th><input type="text" id="identificação3"   name="identificação3"   maxlength="30"      placeholder="-" step="0.001"></th>
        
-    </tr>
+    </tr> 
     <tr>
        
         <th>DL <input type="number" id="dlc4"        name="dlc4"             maxlength="7"      placeholder="-" step="0.001"  max="9999.99" 

@@ -22,12 +22,13 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequen
 $result_revisao = $conn->query($sql_revisao);
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
-    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : 1;
+    $revisao = ($row['max_revisao'] <=1) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     $ensaio_dobramento_lateral_ASME = $row['ensaio_dobramento_lateral_ASME'];
     $sequencia = ($row['max_sequencia'] ?? 0) + 1;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
 }
+echo "Revisão: $revisao, Sequência: $sequencia" . '<br>';
 
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
@@ -43,7 +44,7 @@ $tipo_dobramento1 = $_POST['tipo_dobramento1'];
 $tipo_dobramento2 = $_POST['tipo_dobramento2'];
 $tipo_dobramento3 = $_POST['tipo_dobramento3'];
 $tipo_dobramento4 = $_POST['tipo_dobramento4'];
-$dlc1 = $_POST['dlc1'];
+$dlc1 = $_POST['dlc1']; 
 $dlc2 = $_POST['dlc2'];
 $dlc3 = $_POST['dlc3'];
 $dlc4 = $_POST['dlc4'];
