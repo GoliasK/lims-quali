@@ -1,22 +1,26 @@
 <?php return array(
     'root' => array(
         'name' => 'composer/ca-bundle',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '07dbb296ceddb99fa8b291e005fa3ceb65de6a8a',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
-        'aliases' => array(),
+        'aliases' => array(
+            0 => '1.x-dev',
+        ),
         'dev' => true,
     ),
     'versions' => array(
         'composer/ca-bundle' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '07dbb296ceddb99fa8b291e005fa3ceb65de6a8a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
-            'aliases' => array(),
+            'aliases' => array(
+                0 => '1.x-dev',
+            ),
             'dev_requirement' => false,
         ),
         'maennchen/zipstream-php' => array(
