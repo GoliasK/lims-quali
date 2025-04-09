@@ -1,46 +1,63 @@
 <?php
 require_once 'C:\xampp\htdocs\vendor\autoload.php';
-
-// Inclui o arquivo de conexão com o banco de dados
 require_once 'conector.php';
 
+use PhpOffice\PhpSpreadsheet\IOFactory;
+
 try {
-    // Caminho para o arquivo Excel enviado pelo usuário
     $arquivo_excel = $_FILES["arquivo_excel"]["tmp_name"];
+    $spreadsheet = IOFactory::load($arquivo_excel);
+    $planilha_ativa = $spreadsheet->getActiveSheet();
 
-    // Carrega o arquivo Excel
-    $objPHPExcel = \PhpOffice\PhpSpreadsheet\IOFactory::load($arquivo_excel);
+    // Obtem o maior COD_CLIENTE atual
+    $sql_max = "SELECT MAX(COD_CLIENTE) AS max_cod FROM clientes";
+    $result = $conn->query($sql_max);
+    $row = $result->fetch_assoc();
+    $next_cod_cliente = $row['max_cod'] + 1;
 
-    // Obtém a primeira planilha ativa
-    $planilha_ativa = $objPHPExcel->getActiveSheet();
+    // Prepara o insert
+    $insert_sql = "INSERT INTO clientes (COD_CLIENTE, Endereco, COD, TELEFONE_1, TELEFONE_2, TELEFONE_3, TELEFONE_4, CNPJ, IE, EMAIL, END_EMPRESA, END_CORRESPONDENCIA)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $stmt = $conn->prepare($insert_sql);
 
-    // Prepara a consulta SQL
-    $sql = "INSERT INTO clientes (COD_CLIENTE, cliente, Endereco, TELEFONE_1, TELEFONE_2, TELEFONE_3, TELEFONE_4, CNPJ, IE, EMAIL, END_EMPRESA, END_CORRESPONDENCIA) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-
-    // Itera sobre as linhas da planilha (começando da linha 2, assumindo que a linha 1 são os cabeçalhos)
+    // Percorre as linhas da planilha (a partir da 2)
     foreach ($planilha_ativa->getRowIterator(2) as $linha) {
         $celulas = $linha->getCellIterator();
+        $celulas->setIterateOnlyExistingCells(false);
 
-        // Extrai os dados de cada célula da linha
         $dados = [];
         foreach ($celulas as $celula) {
             $dados[] = $celula->getValue();
         }
 
-        // Insere os dados no banco de dados
-        $stmt->bind_param("ssssssssssss", $dados[0], $dados[1], $dados[2], $dados[3], $dados[4], $dados[5], $dados[6], $dados[7], $dados[8], $dados[9], $dados[10], $dados[11]);
-        $stmt->execute();
+        // Preenche valores nulos se faltarem colunas
+        while (count($dados) < 11) {
+            $dados[] = null;
+        }
+
+        // Faz o bind dos dados e executa
+        $stmt->bind_param(
+            "isssssssssss",
+            $next_cod_cliente,
+            $dados[0], $dados[1], $dados[2], $dados[3], $dados[4],
+            $dados[5], $dados[6], $dados[7], $dados[8], $dados[9], $dados[10]
+        );
+
+        if ($stmt->execute()) {
+            echo "Registro $next_cod_cliente inserido com sucesso.<br>";
+        } else {
+            echo "Erro ao inserir registro $next_cod_cliente: " . $stmt->error . "<br>";
+        }
+
+        $next_cod_cliente++;
     }
 
-    // Fecha a consulta preparada
     $stmt->close();
+    echo "Importação concluída com sucesso.";
 
 } catch (Exception $e) {
-    // Em caso de erro, exibir mensagem de erro
     echo 'Ocorreu um erro: ' . $e->getMessage();
 }
 
-// Fecha a conexão com o banco de dados
 $conn->close();
 ?>

@@ -1,6 +1,3 @@
-
-
-
 <?php
 
 // Inclui o arquivo de conexão com o banco de dados
@@ -8,6 +5,7 @@ require_once 'conector.php';
 
 // Verifica se os dados do formulário foram submetidos
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
     // Obtém os valores dos campos do formulário
     $COD = $_POST['COD'];
     $Endereco = $_POST['Endereco'];
@@ -21,44 +19,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $END_EMPRESA = $_POST['END_EMPRESA'];
     $END_CORRESPONDENCIA = $_POST['END_CORRESPONDENCIA'];
 
-    // Consulta para encontrar o próximo COD_CLIENTE disponível
-    $next_cod_sql = "SELECT COD_CLIENTE FROM clientes WHERE COD IS NULL OR COD = '' LIMIT 1";
-    $next_cod_result = $conn->query($next_cod_sql);
+    // Consulta para pegar o próximo COD_CLIENTE
+    $sql_max_cod = "SELECT MAX(COD_CLIENTE) AS max_cod FROM clientes";
+    $result = $conn->query($sql_max_cod);
 
-    if ($next_cod_result && $next_cod_result->num_rows > 0) {
-        $next_cod_row = $next_cod_result->fetch_assoc();
-        $COD_CLIENTE = $next_cod_row['COD_CLIENTE'];
+    if ($result) {
+        $row = $result->fetch_assoc();
+        $COD_CLIENTE = $row['max_cod'] + 1; // Próximo código
 
-        // Prepara a consulta SQL para atualizar o registro com os novos dados
-        $update_sql = "UPDATE clientes SET COD=?, Endereco=?, TELEFONE_1=?, TELEFONE_2=?, TELEFONE_3=?, TELEFONE_4=?, CNPJ=?, IE=?, EMAIL=?, END_EMPRESA=?, END_CORRESPONDENCIA=? WHERE COD_CLIENTE=?";
-        $update_stmt = $conn->prepare($update_sql);
-        $update_stmt->bind_param("ssssssssssss", $COD, $Endereco, $TELEFONE_1, $TELEFONE_2, $TELEFONE_3, $TELEFONE_4, $CNPJ, $IE, $EMAIL, $END_EMPRESA, $END_CORRESPONDENCIA, $COD_CLIENTE);
+        // Prepara a consulta SQL para inserir o novo cliente
+        $insert_sql = "INSERT INTO clientes (COD_CLIENTE, COD, Endereco, TELEFONE_1, TELEFONE_2, TELEFONE_3, TELEFONE_4, CNPJ, IE, EMAIL, END_EMPRESA, END_CORRESPONDENCIA)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $insert_stmt = $conn->prepare($insert_sql);
+        $insert_stmt->bind_param("isssssssssss", $COD_CLIENTE, $COD, $Endereco, $TELEFONE_1, $TELEFONE_2, $TELEFONE_3, $TELEFONE_4, $CNPJ, $IE, $EMAIL, $END_EMPRESA, $END_CORRESPONDENCIA);
 
-        if ($update_stmt->execute()) {
-            echo "Registro atualizado com sucesso!";
+        if ($insert_stmt->execute()) {
+            echo "Registro inserido com sucesso!";
         } else {
-            echo "Erro ao atualizar registro: " . $update_stmt->error;
+            echo "Erro ao inserir registro: " . $insert_stmt->error;
         }
-        $update_stmt->close();
+        $insert_stmt->close();
+
     } else {
-        echo "Não foi possível encontrar um próximo COD_CLIENTE disponível.";
+        echo "Erro ao obter o próximo COD_CLIENTE: " . $conn->error;
     }
-    $sql = "SHOW CREATE TABLE clientes;";
-    // Executando a consulta
-    $sql = "SHOW CREATE TABLE clientes;";
+
+    // Exibe o comando SQL de criação da tabela
+    $sql = "SHOW CREATE TABLE clientes";
     $result = $conn->query($sql);
     
-    if ($result->num_rows > 0) {
-        // Pegando o resultado
+    if ($result && $result->num_rows > 0) {
         $row = $result->fetch_assoc();
-        $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
-    
-        // Exibindo formatado no HTML
+        $createTableSQL = $row['Create Table'];
         echo "<h3>Comando SQL para criação da tabela:</h3>";
         echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
     } else {
-        echo "Nenhum resultado encontrado.";
+        echo "Nenhum resultado encontrado para o SHOW CREATE TABLE.";
     }
+
     // Fecha a conexão
     $conn->close();
 }
