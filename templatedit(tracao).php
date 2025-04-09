@@ -236,10 +236,10 @@ if ($result_revisao) {
         $prioridade2  =  $row['prioridade2'];
         $prioridade3  =  $row['prioridade3'];
         $prioridade4  =  $row['prioridade4'];
-        $Alongamento  =  substituir_php_por_hifen($row['Alongamento']);
-        $Reducao_Area =  substituir_php_por_hifen($row['Reducao_Area']);
-        $Limite_Resistencia =  substituir_php_por_hifen($row['Limite_Resistencia']);
-        $Limite_Escoamento  =  substituir_php_por_hifen($row['Limite_Escoamento']);
+        $Alongamento  = (float) substituir_php_por_hifen($row['Alongamento']);
+        $Reducao_Area = (float) substituir_php_por_hifen($row['Reducao_Area']);
+        $Limite_Resistencia = (float) substituir_php_por_hifen($row['Limite_Resistencia']);
+        $Limite_Escoamento  =  (float) substituir_php_por_hifen($row['Limite_Escoamento']);
     $revisao = $max_revisao;
 } else {
     echo "Erro ao executar a consulta: " . $conn->error;
@@ -399,8 +399,8 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         $certificado_calibracao_termohigrometro = $certificado_de_calibracao_termohigrometro = "";
         echo "<p>Registro não encontrado.</p>";
     }
+ 
 ?>
-
 <form id="pdfForm" method="POST" action="retesticidaedit.php">
 
     <div class="header-relatorio"><h1>Ensaio de Tração.</h1>
@@ -456,7 +456,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
         
         <tr>
             <td>Obtido.</td>
-            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" maxlength="7"    value="<?php echo $Limite_Resistencia; ?> "  step="0.001" max="9999.99" 
+            <td><input type="number" id="Limite_Resistencia" name="Limite_Resistencia" maxlength="7"    value="<?php echo htmlspecialchars($Limite_Resistencia); ?>"  step="0.001" max="9999.99" 
             oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
             <td><input type="number" id="Limite_Escoamento"  name="Limite_Escoamento"  maxlength="7"    value="<?php echo $Limite_Escoamento; ?>"    step="0.001" max="9999.99" 
             oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 

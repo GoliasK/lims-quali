@@ -56,7 +56,7 @@ $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
+$prioridade4 = 0;
 $endereco    = $_POST['endereco'];
 echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";

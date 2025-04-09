@@ -99,9 +99,6 @@ echo "Codigo" .          $cliente_id .      "<br>";
 $estadoSql =1;
 $procediment_ = '';
 $prioridade_1 = '';
-$prioridade_2 = '';
-$prioridade_3 = '';
-$prioridade_4 = '';
 
 switch ($procediment) {
   case 1:
@@ -152,14 +149,15 @@ switch ($prioridade1) {
         $procediment_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
         break;
     case 4:
-      $procediment_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        $procediment_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
         break;
     case 5:
         $procediment_2 = "Procedimento interno IT 001.";
-    default:
-        echo " ";
         break;
-  }
+    default:
+        $procediment_2 = ""; // Ensure a default value is set
+        break;
+}
   switch ($prioridade3) {
     case 1:
         $procediment_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
@@ -198,6 +196,9 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
+echo "Prioridade 2: $prioridade2<br>";
+echo "Prioridade 3: $prioridade3<br>";
+echo "Prioridade 4: $prioridade4<br>";
   
   $sql_insert = "INSERT INTO analise_quimica (estadoSql,    sequencia,    responsavel,      COD,    versao,    id,    analise_quimica,    revisao,    id_cod,    num_relatorio,    C,    Mn,    P,    S,    Si,    Cr,    Ni,    Mo,    Cu,    N,    Al,    V,    W,    Co,    Ti,    Pb,    B,    Ca,    Mg,    Ce,    Zr,    Ta,    Sn,   procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    procediment_,    prioridade_1,     prioridade_2,     prioridade_3,     prioridade_4,     endereco,    conclusao,    comentarios)
                       VALUES               ('$estadoSql', '$sequencia', '$responsavel',   '$COD', '$versao', '$id', '$analise_quimica', '$revisao', '$id_cod', '$num_relatorio', '$C', '$Mn', '$P', '$S', '$Si', '$Cr', '$Ni', '$Mo', '$Cu', '$N', '$Al', '$V', '$W', '$Co', '$Ti', '$Pb', '$B', '$Ca', '$Mg', '$Ce', '$Zr', '$Ta', '$Sn', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$procediment_', '$procediment_1', '$procediment_2', '$procediment_3', '$procediment_4', '$endereco', '$conclusao', '$comentarios')";
@@ -702,16 +703,16 @@ doc.setFontStyle('normal');
         addTextWithLineBreak1('<?php echo $prioridade_1; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
     
-    <?php if (!empty($prioridade_2)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_2; ?>', 9, ypagina, maxWidth);
+    <?php if (!empty($procediment_2)): ?>
+        addTextWithLineBreak1('<?php echo $procediment_2; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
     
-    <?php if (!empty($prioridade_3)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_3; ?>', 9, ypagina, maxWidth);
+    <?php if (!empty($procediment_3)): ?>
+        addTextWithLineBreak1('<?php echo $procediment_3; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
     
-    <?php if (!empty($prioridade_4)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
+    <?php if (!empty($procediment_4)): ?>
+        addTextWithLineBreak1('<?php echo $procediment_4; ?>', 9, ypagina, maxWidth);
     <?php endif; ?>
 
 if(ypagina <272){

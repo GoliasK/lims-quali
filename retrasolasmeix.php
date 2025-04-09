@@ -31,11 +31,11 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     $ensaio_tracao_solda_ASME_IX = $row['ensaio_tracao_solda_ASME_IX']; // Outros dados
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
     // Se for a primeira ou segunda revisão, mantém 0
-    if($edic=0){
-        $revisao = ($row['max_revisao'] <= 0) ? 0 :0;   
+    if ($edic == 0) {
+        $revisao = ($row['max_revisao'] <= 0) ? 0 : 0;   
     }
-    if($edic=1){
-    $revisao = ($row['max_revisao'] <= 0) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
+    if ($edic == 1) {
+        $revisao = ($row['max_revisao'] <= 0) ? $row['max_revisao'] + 1 : $row['max_revisao'] + 1;
     }
 } else {
     die("Erro ao executar a consulta: " . $conn->error);

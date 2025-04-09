@@ -3,7 +3,7 @@
         'name' => 'composer/ca-bundle',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '07dbb296ceddb99fa8b291e005fa3ceb65de6a8a',
+        'reference' => '7bd8f7db42d90a45d9332d32456cfd0a8148ea73',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(
@@ -15,7 +15,7 @@
         'composer/ca-bundle' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '07dbb296ceddb99fa8b291e005fa3ceb65de6a8a',
+            'reference' => '7bd8f7db42d90a45d9332d32456cfd0a8148ea73',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(
