@@ -1,59 +1,65 @@
-<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
-apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Banco de Dados</title>
-        <link rel="stylesheet" href="././css/stylec.css">
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <style>
-            .tabela-container{
-                display: inline-block;
-                margin-right: 20px; /* Margem entre as tabelas*/
-            }
-            .input-group{
-                display: flex;
-                align-items: center;
-            }
-           #clientCode {
-               min-width: 50px;
-           }
-        
-
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Dados</title>
+    <link rel="stylesheet" href="././css/stylec.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        #clientCode {
+            min-width: 50px;
+        }
     </style>
 </head>
-
-    <body>
-        <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
-                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
-                <a href="selecionaros.html" class ="btn">Relatórios</a>
-            </nav>
-</header>
-        <script src="script.js"></script>
+<body>
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+            <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+            <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+            <a href="selecionaros.html" class="btn">Relatórios</a>
+        </nav>
     </header>
-    <h1>Dados do Formulário - Banco de Dados</h1>
 
+    <h1>Dados do Formulário - Banco de Dados</h1>
+    <form method="GET" action="consultar_banco.php">
+        <label for="cliente">Pesquisar Cliente:</label>
+        <input type="text" id="cliente" name="cliente" placeholder="Digite o nome do cliente">
+        <button type="submit">Filtrar</button>
+    </form>
+    <!-- Container for the database records -->
     <div id="registros">
-        <!-- Aqui os registros serão exibidos pelo JavaScript -->
+        <!-- Os registros do banco de dados serão carregados aqui -->
     </div>
 
     <script>
         // Script para carregar os registros do banco de dados via AJAX
-        window.onload = function() {
+        window.onload = function () {
             var xhr = new XMLHttpRequest();
             xhr.open('GET', 'consultar_banco.php', true);
-            xhr.onload = function() {
+            xhr.onload = function () {
                 if (xhr.status == 200) {
                     document.getElementById('registros').innerHTML = xhr.responseText;
+                } else {
+                    console.error("Erro ao carregar os registros: " + xhr.status);
+                    document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
                 }
+            };
+            xhr.onerror = function () {
+                console.error("Erro na requisição AJAX. Verifique se o arquivo 'consultar_banco.php' está acessível.");
+                document.getElementById('registros').innerHTML = "<p>Erro na requisição AJAX. Verifique o console para mais detalhes.</p>";
             };
             xhr.send();
         };

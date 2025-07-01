@@ -147,7 +147,7 @@ $stmt->bind_param("sssssssssssssssssssssssssssssssssssssssssssss", $versao, $seq
 $stmt->execute();
 if ($stmt->affected_rows > 0) {
     echo "New record created successfully" . '<br>';
-} else {
+} else { 
     echo "Error: " . $stmt->error;
 }
 $query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
