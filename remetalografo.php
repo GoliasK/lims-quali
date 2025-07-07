@@ -452,7 +452,7 @@ doc.rect(9, ypagina, 191, 5.5, 'F');
 doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypag = (ypagina+4);
 addTextWithLineBreakAndStyleLimited('Reagente Químico: ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 1);
-yTcima = ypagina;
+yTcima = ypagina;   
 ypagina -= 1;
 ypagina +=2;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior

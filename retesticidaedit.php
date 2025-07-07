@@ -51,7 +51,7 @@ $cod_teste = "14";
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-// Número de relatório
+// Número de relatório 
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 $Limite_Resistencia = substituir_php_por_hifen($_POST['Limite_Resistencia']);
 $Limite_Escoamento = substituir_php_por_hifen($_POST['Limite_Escoamento']);
@@ -202,15 +202,15 @@ echo "Erro ao inserir dados: " . $conn->error;
     
     // Query para buscar o registro atual na tabela 'analise_macrografica'
     $sql = "SELECT 
-                CODM,
-                versao_maquina,
-                maquina_de_ensaio_universal_ensaio_tracao,
-                modelo_maquina_de_ensaio,
-                certificado_de_calibracao_maquina_de_ensaio,
-                paquimetro_universal,
-                certificado_de_calibracao_paquimetro_universal,
-                termohigrometro,
-                certificado_de_calibracao_termohigrometro
+                 CODM,
+                 versao_maquina,
+                 maquina_de_ensaio_universal_ensaio_tracao,
+                 modelo_maquina_de_ensaio,
+                 certificado_de_calibracao_maquina_de_ensaio,
+                 paquimetro_universal,
+                 certificado_de_calibracao_paquimetro_universal,
+                 termohigrometro,
+                 certificado_de_calibracao_termohigrometro
             FROM ensaio_tracao
             
             ORDER BY CODM DESC
@@ -249,11 +249,11 @@ echo "Erro ao inserir dados: " . $conn->error;
     
     $text1 = 'Equipamentos utilizados na realização dos ensaios';
     $text2 ='Condições ambientais dos ensaios';
-    $text3 ='   ' . $maquina_de_ensaio_universal . $cert1;
+    $text3 ='   ' .  $maquina_de_ensaio_universal . $cert1;
     $text4 ='Temperatura de realização do ensaio/análise';
     $text5 ='Certificado Calibração n°:       ' . $cert2;
     $text6 ='Condições Ambientais';
-    $text7 ='   ' . $paquimetro_universal;
+    $text7 ='   ' .  $paquimetro_universal;
     $text8 ='Temperatura          22°C';
     $text9 = 'Certificado Calibração n°:       ' . $cert3;
     $text10 ='Umidade		50%';
@@ -283,7 +283,7 @@ echo "Erro ao inserir dados: " . $conn->error;
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
 }
-        var ypagina =37;
+        var ypagina =  37;
         var maxWidth = 200;
         var receberArquivo = document.getElementById("imagem_usuario").files;
         var carregarImagem = receberArquivo[0];
@@ -456,12 +456,12 @@ addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + 
        var x = 40;
 drawCenteredText(doc,'Limite de Resistência',  x + 40,     ypagina, maxWidth); 
 drawCenteredText(doc,'(MPa)',  x + 40,     ypagina+4, maxWidth);
-drawCenteredText(doc,'Limite de Escoamento',  x + 78,     ypagina, maxWidth); 
+drawCenteredText(doc,'Limite de Escoamento',   x + 78,     ypagina, maxWidth); 
 drawCenteredText(doc,'(MPa)',  x + 78,     ypagina+4, maxWidth);
-drawCenteredText(doc,'Alongamento',  x + 110,     ypagina, maxWidth); 
-drawCenteredText(doc,'(%)',  x + 110,     ypagina+4, maxWidth);
+drawCenteredText(doc,'Alongamento',      x + 110,     ypagina, maxWidth); 
+drawCenteredText(doc,'(%)',    x + 110,    ypagina+4, maxWidth);
 drawCenteredText(doc,'Redução de Área',  x + 138,     ypagina, maxWidth); 
-drawCenteredText(doc,'(%)',  x + 138,     ypagina+4, maxWidth);
+drawCenteredText(doc,'(%)',    x + 138,    ypagina+4, maxWidth);
 
 ypagina += 6;
        doc.line(9, ypagina, 200, ypagina); // Linha meio cima
@@ -492,8 +492,8 @@ ypagina += 6;
 
 
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_min'])); ?>, x + 40, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_min'])); ?>, x + 78, y+2);
-        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_min'])); ?>, x + 110, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_min'])); ?>,  x + 78, y+2);
+        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_min'])); ?>,  x + 110, y+2);
         drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_min'])); ?>, x + 138, y+2); 
        
        // Adiciona os valores máximos
@@ -502,8 +502,8 @@ ypagina += 6;
        doc.text("Máximo", 45, y);
        doc.setFontStyle('normal');
        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Limite_Resistencia_max'])); ?>, x + 40, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_max'])); ?>, x + 78, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_max'])); ?>, x + 110, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Limite_Escoamento_max'])); ?>,  x + 78, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Alongamento_max'])); ?>,  x + 110, y);
        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Reducao_Area_max'])); ?>, x + 138, y);
         yLinha = y+4;
        doc.line(9, yLinha, 200, yLinha); // Linha inferior
@@ -512,8 +512,8 @@ ypagina += 6;
        doc.text("Obtido", 25, y);
        doc.setFontStyle('normal');
        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Resistencia)); ?>, x + 40, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>, x + 78, y);
-       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Alongamento)); ?>, x + 110, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Limite_Escoamento)); ?>,  x + 78, y);
+       drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Alongamento)); ?>,  x + 110, y);
        drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Reducao_Area)); ?>, x + 138, y);
        
        
@@ -535,7 +535,7 @@ ypagina += 6;
        doc.setFontSize(9);
        
        // Texto de conclusão 
-       // s0 funciona e é basicamente acom esse limite 4, 
+// so funciona e é basicamente "a" com esse limite 4, 
        
        ypagina += 6;
        doc.line(9, ypagina, 200, ypagina); // Linha inferior
@@ -560,17 +560,17 @@ ypagina += 6;
        addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
        doc.setFontSize(9);
        doc.setFontStyle('normal');
-       addNTextWithLineBreak('<?php echo $text3 ?>',9, ypagina,maxWidth);
-       doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-       addTextWithLineBreak1('<?php echo $text4 ?>',118, ypagina, maxWidth);
-       addNTextWithLineBreak('<?php echo $text5 ?>',9, ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $text6 ?>',118, ypagina,maxWidth);
-       doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-       addNTextWithLineBreak('<?php echo $text7 ?>',9, ypagina, maxWidth);
-       addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-       addNTextWithLineBreak('<?php echo $text9 ?>',9,  ypagina, maxWidth);
+       addNTextWithLineBreak('<?php echo $text3  ?>',9, ypagina,maxWidth);
+       doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+       addTextWithLineBreak1('<?php echo $text4  ?>',118, ypagina, maxWidth);
+       addNTextWithLineBreak('<?php echo $text5  ?>',9, ypagina, maxWidth);
+       addTextWithLineBreak1('<?php echo $text6  ?>',118, ypagina,maxWidth);
+       doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+       addNTextWithLineBreak('<?php echo $text7  ?>',9, ypagina, maxWidth);
+       addTextWithLineBreak1('<?php echo $text8  ?>',118, ypagina, maxWidth);
+       addNTextWithLineBreak('<?php echo $text9  ?>',9,  ypagina, maxWidth);
        addTextWithLineBreak1('<?php echo $text10 ?>',118, ypagina, maxWidth);
-       doc.rect(9, ypagina-1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+       doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
        addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
        addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
        

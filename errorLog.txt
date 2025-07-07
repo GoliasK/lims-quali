@@ -7293,13 +7293,627 @@ O silêncio absoluto do ambiente cria uma sensação desconfortante, algo que pa
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
 
+vamos fazer um exercicio mental - temos 12 - um Rei antigo(radiante Irá), um lobo(gelo, um demonio, uma revolucionaria, uma escudeira(mulher com escudo) )
+1."Lord Camelot" - Mirin 							Inveja -
+2."Tribunal Carmesim” -Judment 						Gula / Ira -
+3."Chamas da Redenção" - Joanna d'Ark				Orgulho / Ira -
+4."Corvo de Avalon" - Rei Arthur					Ira -
+5.“Mandato do Vazio” - Oedipus - Apóstolo Cego		Orgulho
+6."Machado da Última Palavra" - Ivan, o Terrível	Ira/ Orgulho -
+7."Ladrão de Rostos" - Narciso 						Inveja / Luxúria
+8.“Peso da Eternidade” - Nasus ( Anubis) 			Orgulho ou Ira -
+9.“Túmulo da Razão” - Diogenes - Filósofo Morto		Preguiça
+10.“Eternidade Dourada” - Cleopatra - Rainha		Gula / Luxúria
+11.“Olhos do Abismo” - Francis Wayland -pesquisador	Medo
+12.“Carnaval da Cinza” - Jack Skellington  			Orgulho / Preguiça
+
+
+Nasus - 
+E.G.O.
+“Peso da Eternidade”
+Ação Complexa
+10 de Sanidade/Duradoura/Ritual Extendido.(7 Rodadas)
+Nasus se emfurece e passa a ser rodeado por um grande tempestade de areia(Cobertura completa), Aumentando seu tamanho para um Colosso - 
+Recebe: 18 CA 18 RD   ( tenho +12 em agum desses )
+
+Cifão das Eras[Complexa]: 10d12 + 22 Dano Necrotico/Impacto 
+Juízo Final[Complexa]: Em uma area Circular de 12 metros - Causando 3d10 +2*Mod +3*Stacks - Se a criatura morrer, ela não pode ser ressuscitada ou regenerada.
+As Areias me protegem:[Reação]: Quando for alvo de um ataque pode gastar sua reação para aumentar seu RD em 14 por uma rodada.
+Corpo Aprimorado[Simples]: Aumenta sua CA em 14.
+Corpo Reforçado[Simples]: Aumenta sua RD em 14.
+
+Caracteristicas: 
+Defensor 12 CA
+Carapaçã +12 RD
+Robustes
+Cicatrização: 50% de todo dano que ele causar não pode ser curado. 
+Cifão das Eras: Sempre que Acertar alguem com Cifão das Eras passa a somar +4 Stacks em seus danos.
+Julgar Almas: Se fizer alguem chegar nos portões da morte atravez do Cifão das Eras ela morre Direto, tendo sua alma julgada e absorvida pelo Cifão das Eras +12 Stacks
+Marca das Eras: Marca um Inimigo, fazendo com que ela tenha seu Rd ignorado igual a quantidade de Stacks. Caso ela chegue nos portões da morte por quais quer razões, tem sua alma julgada.
+Revestimento Constante: No inicio de todo turno Gera um escudo de 225 de vida temporaria.
+
+Ivan 
+E.G.O.
+."Machado da Última Palavra"
+Ação Complexa
+10 de Sanidade
+Ergue seu grande machado e faz um corte limpo no pescoço de seu alvo - Teste de acerto - Causando 14d12 +140 + 2*mod - Se o alvo estiver com menos de 50% da vida recebe o dano maximizado.
+
+Machadada[Complexa]: 10d12!11 + 22 Cortante
+Sentença Real[Reação]: Quando alguem no alcance da Machadada for curado ou receber vida temporaria, pode gastar sua reação pra bater nele.
+Lamina afiada[Simples]: +12 de Acerto 
+Corte Profundo[Simples]: +2d12 de dano 
+
+Caracteristicas: 
+Lamina do Machado: Recebe +1D de dano e quando Critar Recebe +1D
+Corte Preciso: Sua margem de Critico é reduzida em 2( 19 -2 =17)
+Abatedouro: Quando fizer com que uma critura chegar a 0, pode fazer uma ação complexa a mais(1x Por Criatura).
+Contagem de Corpos: Sempre que ativar Abatedouro recebe 1D+5 de dano ( até p limite de 5d + 25)
+Carrasco: Quando atacando uma criatura que estiver machucada passa a maximizar metade dos seus dados.
+Passos do Carrasco: Enquanto estiver indo em direção a alguem machacado recebe +1 ação de movimento.
+Brilho do Último Golpe: Se tirar um valor menor que 4 no dado de Ataque pode rerolar 
+Corte em cadeia: Faz com que ele possa rolar mais 1 dado caso caia o valor maximo.
+
+Cleopatra 
+E.G.O.
+“Eternidade Dourada”
+Ação Complexa
+10 de Sanidade
+Erguendo seu calice e começando a caminhar em frente Uma gigantesca pirande Oca de 3 andares e 9x9 começa a se erguer sob seus pés com um grande trono de ouro ao topo, As paredes dessa Piramide tem 1000 de vida, caso tenha suas paredes destruidas libera oque tiver dentro. Enquanto encima da Piramide tem algumas de suas Habilidades modificadas.
+
+Graal Corrompido[Complexa] - "Enquanto permanecer em cima da pirâmide e canalizar o cálice, Cleópatra não pode realizar nenhuma outra ação complexa. A cada rodada de canalização contínua (até o limite de 4), o poder contido no Graal se acumula."
+Tentar usar o Santo Graal exige uma ação comum, e ele só pode ser utilizado uma vez, afetando uma área de 20/50/100/200 metros de raio.
+Após ativado, toda a área afetada é tomada por um lodo de energia amaldiçoada maciça, capaz de deteriorar e extinguir toda a matéria e vida, causando uma verdadeira catástrofe, destruindo quaisquer estruturas e causando 10/15/25/50d10 de dano Necrótico a todos (exceto aquele que ativou o cálice) na área, exigindo um TR de Fortitude de CD para reduzir à metade.
+Depois da onda de dano inicial, todos na área sofrerão 10d10 de dano Necrótico todo o início de turno pelas próximas 4 rodadas.
+Todo início de turno, aqueles que estiverem dentro da área afetada perdem 10PE.
+O dano causado pela ativação do cálice ignora imunidade e qualquer forma de redução de dano.
+
+Reconstruir estrutura[Simples]: 5d10 + 2*mod - Pode fortalecer estruturas caso seja usado para reconstruir a Piramide o efeito passa a ser 7d10+6*Mod.
+Encantadora[Simples]: Sua simples aparencia pode ser extremamente encantadora para seus inimigos. Escolhe uma criatura para fazer um teste de Vontade, em uma falha ele fica enfeitiçado por 4 rodadas.
+Sob meus pés[Simples]: Pode dar um comando para alguem enfeitiçado, caso ele sofra dano de qualquer forma pode fazer um teste de vontade para sair do controle.
+
+Caracteristicas: 
+Conforto da rainha: Enquanto estiver na piramide recupera 2 pontos de sanidade por rodada, e sua primeira ação recebe 1 de sanidade a mais, e ignora a primeira perda de sanidade da rodada.
+Aura Inofensiva: Sua aura amaldiçoada é moldada para aparentar ser muito menor e intensa do que realmente é, criando um aspecto inofensivo. Em um combate, a primeira criatura a te atacar deve fazer um teste de resistência de vontade (carisma). Se falhar, ela perde o ataque e não pode mais te atacar pelo resto da rodada. Esta habilidade só funciona uma vez por combate.
+Aura Chamativa: Você cria uma aura ao seu redor que é chamativa, atraente e mágica, cativando a atenção facilmente. Toda criatura que não for seu aliado, e começar um turno dentro de 4,5 metros de você, precisa realizar um teste de resistência de vontade (atributo principal da técnica). Em uma falha, ela fica enfeitiçada, podendo repetir o teste no próximo turno dela, deixando de estar enfeitiçada em um sucesso.
+A mais linda do Mundo: Todos que forem 1 grau abaixo do seu são enfeitiçados automaticamente ao entrarem em combate contra ela. 
+"Último Olhar de Ísis": Se for levada aos Portões da Morte, Cleópatra pode escolher gastar 10 PE para emitir um último comando de rainha antes de cair. Todos os inimigos num raio de 9m devem fazer um teste de Vontade ou ficar enfeitiçados até o fim do próxima rodada.
+
+Francis Wayland  - Lembre R'lyeh 
+E.G.O.
+
+Ação Complexa
+10 de Sanidade
+“Olhos do Abismo”
+Alvo único em até 300m de distância
+Faça um teste de acerto com +5 adicional.
+Se atingir, causa 12d10 + 3×Mod + 60 de dano perfurante/psíquico.
+Se o alvo estiver sendo observado (por ele ou aliados), maximiza metade dos dados.
+Se o alvo tiver cometido um "crime" ou tiver algum fardo espiritual, o dano ignora resistências.
+
+Disparo de Pistola[Complexa]: 30 Metros 
+Análise Tática [Simples]Escolha uma criatura: no próximo ataque contra ela, você ou um aliado recebem +4 de acerto e +1D no dano.
+Ponto Cego [Simples]Se não se mover e estiver em área elevada, pode ocultar sua posição: Fica invisivel recebendo Vantagem no teste de Furtividade.
+
+
+Caracteristicas: 
+Highground: Enquanto estiver em um ponto alto pode observer claramente o campo, recebe + 10 de atenção, e +2 de acerto.
+Foco Mortal:Se não se mover em seu turno, recebe +1 de acerto acumulativo (até +14) para o próximo disparo.
+Testemunha do Vazio:Sempre que usar “Olhos do Abismo”, você perde 1D6 de sanidade extra no final do turno, mas enxerga a verdadeira forma de uma criatura — revelando sua maior fraqueza por 2 rodadas (dano causado por você ou aliados ignora uma resistência).
+Marcado pela Mira: Inimigos atingidos por você recebem -2 em furtividade e não podem ficar invisíveis ou camuflados enquanto estiverem em sua linha de visão.
+Foco Aperfeiçoado: Melhora em Percepção. 
+Presença reduzida: Melhoria em furtividade.
+Mira Destrutiva: Pode escolher perder 10 de acerto e causar um Efeito de desmembramento garantido por 2 rodadas. 
+
+
+Diógenes – “Túmulo da Razão”
+E.G.O. da Preguiça – Filósofo Morto
+
+“Acordar é uma escolha. Pensar é um fardo. Viver... é um erro compartilhado.”
+
+E.G.O. – “Túmulo da Razão”
+Ação Complexa – 10 de Sanidade / Ritual Estendido (6 Rodadas)
+Diógenes se ergue de um caixão de pedra suspenso por correntes invisíveis. Um campo de entropia filosófica se expande em 30 metros ao redor, onde todo conceito racional começa a se desfazer. A luz parece perder o sentido, a linguagem falha, e até a gravidade questiona sua própria lógica.
+Enquanto este campo estiver ativo:
+Toda criatura perde 1 Ação Comum por turno.
+Testes de Inteligência, Percepção ou Vontade sofrem Desvantagem.
+Itens mágicos ou tecnológicos têm 50% de chance de não funcionarem corretamente.
+Diógenes flutua em posição fetal e ignora a primeira fonte de dano por rodada.
+Ao final do ritual (6 rodadas), Diógenes escolhe um dos seguintes efeitos:
+"Fim do Discurso": Todas as criaturas dentro da área devem fazer um Teste de Vontade CD ou entram em colapso filosófico, ficando Catatônicas por 2 rodadas. Criaturas com Inteligência 14+ sofrem o dobro de dano psíquico (10d10).
+"Apagamento": Remove da realidade qualquer “conceito” alvo – pode ser um nome, uma habilidade, uma memória ou um item. O alvo faz um teste de Vontade CD 22. Em falha, esquece/perde aquilo por 1 dia por ponto de falha.
+Habilidades
+Lógica Negativa [Complexa]:Diógenes questiona a existência do alvo com argumentos paradoxais.
+Causa 6d12 + 3×Mod de Dano Psíquico. 
+Ilógica Positiva [Complexa]:Se o alvo falhar em um teste de Astucia CD, fica Imprestável (perde 1 ações Comuns) por 1 rodada.
+Paradoxo de Diôgenes [Reação]:Quando alguém tenta usar uma habilidade ou feitiço dentro de 9 metros, Diógenes pode responder com um paradoxo instantâneo. A ação é negada se o alvo falhar em um Tt de Astucia. Pode ser usado 1x por rodada.
+Postura Cínica [Simples]:Diógenes se recusa a agir. Ignora efeitos que causariam medo, charme, ou manipulação mental até o início de seu próximo turno. Recupera +1 de Sanidade.
+Declaração Absurda [Simples]:Escolha uma criatura. Ela deve fazer um Tr de Astucia. Em falha, fica Confusa até o final do próximo turno. Se já estiver afetada por qualquer outro efeito mental, também fica Desarmada.
+características
+
+Apatia Filosófica:Diógenes é imune a encantamentos que dependem de emoção. Se torna incapaz perder sanidade por falhas em testes de resistência.
+Caverna de Cinismo:Se não se mover por 2 rodadas consecutivas, entra em estado contemplativo, recebendo +4 de CA, +4 RD e imunidade a efeitos de controle de mente até se mover novamente.
+Preguiça Contagiosa:Inimigos que errarem ataques contra Diógenes devem fazer um Tr de Fortitde ou perder uma ação Bonus no turno seguinte por letargia inexplicável.
+Nihilismo Cognitivo:Cada criatura que ficar ao menos 3 rodadas no campo do Túmulo da Razão precisa fazer um teste de Sanidade CD 20 ou desenvolver uma dúvida existencial grave – por 1d4 turnos, essa criatura não pode usar habilidades ativamente (somente reações).
+Imortalidade do Cinismo:Se Diógenes for levado aos Portões da Morte, pode gastar 10 PE para trocar de corpo com uma criatura morrendo até 30 metros. Essa criatura morre instantaneamente, e Diógenes renasce no corpo dela, com metade da vida e efeitos passivos reiniciados.
+
+
+
+“A Alma-Ilha”
+A alma de Morgan aparece como uma ilha flutuando em um mar de névoa.
+Uma metade da ilha é um jardim perfeito, com fontes, flores e espelhos d’água.
+A outra metade é um campo estéril de espinhos retorcidos, magia negra pulsando como veias sobre a terra.
+No centro: uma torre quebrada, onde ambas se encontram, discutem, gritam ou se abraçam silenciosamente.
+
+Sensação Sentida
+Se alguém tocasse essa alma — um mago, um vidente — isso é o que sentiria:
+O peso de um amor que nunca foi suficiente.
+A raiva de quem viu o mundo ruir e decidiu ruir com ele.
+O eco de promessas feitas à beira do lago.
+E o grito silencioso de quem nunca quis ser um monstro, mas aceitou o papel por falta de escolha.
+
+
+"O Jardim dos Espelhos"
+A alma de Merlin pode ser representada como um jardim infinito coberto por espelhos brancos, enevoados, flutuando no ar.
+Cada espelho reflete um possível futuro que ele viu, mas não viveu.
+Cada flor ali nunca existiu — mas se você a tocar, ela vai contar uma história.
+Alguns espelhos estão rachados.
+Outros mostram a mesma cena, mas com detalhes diferentes.
+Nenhum mostra o rosto de Merlin 
+Sensação Espiritual:
+Tocar a alma de Merlin ou cruzar com ela é como ouvir um poema em uma língua que você quase conhece.
+É sentir alegria e tristeza ao mesmo tempo — como rir durante o luto.
+É sentir que está conversando com alguém que sabe como tudo termina… mas ainda quer ouvir a sua versão da história.
+
+
+"A Espada sem Alça"
+A alma de Reinhar é uma lâmina perfeita, suspensa no ar, sem empunhadura.
+Ela brilha com uma luz que não pertence a este mundo — como se tivesse sido forjada por algo que o próprio tempo teme.
+A espada está cravada no centro de um altar, isolada, solitária.
+Em torno dela, flores brancas secam e renascem sem parar — ciclo após ciclo, como bênçãos que nunca cessam, mas nunca confortam.
+Há uma sombra constante ao redor do altar. Não importa quão claro esteja o céu, sempre há um crepúsculo onde Reinhar pisa.
+Sensação Espiritual:
+Tocar a alma de Reinhar é como tentar carregar um fardo que não deveria existir neste mundo.
+É sentir a perfeição… e o vazio que ela traz.
+É compreender o que significa ser um símbolo, não um homem.
+Ele é uma resposta divina à tragédia — mas não a solução.
+
+
+
+Últimos Minutos do Relógio
+Som de engrenagens quebradas. O tempo... range.
+O corpo do Dante, já sem vida sem vida, aparece em campo, quase como uma miragem.
+A cabeça em forma de relógio se parte ao meio.
+Os ponteiros, antes girando com ritmo infalível, agora congelam. 00:00.
+Overtime.
+E no instante em que ele cai, algo se move.
+Não nos músculos. Não nas almas presas.
+Mas no ar.
+A pirâmide inteira treme como se estivesse engolindo um suspiro preso há milênios.
+As correntes de Raphael brilham, apertando com intensidade final, enquanto uma onda de calor dourado varre os corpos dos Sinners.
+É uma prisão divina. É o julgamento. É o silêncio de um tempo que chegou ao fim.
+
+Mas ele fala.
+Mesmo morto.
+Mesmo calado.
+Mesmo despedaçado.
+Dante fala.
+Uma última gravação, presa dentro do relógio em sua cabeça, ecoa no campo, projetada como um sussurro impossível, transcendendo matéria.
+
+“Aqui... Aqui termina meu tempo.
+Aqui termina o que restou de mim.
+Fui o 11º. Mas não fui o pior.
+Só fui... um erro que não soube parar a tempo.
+Se estiver ouvindo isso...
+...então é porque você venceu.
+Então é porque ainda respira.
+Você forçou o tempo a se curvar.
+E isso... é sua herança.
+Overtime.”
+
+O tempo congela por um segundo.
+E então, explode.
+
+O campo inteiro desaba.
+As escadas da pirâmide implodem para dentro como um castelo invertido.
+As correntes de Raphael se quebram, uma a uma, em rajadas de luz.
+E naquele momento entre a destruição e a liberdade, Arthur move um dedo.
+
+Não há força ali.
+Só decisão.
+Ele sente a explosão vindo.
+Vê o corpo de Dante em ruínas.
+E dentro de si, ecoam palavras que jamais teve coragem de dizer:
+
+“Eu sou Arthur Pendragon.
+Filho de Uther. Irmão de Morgan. Rei da Inglaterra.
+
+Eu... devia ter sido uma pessoa melhor.
+Eu podia ter sido um rei melhor.
+
+Eu queria ter sido um pai melhor.
+
+E era pra mim ser...
+um herói melhor.”
+
+A espada dourada, Caliburn, pulsa.
+Arthur ainda de pé, segura a espada firme em suas mãos.
+Ele acende, e assim como os outros sinners a luz toma seu corpo como uma pira final.
+E quando a pirâmide explode —
+não é com destruição.
+É com purificação negra que varre o campo.
+E por fim um clarão varre o campo.
+
+
+
 001193: I/O Request (DOWN): 2024-10-18 10:14:26,097576 +0,000016
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
+
+man chegou uma hora que  eu simplesmente 
+
+ A Primeira Aparição
+Imagine isso:
+
+O corredor está silencioso. As tapeçarias dançam com o vento mágico que sussurra pelas frestas da pedra viva. E ali, encostado ao parapeito de uma janela, está ele:
+Um homem magro, de cabelos claros e quase prateados, com olhos suaves, como se sempre estivessem prestes a fechar em um riso silencioso. Veste-se com uma túnica azul clara e branca, decorada com minúsculas penas encantadas que flutuam em volta dele como pólen de verão.
+
+Quando eles se aproximam, ele sorri — não como alguém surpreso, mas como quem já esperava vê-los ali.
+
+“Ah... os heróis da Caverna.”
+“Espero que tenham encontrado o que não procuravam. Essas missões costumam ser mais reveladoras quando desafiam convicções, não é?”
+
+Nome e Título (para os jogadores)
+“Perdoem minha grosseria. Me chamo Lord Elphame. Sirvo ao Conselho da Aurora — um dos braços diplomáticos da coroa. Nada de grandioso, infelizmente. Apenas um entusiasta da história... e da verdade.”
+
+
+
+O corredor está silencioso. As tapeçarias dançam com o vento que sussurra pelas frestas da pedra viva. E ali, encostado ao parapeito de uma janela, está ele:
+Um homem magro, de cabelos claros e quase prateados, com olhos suaves e azuis, como se sempre estivessem prestes a fechar em um riso silencioso. Veste-se com uma túnica azul clara e branca, decorada.
+Quando eles se aproximam, ele sorri — não como alguém surpreso, mas como quem já esperava vê-los ali.
+— “Ah... os heróis da Rainha.”
+
+— “Espero que tenham encontrado o que não procuravam. Essas missões costumam ser mais reveladoras quando desafiam convicções logo na entrada, não é?”
+Ele faz uma reverência suave, a mão ao peito.
+— “Perdoem minha grosseria. Me chamo Lord Elphame. Sirvo ao Conselho da Aurora — um dos braços diplomáticos da coroa. Nada de grandioso, infelizmente. Apenas um entusiasta da história... e da verdade.”
+
+ Primeira Insinuação: O Vazio do Mar
+Ele olha pela janela por um momento. O silêncio pesa, então ele fala:
+— “Sabem... há meses o mundo desmorona lá fora. As montanhas ruíram, os céus engoliram cidades, e as águas... bem, as águas não devolvem mais o que tomam.”
+
+Ele sorri de lado. Uma expressão vazia de compaixão.
+— “Ainda assim, poucas embarcações chegaram à nossa costa. Estranho, não? Uma ilha como a nossa, segura, com comida e abrigo... e tão poucos batem à porta.”
+
+Ele faz um gesto casual com os dedos.
+— “Alguns dizem que foi ordem da Coroa. Que a entrada de estrangeiros foi... sutilmente desencorajada.”
+
+Ele suspira, suave.
+— “Mas é só um rumor. E quem somos nós, não é mesmo, para dar ouvidos a ecos de desespero?”
+
+ Segunda Camada: O Medo Invisível
+Ele caminha lentamente, passando ao lado do grupo, como quem passeia num jardim de dúvidas. Então se detém, casualmente:
+— “Ah... e ouviram falar dos desaparecimentos?”
+
+Ele ergue a sobrancelha, como quem comenta sobre o tempo.
+— “Pequenos sumiços. Apenas um por mês. Mas sempre... estrangeiros. Sempre sozinhos.”
+
+Uma risada leve.
+— “Claro que não é culpa da Rainha. Que absurdo seria pensar isso. Talvez apenas... coincidência. Ou algo pior que ninguém quer nomear.”
+
+ Chrollo — A Provação Histórica
+Ele se volta para Chrollo com gentileza excessiva:
+— “Você... é o Sr. Chrollo, certo? Ouvi falar de sua devoção à História. Que honra. É raro ver um político que lê mais do que escreve.”
+
+Ele sorri. E então:
+— “Diga-me, então — de todos os reinos que ruíram, quantos caíram pela força? E quantos... pelas rachaduras internas?”
+
+E antes de Chrollo responder:
+— “É só um exercício, claro. Teórico. Afinal, nossa Rainha é justa... não é?”
+
+ Alucard — A Ferida Mal Cicatrizada
+Ele lança um olhar curioso para Alucard, como quem estuda um quadro raro:
+— “Ah... então é verdade. Você é o homem que ela poupou.”
+
+Ele não pergunta. Ele afirma. E logo em seguida, com um sorriso leve:
+— “Deve ser estranho carregar a misericórdia de quem também foi sua carcereira. Mas talvez seja isso que define bons reis, não é? Saber quando selar... e quando soltar.”
+
+Ele se vira de costas por um instante, como quem deixa as palavras fermentar.
+— “Mas e se... não for misericórdia? E se for cálculo?”
+
+Ignia — A Chama que Ele Conhece
+Ele fala sem olhá-la diretamente, como quem respeita algo sagrado, mas ao mesmo tempo deseja apagá-lo com palavras suaves.
+— “Espero que esteja se sentindo bem, senhorita.”
+— “É difícil carregar... expectativas. Ainda mais quando todos olham para você como se fosse a solução.”
+— “Às vezes, o mundo não quer ser salvo. E tudo que você faz é adiar a queda. Você já pensou nisso?”
+E então um toque de veneno, envolto em cetim:
+— “Às vezes... o maior gesto de esperança... é não desistir.”
+
+ Saída Suave
+Ele olha para os três. Inclina-se levemente.
+— “Bom... não vou tomar mais do seu tempo. A Rainha deve estar esperando. E vocês são, afinal, seus valiosos campeões.”
+
+E, enquanto começa a se afastar pelo corredor:
+— “Mas se quiserem conversar de novo... saber mais... estou sempre pelas sombras do jardim.”
+
+
+
+
+perfeito, agora vamos fazer a história do Touma - esse é um cara especial - simplesmente o mundo odeia ele, ou melhor, ele anula a propria sorte 
+seguinte, Touma nasceu com uma condição absurda - um poder que de nascença seria até um rival de um dragão, mas o mundo funciona de maneira peculiar, se o dragão nasceu no fundo do abismo a 27 km abaixo do mar, o Touma nasceu com um selo absoluto chamado Imagine Breaker - e é o seguinte toda a energia, efeito que distorce a realidade é negada ao entrar em contato com ele fazendo com que até mesmo uma benção de deus(incluindo a sorte) deixa de funcionar quando entra em contato com o braço direito do Touma ( Imagine Breaker) - e é o seguinte o touma é um japones, ele não fazia parte do mundo jujutsu, mas em algum momento ele foi incorporado por um clan Alemão, e é o seguinte, ele só foi chamado por causa de um evento que ocorreu em 2018 ( mesmo ano do dragão e do bran ) - Ocorreu um evento na vida do touma, ele vivia em uma cidade japonesa que tinha algumas pessoas com poderes, mas nisso ele acabou se envolvendo com algumas instituições, o problema foi que ele logo foi levado pela igreja catolica, Incialmente ele foi pra lá por que o pai dele acreditou em um anuncio esquisito que dizia que eles podia tirar maldições do filho dele, e mesmo depois de chegar ele precisava fazer algumas coisas - e acabaram descobrindo o poder dele, mas não deu tempo deles ficarem bem - até por que uma deusa fez uma visita Othinus - uma deusa Magica que veio pra esse mundo, e quando chegou apenas pensou em destruir esse mundo que não a agradava - mas quando ela fez isso - ela teve o seu poder negado por um zé ninguem - e o Touma virou um alvo de sua Irá, ela matou ele mais de 25 mil vezes ele, mas de algum jeito ele continuava firme e com força de vontade - oque deveria ser impossivel "Eu tive um sonho, em que não importava oque acontecesse eu não conseguia acordar " mas nesse meio tempo um dos problemas do touma se fez presente - ele tem aminésia - poderes não afetam ele, ao menos não o braço dele 
+
+
+
+Touma.
+Não havia nada ali. Literalmente. Nenhuma energia amaldiçoada. Nenhuma reversa. Nenhuma alma, nada para ler.
+Olhar para ele era como encarar um vazio tão bem esculpido que começava a te encarar de volta.
+
+Verueko.
+A alma dela... era uma boneca encolhida num canto escuro. Tremendo. Mas não quebrada.
+Era isso que deixava Gojo mais inquieto. Ela estava com medo, sempre com medo. E mesmo assim ela não fugia.
+Ela andava com passos curtos, ficava nos cantos, mexia nos crochês. E depois ia pra missão, voltava inteira. Inteira, mas... desencaixada.
+E a outra.
+
+Othinus.
+
+Aquilo não era uma alma humana.
+Não era uma alma de feiticeira, de maldição, nem mesmo de espírito.
+A alma da Othinus tinha forma de lança — longa, fria, imaculada.
+Uma arma feita para um único propósito: atravessar o impossível.
+Mas... ela não era uma arma solta.
+Ela estava incrustada dentro de Touma. E o mais estranho: Gojo sentia que ela consentia com isso.
+Ela escolhia ficar ali.
+
+Algumas vezes Gojo se via olhando demais para Othinus.
+Porque havia algo errado demais ali.
+E quanto mais ele olhava, mais ela olhava de volta.
+
+Ela não virava o rosto. Não sorria.
+Não se mexia.
+Só virava os olhos.
+
+Mesmo se ele estivesse em outro andar. Mesmo se ele estivesse atrás de uma janela.
+Ela o olhava.
+E o que era desconfortalvel era que ela não parecia surpresa por estar sendo observada.
+
+Em algumas ocasiões, ela parecia... agitada.
+Uma mão levantava levemente, como se quisesse cortar o ar à frente.
+Outras vezes, ela apenas fechava os olhos como quem escuta alguma música muito antiga tocando longe.
+
+O lugar onde eles atuavam era um vazio no espaço sensorial. Nem maldições, nem vida, nem tempo fluíam ali.
+Era como se o próprio mundo estivesse segurando o fôlego, esperando algo passar antes de continuar girando.
+E quando eles voltaram?
+Touma sorria como se tivesse saído pra tomar sorvete.
+Verueko carregava um novo par de luvas de lã.
+E Othinus... Othinus olhou para ele, lá da entrada da sede, e pela primeira vez, ela sorriu.
+Não com os lábios.
+Com o olhar.
+
+
+
+
+
+
+
 
 001194: I/O Request (UP): 2024-10-18 10:14:26,097891 +0,000315
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
 
+Centro Universitário Barão de Mauá
+CURSO DE CIÊNCIA DA COMPUTAÇÃO
+NOTA FINAL
+Aluno:
+Componente Curricular: Redes de Computadores
+Professor (es): José Rodrigo Cabral
+Período: 202401 Turma: Data: 04/06/2024
+P2 - Redes de Computadores - 1/2024
+RELATÓRIO DE DEVOLUTIVA DE PROVA
+PROVA 15076 - CADERNO 002
+1ª QUESTÃO
+Tipo da questão: Múltipla Escolha
+Unidade de avaliação: Nota 2
+Enunciado:
+João está trabalhando em projeto de integração de duas empresas que se agregaram, com isso
+cada empresa possuía sua rede de computadores distintas, mas um fato chamou a atenção de
+João.                                                                              
+João observou que as duas empresas utilizavam a mesma faixa de IPs em suas redes
+(10.38.4.0) e que estava sobrando muitos IPs sem uso, com a fusão das duas empresas ele terá
+que fazer a comunicação entre ambas as redes. Portanto João pensou em utilizar essa mesma
+faixa de IP apenas dividindo em sub-redes, com isso ele terá todo o grupo dentro da mesma
+estrutura física e lógica.
+Considerando o texto, avalie as asserções a seguir e a relação proposta entre elas.
+I. Como cada sub-rede é uma rede distinta, elas precisam de um roteador para se comunicarem
+umas com as outras.
+PORQUE
+II. A máscara 255.255.255.0 ou (11111111.11111111.11111111.00000000, em binário), por
+exemplo, indica que os três primeiros octetos do endereço correspondem à sub-rede, e o quarto
+octeto aos hosts.
+A respeito dessas asserções, assinale a opção correta.
+Pgina 1 de 7
+Alternativas:
+(alternativa A)
+As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.
+(alternativa B)
+As asserções I e II são proposições falsas.
+(alternativa C) (CORRETA)
+As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.
+(alternativa D)
+A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.
+(alternativa E)
+A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.
+Grau de dificuldade: Alta complexidade
+Resposta comentada:
+Alternativa Correta: Letra B
+As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.
+A asserção I nos diz de como deve ser a comunicação entre as várias sub-redes. Já a asserção
+II nos explica como é composto a formação de uma máscara de uma sub-rede.
+Feedback:
+--
+2ª QUESTÃO
+Tipo da questão: Múltipla Escolha
+Unidade de avaliação: Nota 2
+Enunciado:
+A empresa Seven Network está desenvolvendo o projeto de uma rede estruturada para um
+supermercado na cidade de São Paulo. Foi solicitado a Seven Network que a rede utilizada no
+projeto fosse uma rede de classe C com máscara padrão, onde o endereço da rede é 192.168.0.0
+e o de broadcast é 192.168.0.255. Não foi solicitado nenhuma sub-rede para a faixa de IPs pois o
+supermercado não possui a política de departamentos isolados.
+Com base no projeto apresentado, escolha a opção que represente corretamente a faixa de IPs
+disponíveis para uso.
+Pgina 2 de 7
+Alternativas:
+(alternativa A)
+De 192.168.0.0 até 192.168.0.255.
+(alternativa B) (CORRETA)
+De 192.168.0.1 até 192.168.0.254.
+(alternativa C)
+De 192.168.0.0 até 192.168.0.254.
+(alternativa D)
+De 192.168.0.1 até 192.168.0.255.
+(alternativa E)
+De 192.168.0.1 até 192.168.0.255.
+Grau de dificuldade: Média complexidade
+Resposta comentada:
+Alternativa correta: De 192.168.0.1 até 192.168.0.254.
+Em uma faixa completa de IP, temos disponíveis 256 IPs, porém não podemos utilizar o primeiro
+que é reservado para a identificação da rede (192.168.0.0) e não podemos utilizar o último que é o
+broadcast da rede (192.168.0.255).
+Sendo assim nossa faixa de IPs disponíveis para uso é de 192.168.0.1 até 192.168.0.254.
+Feedback:
+--
+3ª QUESTÃO
+Tipo da questão: Múltipla Escolha
+Unidade de avaliação: Nota 2
+Enunciado:
+Sergio está fazendo um curso de redes e já aprendeu configurar roteadores, fazer rotas fixas para
+outros equipamentos, criar projetos de rede, criar sub-redes identificando a quantidade de
+equipamentos que pode ser utilizado em uma rede de acordo com a máscara utilizada, entre
+outras funções.
+Foi dado a Sergio um desafio onde ele deve interpretar a máscara “255.255.255.128”, e o seu
+formato binário “11111111.11111111.11111111.1000000”.
+Com base no caso apresentado, escolha a opção que represente corretamente a faixa de IPs e
+sua representação binaria em formato decimal.
+Pgina 3 de 7
+Alternativas:
+(alternativa A)
+192.168.0.35 /24
+(alternativa B)
+192.168.0.125 /27
+(alternativa C) (CORRETA)
+192.168.0.35 /25
+(alternativa D)
+192.168.0.225 /26
+(alternativa E)
+192.168.0.135 /23
+Grau de dificuldade: Média complexidade
+Resposta comentada:
+Alternativa correta: 192.168.0.35 /25
+A faixa de IP deve ser menor que 192.168.0.127, pois a máscara limita no máximo em 128 IPs no
+total.
+A identificação decimal deve ser “/25” pois a máscara 255.255.255.128 é composta por 25
+números “1” em seu formato binário.
+Feedback:
+--
+4ª QUESTÃO
+Tipo da questão: Múltipla Escolha
+Unidade de avaliação: Nota 2
+Pgina 4 de 7
+Enunciado:
+A empresa de rações Vida Longa Pet, contratou uma consultoria de redes para avaliar sua
+estrutura de rede e identificar alguma falha antes que aconteça algum tipo de invasão ou perca de
+dados. A consultoria identificou que apesar da empresa possuir antivírus em todos seus
+computadores, seria importante incluir um firewall junto ao roteador de internet para bloquear
+possíveis ataques externos.
+Considerando as informações do texto, podemos identificar algumas atividades suspeitas que um
+firewall é capaz de detectar e bloquear automaticamente, avalie as afirmações a seguir.
+I. Negação de serviço.
+II. Acelerar a navegação na internet.
+III. Modificações e acessos ilegais aos dados internos.
+IV. Acesso indevido aos recursos da rede interna.
+V. Armazenar dados de terceiros no servidor interno.
+É correto o que se afirma em:
+Alternativas:
+(alternativa A) (CORRETA)
+I, III e IV, apenas.
+(alternativa B)
+I e III, apenas.
+(alternativa C)
+II, apenas.
+(alternativa D)
+I, II, IV e V.
+(alternativa E)
+III, apenas.
+Grau de dificuldade: Média complexidade
+Pgina 5 de 7
+Resposta comentada:
+Alternativa correta: Letra B (I, III e IV, apenas).
+Negação de serviço.
+Através da inundação de pacotes SYN, o atacante estabelece muitas conexões TCP
+falsas, esgotando os recursos para as conexões “reais”.
+Modificações e acessos ilegais aos dados internos.
+Onde o atacante substitui, por exemplo uma página de alguma organização por alguma
+outra coisa.
+Acesso indevido aos recursos da rede interna.
+Permite apenas acesso autorizado à rede interna (conjunto de usuários e hospedeiros
+autenticados)
+Feedback:
+--
+5ª QUESTÃO
+Tipo da questão: Discursiva
+Unidade de avaliação: Nota 2
+Enunciado:
+Francisco está participando de um processo seletivo de emprego para o cargo de administrador
+de redes da empresa System Tech. Entre as várias fases do processo realizado pelo RH da
+empresa, como dinâmicas em grupo, testes psicológicos entre outros, foi solicitado aos
+candidatos que cada um explicasse três funções que é de responsabilidade desse profissional.
+Considerando que você esteja neste processo seletivo, faça o que se pede a seguir.
+a. Defina 03 atividades que é de responsabilidade de um administrador de redes.
+Alternativas:
+--
+Grau de dificuldade: Média complexidade
+Resposta comentada:
+Resposta letra A:
+Monitorar.
+Equipamentos remotos.
+Analisar os dados para garantir o funcionamento dos equipamentos.
+Controlar reativamente o sistema.
+Fazendo ajustes de acordo com as modificações ocorridas no sistema ou em seu
+ambiente.
+Gerenciar proativamente o sistema.
+Detectando tendências ou comportamento anômalos, que permitem executar uma
+ação antes que surjam problemas sérios.
+Pgina 6 de 7
+Feedback:
+--
+6ª QUESTÃO
+Tipo da questão: Discursiva
+Unidade de avaliação: Nota 2
+Enunciado:
+A empresa de fabricação de dispositivos eletrônicos Sempre Conect, sofreu recentemente um
+ataque de vírus em sua rede. Um de seus servidores foi contaminado por um vírus que
+criptografou todo o conteúdo armazenado, já os demais servidores foram desconectados da rede
+a tempo pelo administrador da rede.
+Para solucionar o problema com esse servidor infectado, o administrador irá verificar os backups
+realizados e tomar uma decisão de como restabelecer os serviços o mais rápido possível.
+Considerando que você esteja na empresa Sempre Conect e precise explicar ao gestor a forma
+que o backup é realizado na empresa, faça o que se pede a seguir.
+a. Defina o que é o backup completo.
+b. Explique a diferença entre o backup diferencial e backup incremental.
+Alternativas:
+--
+Grau de dificuldade: Média complexidade
+Resposta comentada:
+Resposta letra A:
+Completo: Neste tipo de Backup todos os arquivos ou pastas são selecionados para a cópia,
+mesmo os arquivos que não sofreram nenhuma modificação.
+Resposta letra B:
+Diferencial: Ele faz backup somente dos arquivos modificados desde o último backup completo.
+Uma vez que um arquivo foi modificado, este continua a ser incluído em todos os backups
+diferenciais até o próximo backup completo.
+Incremental: Neste tipo de Backup são selecionados os arquivos e pastas que foram alterados
+após o último backup normal ou incremental.
+Feedback:
+--
+Pgina 7 de 7
 001195: I/O Request (DOWN): 2024-10-18 10:14:26,097904 +0,000013
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
 

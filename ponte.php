@@ -17,6 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $materialIdInput = $_POST['materialIdInput'] ?? '';
 
 }
+// Pegando os valores de que vem do cadastro usando o metodo POST ( para melhor seuranção do html )
 $secreto                    = $_POST['secreto'];
 $amostra                    = $_POST['amostra'];
 $prioridade                 = $_POST['prioridade'];
@@ -73,6 +74,7 @@ if ($prioridade == 0) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
 $estadoSql = 0;
+// Abrindo as passagens do SQL ( atualmente pelo XAMMP)
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -134,6 +136,7 @@ if (isset($_POST['cliente_id'])) {
     }}
 $RQS = 'RQS';
 $EPS = "EPS";
+//Selecionando o ID pra conseguir inserir no ultimo ponto que foi registrado no banco de dados - Amostra 
 $query_numero_relatorio = "SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
 $result = $fonn->query($query_numero_relatorio);
 $row = $result->fetch_assoc();
@@ -150,6 +153,8 @@ if ($stmt->affected_rows > 0) {
 } else { 
     echo "Error: " . $stmt->error;
 }
+
+//Selecionando o ID pra conseguir inserir no ultimo ponto que foi registrado no banco de dados - Solda
 $query_numero_relatorio ="SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
 $result = $fonn->query($query_numero_relatorio);    
 $row = $result->fetch_assoc();
@@ -195,6 +200,8 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
     } else {
         echo "não foi ";
     }}
+
+//Selecionando o Amostra pra conseguir inserir no ultimo ponto que foi registrado no banco de dados - Relatórios 
     $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'amostra' AND COLUMN_NAME NOT IN ('id_cod','fornecedor', 'cliente_id', 'id', 'Versão', 'cliente', 'Amostra', 'material', 'prioridade', 'qualificação', 'especificacao' , 'Técnico Responsável', 'tecnico_responsavel', 'data_saida', 'MES', 'Data de Entrada', 'Data prevista', 'Data real de saida', 'data_entrada', 'data_prevista')";
     $result = $conn->query($sql);
     if ($result->num_rows > 0) {
@@ -214,6 +221,8 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
                     echo "Erro ao inserir dados na tabela $tabelaRelatorio: ". $stmt2->error;
                 }}}}
      header( 'Location: cadastro.html?success=1' );
+
+//Fechamaento dos bancos pra não dar problema posteriormente 
 $fonn->close();
 $conn->close();
 $monn->close();
