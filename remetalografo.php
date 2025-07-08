@@ -447,15 +447,6 @@ addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);
 doc.setFontSize(9);
 ytabela = 130;
 ypagina -= 1;
-doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 5.5, 'F');
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypag = (ypagina+4);
-addTextWithLineBreakAndStyleLimited('Reagente Químico: ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 145, ypag, maxWidth, 1);
-yTcima = ypagina;   
-ypagina -= 1;
-ypagina +=2;
-doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
 doc.addImage('<?php echo $image_date;?>', 'JPEG', 55, ypagina, 90, 75);
 yTbaixo =ypagina +76;
@@ -469,6 +460,7 @@ addTextWithLineBreakAndStyleLimited('Matriz: '+ <?php echo json_encode(htmlspeci
 addTextWithLineBreakAndStyleLimited('Particularidades: ' + <?php echo json_encode(htmlspecialchars($particularidades)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Características: ' + <?php echo json_encode(htmlspecialchars($caracteristicas)); ?>, 10, ypagina, maxWidth, 1);
 addTextWithLineBreakAndStyleLimited('Observação: ' + <?php echo json_encode(htmlspecialchars($observacao)); ?>, 10, ypagina, maxWidth, 1);
+addTextWithLineBreakAndStyleLimited('Reagente Químico: ' + <?php echo json_encode(htmlspecialchars($reagente_químico)); ?>, 10, ypagina, maxWidth, 1);
 if(ypagina<140){
     ypagina = 140;
 }

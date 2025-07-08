@@ -1,3 +1,7 @@
+<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
+Em analize: 0 
+-->
 <?php
 
 // Inclui o arquivo de conexão com o banco de dados
@@ -48,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sql = "SHOW CREATE TABLE clientes";
     $result = $conn->query($sql);
     
-    if ($result && $result->num_rows > 0) {
+    if ($result && $result->num_rows > 0) { 
         $row = $result->fetch_assoc();
         $createTableSQL = $row['Create Table'];
         echo "<h3>Comando SQL para criação da tabela:</h3>";

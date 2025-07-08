@@ -1,3 +1,7 @@
+<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
+Em analize: 0 
+-->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -19,6 +23,54 @@
         #clientCode {
             min-width: 50px;
         }
+        .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+h1 {
+    position: sticky;
+    top: 60px;
+    background-color: white;
+    z-index: 900;
+    padding: 10px 0;
+}
+.barra-pesquisa-minimalista {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 240px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.barra-pesquisa-minimalista input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #eee;
+    font-size: 14px;
+    flex-grow: 1;
+    padding-left: 8px;
+}
+
+.barra-pesquisa-minimalista input::placeholder {
+    color: #777;
+}
+
+.barra-pesquisa-minimalista .icone-lupa {
+    color: #aaa;
+    font-size: 16px;
+}
+
     </style>
 </head>
 <body>
@@ -27,42 +79,62 @@
             <a class="cabecalho__menu__link" href="index.html">Home</a>
             <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
             <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-            <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados-Solda.html">Consultar Banco de Soldas</a>
             <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
             <a href="selecionaros.html" class="btn">Relatórios</a>
         </nav>
     </header>
 
     <h1>Dados do Formulário - Banco de Dados</h1>
-    <form method="GET" action="consultar_banco.php">
-        <label for="cliente">Pesquisar Cliente:</label>
-        <input type="text" id="cliente" name="cliente" placeholder="Digite o nome do cliente">
-        <button type="submit">Filtrar</button>
-    </form>
+    <br>
+   <form class="barra-pesquisa-minimalista" method="GET" action="consultar_banco.php">
+    <span class="icone-lupa">🔍</span>
+    <input type="text" id="cliente" name="cliente" placeholder="Buscar cliente...">
+</form>
+
+
     <!-- Container for the database records -->
     <div id="registros">
         <!-- Os registros do banco de dados serão carregados aqui -->
     </div>
 
-    <script>
-        // Script para carregar os registros do banco de dados via AJAX
-        window.onload = function () {
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', 'consultar_banco.php', true);
-            xhr.onload = function () {
-                if (xhr.status == 200) {
-                    document.getElementById('registros').innerHTML = xhr.responseText;
-                } else {
-                    console.error("Erro ao carregar os registros: " + xhr.status);
-                    document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
-                }
-            };
-            xhr.onerror = function () {
-                console.error("Erro na requisição AJAX. Verifique se o arquivo 'consultar_banco.php' está acessível.");
-                document.getElementById('registros').innerHTML = "<p>Erro na requisição AJAX. Verifique o console para mais detalhes.</p>";
-            };
-            xhr.send();
+<script>
+    function carregarRegistros(cliente = '') {
+        const xhr = new XMLHttpRequest();
+        let url = 'consultar_banco.php';
+        if (cliente) {
+            url += '?cliente=' + encodeURIComponent(cliente);
+        }
+        xhr.open('GET', url, true);
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                document.getElementById('registros').innerHTML = xhr.responseText;
+            } else {
+                document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
+            }
         };
-    </script>
+        xhr.onerror = function () {
+            document.getElementById('registros').innerHTML = "<p>Erro na requisição AJAX.</p>";
+        };
+        xhr.send();
+    }
+
+    // Chamada inicial
+    window.onload = function () {
+        carregarRegistros();
+    };
+
+    // Intercepta o envio do formulário e carrega os dados via AJAX
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('.barra-pesquisa-minimalista');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Evita envio tradicional
+            const cliente = document.getElementById('cliente').value;
+            carregarRegistros(cliente);
+        });
+    });
+</script>
+
 </body>
+
 </html>

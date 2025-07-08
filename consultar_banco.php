@@ -31,7 +31,37 @@ if (!empty($filter_cliente)) {
 
 // Verificar se há resultados
 if ($result->num_rows > 0) {
-    echo "<table border='1'>";
+    echo "<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #1e1e1e;
+        color: #eee;
+        font-family: Arial, sans-serif;
+        margin-top: 20px;
+    }
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #444;
+        font-size: 14px;
+    }
+    th {
+        background-color: #2a2a2a;
+        color:rgb(0, 0, 0);
+        font-weight: bold;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+    tr:nth-child(even) {
+        background-color: #2b2b2b;
+    }
+    tr:hover {
+        background-color: #333;
+    }
+</style>";
+    echo "<table id='tabela' border='1'>";
     echo "<tr>
             <th>O.S.</th>
             <th>Versão</th>

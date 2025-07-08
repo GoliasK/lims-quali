@@ -1,4 +1,8 @@
-<?php
+
+<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
+já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
+Em analize: 0 
+--><?php
 require_once 'C:\xampp\htdocs\vendor\autoload.php';
 require_once 'conector.php';
 

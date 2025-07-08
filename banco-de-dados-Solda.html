@@ -21,6 +21,48 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
            #clientCode {
                min-width: 50px;
            }
+           .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+.barra-pesquisa-minimalista {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 240px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    font-family: Arial, sans-serif;
+}
+
+.barra-pesquisa-minimalista input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #eee;
+    font-size: 14px;
+    flex-grow: 1;
+    padding-left: 8px;
+}
+
+.barra-pesquisa-minimalista input::placeholder {
+    color: #777;
+}
+
+.barra-pesquisa-minimalista .icone-lupa {
+    color: #aaa;
+    font-size: 16px;
+}
+
         </style>
 </head>
 <body>
@@ -30,7 +72,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
                 <a class="cabecalho__menu__link" href="index.html">Home</a>
                 <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
                 <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <a class="cabecalho__menu__link" href="consultar_banco_Solda.php">Consultar Banco de Soldas</a>
+                <a class="cabecalho__menu__link" href="consultar_banco_Solda.html">Consultar Banco de Soldas</a>
                 <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
                 <a href="selecionaros.html" class ="btn">Relatórios</a>
             </nav>
@@ -38,22 +80,50 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <!-- <script src="script.js"></script> -->
     </header>
     <h1>Dados do Formulário - Banco de Dados</h1>
+<form class="barra-pesquisa-minimalista" method="GET">
+    <span class="icone-lupa">🔍</span>
+    <input type="text" id="cliente" name="cliente" placeholder="Buscar cliente...">
+</form>
 
     <div id="registros">
   </div>
 
-    <script>
-        // Script para carregar os registros do banco de dados via AJAX
-        window.onload = function() {
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', 'consultar_banco_Solda.php', true);
-            xhr.onload = function() {
-                if (xhr.status == 200) {
-                    document.getElementById('registros').innerHTML = xhr.responseText;
-                }
-            };
-            xhr.send();
+<script>
+    function carregarRegistros(cliente = '') {
+        const xhr = new XMLHttpRequest();
+        let url = 'consultar_banco_Solda.php';
+        if (cliente) {
+            url += '?cliente=' + encodeURIComponent(cliente);
+        }
+        xhr.open('GET', url, true);
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                document.getElementById('registros').innerHTML = xhr.responseText;
+            } else {
+                document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
+            }
         };
-    </script>
+        xhr.onerror = function () {
+            document.getElementById('registros').innerHTML = "<p>Erro na requisição AJAX.</p>";
+        };
+        xhr.send();
+    }
+
+    // Carrega todos os registros inicialmente
+    window.onload = function () {
+        carregarRegistros();
+    };
+
+    // Captura o envio da barra de pesquisa e aplica filtro
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('.barra-pesquisa-minimalista');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const cliente = document.getElementById('cliente').value;
+            carregarRegistros(cliente);
+        });
+    });
+</script>
+
 </body>
 </html>
