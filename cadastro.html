@@ -8,62 +8,158 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulário de Cadastro</title>
     <link rel="stylesheet" href="./css/stylec.css">
-    <style>
-        .tabela-container {
-            display: inline-block;
-            margin-right: 20px; /* Margem entre as tabelas */
-        }
-        .input-group {
-            display: flex;
-            align-items: center;
-        }
-        .bts {
-            background-color: rgb(15, 15, 37);
-        }
-        .material-dropdown {
-        border: 1px solid #ced4da;
-        border-radius: 4px;
-        background-color: #fff;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        z-index: 1000;
-        position: absolute;
-        width: 100%;
-        max-height: 200px;
-        overflow-y: auto;
-        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
-        }
-        .material-dropdown li {
-        padding: 0.5rem;
-        cursor: pointer;
-        }
-        .material-dropdown li:hover {
-        background-color: #e9ecef;
-        }
-        .material-dropdown li.selected {
-        background-color: #e9ecef;
-        }
-        .material-dropdown li.option {
-        display: flex;
-        justify-content: space-between;
-        }
-    .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
-h1 {
-    position: sticky;
-    top: 60px;
-    background-color: white;
-    z-index: 900;
-    padding: 10px 0;
+ <style>
+  .analise-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;
+    margin: auto;
+    margin-top: 20px;
+  }
+
+.analise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* antes era 220px */
+  gap: 15px;
 }
 
-    </style>
+
+  .analise-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .analise-item label {
+    font-size: 0.9rem;
+    color: #333;
+    margin-right: 8px;
+    flex: 1;
+  }
+
+  .analise-item input {
+    width: 60px;
+    padding: 6px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .analise-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .analise-item input {
+      width: 100%;
+    }
+  }
+  .form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #fff; /* ou #000 dependendo do seu fundo */
+}
+
+.form-group input[type="text"],
+.form-group select {
+  padding: 8px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff; /* se estiver em tema escuro, pode mudar */
+  color: #000;
+}
+
+#clientDropdown,
+#materialDropdown {
+  margin-top: 5px;
+  padding: 5px;
+  width: 100%;
+}
+.analise-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+.analise-container h2 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  color: #222;
+}
+
+.analise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.analise-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.analise-item label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.analise-item input {
+  width: 80px;
+  padding: 6px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.analise-item select {
+  width: 100%;
+  padding: 6px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.bts {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 25px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.bts:hover {
+  background-color: #45a049;
+}
+
+
+
+</style>
 </head>
     <body>
         <header class="cabecalho">
@@ -82,244 +178,213 @@ h1 {
         <input type="file" name="arquivo_excel" id="arquivo_excel">
         <input  class="bts" type="submit" value="Enviar Arquivo" name="submit">
     </form>
-        <div class="tabela-container">
-            <h2>Formulário de Cadastro</h2>
-            <form action="ponte.php" method="post">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Campo</th>
-                            <th>Entrada</th><input type="hidden" id="secreto" name="secreto" >
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><label for="search">Pesquisar Cliente:</label></td>
-                            <td class="input-group">
-                                <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
-                                <select id="clientDropdown"></select>
-                                <span id="clientDropdown" name="clientDropdown"></span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><label for="amostraInput">Amostra:</label></td>
-                            <td><input type="text" id="amostraInput" name="amostra" required></td>
-                        </tr>
-                        <tr>
-                            <td><label for="fornecedorInput">Fornecedor:</label></td>
-                            <td><input type="text" id="fornecedorInput" name="fornecedor" required></td>
-                        </tr>
-                        <tr>
-                            <td><label for="material">Pesquisar Material:</label></td>
-                            <td class="input-group">
-                                <input type="text" id="material" placeholder="Selecione o material..." name="material">
-                                <input type="hidden" id="materialNomeInput" name="materialNomeInput">
-                                <select id="materialDropdown" name="materialDropdown" ></select>
-                            </td>
-                        </tr>
+<div class="analise-container">
+  <h2>Formulário de Cadastro</h2>
+  <form action="ponte.php" method="post">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="client">Cliente:</label>
+        <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
+        <select id="clientDropdown"></select>
+        <span id="clientDropdown" name="clientDropdown"></span>
+      </div>
 
-                        <tr>
-                            <td><label for="numOsInput">Código:</label></td>
-                            <td class="input-group">
-                                <input type="hidden" id="numOsInput" name="cliente_id" value="">
-                                <span id="clientCode" name ='clientCode'></span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><label for="IdmaterialInput" >Id Material:</label></td>
-                            <td class="input-group">
-                                <!-- Funcionando  -->
-                                <input type="hidden" id="IdmaterialInput" name="IdmaterialInput" >
-                                <!--  inconclusivo  -->
-                                <input type="hidden" id="Idmaterial_" name="Idmaterial_" >
-                                
-                                <input type="hidden" id="materialIdInput" name="materialIdInput">
-                                <span id="idMaterial" name="Idmaterial"></span>
-                            </td>
-                        </tr>
-                        
-                        </tr>
-                        </tr>
-                </tbody>
-            </table>
+      <div class="form-group">
+        <label for="amostraInput">Amostra:</label>
+        <input type="text" id="amostraInput" name="amostra" required>
+      </div>
+
+      <div class="form-group">
+        <label for="fornecedorInput">Fornecedor:</label>
+        <input type="text" id="fornecedorInput" name="fornecedor" required>
+      </div>
+
+      <div class="form-group">
+        <label for="material">Material:</label>
+        <input type="text" id="material" placeholder="Selecione o material..." name="material">
+        <input type="hidden" id="materialNomeInput" name="materialNomeInput">
+        <select id="materialDropdown" name="materialDropdown"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="numOsInput">Código do Cliente:</label>
+        <span id="clientCode" name="clientCode"></span>
+        <input type="hidden" id="numOsInput" name="cliente_id" value="">
+      </div>
+
+      <div class="form-group">
+        <label for="IdmaterialInput">ID Material:</label>
+        <span id="idMaterial" name="Idmaterial"></span>
+        <input type="hidden" id="IdmaterialInput" name="IdmaterialInput">
+        <input type="hidden" id="Idmaterial_" name="Idmaterial_">
+        <input type="hidden" id="materialIdInput" name="materialIdInput">
+      </div>
+    </div>
+    <input type="hidden" id="secreto" name="secreto">
+
+</main> 
+<div class="analise-container">
+  <h2>Análises Contratadas</h2>
+  <div class="analise-grid">
+    <div class="analise-item">
+      <label for="analise_macrograficaInput">Macrográfica</label>
+      <input type="number" id="analise_macrograficaInput" min="0" max="10" step="1" name="analise_macrografica">
+    </div>
+
+    <div class="analise-item">
+      <label for="analise_metalograficaInput">Metalográfica</label>
+      <input type="number" id="analise_metalograficaInput" min="0" max="10" step="1" name="analise_metalografica">
+    </div>
+
+    <div class="analise-item">
+      <label for="analise_quimicaInput">Química</label>
+      <input type="number" id="analise_quimicaInput" min="0" max="10" step="1" name="analise_quimica">
+    </div>
+
+    <div class="analise-item">
+      <label for="impacto_charpyInput">Impacto Charpy</label>
+      <input type="number" id="impacto_charpyInput" min="0" max="10" step="1" name="impacto_charpy">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_achatamentoInput">Achatamento</label>
+      <input type="number" id="ensaio_achatamentoInput" min="0" max="10" step="1" name="ensaio_achatamento">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_achatamento_reversoInput">Achatamento Reverso</label>
+      <input type="number" id="ensaio_achatamento_reversoInput" min="0" max="10" step="1" name="ensaio_achatamento_reverso">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_dobramento_face_raiz_ASMEInput">Dob. Face Raiz ASME</label>
+      <input type="number" id="ensaio_dobramento_face_raiz_ASMEInput" min="0" max="10" step="1" name="ensaio_dobramento_face_raiz_ASME">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_dobramento_lateral_ASMEInput">Dob. Lateral ASME</label>
+      <input type="number" id="ensaio_dobramento_lateral_ASMEInput" min="0" max="10" step="1" name="ensaio_dobramento_lateral_ASME">
+    </div>
+  </div>
+
+  <!-- Inputs ocultos (mantidos, mas fora da visualização) -->
+  <input type="hidden" id="camada_endurecidaInput" name="camada_endurecida">
+  <input type="hidden" id="ensaio_dobramento_lateral_AWSD1Input" name="ensaio_dobramento_lateral_AWSD1">
+  <input type="hidden" id="ensaio_corrosao_G36Input" name="ensaio_corrosao_G36">
+  <input type="hidden" id="ensaio_corrosão_G48Input" name="ensaio_corrosão_G48">
+  <input type="hidden" id="ensaio_dobramento_face_raiz_AWSD1Input" name="ensaio_dobramento_face_raiz_AWSD1">
+  <input type="hidden" id="macrografia_ASMED1" name="macrografia_ASMED1">
+  <input type="hidden" id="macrografica_ASME_IXInput" name="macrografica_ASME_IX">
+</div>
+
+<div class="analise-container">
+  <h2>Ensaios ou Análises</h2>
+  <div class="analise-grid">
+    <div class="analise-item">
+      <label for="ensaio_durezaHRCInput">Dureza HRC</label>
+      <input type="number" id="ensaio_durezaHRCInput" min="0" max="10" step="1" name="ensaio_durezaHRC">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_durezaHBInput">Dureza HB</label>
+      <input type="number" id="ensaio_durezaHBInput" min="0" max="10" step="1" name="ensaio_durezaHB">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_durezaHVInput">Dureza HV</label>
+      <input type="number" id="ensaio_durezaHVInput" min="0" max="10" step="1" name="ensaio_durezaHV">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_expansaoInput">Expansão</label>
+      <input type="number" id="ensaio_expansaoInput" min="0" max="10" step="1" name="ensaio_expansao">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_flangamentoInput">Flangamento</label>
+      <input type="number" id="ensaio_flangamentoInput" min="0" max="10" step="1" name="ensaio_flangamento">
+    </div>
+
+    <div class="analise-item">
+      <label for="ensaio_tracaoInput">Tração</label>
+      <input type="number" id="ensaio_tracaoInput" min="0" max="10" step="1" name="ensaio_tracao">
+    </div>
+  </div>
+
+  <!-- Campos ocultos -->
+  <input type="hidden" id="ensaio_desgasteInput" name="ensaio_desgaste">
+  <input type="hidden" id="ensaio_nick_breackInput" name="ensaio_nick_breack">
+  <input type="hidden" id="ensaio_dureza_N133_HVInput" name="ensaio_dureza_N133_HV">
+  <input type="hidden" id="teste_de_fratura_ASME_IXInput" name="teste_de_fratura_ASME_IX">
+  <input type="hidden" id="teste_fratura_AWS1Input" name="teste_fratura_AWS1">
+  <input type="hidden" id="tratamento_térmico_CPSInput" name="tratamento_térmico_CPS">
+  <input type="hidden" id="medicao_camada_endurecimentoInput" name="medicao_camada_endurecimento">
+</div>
+    <div class="analise-container">
+    <h2>Soldas</h2>
+    <div class="analise-grid">
+        
+        <!-- Campo oculto -->
+        <input type="hidden" id="ensaio_tracao_solda_AWSD1Input" name="ensaio_tracao_solda_AWSD1">
+
+        <div class="analise-item">
+        <label for="ensaio_tracao_solda_ASME_IXInput">Tração de Solda ASME IX</label>
+        <input type="number" id="ensaio_tracao_solda_ASME_IXInput" min="0" max="10" step="1" name="ensaio_tracao_solda_ASME_IX">
+        </div>
+
+        <div class="analise-item">
+        <label for="qualificacao_soldadorInput">Qualificação de Soldador</label>
+        <input type="number" id="qualificacao_soldadorInput" min="0" max="10" step="1" name="qualificacao_soldador">
+        </div>
+
+        <div class="analise-item">
+        <label for="especificacao_procedimentoInput">Especificação de Procedimento</label>
+        <input type="number" id="especificacao_procedimentoInput" min="0" max="10" step="1" name="especificacao_procedimento">
         </div>
     </div>
-</main> 
-        <div class="tabela-container">
-            <h2>Análise ou Ensaios</h2>
-            <table>
-                <tbody>
-                    
-                    <tr>
-                        <td><label for="analise_macrograficaInput">Macrográfica*:</label></td>
-                        <td><input type="number" id="analise_macrograficaInput" min="0" step="1" name="analise_macrografica"></td>
-                    </tr>
-                   
-                    <tr>
-                        <td><label for="analise_metalograficaInput">Metalográfica*:</label></td>
-                        <td><input type="number" id="analise_metalograficaInput" min="0" step="1" name="analise_metalografica"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="analise_quimicaInput">Química*:</label></td>
-                        <td><input type="number" id="analise_quimicaInput" min="0" step="1" name="analise_quimica"></td>
-                    </tr>
-                   
-                    <tr>
-                        <td><label for="impacto_charpyInput">Impacto Charpy*:</label></td>
-                        <td><input type="number" id="impacto_charpyInput" min="0" step="1" name="impacto_charpy"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="ensaio_achatamentoInput">Achatamento*:</label></td>
-                        <td><input type="number" id="ensaio_achatamentoInput" min="0" step="1" name="ensaio_achatamento"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="ensaio_achatamento_reversoInput">Achatamento Reverso*:</label></td>
-                        <td><input type="number" id="ensaio_achatamento_reversoInput" min="0" step="1" name="ensaio_achatamento_reverso"></td>
-                    </tr>
-                    
-                    <tr>
-                        <td><label for="ensaio_dobramento_face_raiz_ASMEInput">Dobramento Face Raiz ASME*:</label></td>
-                        <td><input type="number" id="ensaio_dobramento_face_raiz_ASMEInput" min="0" step="1" name="ensaio_dobramento_face_raiz_ASME"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="ensaio_dobramento_lateral_ASMEInput">Dobramento Lateral ASME*:</label></td>
-                        <td><input type="number" id="ensaio_dobramento_lateral_ASMEInput" min="0" step="1" name="ensaio_dobramento_lateral_ASME"></td>
-                    </tr>
-                     <tr>
-                        <!-- <td><label for="camada_endurecidaInput">Camada Endurecida:</label></td> -->
-                        <td><input type="hidden" id="camada_endurecidaInput" min="0" step="1" name="camada_endurecida"></td>
-                    </tr> 
-                    <tr>
-                        <!-- <td><label for="ensaio_dobramento_lateral_AWSD1Input">Dobramento Lateral AWSD1.1:</label></td> -->
-                        <td><input type="hidden" id="ensaio_dobramento_lateral_AWSD1Input" min="0" step="1" name="ensaio_dobramento_lateral_AWSD1"></td>
-                    </tr>
-                    <tr>
-                        <!-- <td><label for="ensaio_corrosao_G36Input">Corrosão G36:</label></td> -->
-                        <td><input type="hidden" id="ensaio_corrosao_G36Input" min="0" step="1" name="ensaio_corrosao_G36"></td>
-                    </tr>
-                    <tr>
-                        <!-- <td><label for="ensaio_corrosão_G48Input">Corrosão G48:</label></td> -->
-                        <td><input type="hidden" id="ensaio_corrosão_G48Input"  min="0" step="1" name="ensaio_corrosão_G48"></td>
-                    </tr>
-                    <tr>
-                        <!-- <td><label for="ensaio_dobramento_face_raiz_AWSD1Input">Dobramento Face Raiz AWSD1.1:</label></td> -->
-                        <td><input type="hidden" id="ensaio_dobramento_face_raiz_AWSD1Input" min="0" step="1" name="ensaio_dobramento_face_raiz_AWSD1"></td>
-                    </tr>
-                     <tr>
-                        <!-- <td><label for="macrografia_ASMED1Input">Macrográfica ASMED1.1:</label></td> -->
-                        <td><input type="hidden" id="macrografia_ASMED1" min="0" step="1" name="macrografia_ASMED1"></td>
-                    </tr>
-                    <tr>
-                        <!-- <td><label for="macrografica_ASME_IXInput">Dureza de Macrográfica ASME_IX:</label></td> -->
-                        <td><input type="hidden" id="macrografica_ASME_IXInput" min="0" step="1" name="macrografica_ASME_IX"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="tabela-container">
-            <h2>Análise ou Ensaios</h2>
-            <table>
-                <tr>
-                    <!-- <td><label for="ensaio_desgasteInput">Desgaste:</label></td> -->
-                    <td><input type="hidden" id="ensaio_desgasteInput" min="0" step="1" name="ensaio_desgaste"></td>
-                </tr>
-                <tr>
-                    <td><label for="ensaio_durezaHRCInput">Dureza HRC*:</label></td>
-                    <td><input type="number" id="ensaio_durezaHRCInputInput" min="0" step="1" name="ensaio_durezaHRC"></td>
-                </tr>
-                <tr>
-                    <td><label for="ensaio_durezaHBInput">Dureza HB*:</label></td>
-                    <td><input type="number" id="ensaio_durezaHBInput" min="0" step="1" name="ensaio_durezaHB"></td>
-                </tr>
-                <tr>
-                    <td><label for="ensaio_durezaHVInput">Dureza HV*:</label></td>
-                    <td><input type="number" id="ensaio_durezaHVInput" min="0" step="1" name="ensaio_durezaHV"></td>
-                </tr>
-                
-                <tr>
-                    <td><label for="ensaio_expansaoInput">Expansão*:</label></td>
-                    <td><input type="number" id="ensaio_expansaoInput"  min="0" step="1"name="ensaio_expansao"></td>
-                </tr>
-                <tr>
-                    <td><label for="ensaio_flangamentoInput">Flagamento*:</label></td>
-                    <td><input type="number" id="ensaio_flangamentoInput" min="0" step="1" name="ensaio_flangamento"></td>
-                </tr>
-               
-                <tr>
-                    <td><label for="ensaio_tracaoInput">Tração*:</label></td>
-                    <td><input type="number" id="ensaio_tracaoInput" min="0" step="1" name="ensaio_tracao"></td>
-                </tr>
-                 
-                <tr>
-                    <!-- <td><label for="ensaio_nick_breackInput">Nick Breack:</label></td> -->
-                    <td><input type="hidden" id="ensaio_nick_breackInput" min="0" step="1" name="ensaio_nick_breack"></td>
-                </tr>
-                <tr>
-                    <!-- <td><label for="ensaio_dureza_N133_HVInput">Dureza N133 HV:</label></td> -->
-                    <td><input type="hidden" id="ensaio_dureza_N133_HVInput" min="0" step="1" name="ensaio_dureza_N133_HV"></td>
-                </tr>
-                <tr>
-                    <!-- <td><label for="teste_de_fratura_ASME_IXInput">Fratura ASME IX:</label></td> -->
-                    <td><input type="hidden" id="teste_de_fratura_ASME_IXInput" min="0" step="1" name="teste_de_fratura_ASME_IX"></td>
-                </tr>
-                <tr>
-                    <!-- <td><label for="teste_fratura_AWS1Input">Fratura AWS1.1:</label></td> -->
-                    <td><input type="hidden" id="teste_fratura_AWS1Input" min="0" step="1" name="teste_fratura_AWS1"></td>
-                </tr>
-                <tr>
-                    <!-- <td><label for="tratamento_térmico_CPSInput">Tratamento térmico CPS:</label></td> -->
-                    <td><input type="hidden" id="tratamento_térmico_CPSInput" min="0" step="1"name="tratamento_térmico_CPS"></td>
-                </tr>
-                <tr>
-                    <!-- <td><label for="medicao_camada_endurecimentoInput">Camada de Endurecimento:</label></td> -->
-                    <td><input type="hidden" id="medicao_camada_endurecimentoInput" min="0" step="1"name="medicao_camada_endurecimento"></td>
-                </tr>
-            </table>
-        </div>
-        <div class="tabela-container">
-            <h2>Soldas</h2>
-            <table>
-                <tbody>
-                    <tr>
-                        <!-- <td><label for="ensaio_tracao_solda_AWSD1Input">Tração de Solda AWSD1.1:</label></td> -->
-                        <td><input type="hidden" id="ensaio_tracao_solda_AWSD1Input" min="0" step="1" name="ensaio_tracao_solda_AWSD1"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="ensaio_tracao_solda_ASME_IXInput">Tração de Solda ASME IX*:</label></td>
-                        <td><input type="number" id="ensaio_tracao_solda_ASME_IXInput" min="0" step="1" name="ensaio_tracao_solda_ASME_IX"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="qualificacao_soldadorInput">Qualificação de Soldador*:</label></td>
-                        <td><input type="number" id="qualificacao_soldadorInput" min="0" step="1" name="qualificacao_soldador"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="especificacao_procedimentoInput">Especificação de Procedimento*:</label></td>
-                        <td><input type="number" id="especificacao_procedimentoInput" min="0" step="1" name="especificacao_procedimento"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <table class="baixo">
-            <tbody>
-                <tr>
-                    <td><label for="prioridadeInput">Prioridade:</label></td>
-                   <td> <select id="prioridadeInput" name="prioridade" required>
-                        <option value="">Select a priority</option>
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                      </select></td>
-                </tr>
-                <tr>
-                    <td><label for="tecnicoResponsavelInput">Técnico Responsável:</label></td>
-                    <td><input type="text" id="tecnicoResponsavelInput" name="tecnico_responsavel" required></td>
-                </tr>
-            </tbody>
-        </table>
-        <input type="hidden" name="cliente" value="<?php echo $cliente; ?>">
-        <button class="bts" type="submit" name="submit">Cadastrar</button>
-    </form>
+    </div>
+
+<div class="analise-container">
+  <h2>Finalização do Cadastro</h2>
+  <div class="analise-grid">
+    
+    <div class="analise-item">
+      <label for="prioridadeInput">Prioridade</label>
+      <select id="prioridadeInput" name="prioridade" required>
+        <option value="">Selecione</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+    </div>
+
+    <div class="analise-item">
+      <label for="responsavel">Responsável pelo Relatório</label>
+      <select id="responsavel" name="responsavel" required>
+        <option value="">Selecione um responsável</option>
+        <option value="Johnny Pereira">Johnny Pereira</option>
+        <option value="Leonardo Martins">Leonardo Martins</option>
+        <option value="Jean C. Santos">Jean C. Santos</option>
+        <option value="Vinicius Santo">Vinicius Santo</option>
+        <option value="Julia">Julia</option>
+        <option value="Marizete">Marizete</option>
+        <option value="Mateus">Mateus</option>
+        <option value="Marcus P">Marcus P</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Cliente oculto e botão de envio -->
+  <input type="hidden" name="cliente" value="<?php echo $cliente; ?>">
+  
+  <div style="margin-top: 20px; text-align: center;">
+    <button class="bts" type="submit" name="submit">Cadastrar</button>
+  </div>
 </div>
+
+
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {

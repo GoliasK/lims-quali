@@ -57,24 +57,40 @@ if ($result3) {
     echo "Error fetching version: " . $conn->error;
 }
 
+// Primeira conexão e consulta à tabela 'amostra'
 $stmtc = $conn->prepare("SELECT id, cliente, amostra, material, fornecedor, cliente_id, data_entrada, data_prevista FROM amostra WHERE id=? ORDER BY versao DESC LIMIT 1");
 $stmtc->bind_param("i", $ordem_servico);
 $stmtc->execute();
 $stmtc->bind_result($id, $cliente, $amostra, $material, $fornecedor, $cliente_id, $data_entrada, $data_prevista);
+$stmtc->fetch();
+$stmtc->close();
 
-if ($stmtc->fetch()) {
-    $_SESSION['versao'] = $versao;
-    $_SESSION['id'] = $id;
-    $_SESSION['cliente'] = $cliente;
-    $_SESSION['amostra'] = $amostra;
-    $_SESSION['fornecedor'] = $fornecedor;
-    $_SESSION['material'] = $material;
-    $_SESSION['cliente_id'] = $cliente_id;
-    $_SESSION['data_entrada'] = $data_entrada;
-    $_SESSION['data_prevista'] = $data_prevista;
-} else {
-    echo "Error: Não foi possível encontrar os dados da amostra.";
+// Conectar ao banco de dados 'cliente'
+$database = "cliente";
+$gonn = new mysqli($servername, $username, $password, $database);
+if ($gonn->connect_error) {
+    die("Falha na conexão com o banco de dados 'cliente': " . $gonn->connect_error);
 }
+
+// Segunda consulta para buscar o endereço do cliente usando o cliente_id
+$stmt2 = $gonn->prepare("SELECT Endereco FROM clientes WHERE COD = ? LIMIT 1");
+$stmt2->bind_param("i", $cliente_id);
+$stmt2->execute();
+$stmt2->bind_result($endereco);
+$stmt2->fetch();
+$stmt2->close();
+
+// Armazenar os dados na sessão
+$_SESSION['id'] = $id;
+$_SESSION['cliente'] = $cliente;
+$_SESSION['amostra'] = $amostra;
+$_SESSION['fornecedor'] = $fornecedor;
+$_SESSION['material'] = $material;
+$_SESSION['cliente_id'] = $cliente_id;
+$_SESSION['data_entrada'] = $data_entrada;
+$_SESSION['data_prevista'] = $data_prevista;
+$_SESSION['endereço'] = $endereco;
+
 
 // Definir os tipos de teste em um array
 $tiposTeste = [
@@ -140,10 +156,10 @@ foreach ($tiposTeste as $tipoTeste) {
     }
 }
 
-echo "</table>";
+
 
 // Fechar conexões
-$stmtc->close();
+
 $conn->close();
 $ronn->close();
 ?>
