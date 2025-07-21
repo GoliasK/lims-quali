@@ -11,7 +11,7 @@ foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
         echo "Error: Required field '$field' is missing.";
         exit();
-    }}
+    }} 
 $data = [
         'COD_CLIENTE' => null,
         'Endereco' => null,
@@ -63,26 +63,30 @@ foreach ($_POST as $key => $value) {
         $data[$key] = trim($value);
         }
 }
-require_once "conectorC.php";
-$stmt = $conn->prepare(
-    "   INSERT INTO clientes (
-        COD_CLIENTE,versao, Endereco, COD, TELEFONE_1, TELEFONE_2, TELEFONE_3, TELEFONE_4, CNPJ, IE, EMAIL, END_EMPRESA, END_CORRESPONDENCIA
- 
-    )   
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
- if ($stmt ===true){
-    echo " inserte teoricamente deu certo";// não deu certo ainda - algo está dando errado 
- }
-// Debug: Verifica se a preparação da declaração foi bem-sucedida
-if ($stmt === false) {
-    die("Error in preparing the statement: " . $conn->error);
-}
+require_once "conectorC.php";$stmt = $conn->prepare("
+    UPDATE clientes SET
+        versao = ?,
+        Endereco = ?,
+        COD = ?,
+        TELEFONE_1 = ?,
+        TELEFONE_2 = ?,
+        TELEFONE_3 = ?,
+        TELEFONE_4 = ?,
+        CNPJ = ?,
+        IE = ?,
+        EMAIL = ?,
+        END_EMPRESA = ?,
+        END_CORRESPONDENCIA = ?
+    WHERE COD_CLIENTE = ?
+");
 $stmt->bind_param(
-    "sdsssssssssss", // 14 tipos: 1 double (versao), resto string
-    $data['COD_CLIENTE'], $versao, $data['Endereco'], $data['COD'],
+    "dssssssssssss",
+    $versao, $data['Endereco'], $data['COD'],
     $data['TELEFONE_1'], $data['TELEFONE_2'], $data['TELEFONE_3'], $data['TELEFONE_4'],
-    $data['CNPJ'], $data['IE'], $data['EMAIL'], $data['END_EMPRESA'], $data['END_CORRESPONDENCIA']
+    $data['CNPJ'], $data['IE'], $data['EMAIL'], $data['END_EMPRESA'], $data['END_CORRESPONDENCIA'],
+    $data['COD_CLIENTE']
 );
+
 
 $result = $stmt->execute();
 if( $result===true){
