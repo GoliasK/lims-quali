@@ -73,7 +73,7 @@ if ($gonn->connect_error) {
 }
 
 // Segunda consulta para buscar o endereço do cliente usando o cliente_id
-$stmt2 = $gonn->prepare("SELECT Endereco FROM clientes WHERE COD = ? LIMIT 1");
+$stmt2 = $gonn->prepare("SELECT END_EMPRESA FROM clientes WHERE COD = ? LIMIT 1");
 $stmt2->bind_param("i", $cliente_id);
 $stmt2->execute();
 $stmt2->bind_result($endereco);

@@ -1,0 +1,113 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele, apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei (minha esquisofrenia), agora apenas o Murrei! -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Edição</title>
+    <link rel="stylesheet" href="././css/stylec.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        #clientCode {
+            min-width: 50px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<header class="cabecalho">
+    <nav class="cabecalho__menu">
+        <a class="cabecalho__menu__link" href="index.html">Home</a>
+        <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+        <a class="cabecalho__menu__link" href="editar_cliente.html">Editar Cliente</a>
+        <a class="cabecalho__menu__link" href="banco_de_clientes.html">Banco dos Clientes</a>                
+        <a class="cabecalho__menu__link" href="relatorio.html">Relatórios</a>
+    </nav>
+</header>
+
+<h1>Dados do Formulário - Banco de Dados</h1>
+
+<main class="apresentacao">
+    <div class="container">
+        <h1>Formulário de Edição de Clientes</h1>
+        <h2> -- </h2>
+        <h2>Lembre-se que será registrado :</h2>
+
+        <form action="editar_cliente.php" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="client">Cliente:</label>
+                    <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
+                    <select id="clientDropdown" name="clientDropdown"></select>
+
+                    <!-- Campo oculto que realmente será usado no PHP -->
+                    <input type="hidden" name="cliente_id" id="cliente_id">
+
+                    <!-- Apenas para visualização do código -->
+                    <div id="clientCode"></div>
+                </div>
+            </div>
+            <button type="submit">Buscar Cliente</button>
+        </form>
+    </div>
+</main>
+
+<script>
+$(document).ready(function() {
+    let selectedClientId = "";
+
+    // Quando usuário muda o item do dropdown
+    $('#clientDropdown').on('change', function() {
+        selectedClientId = $(this).find(':selected').data('client-id') || "";
+        $('#cliente_id').val(selectedClientId);
+        $('#clientCode').text("Código selecionado: " + selectedClientId);
+    });
+
+    // Busca via AJAX ao digitar no campo
+    $('#client').on('input', function() {
+        const searchTerm = $(this).val();
+        if (searchTerm.length >= 1) {
+            $.ajax({
+                url: 'select_clients.php',
+                type: 'GET',
+                data: { search: searchTerm },
+                success: function(response) {
+                    $('#clientDropdown').html(response);
+
+                    const selected = $('#clientDropdown').find(':selected');
+                    selectedClientId = selected.data('client-id') || "";
+                    $('#cliente_id').val(selectedClientId);
+                    $('#clientCode').text("Código selecionado: " + selectedClientId);
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.error("Erro: ", textStatus, errorThrown);
+                }
+            });
+        } else {
+            $('#clientDropdown').empty();
+            $('#clientCode').empty();
+            $('#cliente_id').val('');
+        }
+    });
+});
+</script>
+</body>
+</html>
+
+
+<!-- 
+our ancestor given their blood for this nation we cannot sell it we cannot lose it now we must decide  
+will we drown in the darkness of despair or rise as the son of hope? 
+will we change the fate of this nation, or will we let it remain in shackles? 
+"Even if I die, my country shall live on" — all the youths carry these words in their hearts, 
+and they will not let this nation fall into despair. We will rise, we will fight, and we will change our fate together. 
+-->

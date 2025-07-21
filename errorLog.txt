@@ -7267,6 +7267,16 @@ O silêncio absoluto do ambiente cria uma sensação desconfortante, algo que pa
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
 
+Mensagem pro Tatsu: "Oii, bom dia, ecredito que eu vá demorar um pouco pra eu terminar essa missão de aprimoramento, mas agora eu já recebi a confirmação de minha entrada oficial.
+Eu tava pensado, se voce conseguiria estar livre pra comemorar esse momento ( predendo convidar mais gente) gosta ria que voce pudesse estar lá
+Obrigada de de já, possivelmente ocorrerá as 14 "
+Mensagem pra Iris: " Opa, eu vi a sua ultima desboerta, e tambem 
+Parabens! Parecesse que nos vamos poder nos ver na Gotei, é sempre muito bom poder passar com voce 
+A Vdd, que bom que voce tá viva, não podemos parar nem um segundo que um quincy aparece, he he ( 15 minutos se não estiver enganada ) 
+Bem espero que voce possa vir pra minha casa, ainda vou demorar 1 semana pra voltar e acho que voce está em recuperação, mas se der eu queria comemorar esse momento umas 12 "
+Mensagem pro Mayuri:" Recebi oficialmente minha entrada para o Gotei, Venho por meio deste para lhe fazer um convite para um cha e comemoração de tal evento, claro em horas tardias, possivelmente as 17 para o melhor aproveitamentamento"
+
+
 001185: I/O Request (DOWN): 2024-10-18 10:14:25,989219 +0,000008
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
 
@@ -7276,6 +7286,9 @@ O silêncio absoluto do ambiente cria uma sensação desconfortante, algo que pa
 
 001187: I/O Request (DOWN): 2024-10-18 10:14:26,097240 +0,107883
  IOCTL_SERIAL_CLR_DTR: Clear DTR
+
+
+
 
 001188: I/O Request (UP): 2024-10-18 10:14:26,097245 +0,000005
  IOCTL: IOCTL_SERIAL_CLR_DTR
@@ -8044,6 +8057,21 @@ A Inglaterra sobreviveu ao apocalipse—mas nunca mais poderá fazer parte do mu
 001219: I/O Request (DOWN): 2024-10-18 10:14:26,316194 +0,106880
  IOCTL_SERIAL_CLR_DTR: Clear DTR
 
+Everething you once belice was lost, so I have to tell you this, dont you dare give up again All you ever done was giving you, and now insted of facing your problens, you  lost yourself away and hide in the darkness, because you thought it was the easyest thing to do, and now you are acting like this !!??
+
+Se eu fosse forte, eu sempre fui o mais fraco do grupo, já tiraram sarro de mim tantas vezes, mas eu vou te dizer que eu sempre dei o meu melhor, aquele papo de gratidão era uma grande piada, os eqgoistas que só pensaão em si mesmo é que ganham no final, eu tambem tenho uma familia, eu tambem quero voltar pra casa vivo 
+ aqueles que tem força de sobre saem na vantegem sempre, os fracos n podem fazer nada frente aqueles que são fortes, anão ser tremer e ficar esperando ser salvo, não adianta ser esperto astuto, tem que pensar rapido, não adiante ser uma pessoa empatica frente as pessoas fortes, nada disso vai me salvar, a bondadde não vai me salvar, por isso eu vou ficar mais forte 
+
+Voce ta começando a entender agora, voce fica sentado ai culpando a si mesmo o tempo todo, mas ficar fazendo issonão vai mudar nada, voce n faz nada pra mudar, é tudo culpa sua, mas isso é obvio não é ? por que isso foi acontecer em  conhecidencia? acidente ? destino ? ahnão existe isso de destino, é apenas uma combinação de circunstancias, e quem as cria ?, voce as cria 
+
+I Wish i was stronger - I will make myself stronger 
+Nobody belives me - I belive in myself
+I lose again - I will rise again 
+Iwant to quit - I refuse to break  
+
+Um homem pode andar sozinho, lutar sua propria L
+A men can walk alone, he can fight his batle, 
+
 001220: I/O Request (UP): 2024-10-18 10:14:26,316198 +0,000005
  IOCTL: IOCTL_SERIAL_CLR_DTR
 
@@ -8052,6 +8080,30 @@ A Inglaterra sobreviveu ao apocalipse—mas nunca mais poderá fazer parte do mu
 
 001222: I/O Request (UP): 2024-10-18 10:14:26,316206 +0,000000
  IOCTL: IOCTL_SERIAL_SET_RTS
+
+Seguinte, eu preciso de ajuda para completar o Diario do Ugram - ele é um personagem que vive em uma cidade nos ceus em que ele era um pesquisador, que fazia parte do projeto Reconquista 
+um projeto que visa destruir as atuais 12 entidades poderosas que estão agindo no governo da cidade, fazendo com que a cidade 
+sendo essas 12 entidade os regentes atuais da cidade ( leve como ponto de referencia a City de Library of Ruina onde tecnologia, pessoas e maldições se fundiram mas uma cidade, e essa combinação feita pelas pessoas da cidade( sendo as pessoas da cidade moradores que são unicamente feitos por aqueles mais forte e inteligentes da sociedade))
+Agora voltando para o o Ugram ele é um dos membros da revolta contra essas entidades, oque ocerreu foi que descobriram a revolta e começaram a destruir tudo relacionado ao projeto ( gerar 12 entidades capazes de matar essas 12 entidades que governam a cidade )
+mas o resultado do projeto gerou 12 fetos amaldiçõados que ficaram inertes e ainda precisam ser tivados, agora eu preciso descrever a trajetória dele no overword, sendo agora ele na Africa em 2018 - o contexto dele, ele basicamente não sabe muito sobre o mundo terreno, ele apenas tinhaa a edução de dizer que o mundo abaixo dele é basicamente algo completamente tribal e subdesenvolvido 
+mas ao chegar ele não teve um tanto quanto um choque, ao descobrir que apesar dele acreditar que eles realmente estão em tribo, eles são bem mais astudos e espertos que ele esperava,, mas conforme ele ia descobrindo - ele achou um caderno pra poder usar como um diario, e com tudo isso ele notou algo estranho, ele começou a esquecer coisas como rostos, palavras nomes, ele notou que ele estava com aminésia e que logo n se lembraria mais sobre isso, então aqui vai o começo do diario dele, e eu queria desenvolver mais ele 
+
+
+Diario de Ugram. - Está em latin Puro 
+Fazem alguns dias desde que eu cheguei ao overword, e somente agora eu consegui encontrar uma forma de registrar minhas atividades em meio 
+a esse lugar primitivo 
+Primeiramente com o interrompimento do Projeto Reconquista e com a perda do contato com a minha equipe, parece ter se tornando
+uma espécie de desafio para mim, e com isso eu terei que me adptar para tetar entrar em contato com a cidade.
+
+
+Bom bom bom, agora vamos começar a parte divertida disse, ele diario vai ser o guia da sessão basicamente sendo isso a primeira coisas que eles vão encontrar e dar um norte pra eles 
+Inicialmente Ugram encontrará uma torre de trnasmissão(abondonada e arcaica lembrando que as coisas são as mesma de Africa do Sul em 2004 então não é tão primitivo quando ele pensava - vale apena mencionar que é 2004 é o ano em que ele chegou na africa - mas a história dos irmãos esta ocorrendo somente em 2018 - entao durante esses 14 anos ele escreveu o diario e atulizou em outros diarios suas tentativas, mas ele foi se perdendo com o tempo até nem lembrar mais dos diarios) e utilizará ela como base de operações 
+e como laboratório provisório pra fazer seus teste e tentativa de contato - com a sua equipe - vale apena mencionar que em dado momento da narrativa ele vai conseguir o contato com a cidade mas, não tem resposta ( nessa latura a cidade foi completamente destruida pelas entidades que governam "Só restou pedra e sangue" e ele descobri isso por meio de noticias e da rede que ainda funciona na cidade - inclusive ele agradesce por nenhuma das entidades ser versadas em tecnologias por serem apenas maldições antigas, mas ainda sim fortes)
+e com isso, ele começou a colocar no diario suas interações, com criaturas, com pessoas ( claramente não falam a mesma lingua ), e com maldições enquanto isso ele vai colocando no diario seus avanços - o primeiro dele foi realmente de contato direto com a cidade mesmo com tecnologia primitiva e descobrir que a cidade foi erradicada e que os fetos em uma medida desesperada dos sobrevivente se ejetaram para o overword, para tentar salvar o projeto de alguma forma - e apartir dai é ele buscando o feto que caiu perto dele 
+
+
+Um detalhe importante de mencionar que como um dos moradores da cidade ele tambem foi aos poucos se fundindo, no caso dele ele se fundiu com partes de criaturas ( um touro, uma tartaruga, um tigre e uma fenix  -e lembrando que cada uma delas tem um aspecto maximizado - seriam o apice do que elas representão então elas deixam marcas - ele pode selecioanr qual delas fica evidente para absorver as caracteristicas delas, sendo a que ele usa a de tartaruga principalmente deixando a pele dele com aspecto escamoso)
+
 
 001223: I/O Request (DOWN): 2024-10-18 10:14:26,316214 +0,000008
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
@@ -8086,7 +8138,15 @@ A Inglaterra sobreviveu ao apocalipse—mas nunca mais poderá fazer parte do mu
 
 001232: I/O Request (UP): 2024-10-18 10:14:26,317675 +0,000304
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	
 	· Status		= SERIAL_MSR_CTS (0x10)
+
+
+tão cabeça dura... 
+ele suspirou e disse " Expansão de dominio " 
+ 
+- Bem - agora nos temos a continuação né, basicamente depois de perde a conciencia, ele estava em um grande barco de passeio, na ponta da frente - o mesmo barco em que ele e a irmã despertaram, na mesma viagem em que ele viu o orgulho do pai, mas dessa vez ele estava sozinho, olhando a frente do barco, já era de tarde, o sol já estava quase começando a se por, ele viu as geleiras ao fundo e enquanto a neve começa a cair sobre ele, ele apenas ouviu alguem vindo - e saindo da porta - duas crianças uma com cabelos longos segurando a mão de outro que nem soltou o celular, pareciam estar discutindo, mas ele estava se deixando ser arrastado - eles foram até chegar do lado do jin que continuava olhando pra frente, o clima estava frio e ela comentava sobre ele precisar olhar aquilo com ela, e ele parou de olhar o celular e olhou pra frente, e olhando o sol se por naquelas geleiras , aquele momento frio o Jin disse "é realmente bonito maninha "  e enquanto a neve fria caia sobre mim eu começei a sentir gotas quentes caindo sobre o meu rosto, e enquanto eu acordava daquele sonho, eu pude ver o rosto da dehya chorando olhando pra mim - talvez com um alivio por eu ter acordado, talvez com uma tristeza pela situação e ela " Cabritinho, não faz mais isso comigo, por favor... "e o jin só olhou pra aquilo e disse " Caralho eu deve ter batido a cabeça muito forte - ele olhou pra ele disse, "Ah, então eu morri" com um sorrizo no rosto, e ela que tava meio desesperada ainda começou a ficar com um sorriso no rosto e abraçou ele - que ainda sem reação apenas abraçou de volta - ela disse pra ele não fazer aquilo com ela - e ele diz " Eu não poderia fazer isso com voce, denovo ..." e depois de um tempo abraçado ele se deu conta e olhou ao redor - eles estavam na frente da gruta e tinha os pertences dos mortos e o corpo da sophi do lado deles - antes dele perguntar
+a dehya comentou que ele não estava respirando, e que ela não sabia oque deveria ter feito, foi nessa hora que ele percebeu que ela tava bem mais magra ( ela usa gordura pra usar a habilidade dela ) e ele sentia os labios quente e o peito tambem - ele olhou pra ela e perguntou a quanto tempo ele havia dormido, e ela disse que pouco tempo - o sol já tinha nascido - devia ser umas 7 da manha, ele olhou para aquilo, e começou a divagar sobre o como aquilo era culpa dele " Se eu tivesse ido junto com ela pra comprar as coisas, se eu conseguisse proteger ela..." a Dehya interrompeu dizendo que não tinha como aquilo ser culpa dele e que se fosse pra culpar alguem, tinha que ser ela, ela que deveria ter ido comprar a comida - e o jin travou e ela abraçou ele, ele começou a chorar e depois de um bom tempo em silencio ele abraçou ela e começou a falar sobre ele ter falhado na UNICA coisa que ele era bom, a unica coisa que ele se propos a fazer, a unica coisa que ele tinha pra proteger 
 
 001233: I/O Request (DOWN): 2024-10-18 10:14:26,317690 +0,000014
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
@@ -8778,6 +8838,81 @@ Mordekaiser é uma Calamidade, projetado para enfrentar vários personagens de a
 001364: I/O Request (UP): 2024-10-18 10:14:27,292323 +0,000008
  IOCTL: IOCTL_SERIAL_CLR_DTR
 
+
+7/14 Caracteristicas
+ND 20 Calamidade 
+Arquiteto de Ossos 
+Aparência: Um colosso feito de ossos e metal enferrujado, com runas de domínio gravadas no peito.
+Conceito: Era um artesão de fortalezas em vida. Mordekaiser o escravizou para erguer muralhas de ossos ao redor da Catedral. Cada alma capturada se torna tijolo nesse Ossário em expansão.
+
+
+Ações:
+
+Soco devastador:
+
+Muralha de Ossos[Hab nv5]: Ergue barreiras em combate, concedendo cobertura total.
+Pode fazer paredes de ossos e metal enferrujado.
+ Nível 5: 18 de CA e a vida é igual a 200. Custo de 2 PE para sustentar.
+
+Ergue Paredes de Ferro:[1 ação] Mecanica de barreiras normal, a vida base de suas barreiras é de 100. 
+
+Esmagamento[2 ações,Nv3]: Movimentando as paredes pode fazer com que todos os seres no corredor a sua frente sejam esmagados pelas parede.
+Todos os seres em linha devem fazer uma Tr de Reflexo, em caso de falha ficam presos entre as paredes. Em caso de sucesso pode usar todo o seu movimento para sair da area, em falha, apenas metade do movimento.
+Caso seu movimento não seja o suficiente para sair do corredor antes dele se fechar. Ficará preso entre as paredes se tornando; Imovel, Desprevinido, Desorientado, Cego e Surdo.
+
+Abalo Sismico[Terremoto]: 3 ações 20 PE
+Faz com que toda a estrutura ao seu redor começe a se estremecer, em uma area de 28m de Raio, todas as criaturas devem fazer um Tr de Fort. 
+Causa: Dano 
+Caso esteja embaixo da terra não pode ter sucesso critico, Alem de sofre 2x o dano.  
+
+Reconstruir: Pode se curar normalmente. Mas caso esteja cercado de estruturas pode escolher absorvelas somando assim a vida atual delas a sua cura total.
+
+Invocação de Ossos
+Uma vez por combate, Ba’al pode abrir fendas em suas muralhas para liberar Gárgulas de Ossos, criaturas menores que atacam intrusos.
+Conta como uma ficha de Shigami - Ficha ao final.
+
+
+Características:
+Núcleo Amaldiçoado
+No centro do peito de Ba’al existe um Núcleo Rúnico, um artefato que canaliza as almas usadas na construção. Enquanto o Núcleo não for destruído, Ba’al não pode ser morto definitivamente — se destruído fora de combate, seu corpo desmorona em ruínas.
+Efeito: Caso atinja 0 PV, Ba’al se desfaz em muralhas que se espalham pelo campo, bloqueando caminho e obrigando inimigos a lidar com o Ossário que ainda drena suas almas lentamente. Pode reconstruir seu corpo após 24 horas.
+
+Fusão Corpórea:  Ba'al pode se movimentar livremente entre as paredes e o próprio chão que foi construído.Se tornando indetectavel e Invisivel.
+Enquanto estiver dentro das paredes passa a passivamente regenerar 100 de vida, além de habilidades de cura ficarem por metade do custo.
+
+Dreno Vital:Passa a se tornar Imune a Dano Necrotico, convertendendo todo o dano recebido em Vida temporaria. 
+
+Corpo de Ferro 
+Por ser uma armadura Amaldiçoada passa a ser Imune a todo e qualquer efeito de Metabolismo, se tornando assim imune a dano Venenoso.
+
+Blindagem Viva
+Cada barreira que Ba’al ergue ou absorve se torna parte de sua armadura, acumulando camadas protetoras.
+Efeito: Para cada parede que Ba’al se funde, sua RD aumenta em +2 (máximo +20). Caso essas paredes sejam destruídas, a RD retorna ao normal.(Considere que cada parede do Castelo conte como 5)
+
+Marcar o Território
+Todo terreno moldado por Ba’al carrega sua Marca Rúnica. Enquanto estiver em seu território, ele sabe a localização de tudo que se move dentro da área construída.Recebendo +10 de Percepção e atenção.
+Efeito: Não pode ser surpreendido dentro de suas muralhas ou Ossário.
+
+O Traçado da Alma: Ba'al por ter se tornado um espirito, sabe muito bem como enxerguar o traçado da alma, não podendondo ser enganado por invisibilidade. 
+
+
+
+Defesa Absoluta
+Só recebe Criticos em caso de 20. 
+
+Guargula de Osso: Grau especial
+Ações: 
+Garrada[Complexa]: alcance 1,5 metros Dano: 6d10 + 3*Mod
+Afiar Guarras[Simples]: Aumenta seu acerto em + 12
+
+Caracteristicas: 
+Proteção ossea( Defesa ampla): Aliados até 3 metros recebem +12 de Ca. 
+Observadoras: Toda Criatura proxima recebe +10 de Percepção. 
+Invasores do Castelo: Quando estiver perseguindo os Invasores Revela a localização deles para todos dentro do castelo. 
+
+
+Ca Basse9Ba'al: 60 +10 (Guarda alta) +  18 ( Hab nv5) + 12 (Guargula) + 14 ( Guargula)
+70 88 100 de CA. 
 001365: I/O Request (DOWN): 2024-10-18 10:14:27,292336 +0,000013
  IOCTL_SERIAL_SET_RTS: Set RTS
 
@@ -8787,12 +8922,163 @@ Mordekaiser é uma Calamidade, projetado para enfrentar vários personagens de a
 001367: I/O Request (DOWN): 2024-10-18 10:14:27,292358 +0,000021
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
 
+
+Estatísticas Base
+ND: 20 Calamidade
+
+Bônus de Acerto: +60
+
+Dano base: 120 (para 1 ação)
+Resistências: Forte 40, Média 33, Fraca 26
+Resistências e Imunidades: Necrótico, Força, Metabolismo (Venenos, Doenças), Efeitos de Domínio Mental Básico
+
+RD: 40 contra todo dano físico/mágico
+
+ AÇÕES
+ Corte
+Tipo: 1 ação
+Descrição: Um golpe de lâmina rúnica com alcance corpo a corpo ou um inimigo na linha de 6 metros.
+Dano: 120 (Cortante/Necrótico). Se acertar o mesmo alvo sucessivamente, aplica a mecânica da Lâmina Remorso.
+
+ Dança do Exílio
+Tipo: 2 ações
+Descrição: Um combo de dois golpes giratórios. Cada corte atinge uma área em arco de 3m.
+Dano: 240 dividido (120 cada). Inimigos devem fazer TR Reflexos CD 50 ou ficam expostos por 1 Rodada.
+
+ Fim do Exílio
+Tipo: 3 ações, 20 PE
+Descrição: Riven canaliza toda sua fúria, restaurando momentaneamente a espada quebrada. Libera uma onda de corte em cone de 12m.
+Dano: 360 dividido igualmente entre os alvos na área.
+Efeito: Alvos falham no TR de Reflexo São Desmembrado e são Marcados pela Ruína.
+
+ Marca da Ruína
+Tipo: Passivo (ou 1 ação para transferir o alvo)
+Descrição: Cada golpe pode aplicar a Marca Rúnica. Qualquer criatura marcada que morra alimenta o Núcleo de Ba’al, restaurando parte de suas runas.
+Efeito: Enquanto marcado, inimigos sofrem -5 em TR contra efeitos da Riven.
+
+Reforçar Espada: 
+Ação Bonus 
+Auementa seu Acerto em +14 por 1 rodada.
+
+ Eco do Deserto
+Tipo: 1 ação, 10 PE
+Descrição: Riven invoca fendas espectrais no Danguai para se mover instantaneamente. Ignora ataques de oportunidade e se reposiciona a até 18m.
+
+ CARACTERÍSTICAS
+ Lâmina Remorso
+Para cada ataque sucetivo que acertar no mesmo alvo acumula +1D +10 de dano. 
+
+ Correntes Rúnicas
+Tentativas de desarmá-la ou selar sua espada causam 8d12 + 50 de dano necrótico de retorno.
+
+Lamina do Exilio. [Arma de Grau especial]
+Mecânica: Roubo Rúnico
+Sempre que Riven é alvo de um ataque, pode usar uma Reação para fazer sua espada absorver parte da energia do golpe.
+Para cada 1 PE absorvido dessa forma, seu próximo ataque recebe +1 dado de dano (máximo de +5 dados extras por ataque).
+A espada pode armazenar até 10 PE absorvidos.
+ Enquanto acumula PE do Roubo Rúnico, a espada emite fendas de luz verde espectral, pedaços de osso dracônico se recompõem e a voz de Riven ecoa em sussurros.
+ Liberação Rúnica
+Custo: 5 PE acumulados na espada.
+Efeito: Riven libera toda a energia armazenada em um ataque especial:
+Ganha Vantagem no ataque (ou +20 de acerto, se preferir regra de bônus).
+A margem de crítico diminui em 1 (critando com 19-20).
+Se acertar, o ataque ignora 20 pontos de RD do alvo.
+Se for um Crítico, Riven pode decepar um membro (braço, perna, cabeça — a seu critério narrativo).
+
+ Defesa Absoluta
+Só recebe críticos em caso de 20 natural no dado.
+
+ Marcha do Exílio
+Não pode ser empurrada, imobilizada ou contida por magia de movimento. Enquanto em campo aberto no Danguai, ignora terreno difícil.
+
+ Aura da Ruína
+Inimigos num raio de 6m Devem fazer um teste de vontade, em falha passam a ficar Amedrontados.
+
+Marca Rúnica
+Riven carrega uma das quatro Runas Primordiais. Enquanto viva, a runa fortalece Ba’al (+2 em todos os testes). Se convencida ou destruída, seu vínculo se quebra.
+
+ Desafiar a Morte
+Ao atingir 0 PV, Riven entra em estado de fúria por 2 rodadas: ganha +10 em dano e acerto, PV temporários 500, e suas ações custam metade dos PE.
+
+
+
 001368: I/O Request (UP): 2024-10-18 10:14:27,292547 +0,000189
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
 
 001369: I/O Request (DOWN): 2024-10-18 10:14:27,292571 +0,000024
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
+
+Fafnir
+ND: 20 Calamidade
+
+RD: 40
+
+Resistências: Forte 40, Média 33, Fraca 26
+
+Imunidades: Fogo, Ácido, Veneno, Necrótico, Metabolismo
+
+ AÇÕES
+ Chama da Ganância
+Tipo: 1 ação
+Descrição: Fafnir exala fogo negro misturado com veneno. Linha de 12m.( para cada ação o alcance aumenta em 2 metros)
+Dano: 120 (Fogo/Ácido). Quem falhar no TR de Reflexos CD 50 sofre queimaduras Extremas (6d12 (Perda de vida)).
+Pode escolher concentrar a Baforada para causar um dano extremo de uma unica vez. Caso segure por 5 ações causa a Condição garantidamente 
+
+ Mordida Devastadora
+Tipo: 1 ação
+Descrição: Um ataque físico corpo a corpo.
+Dano: 120 (Cortante/Necrótico). Se o alvo estiver Envenenado, causa dano extra igual a metade da RD ignorando a própria RD do alvo.
+
+ Nuvem Corrosiva
+Tipo: 2 ações, 10 PE
+Descrição: Fafnir regurgita um miasma tóxico. Área de 12m de raio.
+Dano: 240 dividido. Alvos devem fazer TR Fortitude CD 50 ou ficam Envenenados e Fragilizados.
+
+ Maré de Ácido
+Tipo: 3 ações, 20 PE
+Descrição: O dragão funde suas escamas às dunas, liberando um tsunami de ácido. Área de 18m.
+Dano: 360 dividido. Quem falhar em TR Reflexos fica Imóvel enquanto se corroi com Acido Extremo (12d12/rodada).
+
+
+ CARACTERÍSTICAS
+  Devorar Essência
+Tipo: Passivo
+Descrição: Sempre que Fafnir mata uma criatura, devora parte da alma, regenerando 100 PV e 10 PE.
+
+ Carapaça Nidhogg
+Recebe resistencia Irredutivel à todo dano Físico e Amaldiçoados . Críticos só com 20 natural.
+
+ Maldição do Ouro
+Armas comuns não podem perfurar sua carapaça totalmente — apenas a arma do herói caído (Gram) ignora sua RD.
+
+ Corrupção Dracônica
+Ataques que causem dano Físico,Tr de fortitude para aplicar Veneno.
+Se o alvo já estiver Envenenado, o próximo ataque ignora RD.
+
+ Aura Tóxica
+Inimigos num raio de 6m devem fazer TR Fortitude CD 50 Amaldiçoado - -5 em Acerto e Tr.
+
+
+ Vínculo da Ganância
+Enquanto Fafnir existir, Ba’al recebe +2 em todos os testes. Sua runa primordial fica fundida em seu Coração de Ouro, guardado dentro de um ninho de ossos.
+
+ Desafiar a Morte
+Ao atingir 0 PV, Fafnir se dissolve em uma maré de ácido, causando 8d12 de dano em área, e sua essência tenta se fundir de novo com o Danguai se não for selada pela arma lendária.
+
+ Localização
+Ninho de Ossos e Ouro — um vale enterrado nas dunas, onde o solo brilha com pepitas amaldiçoadas.
+Lá se encontra o Coração de Ouro, fragmento da runa.
+O tesouro amaldiçoado é uma armadilha: quem tenta saquear é marcado pela Maldição do Ouro, atraindo Fafnir.
+
+O Tesouro que Devora
+O ouro do covil não é inerte. Se um invasor tentar cavar, abrir caminho ou tirar fragmentos:
+O ouro se liquefaz, gruda na pele, começa a drenar PE ou PV.
+TR Fortitude CD 60 ou sofre Corrosão Espiritual (4d12 PV/rodada até se livrar da peça).
+
+ Frase de Fafnir
+“Eu devoro o desejo… eu devoro a alma… eu devoro o mundo.”
+
 
 001370: I/O Request (UP): 2024-10-18 10:14:27,292958 +0,000387
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
@@ -8815,6 +9101,334 @@ Mordekaiser é uma Calamidade, projetado para enfrentar vários personagens de a
 001375: I/O Request (DOWN): 2024-10-18 10:14:27,293738 +0,000034
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
 
+
+Fate Fichas 
+Medusa Saber -lv26
+ESTATÍSTICAS BÁSICAS
+Grau de Invocação: Grau Especial
+
+Pontos de Vida:
+
+Máximos: 1600
+HABILIDADES (FANTASMAS NOBRES E TÉCNICAS)
+🐍 Breaker Gorgon — Olhar Petrificador
+Tipo: Ação Complexa
+Alcance: Linha de 30m, cone de 12m na ponta.
+Efeito: TR de Vontade CD+10 ou petrificação parcial.
+Custo: 20 PE.
+
+
+🩸 Blood Fort Andromeda — Círculo da Devoração
+Tipo: Ritual / Ação Complexa
+Alcance: Domínio de 100m de raio
+Efeito: Drena 5 PE por rodada de inimigos dentro da área TR de Vontade  para evitar; Medusa recupera HP igual a 6*PE drenado.
+Custo: 12 PE para ativar + Concentração
+Escalonamento: Cada 10 PE drenados aumenta em +1d10 o dano de Bellerophon no proximo uso.
+
+🐴 Bellerophon — Pégaso Fantasma
+Tipo: Ação Complexa / Montaria
+Alcance: Impacto em linha de 45m
+Efeito: Carga Montada causa Tecnica maxima de alvo unico, Ignorando Resistencia Imunidade (Radiante/Impato se combinada com Energia Amaldiçoada). TR de Reflexos CD para reduzir à metade.
+Custo: 30 PE + pré-requisito: 10 PE drenados de Blood Fort Andromeda.
+Escalonamento: Para cada 5 PE adicionais, +1d10.
+
+✂️ Espada Decapitadora do Destino
+Tipo: Ação Complexa
+Alcance: 1,5m (Corpo a Corpo)
+Efeito: para acertar e causa 10d10+14 de dano Psiquico. Corte Crítico ignora 12 de RD; se alvo tiver Contrato Divino, forçar TR de Integridade CD ou sofrer Decapitação Espiritual (mecanicamente Paralizia por 1 turno).
+Custo: 4 PE por ataque.
+Escalonamento: +1d10 de dano para cada 1 PE adicionais investidos.
+
+4️⃣ CARACTERÍSTICAS PASSIVAS
+Resistência Mágica: Medusa recebe RD igual ao modificador de Destreza contra dano proveniente de Energia Amaldiçoada.
+
+Afinidade Elemental: Dano Psiquico recebe bônus de +2 por dado.
+
+Olhar Velado: Enquanto não ativa Breaker Gorgon, ataques visuais e amaldiçoados contra Medusa sofrem penalidade de -10 para acerto/CD.
+
+Regeneração Selvagem: Recupera 10d12+60 HP no início de cada rodada se estiver dentro do Blood Fort.
+
+Instinto da Besta: Ao receber golpe crítico, faz TR de Reflexos CD(teste de acrto) para esquivar se passar esquiva completamente o golpe, senão é reduzido o dano à metade. Pode ser usado uma vez por atacante.
+
+Reserva Própria: 14 PE.
+
+Mana Burst: Pode gastar PE para aumentar o dano de técnicas em +1 dado por PE gasto (limite = Grau de Invocação).
+
+Substituição de Custo: Medusa pode trocar HP por PE na razão de 6 HP = 1 PE.
+
+Sinergia Amaldiçoada: Enquanto o Blood Fort estiver ativo, aliados dentro da área podem absorver energia para recarregar 1d6 PE por rodada.
+
+6️⃣ HABILIDADES DE CONTROLADOR/SHIKIGAMI
+Fantoche Supremo: Se Medusa for marcada como Fantoche Supremo, ganha +80 HP, +4 CA, +4 TRs, +4,5m Movimento e pode executar uma Ação Complexa adicional por rodada.
+
+Invocações Resistentes: PV aumentam em +40.
+
+Invocações Móveis: Movimento aumenta em +9m.
+
+Melhoria de Precisão: CD de técnicas aumenta em +2.
+
+
+
+001376: I/O Request (UP): 2024-10-18 10:14:27,294312 +0,000574
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+
+001377: I/O Request (DOWN): 2024-10-18 10:14:27,294344 +0,000032
+ IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
+
+Mashu Kyrielight - Shielder nv 30 
+Pontos de Vida:
+Máximos: 1800
+
+ Lord Camelot — Fortaleza do Utopia Distante
+Tipo de Ação: Complexa
+Descrição: Emerge muralhas de energia, puxando até 3 aliados adjacentes para trás de Mashu (movimento livre). Enquanto ativo, todo dano que seria recebido por aliados num raio de 3m é redirecionado para Mashu.
+Duração: 2 rodadas
+Resistência total(Irredutivel) a dano físico e Amaldiçoado enquanto ativo.
+Efeito Final: Se Mashu cair a 0 PV durante o efeito, permanece consciente por 1 rodada com 1 PV e libera uma onda de força gravitacional — Dano: 17d12+130; TR Reflexo CD para mitigar e evitar ser empurrado até 6m.
+Custo: 30 PE
+
+✦ Shield of Rousing Resolution — Barreira de Inspiração
+Tipo de Ação: Simples
+Descrição: Reduz em 14 de RD todo dano recebido por Mashu por 1 rodadas. Metade do dano mitigado é refletido em dano de Força contra o agressor.
+Escalonamento: Grau Especial aumenta área de proteção em +3m.
+
+✦ Defesa Perfeita
+Tipo de Ação: Simples
+Descrição: Reduz em 14 de RD todo dano recebido por Mashu por 1 rodadas. O dano mitigado é refletido em dano de Força contra o agressor.
+Escalonamento: Grau Especial aumenta área de proteção em +3m.
+
+
+✦ Provocação Desafiadora
+Tipo de Ação: Simples
+Descrição: Mashu desafia inimigos em até 9m; faz um teste de Intimidação vs Intuição do alvo.
+Se for bem-sucedida, o alvo tem vantagem para atacar Mashu, mas desvantagem para atacar outros até o próximo turno.
+Uma criatura sob efeito só pode atacar Mashu, até passar num teste para escapar.
+
+
+4️⃣ CARACTERÍSTICAS PASSIVAS
+Defensora: Toda criatura aliada a até 3m ganha +12 de CA (Grau Especial).
+Robustez: +40 PV Máximos (Grau Especial)
+Guarda Alta: No começo de toda rodada, Mirin recebe 150 pontos de vida temporários, representando a durabilidade extrema de seu corpo e o reforço
+com energia. Além disso, toda rodada, enquanto não sofrer dano, a CA de Mirin é aumentada em 10.
+Resistência Mágica: Imune a manipulações mentais simples(Confuso, Enfeitiçado, Amedrontado, etc...).
+Fortitude Absoluta: Só sofre efeito de criticos e ataques furtivos em caso de 20 natural.
+Eu Vou Ajudar Vocês: Aliados têm vantagem em TRs enquanto dentro da área de Lord Camelot.
+Reserva Própria de Energia: 18 PE.
+Absorção Ambiental: Enquanto estiver se defendendo com o escudo ou dentro das muralhas recebe, RD +14.
+Aprim. de resist.: O usuário conectado ganhar +12 em teste de resistência.
+Tecnicas de Defesa: O shikigami tem técnicas defensivas, podendo como uma reação(2x por rodada), colocar-se entre o ataque e o alvo. Caso o resultado do ataque
+supere a Classe de Armadura do shikigami, ele receberá o dano no lugar, também.
+
+6️⃣ HABILIDADES DE CONTROLADOR/SHIKIGAMI
+Não se aplica diretamente, mas pode receber:
+
+Fantoche Supremo: Se for reforçada pelo Mestre, recebe +30 PV, +4 CA e +4 TRs (Nível Máximo).
+
+Invocações Resistentes: Aumenta RD em +3.
+
+
+001378: I/O Request (UP): 2024-10-18 10:14:27,294726 +0,000382
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+
+001376: I/O Request (UP): 2024-10-18 10:14:27,294312 +0,000574
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+
+Daikokuten - Caster nv26
+
+✦ Sack of Fortune — Saco da Fortuna
+Tipo de Ação: Complexa
+Descrição: Invoca um saco mágico que armazena sorte materializada.
+Efeito Mecânico:
+Todos os aliados em um raio de 12m recebem +5 em testes de Resistência por 3 rodadas.
+Pode gastar 3 PE adicionais para rolar novamente uma falha em TR de aliados dentro da área.
+Custo: 12 PE
+Escalonamento: Grau Especial aumenta a área em +3m.
+
+✦ Blessed Granary — Celeiro Abundante
+Tipo de Ação: Complexa + Ritual
+Descrição: Planta um selo espiritual que gera suprimentos energéticos.
+Efeito Mecânico:
+Cria um campo de 30m que cura 5d12+22 PV por rodada para aliados em pé sobre o selo.
+Absorve energia amaldiçoada no local, reduzindo o dano recebedo no mesmo valor da cura(como um fluxo constante).
+Custo: 20 PE para conjurar, Concentração necessária.
+Escalonamento: Cada 1 PE adicionais aumenta a primeira cura em +1d12.
+
+✦ Five Blessings Seal — Selo das Cinco Dádivas
+Tipo de Ação: Simples
+Descrição: Abre um mandala de proteção contra maldições e danos Amaldiçoados.
+Efeito Mecânico:
+Concede imunidade a um efeito de Maldição ou Ataque Amaldiçoado por uma rodada para até 5 aliados.
+TR de Vontade para resistir é automaticamente bem-sucedido dentro da área de 9m.
+Custo: 15 PE
+Escalonamento: Grau Especial  “Remove uma Condição de Nível Médio ou Inferior (ex: Enfeitiçado, Envenenado), mas não remove condições de Nível Extremo.”.
+
+✦ Daikoku’s Hammer — Martelo da Prosperidade
+Tipo de Ação: Complexa
+Descrição: Daikokuten manifesta seu martelo místico, invocando prosperidade ou ruína.
+Efeito Mecânico:
+Ruína: Ataque em alcance de 18m, causando 12d10+22 dano de Força; TR de Fortitude CD para metade.
+prosperidade: Pode invocar um item de Grau especial feito pelo Daikoku’s Hammer Previamente.
+Metade do dano absorvido é convertido em Vida temporaria para Daikokuten.
+Custo: 5 PE
+Escalonamento: Cada 1 PE adicionais aumenta o dano em +1d10 ou +2 CD até o limite de Grau.
+
+4️⃣ CARACTERÍSTICAS PASSIVAS
+Aura de Prosperidade: Aliados em até 6m recebem +8 de RD.
+Resistência Mágica: Daikokuten tem RD igual ao modificador de Sabedoria contra energia amaldiçoada.
+Reserva Inesgotável: Daikokuten regenera 4 PE no início de cada rodada enquanto Blessed Granary estiver ativo.
+Escudo de Fortuna: Se for alvo de ataque crítico, pode gastar 5 PE para forçar o atacante a rerrolar.
+Bênção Constante: Tanto ele quanto seu mestre recebem +12 em todos os testes de Oficio sendo possivel a Cd em +10 para colocar 1 propriedade extra.
+Reserva Própria: 13 PE.
+Absorção de Fortuna: Sempre que um ataque inimigo errar ou passar em um Tr. Daikokuten, ele recupera 1 PE.
+Substituição de Custo: Pode converter até 100 PV em 10 PE uma vez por combate.
+Selo Espiritual Amaldiçoado: Ao absorver energia amaldiçoada, Daikokuten reforça suas técnicas em +2 de CD para cada fonte diferente.
+Bando: Consta como bando(de varios ratinhos) então passa a ignorar efeitos de alvo unico alem de ter o dano reduzido pela metade, e recebe vulnerabilidade a danos em area.Se cair a 10% PV, o bando se desfaz
+
+
+001377: I/O Request (DOWN): 2024-10-18 10:14:27,294344 +0,000032
+ IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
+
+001378: I/O Request (UP): 2024-10-18 10:14:27,294726 +0,000382
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+
+Oda Nobunaga nv24
+
+【三千世界】Sanzen Sekai — Matchlock que Fere os Deuses
+Tipo de Ação: Complexa
+Descrição: Nobunaga dispara uma rajada conceitual de balas amaldiçoadas.
+Alcance: 90 m em linha ou área de 18 m em Cone.
+Dano: 15d12 + 2*DEX (Necrotico e Profano).
+TR: Reflexos (CD) reduz à metade.
+Custo: 5 PE por uso. Pode gastar HP em vez de PE na proporção de 6 HP : 1 PE.
+Escalonamento: +2d12 por cada 1 PE extras.
+
+【第六天魔王】Dairokuten Maō — Aura Demoníaca
+Tipo de Ação: Complexa 
+Descrição: Cria uma zona de 12 m raio onde bênçãos divinas são anuladas e Servos Divinos sofrem -5 em todos os TRs  “Dura 3 rodadas.”.
+Efeito: Enquanto ativa, Nobunaga recebe RD +10 contra seres Divinos e causa +4d12 de dano contra inimigos no seu primeiro ataque.
+Custo: 15 PE.
+
+【本能寺の変】Incêndio de Honnō-ji — Imolação Final
+Tipo de Ação: Complexa e Ritual (Último Recurso)
+Descrição: Nobunaga se autoincendeia como na sua morte histórica, causando destruição maciça.
+Alcance: 30 m de raio.
+Dano: 26d12 + (22(2*CON) + 48(2*nvP)= 70) + Vida Perdida. (queimante + Profano).
+TR: Fortitude CD reduz à metade.
+Custo: 30 PE + 50% da vida atual 
+
+
+【火縄銃】Tiro de Arcabuz Demoníaco
+Tipo de Ação: Complexa
+Descrição: Disparo de precisão, atravessa coberturas e barreiras não Amaldiçoadas(Construções).
+Alcance: 150 m.
+Dano: 10d10 + 2*DEX (Físico + Profano).
+TR: Nenhum.
+Custo: Sem custo.
+
+De olha na Mira 
+Tipo de Ação: Simples 
+Efeito: Recebe +12 na pericia de Ataque por 1 rodada.
+
+4️⃣ CARACTERÍSTICAS PASSIVAS
+Profano: Quando causar dano contra um ser Divino o dano é convertido em dano Profano que causa dano que conta como vulnerabilidade.
+Resistência Mágica: Recebe RD contra dano igual ao modificador de Constituição.
+Aura de Terror: Inimigos mortais com Vontade menor devem passar em TR de Vontade (CD) para agir normalmente ao entrar na aura em falha ficando Amedrontado.
+Destruidora de Divindades: Sempre que Nobunaga causa dano a entidades com Rank Divino, ignora 50% da RD do alvo.
+Reserva Própria de Energia: 12 PE (Recupera totalmente com descanso longo).
+Mana Burst Profano: Pode gastar PE para aumentar qualquer dano em +1 dado por PE, até o máximo igual ao Grau de Invocação.
+Custo Substituto: Pode trocar HP por PE (6 HP para 1 PE).
+Mira Certeira: Recebe aprimoramento de Acerto.
+
+
+
+001376: I/O Request (UP): 2024-10-18 10:14:27,294312 +0,000574
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+
+001377: I/O Request (DOWN): 2024-10-18 10:14:27,294344 +0,000032
+ IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
+
+Elizabeth Báthory — Lancer Nv 24
+
+HABILIDADES (FANTASMAS NOBRES E TÉCNICAS)
+✦ Cursed Cutting Crimson Nails — Lança Idol Sangrenta
+Tipo: Ação Complexa
+Alcance: 18m (linha ou múltiplos alvos em cone de 9m)
+Efeito: Dispara 3 lanças de sangue endurecido. Cada uma causa 4d10+6 de dano Perfurante e sangramento Extremo (6d10 por rodada). TR de Fortitude CD para mitigar sangramento.
+Custo: 5 PE
+Escalonamento: +1 lança para cada 2 PE adicionais, máximo de 5 lanças.
+
+✦ Bathory Erzsébet — Câmara da Condessa Sangrenta(+ 10 disputa) 
+Tipo: Ritual / Ação Complexa
+Alcance: Domínio Incompleto de 20m de raio, duração 4 Rodadas.
+Efeito: Cria uma arena ilusória que amplifica a crueldade. 
+-Inimigos dentro fazem TR de Vontade CD Elizabeth. Falha: ficam Amedrontados, Fragilizados e Exposto. 
+-Elizabeth recebe +5 dados e +15 de dano em técnicas baseadas em Sangue enquanto o Domínio estiver ativo.
+-Sua Cd aumenta em +10.
+Custo: 12 PE .
+
+✦ Chant Idol — Canção Hipnótica da Idol Sangrenta
+Tipo: Ação Simples
+Alcance: 9m em área
+Efeito: Emite um canto entorpecente. Inimigos fazem TR de Vontade CD +4, em caso de falha ficam Encantados por 3 rodada .
+Custo: 2 PE
+Escalonamento: Cada 1 PE extras aumenta em +3m de raio.
+
+✦ Vlad’s Legacy — Beijo Vampírico (Inspirado no legado Vlad III)
+Tipo: Ação Complexa
+Alcance: Corpo a corpo
+Efeito: Elizabeth morde o alvo, causando 5d10+22 de dano físico + Dreno de Sangue: cura HP igual à metade do dano causado.
+Custo: 2 PE
+Escalonamento: Cada PE adicionais aumenta o dano em +1d10( até o limite de + 5D).
+
+4⃣ CARACTERÍSTICAS PASSIVAS
+Resistência Mágica: Recebe RD igual ao modificador de Destreza contra Energia Amaldiçoada.
+Afinidade Elemental: Sangue — técnicas de Sangue ganham +2 de dano por dado rolado.
+Regeneração Sanguínea: Recupera 2d12+22 HP no início da rodada se tiver causado Sangramento em um inimigo no turno anterior.
+Reserva Própria: 14 PE.
+Mana Burst Idol: Pode gastar PE para aumentar o dano de uma técnica em +1 dado por PE, até o limite de 5 dados extras.
+Substituição de Custo: Pode trocar HP por PE na razão de 6 HP = 1 PE (máximo 20% do HP atual).
+Domínio de Sangue: Enquanto Bathory Erzsébet estiver ativo, recebe 1 ação complexa a mais por Rodada.
+Canção Hipnótica: Testes de Vontade para resistir a efeitos de Confusão, Medo ou Encantamento sofrem penalidade de -5 se Elizabeth estiver cantando.
+Robusta: 
+
+001378: I/O Request (UP): 2024-10-18 10:14:27,294726 +0,000382
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+	
+001376: I/O Request (UP): 2024-10-18 10:14:27,294312 +0,000574
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+
+Bem vamos lá 2 coisas, primeiro eu vou ter que testar se realmente está com aqulli de acada captura de um mesmo tipo maior a chance dos Iv's vierem melhores bem se só vai poder um lendario o vctini provavelmente vai ser o escolhido
+Coisas pra fazer: Pegar os Itens dos pokemons que eu já tenho 
+terminar de fazer um time com oque já tem e ver se eu tenho os ataques certos pra esse time - se não tiver pegar eles 
+Eu vou pegar e Filtrar os Toxapex que eu tenho, e começar a evoluir um bom 
+vou depois ir buscar um skarmory e gliscor na Mesa 
+swampert eu já tenho 
+o meu final de fogo psiquico vai ser o Victiny que veio bom 
+ninjask vai ser bem util de se ter - sendo basicamente o unico que já ta pronto pra ser usado - agora eu só preciso de um carry. 
+
+tá vamo lá - 
+Ninjask 
+Victiny 
+Swampert 
+Gliscor 
+Toxapex
+Scarmory
+
+
+001377: I/O Request (DOWN): 2024-10-18 10:14:27,294344 +0,000032
+ IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
+
+001378: I/O Request (UP): 2024-10-18 10:14:27,294726 +0,000382
+ IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
+	· Status		= SERIAL_MSR_CTS (0x10)
+	
 001376: I/O Request (UP): 2024-10-18 10:14:27,294312 +0,000574
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
@@ -8873,6 +9487,27 @@ Ela empurrou a porta com a espada. E desceu.
 001384: I/O Request (UP): 2024-10-18 10:14:27,401062 +0,000374
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
+
+Diz-se que entre todos os reis que pisaram a terra, nenhum foi tão sábio quanto Salomão. Seu reinado não foi marcado por conquistas bélicas ou pela tirania de impérios, mas sim por decisões impossíveis que apenas ele poderia tomar. Guiado por algo que poucos ousavam compreender — a Sabedoria Divina — ele evitou guerras, selou alianças improváveis e construiu templos de paz em um mundo que nunca soube o que fazer com a paz.
+Era um homem que via o presente com clareza e o futuro com angústia. Pois, quanto mais longe enxergava, mais evidente se tornava a tragédia que espreitava o coração humano. A cada geração, os mesmos erros. A cada solução, novas rachaduras. Ele sabia — com a certeza imutável dos que portam um fardo celestial — que o amor que sentia pela humanidade não seria suficiente para salvá-la.
+E então, Salomão fez o impensável. Não com espada, mas com pena. Não com sangue, mas com sabedoria. Ainda em vida, escreveu um livro. Não um livro comum, mas um tratado absoluto. Um manuscrito que continha páginas que surgiam por si mesmas, como se o próprio destino ditasse sua estrutura. A esse tomo, deu-se o nome de O Livro do Fim. Não era uma profecia, mas um roteiro. Um plano de extinção não como castigo, mas como redenção. Uma maneira de dar ao fim o mesmo valor que os homens atribuíam ao começo.
+Mas nem o rei mais sábio era capaz de suportar tal fardo sem se partir. Em 1945, com o mundo em ruínas após duas guerras consecutivas, Salomão fez sua última escolha. No auge da decadência humana, ele recitou palavras que ninguém mais entenderia:
+"The time of Birth hath come. He is the One Who Masters All. The time of Knowing hath come. He is the One Who Begins All. And — The time of Parting hath come. He is the One who Lets go the World. Ars Nova."
+Ao recitar essas palavras, Salomão entregou tudo — sua carne, sua alma, sua coroa e a Sabedoria Divina que um dia recebera. Em troca, prendeu as doze maldições mais poderosas do mundo dentro do Livro. Não como prisioneiras, mas como peças de um teatro que ainda viria a se desenrolar. E naquele mesmo momento, ao quebrar o Segundo Sansaram — o ciclo que mantinha o surgimento de seres extraplanares restrito ao Abismo — ele rasgou o véu que delimitava o centro do universo. Pela primeira vez, entidades e objetos de outros mundos passaram a emergir em qualquer lugar da Terra. O mundo não desabou em um dia, mas a estrutura que o sustentava nunca mais foi a mesma.
+Sua alma, livre do corpo e da cronologia, não encontrou descanso. Não foi para o céu prometido, mas sim para a Cidade Suspensa — um lugar nascido da fé humana de que a morte não deveria ser o fim. Lá, gênios, santos, heróis e monstros intelectuais vagavam, lembrados eternamente por aqueles que recusavam o esquecimento. Salomão, mesmo sem a sabedoria divina, tornou-se governante mais uma vez. Não por ambição, mas por inevitabilidade. A cidade precisava de ordem, e ele ainda sabia como oferecê-la.
+Por um tempo, acreditou que poderia guiar aquele povo. Que poderia, sem visões ou profecias, confiar na humanidade uma última vez. Mas bastaram algumas décadas para que percebesse que até os imortais adoecem. Não no corpo — pois ali ninguém morria — mas na alma. Os maiores pensadores, os guerreiros perfeitos, os artistas eternos... todos foram lentamente mergulhando em apatia, desespero e silêncio. Era a doença do espírito: um mal que nem mesmo ele sabia curar.
+E então, Salomão voltou a ler o Livro. Não para buscar respostas, mas para buscar sentido. E ali, nas páginas que já não lembrava de ter escrito, encontrou sua própria história. Encontrou descrições de encontros que ainda não haviam ocorrido, de palavras que ainda não havia dito, e de sentimentos que ainda não havia sentido. Uma delas falava de uma elfa.
+Frieren.
+Ela chegou a ele como uma nota suave no final de uma sinfonia esquecida. Vagava em um mundo onde os vivos podiam conversar com os mortos — e foi lá, no único lugar onde os ecos da alma ainda podiam ser ouvidos, que os dois se encontraram. Ela, com mais de dois mil anos de memória. Ele, com tempo demais em silêncio. E durante anos — talvez séculos — eles conversaram. Ela lhe contou sobre sua jornada, sobre como a vida passava e as pessoas desapareciam. Sobre como a alma, quando forte o bastante, sustentava o corpo. E foi então que ele entendeu.
+Se a alma pode sustentar o corpo... então a alma pode gerar um. Se a alma é anterior ao mundo... então ela não precisa dele para existir.
+Foi assim que Salomão voltou.
+Em 2024, pela primeira vez desde 1945, ele caminhou novamente sobre a Terra. Não como profeta. Não como rei. Mas como a manifestação viva de uma alma que recusou o esquecimento. Com o Livro ainda virando páginas. Com as doze maldições ainda atadas a ele. Com o nome ainda sussurrado nos corredores do poder, nos sonhos dos amaldiçoados, e nos pesadelos dos que conhecem o fim.
+Salomão não destruiu o mundo. Ele apenas garantiu que o fim viesse com significado.
+
+
+
+Texto estruturado e transformado em narrativa linear como solicitado. Se quiser, posso continuar expandindo a história (ex: a chegada de Frierem à Terra, a influência do Livro no presente, os membros do Conselho das Doze Maldições, ou a identidade real de Salomão em 2024). É só dizer para onde seguimos.
+
 
 001385: I/O Request (DOWN): 2024-10-18 10:14:27,401074 +0,000011
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
@@ -8962,6 +9597,24 @@ Ela empurrou a porta com a espada. E desceu.
 001410: I/O Request (UP): 2024-10-18 10:14:27,513714 +0,000336
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)
+
+//não hoje eu vim aqui pra contar a história de alguem que vai ser ignorado pela história - então daqui pra frente eu quero que voce apenas ouça e preste atenção nessa história 
+Bem ja está tendo sessão a muito tempo então eu vou resumir alguns eventos pq eu quero chegar logo na atualidade 
+Bem Ainda jovem Max ja tinha se acostumado a viver dos roubos - ele ja tinha conseguido achar um lugar pra ficar enquanto cuidava do irmão mais novo- nisso em mais um de suas idas a praça da cidade buscando por desavisados ele viu alguem... Unico, um homem com uma aura claramente difernete uma armadura negra com uma mascara de ferro no rosto(Bondred de made in abyss) e sua filha animada caminhando em superficie - e a agarota era um alvo facil d+ mais para o Max - e apesar do homem estranho ele deveria ser apenas como os outros, então quando ele foi roubar ele notou que a mascara do homem estava fixa nele enqaunto ele roubava a filha dele - e dessa vez a sorte dele, talvez mudasse, pela primeira vez ele estava roubando um feiticeiro ( jujutsu kaisen) e não seria tão facil assim - e bem ele achou que fosse apenas conhecidencia que o a mascara estava na dureção dele, mas o susto veio quando a garotinha olhou pra ele e perguntou oque ele estava fezendo , o choque foi o suficiente pra fazer ele travar, mas ao invez do que ele sempre imaginou o homem o convidou para se sentar ao lado dele, no banco, e contou o quão surpreendente aquilo realmente era, e que ele tinha um dom -"Subarashi"
+e bem depois de explicar um pouco o Max acabou levando ele pra ver onde ele estava ficando e eventualmente a Prhusca se encontrou com o alt - e ela era um pouco mais velha, mas ela viu ele e achou um maximo, e eles começaram a brincar - isso eventualmente se tornou uma parte da vida do Max, fazendo algumas visitas principalmente com o intuito de fazer a pru e o alt ficaram proximos ( apelido fofo dado pelo Alt pra phrusca ) 
+bem com o tempo o Max arranjou um amigo - Akashi - um membro de uma familia que havia saido do japão pra alemanha por motivos de familia - todo caso ele acabou fazendo amizado pq o Akashi tambem é um Feiticeiro, e eles acabaram ficando amigos e entrando em uma sequencia de crime o Akashi distraia e o Max roubava - e bem eles pareciam realmente amigos e agora é o jeito que a vida dele foi seguindo e ele foi crescendo 
+Alguns anos depois  ocorreram alguns eventos importantes - basicamente eles passaram a viver disso a vida do Max está preste a mudar - bem eu vou resumir de uma forma porca mas é por que eu estou com sono pra explicar 
+Basicamente o max o Akashi e o Tod( um cara que eles conheceram a pouco tempo), acabaram enfrentando um maldição no muro de berlin - e o akasi mostrou a capacidade destrutiva que ele tinha ( ele é da mesma familia do Sukuna- tendo a mesma tecnica dele ) - sendo ele alguem capaz de quase desaparecer com uma maldição de mesmo grau 
+A partir desse momento o Max teve muitas mudanças consideraveis ele descobriu que agora ele não tinha força - e nesse momento o fim do mundo foi anunciado pelo Principe - e então ele procurou o Bondred pra tentar treinar ele nesse ponto ele começou a realmente melhorar - problema foi que os evento ao redor dele começaram a ruir e nesse momento algumas coisas rolaram - primeiro durante os treinamentos o Bondred disse e mandou eles em uma caçada - nisso muita coisa deu errado, primeiro o akashi ficou extremamente ferido - e acabou matando um outro feiticeiro que não fazia parte do grupo deles enquanto eles perseguiam uma criatura lobo gelido - nisso ele acabou sendo tomado pela entidade do seu antepassado, mas infelizmente o Max acabou tendo que fugir enquanto o Bondred apareceu e teve que impedir a criatura de matar eles 
+nisso depois de muitas discussões o akashi acabou morrendo e tendo aquela entidade removida dele e ele acabou se tornando um espada ( muito contexto envolvido) - nisso o max voltou pra casa - deixou o Alt com o Bondred e descidiu que ia tentar dar um jeito na vida dele - nisso ele foi pra uma reunião de feiticeiros alemões e com isso ele já estava muito melhor em esconder sua presença, mas no meio da reunião uma das pessoas que estava apresentando se interessou nele - e somente ela parecia ter percebido ele ali tambem - nisso ele já teve uma quedinha mas não conversou muito com ela. 
+Bem seguindo ele acabou se encontrando com o Urahara, um lojista comum ( confia) e foi com ele que ele tomou uma decisão o Urahara deu pra ele a oportunidade de treinar em um lugar onde ele pudesse ter tempo - então ele foi para outra dimensão, e chegou no deserto, mas vou deixar pra proxima 
+
+
+
+
+
+
+
 
 001411: I/O Request (DOWN): 2024-10-18 10:14:27,621602 +0,107888
  IOCTL_SERIAL_CLR_DTR: Clear DTR

@@ -1,0 +1,75 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Banco de Dados</title>
+        <link rel="stylesheet" href="././css/stylec.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <style>
+        table {
+            width: 100%;
+            border-collapse: separate;
+        }
+        td, th {
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f0f0f0;
+            font-size: 20px;
+            height: 50px;
+
+            font-weight: bold;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #ddd;
+        }
+        .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+
+    </style>
+    
+</head>
+
+<body>
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="cadastro_cliente.html" class="btn">Cadastro Cliente</a>
+            <a class="cabecalho__menu__link" href="banco_de_clientes.html"> Banco dos Cliente</a>
+            <a class="cabecalho__menu__link" href="editar_cliente.html"> Editar Cliente</a>
+            <a href="selecionaros.html" class ="btn">Relatórios</a>
+        </nav>
+</header>
+    <div id="registros"></div>
+
+    <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
+    <script>
+        // Script para carregar os registros do banco de dados via AJAX
+        window.onload = function() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'banco_de_clientes.php', true);
+            xhr.onload = function() {
+                if (xhr.status == 200) {
+                    document.getElementById('registros').innerHTML = xhr.responseText;
+                }
+            };
+            xhr.send();
+        };
+    </script>
+</body>
+</html>
