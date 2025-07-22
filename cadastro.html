@@ -85,7 +85,20 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
   background-color: #fff; /* se estiver em tema escuro, pode mudar */
   color: #000;
 }
-
+                .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+h1 {
+    position: sticky;
+    top: 60px;
+    background-color: white;
+    z-index: 900;
+    padding: 10px 0;
+}
 #clientDropdown,
 #materialDropdown {
   margin-top: 5px;

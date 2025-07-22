@@ -31,37 +31,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
             background-color: white;
             z-index: 900;
         }
-.cabecalho {
-    position: fixed;
+                .cabecalho {
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    background-color: #111;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+h1 {
+    position: sticky;
+    top: 60px;
+    background-color: white;
+    z-index: 900;
     padding: 10px 0;
-}
-
-.cabecalho__menu {
-    display: flex;
-    gap: 20px;
-}
-.cabecalho__titulo {
-    display: flex;
-    gap: 20px;
-}
-
-.cabecalho__menu__link {
-    color: #cceeff;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.cabecalho__menu__link:hover {
-    color: #fff;
-    text-decoration: underline;
 }
 
 /* Barra de pesquisa fixa */
@@ -125,13 +107,13 @@ thead h1 {
 </head>
 <body>
 
-<h1 class="titulo">Banco de Materiais</h1>
+<h1 class="titulo">Banco de Clientes</h1>
 
 
     <!-- Barra de busca -->
     <form class="barra-pesquisa-minimalista" onsubmit="return false;">
         <span class="icone-lupa">🔍</span>
-        <input type="text" id="filtro" placeholder="Buscar amostra...">
+        <input type="text" id="filtro" placeholder="Buscar cliente...">
     </form>
 
 <?php

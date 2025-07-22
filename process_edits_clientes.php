@@ -33,7 +33,7 @@ $data = [
 $allowedFields = [
     'COD_CLIENTE', 'Endereco','versao',
     'COD', 'TELEFONE_1', 'TELEFONE_2',
-
+    'TELEFONE_3',
     'TELEFONE_4', 'CNPJ', 'IE', 'EMAIL',
     'END_EMPRESA', 'END_CORRESPONDENCIA'
    

@@ -40,7 +40,6 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     z-index: 1000; /* Para manter-se acima dos outros elementos */
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
 }
-
     </style>
     
 </head>
@@ -49,27 +48,43 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <header class="cabecalho">
         <nav class="cabecalho__menu">
             <a class="cabecalho__menu__link" href="index.html">Home</a>
-            <a class="cabecalho__menu__link" href="cadastro_cliente.html" class="btn">Cadastro Cliente</a>
+            <a class="cabecalho__menu__link" href="cadastro.html" >Cadastro Cliente</a>
             <a class="cabecalho__menu__link" href="banco_de_clientes.html"> Banco dos Cliente</a>
             <a class="cabecalho__menu__link" href="editar_cliente.html"> Editar Cliente</a>
-            <a href="selecionaros.html" class ="btn">Relatórios</a>
+            <a class="cabecalho__menu__link" href="selecionaros.html" class ="btn">Relatórios</a>
         </nav>
 </header>
     <div id="registros"></div>
 
     <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
     <script>
-        // Script para carregar os registros do banco de dados via AJAX
-        window.onload = function() {
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', 'banco_de_clientes.php', true);
-            xhr.onload = function() {
-                if (xhr.status == 200) {
-                    document.getElementById('registros').innerHTML = xhr.responseText;
+    function carregarTabela() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'banco_de_clientes.php', true);
+        xhr.onload = function () {
+            if (xhr.status == 200) {
+                document.getElementById('registros').innerHTML = xhr.responseText;
+                
+                // Ativar filtro após o conteúdo ser carregado
+                const filtro = document.getElementById('filtro');
+                if (filtro) {
+                    filtro.addEventListener('keyup', function () {
+                        const valor = this.value.toUpperCase();
+                        const linhas = document.querySelectorAll('#tabela tr:not(:first-child)');
+                        linhas.forEach(function (linha) {
+                            const texto = linha.textContent.toUpperCase();
+                            linha.style.display = texto.includes(valor) ? '' : 'none';
+                        });
+                    });
                 }
-            };
-            xhr.send();
+            }
         };
-    </script>
+        xhr.send();
+    }
+
+    // Carrega ao iniciar
+    window.onload = carregarTabela;
+</script>
+
 </body>
 </html>
