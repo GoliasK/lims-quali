@@ -73,12 +73,23 @@ if ($gonn->connect_error) {
 }
 
 // Segunda consulta para buscar o endereço do cliente usando o cliente_id
-$stmt2 = $gonn->prepare("SELECT EMAIL FROM clientes WHERE COD = ? LIMIT 1");
-$stmt2->bind_param("i", $cliente_id);
-$stmt2->execute();
-$stmt2->bind_result($endereco);
-$stmt2->fetch();
-$stmt2->close();
+   $stmt2 = $gonn->prepare("
+        SELECT * FROM clientes 
+        WHERE COD_CLIENTE = ? 
+          AND versao = (
+              SELECT MAX(versao) FROM clientes WHERE COD_CLIENTE = ?
+          )
+    ");
+    $stmt2->bind_param("ss", $cliente_id, $cliente_id);
+
+    $stmt2->execute();
+    $result = $stmt2->get_result();
+if ($result && $result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    $endereco = $row['END_EMPRESA'];
+} else {
+    $endereco = "Endereço não encontrado";
+    }
 
 // Armazenar os dados na sessão
 $_SESSION['id'] = $id;
@@ -90,11 +101,9 @@ $_SESSION['material'] = $material;
 $_SESSION['cliente_id'] = $cliente_id;
 $_SESSION['data_entrada'] = $data_entrada;
 $_SESSION['data_prevista'] = $data_prevista;
-$_SESSION['EMAIL'] = $endereco;
+$_SESSION['END_EMPRESA'] = $endereco;
 
-echo "Endereço " . $endereco;
-
-
+echo " Esse é o endereço   " . $_SESSION['END_EMPRESA'];
 // COD_CLIENTE
 // Endereco
 // versao

@@ -44,7 +44,12 @@ foreach ($allowedFields as $field) {
     $data[$field] = trim($_POST[$field]);
 }
 
-
+$versao = $data['versao'];
+if ($versao == 0) {// Versão 0
+    $versao = 1; // Definindo a versão como 1
+} else {
+    $versao = $data['versao']+0.1; // Mantendo a versão original
+}
 
 
 require_once "conectorC.php";$stmt = $conn->prepare("
