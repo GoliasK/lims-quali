@@ -2,11 +2,11 @@
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 session_start();
-$requiredFields = ['COD_CLIENTE', 'versao', 'Endereco','versao',
-    'COD', 'CNPJ',
-    'IE', 'EMAIL', 'END_EMPRESA', 
-    'END_CORRESPONDENCIA'
+$requiredFields = [
+     'END_EMPRESA'
+    
 ];
+
 foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
         echo "Error: Required field '$field' is missing.";
@@ -28,8 +28,9 @@ $data = [
         'END_CORRESPONDENCIA' => null
         
         
-       
 ];
+
+
 $allowedFields = [
     'COD_CLIENTE', 'Endereco','versao',
     'COD', 'TELEFONE_1', 'TELEFONE_2',
@@ -39,30 +40,13 @@ $allowedFields = [
    
 
 ];
-if (!isset($_POST['versao']) || !is_numeric($_POST['versao'])) {
-    echo "Error: Invalid or missing 'versao' field.";
-    exit();
-}
-
 foreach ($allowedFields as $field) {
-    if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
-        echo "Error: Required field '$field' is missing.";
-        exit();
-    }
-}
-// Incrementa a versão em 0.01
-// Isso garante que a versão seja sempre um número decimal
-if (!isset($_POST['versao']) || !is_numeric($_POST['versao'])) {
-    echo "Error: Invalid or missing 'versao' field.";
-    exit();
+    $data[$field] = trim($_POST[$field]);
 }
 
-$versao = isset($_POST['versao']) ? ($_POST['versao'] + 0.01) : ($_POST['versao'] + 0.01);
-foreach ($_POST as $key => $value) {
-    if (in_array($key, $allowedFields)) {
-        $data[$key] = trim($value);
-        }
-}
+
+
+
 require_once "conectorC.php";$stmt = $conn->prepare("
     UPDATE clientes SET
         versao = ?,
@@ -99,3 +83,5 @@ exit();
 $stmt->close();
 $conn->close();
 ?>
+
+

@@ -7056,6 +7056,86 @@ Ao final, o trono explode em dano massivo em área.
 001319: I/O Request (DOWN): 2024-10-18 10:14:26,969486 +0,000010
  IOCTL: IOCTL_SERIAL_GET_MODEMSTATUS
 
+Habilidades de Cubos — Ativas
+🔹 Nível 1 – Cortina Prismática
+Tipo: Ativa
+Jin ordena que um cubo emita uma luz opaca e prismática. Essa luz desfoca a visão dos inimigos, impondo Desvantagem em ataques à distância feitos através dele até o próximo turno.
+
+"Às vezes a melhor defesa é ser esquecido por um instante."
+
+🔹 Nível 2 – Fragmentação Direcionada
+Tipo: Ativa
+Jin desfaz um cubo em fragmentos e lança em linha reta. Cada inimigo na linha sofre 3d6 de dano cortante. Se atingir pelo menos dois alvos, Jin gera 1 cubo extra no final do turno.
+
+"Você me cercou, mas esqueceu que as peças são minhas."
+
+🔹 Nível 3 – Condensar: Prisão Temporal
+Tipo: Ativa
+Jin condensa 6 cubos em volta de um alvo e os prende numa pequena prisão hexagonal. O inimigo deve fazer um teste de Resistência (CD = 10 + Maestria + Modificador) ou ficar Paralisado até o final do próximo turno.
+10 + 8 + 4  + 1 + 4 
+"Nem toda prisão tem grades. Às vezes, é só a sua própria hesitação."
+
+ Habilidades Narrativas — Passivas
+🔹 Nível 0 – Cubo Inicial
+Tipo: Passiva
+Jin começa a batalha com 2 cubos.
+
+(base do estilo dele, mas com impacto narrativo: ele está sempre preparado)
+
+🔹 Nível 3 – Geometria Tática
+Tipo: Passiva
+Sempre que Jin usar cubos para formar uma estrutura defensiva, ele recebe +7 de bônus em testes de Acerto(Feitiçaria) enquanto as estruturas estiverem em campo .
+
+"O mundo tem formas. Eu apenas as reposiciono."
+
+🔹 Nível 2 – Alma Silenciosa
+Tipo: Passiva
+Enquanto Jin tiver pelo menos 1 cubo em campo, inimigos a até 3 metros sofrem Desvantagem em testes de Intuição contra ele.
+
+"O silêncio também é uma armadilha. Eu só aprendi a não gritar."
+
+🔹 Nível 3 – Resíduo Dimensional
+Tipo: Passiva
+Quando Jin teleporta ou troca de lugar com um cubo, ele deixa para trás um “resíduo” ilusório que pode enganar o próximo ataque contra ele (50% de chance de errar o alvo até o fim do turno).
+
+"O mundo já tentou me apagar. Agora é minha vez de confundir o mundo."
+
+ Habilidades Misturadas — Ativo/Passivo
+🔹 Nível 1 – Eco Modular
+Tipo: Mista
+Toda vez que Jin usa uma habilidade que consome cubos, ele gera 1 cubo no final do turno se restarem 0 cubos no campo.
+
+"O fim de uma jogada é o início da próxima."
+
+🔹 Nível 2 – Colapso Inverso
+Tipo: Ativa
+Jin colapsa 3 cubos em si mesmo, curando-se em 2d8 + Maestria e ficando envolto por fragmentos giratórios que concedem +2 CA até o próximo turno.
+
+"Eu aprendi a reconstruir usando as partes quebradas."
+
+🔹 Nível 3 – Convergência das Memórias
+Tipo: Mista
+Ao atingir 0 cubos no campo, Jin pode declarar “Memória Convergente”. No próximo turno, ele age duas vezes, mas não pode usar essa habilidade novamente até um descanso longo.
+
+"Todas as batalhas passadas ecoam em mim. E por um instante… eu sou todas as versões que sobreviveram."
+
+
+ Geometria de uma Promessa (Técnica "Conjunta": Jin + Dehya)
+Tipo: Passiva
+Efeito: Sempre que Dehya estiver a até 6 metros de Jin, ambos recebem +2 em testes de resistência.
+Além disso, se um deles cair inconsciente, o outro recebe imediatamente +2 em todos os testes até o fim do combate.
+
+Nível 3 – Arquitetura do Sacrifício (Passiva)
+Tipo: Passiva
+Requisito: Jin deve ter pelo menos 2 cubos ativos em campo.
+
+Sempre que à estrutura unica de Jin estiver com menos de metade da vida, ele pode sacrificar instantaneamente uma quantidade de cubus igual a metade da maestria  para restaurar a vida da estrutura danificada (mesmo que esteja longe).
+
+Esse efeito só pode ocorrer uma vez por turno, e não pode ser usado na mesma estrutura mais de uma vez por combate.
+
+Além disso, se três ou mais cubos forem sacrificados dessa forma em um mesmo combate, a estrutura passa a ter uma resistencia que condiza com a situação.
+
+
 001320: I/O Request (UP): 2024-10-18 10:14:26,969706 +0,000219
  IOCTL_SERIAL_GET_MODEMSTATUS: Get modem status
 	· Status		= SERIAL_MSR_CTS (0x10)

@@ -31,7 +31,7 @@ echo <<<HTML
             background-color: white;
             z-index: 900;
         }
-                .cabecalho {
+        .cabecalho {
     position: sticky;
     top: 0;
     background-color: white; /* Fundo branco para não ficar transparente */
@@ -115,67 +115,60 @@ thead h1 {
     </nav>
 </header>
 HTML;
-require_once "conectorC.php";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $cliente_id = $_POST['cliente_id'] ?? '';
-    echo "esse é o cliente_id: " . $cliente_id . "<br><br>";
-}
+// Processamento
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["cliente_id"]) && !empty($_POST["cliente_id"])) {
+    $cod_cliente = trim($_POST["cliente_id"]);
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_POST["cliente_id"]) && !empty($_POST["cliente_id"])) {
-        
-        // Atribuindo o valor corretamente
-        $cod_cliente = $_POST["cliente_id"];
+    $stmt = $conn->prepare("
+        SELECT * FROM clientes 
+        WHERE COD_CLIENTE = ? 
+          AND versao = (
+              SELECT MAX(versao) FROM clientes WHERE COD_CLIENTE = ?
+          )
+    ");
+    $stmt->bind_param("ss", $cod_cliente, $cod_cliente);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-        $stmt = $conn->prepare("
-            SELECT * FROM clientes 
-            WHERE COD_CLIENTE = ? 
-              AND versao = (
-                  SELECT MAX(versao) FROM clientes WHERE COD_CLIENTE = ?
-              )
-        ");
-        $stmt->bind_param("ss", $cod_cliente, $cod_cliente);
-        $stmt->execute();
-        $result = $stmt->get_result();
+    if ($result && $result->num_rows > 0) {
+        $cliente = $result->fetch_assoc();
 
-        if ($result && $result->num_rows > 0) {
-            $cliente = $result->fetch_assoc();
+        echo "<form method='post' action='process_edits_clientes.php'>";
+        echo "<h2>Dados Atuais</h2><table>";
 
-            echo "<form method='post' action='process_edits_clientes.php'>";
-            echo "<div class='tabela-container'>";
-            echo "<h2>Dados do Cliente</h2>";
-            echo "<table><tbody>";
-
-            // Gerando os campos com os dados do cliente
-            echo "<tr><td>COD:</td><td><input type='text' name='COD' value='" . htmlspecialchars($cliente["COD"]) . "'></td></tr>";
-            echo "<tr><td>COD_CLIENTE:</td><td><input type='text' name='COD_CLIENTE' value='" . htmlspecialchars($cliente["COD_CLIENTE"]) . "'></td></tr>";
-            echo "<tr><td>Versão:</td><td><input type='text' name='versao' value='" . htmlspecialchars($cliente["versao"]) . "'></td></tr>";
-            echo "<tr><td>Endereco:</td><td><input type='text' name='Endereco' value='" . htmlspecialchars($cliente["Endereco"]) . "'></td></tr>";
-            echo "<tr><td>TELEFONE_1:</td><td><input type='text' name='TELEFONE_1' value='" . htmlspecialchars($cliente["TELEFONE_1"]) . "'></td></tr>";
-            echo "<tr><td>TELEFONE_2:</td><td><input type='text' name='TELEFONE_2' value='" . htmlspecialchars($cliente["TELEFONE_2"]) . "'></td></tr>";
-            echo "<tr><td>TELEFONE_3:</td><td><input type='text' name='TELEFONE_3' value='" . htmlspecialchars($cliente["TELEFONE_3"]) . "'></td></tr>";
-            echo "<tr><td>TELEFONE_4:</td><td><input type='text' name='TELEFONE_4' value='" . htmlspecialchars($cliente["TELEFONE_4"]) . "'></td></tr>";
-            echo "<tr><td>CNPJ:</td><td><input type='text' name='CNPJ' value='" . htmlspecialchars($cliente["CNPJ"]) . "'></td></tr>";
-            echo "<tr><td>IE:</td><td><input type='text' name='IE' value='" . htmlspecialchars($cliente["IE"]) . "'></td></tr>";
-            echo "<tr><td>EMAIL:</td><td><input type='text' name='EMAIL' value='" . htmlspecialchars($cliente["EMAIL"]) . "'></td></tr>";
-            echo "<tr><td>END_EMPRESA:</td><td><input type='text' name='END_EMPRESA' value='" . htmlspecialchars($cliente["END_EMPRESA"]) . "'></td></tr>";
-            echo "<tr><td>END_CORRESPONDENCIA:</td><td><input type='text' name='END_CORRESPONDENCIA' value='" . htmlspecialchars($cliente["END_CORRESPONDENCIA"]) . "'></td></tr>";
-
-            echo "</tbody></table>";
-            echo "<input type='submit' value='Salvar Alterações'>";
-            echo "</div>";
-            echo "</form>";
-        } else {
-            echo "<p style='color: red;'>Cliente não encontrado.</p>";
+        foreach ([
+            'COD', 'COD_CLIENTE', 'versao', 'TELEFONE_1', 'TELEFONE_2', 'TELEFONE_3',
+            'TELEFONE_4', 'CNPJ', 'IE', 'EMAIL', 'END_EMPRESA', 'END_CORRESPONDENCIA'
+        ] as $field) {
+            echo "<tr><td><strong>$field:</strong></td><td>" . htmlspecialchars($cliente[$field]) . "</td></tr>";
         }
+$versaoParaEnviar = ($cliente['versao'] == 0) ? 1 : $cliente['versao'];
+echo "<input type='hidden' name='versao' value='" . htmlspecialchars($versaoParaEnviar) . "'>";
 
-        $stmt->close();
-        $conn->close();
+
+        // Campos ocultos
+        echo "<input type='hidden' name='COD_CLIENTE' value='" . htmlspecialchars($cliente['COD_CLIENTE']) . "'>";
+        echo "<input type='hidden' name='Endereco' value='" . htmlspecialchars($cliente['Endereco']) . "'>";
+        // Campos para edição
+        echo "<h2>Editar Dados</h2><table><tbody>";
+        foreach ([
+            'COD', 'TELEFONE_1', 'TELEFONE_2', 'TELEFONE_3', 'TELEFONE_4',
+            'CNPJ', 'IE', 'EMAIL', 'END_EMPRESA', 'END_CORRESPONDENCIA'
+        ] as $field) {
+            echo "<tr><td>$field:</td><td><input type='text' name='$field' value='" . htmlspecialchars($cliente[$field]) . "'></td></tr>";
+        }
+        echo "</tbody></table>";
+
+        echo "<input type='submit' value='Salvar Alterações'>";
+        echo "</form>";
     } else {
-        echo "<p style='color: red;'>Código do cliente não enviado!</p>";
+        echo "<p style='color: red;'>Cliente não encontrado.</p>";
     }
+
+    $stmt->close();
+    $conn->close();
 } else {
-    echo "<p style='color: red;'>Método inválido de requisição.</p>";
+    echo "<p style='color: red;'>Código do cliente não enviado ou método inválido.</p>";
 }
 ?>

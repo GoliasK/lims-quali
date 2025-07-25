@@ -73,7 +73,7 @@ if ($gonn->connect_error) {
 }
 
 // Segunda consulta para buscar o endereço do cliente usando o cliente_id
-$stmt2 = $gonn->prepare("SELECT END_EMPRESA FROM clientes WHERE COD = ? LIMIT 1");
+$stmt2 = $gonn->prepare("SELECT EMAIL FROM clientes WHERE COD = ? LIMIT 1");
 $stmt2->bind_param("i", $cliente_id);
 $stmt2->execute();
 $stmt2->bind_result($endereco);
@@ -82,6 +82,7 @@ $stmt2->close();
 
 // Armazenar os dados na sessão
 $_SESSION['id'] = $id;
+$_SESSION['versao'] = $versao;
 $_SESSION['cliente'] = $cliente;
 $_SESSION['amostra'] = $amostra;
 $_SESSION['fornecedor'] = $fornecedor;
@@ -89,7 +90,24 @@ $_SESSION['material'] = $material;
 $_SESSION['cliente_id'] = $cliente_id;
 $_SESSION['data_entrada'] = $data_entrada;
 $_SESSION['data_prevista'] = $data_prevista;
-$_SESSION['endereço'] = $endereco;
+$_SESSION['EMAIL'] = $endereco;
+
+echo "Endereço " . $endereco;
+
+
+// COD_CLIENTE
+// Endereco
+// versao
+// COD
+// TELEFONE_1
+// TELEFONE_2
+// TELEFONE_3
+// TELEFONE_4
+// CNPJ
+// IE
+// EMAIL
+// END_EMPRESA 
+// END_CORRESPONDENCIA
 
 
 // Definir os tipos de teste em um array

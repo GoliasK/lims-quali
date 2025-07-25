@@ -300,13 +300,13 @@ if ($result && $result->num_rows > 0) {
         <option value="Mateus">Mateus</option>
         <option value="Marcus P">Marcus P</option>
     </select>
-</div>
+</div> 
 </div>
     <h2>Informações do Cliente</h2>    
     <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
     <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
     <p>Nome do Fornecedor: <?php echo htmlspecialchars($_SESSION['fornecedor'] ); ?></p>
-    <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['endereço'] ); ?></label>
+    <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?></label>
     <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
     <h2>Teste Solicitado</h2>  
     <p>Teste(s)/Análise(s) Solicitado(a):  Análise Macrográfica</p>
