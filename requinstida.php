@@ -83,7 +83,7 @@ $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];
 $prioridade4 = $_POST['prioridade4'];
-$endereco    =    $_POST['endereco'];
+$endereco    = $_SESSION['END_EMPRESA'];
 echo $num_relatorio . '<br>';
 echo "Codigo" . $cliente_id . "<br>";
 $estadoSql =1;

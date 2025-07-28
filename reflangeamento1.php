@@ -71,7 +71,7 @@ $prioridade1 = isset($_POST['prioridade1']) ? $_POST['prioridade1'] : '';
 $prioridade2 = isset($_POST['prioridade2']) ? $_POST['prioridade2'] : '';
 $prioridade3 = isset($_POST['prioridade3']) ? $_POST['prioridade3'] : '';
 $prioridade4 = isset($_POST['prioridade4']) ? $_POST['prioridade4'] : '';
-$endereco = isset($_POST['endereco']) ? $_POST['endereco'] : '';
+$endereco = isset($_SESSION['END_EMPRESA']) ? $_SESSION['END_EMPRESA'] : '';
 
 echo $num_relatorio . '<br>';
 echo "conclusao: " . htmlspecialchars($conclusao) . "<br>";
