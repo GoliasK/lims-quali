@@ -299,8 +299,7 @@ if ($result && $result->num_rows > 0) {
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-            <label for="endereco">Endereço:</label>
-            <input type="text" id="endereco" name="endereco" maxlength="196" value="  " required><br>
+            <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?></label>
             <label for="metal_solda">Metal de Solda:</label>
             <input type="text" id="metal_solda" name="metal_solda" maxlength="196" value="  " required><br>
 

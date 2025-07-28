@@ -476,8 +476,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
             <h2>Informações do Cliente</h2>    
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-            <label for="endereso">Endereço:</label>
-            <label for="endereco">Endereço:<?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?><br>
+    <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?></label>
             <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
             <h2>Teste Solicitado</h2>  
             <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Tração</p>

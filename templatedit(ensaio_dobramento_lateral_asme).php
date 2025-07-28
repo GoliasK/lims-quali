@@ -415,8 +415,7 @@ $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
             <p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
             <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
             <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
-            <label for="endereco">Endereço:</label>
-            <label for="endereco">Endereço:<?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?><br>
+            <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?></label>
             <label for="metal_solda">Metal de Solda:</label>
             <input type="text" id="metal_solda" name="metal_solda" maxlength="196"    value="<?php echo $metal_solda ?>" required><br>
 
