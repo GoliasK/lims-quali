@@ -6,38 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulário de Cadastro</title>
     <link rel="stylesheet" href="./css/stylec.css">
- <style>
-  .analise-container {
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    max-width: 1000px;
-    margin: auto;
-    margin-top: 20px;
-  }
+     <style>
+        .tabela-container {
+            display: inline-block;
+            margin-right: 20px; /* Margem entre as tabelas */
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        #clientCode {
+            min-width: 50px;
+        }
+.apresentacao {
+color: rgb(0, 0, 0);
+    background-color: #e8e1e1;
 
-
-.bts {
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px 25px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+} 
+   .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
 }
-
-.bts:hover {
-  background-color: #45a049;
-}
-
 
 
 </style>
 </head>
-    <body>
+    <body class="apresentacao">
         <header class="cabecalho">
             <nav class="cabecalho__menu">
                 <a class="cabecalho__menu__link" href="index.html">Home</a>

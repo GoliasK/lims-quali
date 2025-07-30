@@ -4,36 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teste de Destacar Opções</title>
-    <style>
-        .highlighted-button {
-            background-color: #1b035f; /* Cor de fundo para destacar */
-            border: 1px solid #DAA520;
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-            display: inline-block;
-            margin: 5px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-    </style>
+    <link rel='stylesheet' href='style.css'>
 </head>
 <body>
 <?php
 session_start();
 
+echo "<header class='cabecalho'>";
+            echo "<nav class='cabecalho__menu'>";
+                echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
+                echo "<a class='cabecalho__menu__link' href='cadastro.html'>Cadastro</a>";
+                echo "<a class='cabecalho__menu__link' href='banco-de-dados.html'>Banco de dados</a>";
+                echo "<a class='cabecalho__menu__link' href='editar.html'> Editar Amostras</a>";
+                echo "<a class='cabecalho__menu__link btn' href='selecionaros.html'>Relatórios</a>";
+
+            echo "</nav>";
+echo "</header>";   
 $ordem_servico = $_POST['ordem_servico'];
 $_SESSION['ordem_servico'] = $ordem_servico;
 $servername = "localhost";
@@ -165,7 +151,7 @@ $opcoesDestacadas = [
 ];
 
 echo "<table>";
-echo "<tr><th>Teste</th><th>Estado</th></tr>";
+echo "<tr><th>Lista de testes</th><th>Estado</th></tr>";
 
 foreach ($tiposTeste as $tipoTeste) {
     $sql = "SELECT * FROM {$tipoTeste} WHERE id = '$ordem_servico' AND {$tipoTeste} >= 1 ORDER BY versao DESC LIMIT 1";

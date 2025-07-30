@@ -5,128 +5,35 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <head>
     <title>Registro Geral de Material</title>
     <style>
-        table {
-            width: 100%;
-            border-collapse: separate;
-            
-        }
-         td {
-            flex box-sizing: 1;
-            text-align:  left;
-            font-size: 20px;
-            padding: 8px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-            text-align: center;
-            height: 20px;
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #1e1e1e;
+        color: #eee;
+        font-family: Arial, sans-serif;
+        margin-top: 20px;
+    }
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #444;
+        font-size: 14px;
+    }
+    th {
+        background-color: #535353ff;
+        color:rgb(0, 0, 0);
+        font-weight: bold;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+    tr:nth-child(even) {
+        background-color: #2b2b2b;
+    }
+    tr:hover {
+        background-color: #333;
+    }
 
-        }
-        th {
-            background-color: #f                                                                                                                                             2f2f2;
-            font-size: 20px;
-            font-weight: bold;
-            color: #333; /* cor do texto */
-            background-color: #f0f0f0; /* cor de fundo */
-            padding: 5px;
-            text-align: center;
-            height: 20px;
-       
-    min-width: 30px; /* Largura mínima de 30 pixels */
-    width: auto; /* Define a largura como automática para se ajustar ao conteúdo */
-}
-
-            
-            
-        
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-            
-
-        }
-        tr:hover {
-            background-color: #ddd;
-            
-        }
-                .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
-h1 {
-    position: sticky;
-    top: 60px;
-    background-color: white;
-    z-index: 900;
-    padding: 10px 0;
-}
-.barra-pesquisa-minimalista {
-    position: fixed;
-    top: 70px;
-    right: 20px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    background-color: #1e1e1e;
-    border: 1px solid #444;
-    border-radius: 8px;
-    padding: 6px 10px;
-    width: 240px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-}
-
-.barra-pesquisa-minimalista input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #eee;
-    font-size: 14px;
-    flex-grow: 1;
-    padding-left: 8px;
-}
-
-.barra-pesquisa-minimalista input::placeholder {
-    color: #777;
-}
-
-.barra-pesquisa-minimalista .icone-lupa {
-    color: #aaa;
-    font-size: 16px;
-}
-.barra-pesquisa-minimalista {
-    position: fixed;
-    top: 70px;
-    right: 20px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    background-color: #1e1e1e;
-    border: 1px solid #444;
-    border-radius: 8px;
-    padding: 6px 10px;
-    width: 240px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-}
-
-.barra-pesquisa-minimalista input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #eee;
-    font-size: 14px;
-    flex-grow: 1;
-    padding-left: 8px;
-}
-
-.barra-pesquisa-minimalista input::placeholder {
-    color: #777;
-}
-
-.barra-pesquisa-minimalista .icone-lupa {
-    color: #aaa;
-    font-size: 16px;
-}
 
     </style>
 </head>
@@ -145,7 +52,7 @@ h1 {
             <th>Versão</th>
             <th>C_min</th>
             <th>Mn</th>
-            <th>P</th>
+            <th>P</th>  
             <th>S</th>
             <th>Si</th>
             <th>Cr</th>

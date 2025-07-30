@@ -1,10 +1,17 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
+echo "<head><link rel='stylesheet' href='style.css'></head>";
 
 echo "<header class='cabecalho'>";
-echo     "<nav class='cabecalho__menu'>";
-echo     "<a class='cabecalho__menu__link' href='banco-de-dados.html'> Banco de Dados</a>";
+            echo "<nav class='cabecalho__menu'>";
+                echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
+                echo "<a class='cabecalho__menu__link' href='cadastro.html'>Cadastro</a>";
+                echo "<a class='cabecalho__menu__link' href='banco-de-dados.html'>Banco de dados</a>";
+                echo "<a class='cabecalho__menu__link' href='editar.html'> Editar Amostras</a>";
+                echo "<a class='cabecalho__menu__link' href='selecionaros.html' class ='btn'>Relatórios</a>";
+            echo "</nav>";
+echo "</header>";
 // Inclua o arquivo de conexão com o banco de dados
 require_once "conectorS.php";
 echo "<form method='post' action='process_edits.php'>"; // Adicione um formulário e especifique a ação e o método

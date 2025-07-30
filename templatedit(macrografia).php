@@ -20,7 +20,7 @@ th, td {
 
 
 input[type="number"] {
-    width: 55px; /* Define a largura desejada */
+    width: 80px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
@@ -68,6 +68,7 @@ input[type="text"] {
 .table-container {
     display: flex;
     justify-content: space-between;
+    border: 1px solid #ccc;
     width: 100%;
     margin: 20px auto;
     gap: 20px;
@@ -79,10 +80,12 @@ input[type="text"] {
     white-space: nowrap; /* Garante que o conteúdo fique em uma única linha */
     overflow: hidden;    /* Impede o conteúdo de ultrapassar os limites da célula */
     text-overflow: ellipsis; /* Adiciona "..." caso o texto exceda o espaço */
+    border: 2px solid #ccc;
 }
 
 .tabela_maquina td, .tabela_maquina th {
     word-wrap: normal; /* Impede a quebra automática de palavras */
+   border: 1px solid black;
 }
 
 
@@ -112,11 +115,13 @@ table thead td {
     font-weight: bold;
         text-align: center;
     padding: 10px;
+    border: 1px solid black;
 }
 
 table th, table td {
     border: 1px solid #ddd;
     padding: 8px;
+    border: 1px solid black;
 }
 
 table tr:nth-child(even) {
@@ -153,9 +158,15 @@ select {
     border-radius: 4px;
     border: 1px solid #ccc;
 }
-    </style>
+.apresentacao {
+color: rgb(0, 0, 0);
+    background-color: #e8e1e1;
+
+}
+
+</style>
 </head>
-<body>
+    <body class="apresentacao">
 <?php
 session_start();
 

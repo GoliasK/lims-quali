@@ -73,7 +73,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 .form-group label {
   font-weight: bold;
   margin-bottom: 4px;
-  color: #fff; /* ou #000 dependendo do seu fundo */
+  color: #000000; /* ou #000 dependendo do seu fundo */
 }
 
 .form-group input[type="text"],
@@ -109,7 +109,7 @@ h1 {
   background: #fff;
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05);
   max-width: 1000px;
   margin: 20px auto;
 }
@@ -132,7 +132,7 @@ h1 {
 }
 
 .analise-item label {
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin-bottom: 6px;
   color: #333;
 }
@@ -156,7 +156,7 @@ h1 {
 }
 
 .bts {
-  background-color: #4CAF50;
+  background-color: #4CAF50; 
   color: white;
   padding: 10px 25px;
   font-size: 1rem;
@@ -170,11 +170,15 @@ h1 {
   background-color: #45a049;
 }
 
+.apresentacao {
+color: rgb(0, 0, 0);
+    background-color: #e8e1e1;
 
+}
 
 </style>
 </head>
-    <body>
+    <body class="apresentacao">
         <header class="cabecalho">
             <nav class="cabecalho__menu">
                 <a class="cabecalho__menu__link" href="index.html">Home</a>
@@ -184,7 +188,7 @@ h1 {
                 <a href="selecionaros.html" class ="btn">Relatórios</a>
             </nav>
 </header>
-<main class="apresentacao">
+<main >
     <h2>Upload de Arquivo Excel - Clientes</h2>
     <form action="inserir_bancos.php" method="post" enctype="multipart/form-data">
         Selecione o arquivo Excel:
