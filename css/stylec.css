@@ -60,3 +60,29 @@ body {
     font-size: 24px;
     font-weight: 400;
 }
+    .bts {
+      background-color: #1d3557;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .bts:hover {
+      background-color: #457b9d;
+    }
+    .bts {
+    background-color: #1d3557;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+}

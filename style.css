@@ -61,3 +61,13 @@
     background-color: #c2c2c2;
     color: #000000;
 }
+.bts {
+    background-color: #1d3557;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+}

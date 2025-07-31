@@ -1,7 +1,9 @@
 <!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
-echo "<head><link rel='stylesheet' href='style.css'></head>";
+echo "<head>    <link rel='stylesheet' href='././css/stylec.css'>
+ <link rel='stylesheet' href='style.css'>
+   </head>";
 
 echo "<header class='cabecalho'>";
             echo "<nav class='cabecalho__menu'>";
@@ -290,7 +292,7 @@ WHERE versao = (
     echo "O formulário não foi enviado.";
 }
 echo "<input type='hidden' name='numeroversao' value='" . $numeroversao . "'>"; // Adicione um campo oculto para armazenar a versão atual
-echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
+echo "<td><input class='bts'  type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
 echo "</form>"; 
 echo '<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>'; // Carregar jQuery antes de tudo
 

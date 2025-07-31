@@ -64,7 +64,7 @@ if ($result && $result->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <title>Atualizar Máquinas</title>
-    <style>
+      <style>
 table {
     width: 100%;
     border-collapse: collapse;
@@ -93,8 +93,8 @@ input[type="number"] {
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
     padding: 0; /* Remove o preenchimento interno */
-    background-color: #221d1d; /* Define a cor de fundo */
-    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+    background-color: #8a8a8aff; /* Define a cor de fundo */
+    color: #000000ff; /* Define a cor do texto para ser a mesma do fundo */
 }
 body {
     font-family: Arial, sans-serif;
@@ -115,7 +115,7 @@ table td {
 }
 input[type="text"] {
     width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color:rgb(22, 20, 20); /* Defina a cor de fundo dos campos de entrada */
+    background-color:rgba(174, 174, 174, 1); /* Defina a cor de fundo dos campos de entrada */
     text-align: left; /* Alinha o texto centralmente */
 }
 .titulo-destaque{
@@ -175,7 +175,7 @@ button {
   padding: 10px 20px;   /* Ajusta o espaçamento interno para deixar o botão maior */
  
   float: right;
-  background-color:rgb(22, 20, 20); 
+  background-color:rgba(34, 34, 75, 1); 
 }
 
 

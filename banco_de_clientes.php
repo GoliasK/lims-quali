@@ -4,106 +4,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <html>
 <head>
     <title>Registro Geral de Clientes</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        td, th {
-            font-size: 16px;
-            padding: 6px;
-            border: 1px solid #ccc;
-            text-align: center;
-        }
-        th {
-            background-color: #f0f0f0;
-            color: #333;
-        }
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        tr:hover {
-            background-color: #e2e2e2;
-        }
-        h1 {
-            position: sticky;
-            top: 45px;
-            background-color: white;
-            z-index: 900;
-        }
-                .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
-h1 {
-    position: sticky;
-    top: 60px;
-    background-color: white;
-    z-index: 900;
-    padding: 10px 0;
-}
 
-/* Barra de pesquisa fixa */
-.barra-pesquisa-minimalista {
-    position: fixed;
-    top: 60px;
-    right: 20px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    background-color: #1e1e1e;
-    border: 1px solid #444;
-    border-radius: 8px;
-    padding: 6px 10px;
-    width: 340px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-}
-.barra-pesquisa-minimalista input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: #fff;
-    font-size: 16px;
-    outline: none;
-     width: auto;
-}
-
-thead th {
-    position: sticky;
-    top: 106px; /* valor ajustado conforme seu layout fixo acima */
-    background-color: #222; /* Fundo visível */
-    color: #fff;
-    z-index: 500;
-    width: 200%;    
-}
-thead h1 {
-    position: fixed;
-    top: 75px; /* valor ajustado conforme seu layout fixo acima */
-    background-color: #222; /* Fundo visível */
-    color: #fff;
-    z-index: 500;
-    width: 200%;      
-}
-.titulo {
-    width: 130%;
-    margin: 0;
-    padding: 15px 30px;
-    background-color: #1e1e1e; /* ou a cor que você quiser */
-    color: white;
-    font-size: 24px;
-    text-align: left; /* Alinha o texto à esquerda */
-    position: sticky;
-    top: 49px; /* Ajuste conforme o tamanho do menu fixo */
-    z-index: 900;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-
-
-    </style>
 </head>
 <body>
 
@@ -117,9 +18,6 @@ thead h1 {
     </form>
 
 <?php
-echo '<br>';
-echo '<br>';
-echo '<br>';
 echo '<table id="tabela">';
 echo '<thead><tr>
     <th>COD_CLIENTE</th>

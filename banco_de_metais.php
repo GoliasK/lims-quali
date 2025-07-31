@@ -45,8 +45,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 </form>
 
     <table id="tabela">
-        <tr>
-            <th>Amostra</th>
+        <thead><tr>
+    <th>Amostra</th>
             <th>Fornecedor</th>
             <th>Id</th>
             <th>Versão</th>
@@ -99,7 +99,7 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 
             <th>Camada_End</th>
 
-        </tr>
+        </tr></thead>
 
         <?php
         // Conexão com o banco de dados

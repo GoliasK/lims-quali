@@ -19,15 +19,14 @@ th, td {
     height: 30px;
 }
 
-
 input[type="number"] {
     width: 80px; /* Define a largura desejada */
     height: 22px; /* Define a altura desejada */
     border: none; /* Remove a borda */
     text-align: center; /* Centraliza o texto horizontalmente */
     padding: 0; /* Remove o preenchimento interno */
-    background-color: #221d1d; /* Define a cor de fundo */
-    color: #1f1d1d; /* Define a cor do texto para ser a mesma do fundo */
+    background-color: #706a94ff; /* Define a cor de fundo */
+    color: #000000ff; /* Define a cor do texto para ser a mesma do fundo */
 }
 body {
     font-family: Arial, sans-serif;

@@ -7,24 +7,57 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <meta content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BANCO DE SOLDA</title>
-    <link rel="stylesheet" href="././css/stylec.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-            .tabela-container{
-                display: inline-block;
-                margin-right: 20px; /* Margem entre as tabelas*/
-            }
-            .input-group{
-                display: flex;
-                align-items: center;
-            }
-           #clientCode {
-               min-width: 50px;
-           }
+        <link rel='stylesheet' href='style.css'>
+        <link rel="stylesheet" href="././css/stylec.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <style>
+        table {
+            width: 100%;
+            border-collapse: separate;
+            color: #000000;
+        }
+        td, th {
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            color: #000000;
+        }
+        th {
+            background-color: #f0f0f0;
+            font-size: 20px;
+            height: 50px;
 
-.barra-pesquisa-minimalista {
+            font-weight: bold;
+            color: #000000;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #ddd;
+        }
+        .cabecalho {
+            position: sticky;
+            top: 0;
+            background-color: white; /* Fundo branco para não ficar transparente */
+            z-index: 1000; /* Para manter-se acima dos outros elementos */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+        }
+        .apresentacao {
+            color: rgb(0, 0, 0);
+            background-color: #e8e1e1;
+        }
+        h1 {
+            position: sticky;
+            top: 60px;
+            background-color: white;
+            z-index: 900;
+            padding: 10px 0;
+        }
+        
+  .barra-pesquisa-minimalista {
     position: fixed;
-    top: 60px;
+    top: 70px;
     right: 20px;
     z-index: 1000;
     display: flex;
@@ -35,10 +68,9 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     padding: 6px 10px;
     width: 240px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    font-family: Arial, sans-serif;
-}
+  }
 
-.barra-pesquisa-minimalista input {
+  .barra-pesquisa-minimalista input {
     background: transparent;
     border: none;
     outline: none;
@@ -46,28 +78,16 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     font-size: 14px;
     flex-grow: 1;
     padding-left: 8px;
-}
+  }
 
-.barra-pesquisa-minimalista input::placeholder {
+  .barra-pesquisa-minimalista input::placeholder {
     color: #777;
-}
+  }
 
-.barra-pesquisa-minimalista .icone-lupa {
+  .barra-pesquisa-minimalista .icone-lupa {
     color: #aaa;
     font-size: 16px;
-}
-           .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
-.apresentacao {
-color: rgb(0, 0, 0);
-    background-color: #e8e1e1;
-
-}
+  }
 
 </style>
 </head>

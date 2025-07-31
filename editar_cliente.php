@@ -4,6 +4,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 require_once "conectorC.php";
 
 echo <<<HTML
+  <link rel="stylesheet" href="././css/stylec.css"> 
+   <link rel='stylesheet' href='style.css'> 
     <style>
         table {
             width: 100%;
@@ -100,11 +102,20 @@ thead h1 {
     z-index: 900;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
+.stunt {
+    position: sticky;
+    top: 100px; /* Ajuste conforme o tamanho do menu fixo */
+    background-color: #1e1e1e; /* ou a cor que você quiser */
+    color: white;
+    font-size: 24px;
+    text-align: left; /* Alinha o texto à esquerda */
+    z-index: 900;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 
-
+}
 
     </style>
-    
+  
 <header class="cabecalho">
     <nav class="cabecalho__menu">
         <a class="cabecalho__menu__link" href="index.html">Home</a>
@@ -135,7 +146,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["cliente_id"]) && !emp
         $cliente = $result->fetch_assoc();
 
         echo "<form method='post' action='process_edits_clientes.php'>";
-        echo "<h2>Dados Atuais</h2><table>";
+        echo "<h2 class'stunt'>Dados Atuais</h2><table>";
 
         foreach ([
             'COD', 'COD_CLIENTE', 'versao', 'TELEFONE_1', 'TELEFONE_2', 'TELEFONE_3',
