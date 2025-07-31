@@ -6,115 +6,111 @@ require_once "conectorC.php";
 echo <<<HTML
   <link rel="stylesheet" href="././css/stylec.css"> 
    <link rel='stylesheet' href='style.css'> 
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        td, th {
-            font-size: 16px;
-            padding: 6px;
-            border: 1px solid #ccc;
-            text-align: center;
-        }
-        th {
-            background-color: #f0f0f0;
-            color: #333;
-        }
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        tr:hover {
-            background-color: #e2e2e2;
-        }
-        h1 {
-            position: sticky;
-            top: 45px;
-            background-color: white;
-            z-index: 900;
-        }
-        .cabecalho {
+   
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
+    padding: 20px;
+  }
+
+  h2 {
+    margin-top: 40px;
+    font-size: 22px;
+    color: #333;
+    border-left: 5px solid #0077cc;
+    padding-left: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  td, th {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+
+  tr:hover {
+    background-color: #f0f0f0;
+  }
+
+  strong {
+    font-weight: 600;
+    color: #333;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+  }
+
+  input[type="text"]:focus {
+    border-color: #0077cc;
+    outline: none;
+    background-color: #fff;
+  }
+
+  input[type="submit"] {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #005fa3;
+  }
+
+  .cabecalho {
     position: sticky;
     top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
-h1 {
-    position: sticky;
-    top: 60px;
     background-color: white;
-    z-index: 900;
-    padding: 10px 0;
-}
-
-/* Barra de pesquisa fixa */
-.barra-pesquisa-minimalista {
-    position: fixed;
-    top: 60px;
-    right: 20px;
     z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+  }
+
+  .cabecalho__menu {
     display: flex;
-    align-items: center;
-    background-color: #1e1e1e;
-    border: 1px solid #444;
-    border-radius: 8px;
-    padding: 6px 10px;
-    width: 340px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-}
-.barra-pesquisa-minimalista input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: #fff;
-    font-size: 16px;
-    outline: none;
-     width: auto;
-}
+    justify-content: center;
+    gap: 20px;
+  }
 
-thead th {
-    position: sticky;
-    top: 106px; /* valor ajustado conforme seu layout fixo acima */
-    background-color: #222; /* Fundo visível */
-    color: #fff;
-    z-index: 500;
-    width: 200%;    
-}
-thead h1 {
-    position: fixed;
-    top: 75px; /* valor ajustado conforme seu layout fixo acima */
-    background-color: #222; /* Fundo visível */
-    color: #fff;
-    z-index: 500;
-    width: 200%;      
-}
-.titulo {
-    width: 130%;
-    margin: 0;
-    padding: 15px 30px;
-    background-color: #1e1e1e; /* ou a cor que você quiser */
-    color: white;
-    font-size: 24px;
-    text-align: left; /* Alinha o texto à esquerda */
-    position: sticky;
-    top: 49px; /* Ajuste conforme o tamanho do menu fixo */
-    z-index: 900;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-.stunt {
-    position: sticky;
-    top: 100px; /* Ajuste conforme o tamanho do menu fixo */
-    background-color: #1e1e1e; /* ou a cor que você quiser */
-    color: white;
-    font-size: 24px;
-    text-align: left; /* Alinha o texto à esquerda */
-    z-index: 900;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  .cabecalho__menu__link {
+    text-decoration: none;
+    color: #0077cc;
+    font-weight: bold;
+    padding: 8px 12px;
+  }
 
-}
-
-    </style>
+  .cabecalho__menu__link:hover {
+    background-color: #e9f3fc;
+    border-radius: 4px;
+  }
+</style>
   
 <header class="cabecalho">
     <nav class="cabecalho__menu">
@@ -168,7 +164,7 @@ echo "<input type='hidden' name='versao' value='" . htmlspecialchars($versaoPara
             'CNPJ', 'IE', 'EMAIL', 'END_EMPRESA', 'END_CORRESPONDENCIA'
         ] as $field) {
             echo "<tr><td>$field:</td><td><input type='text' name='$field' value='" . htmlspecialchars($cliente[$field]) . "'></td></tr>";
-        }
+        } echo "<h2>Editar Dados</h2><table><tbody>";
         echo "</tbody></table>";
 
         echo "<input type='submit' value='Salvar Alterações'>";

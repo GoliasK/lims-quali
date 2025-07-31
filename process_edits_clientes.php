@@ -84,9 +84,11 @@ if( $result===true){
 if ($result === false) {          
     die("Error in executing the statement: " . $stmt->error);
 }
-exit();
+
+ header( 'Location: cadastro.html?success=1' );
 $stmt->close();
 $conn->close();
+exit();
 ?>
 
 
