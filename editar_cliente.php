@@ -84,32 +84,6 @@ echo <<<HTML
     background-color: #005fa3;
   }
 
-  .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white;
-    z-index: 1000;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 10px 0;
-  }
-
-  .cabecalho__menu {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  .cabecalho__menu__link {
-    text-decoration: none;
-    color: #0077cc;
-    font-weight: bold;
-    padding: 8px 12px;
-  }
-
-  .cabecalho__menu__link:hover {
-    background-color: #e9f3fc;
-    border-radius: 4px;
-  }
 </style>
   
 <header class="cabecalho">

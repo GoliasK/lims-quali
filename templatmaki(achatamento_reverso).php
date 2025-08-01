@@ -223,6 +223,81 @@ table td[colspan] {
     font-size: 18px;
     font-weight: bold;
 }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
+    padding: 20px;
+  }
+
+  h2 {
+    margin-top: 40px;
+    font-size: 22px;
+    color: #333;
+    border-left: 5px solid #0077cc;
+    padding-left: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  td, th {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+
+  tr:hover {
+    background-color: #f0f0f0;
+  }
+
+  strong {
+    font-weight: 600;
+    color: #333;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+  }
+
+  input[type="text"]:focus {
+    border-color: #0077cc;
+    outline: none;
+    background-color: #fff;
+  }
+
+  input[type="submit"] {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #005fa3;
+  }
 
     </style>
 </head>
@@ -327,7 +402,7 @@ table td[colspan] {
     </form>
 
     <?php
-    // Fecha a conexão
+    // Fecha a conexão 
     $conn->close();
     ?>
 </body>
