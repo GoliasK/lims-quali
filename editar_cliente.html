@@ -11,7 +11,7 @@ apenas eu e o Murrei (minha esquisofrenia), agora apenas o Murrei! -->
     <style>
         .tabela-container {
             display: inline-block;
-            margin-right: 20px; /* Margem entre as tabelas */
+            margin-right: 20px;
         }
         .input-group {
             display: flex;
@@ -19,7 +19,24 @@ apenas eu e o Murrei (minha esquisofrenia), agora apenas o Murrei! -->
         }
         #clientCode {
             min-width: 50px;
+            font-weight: bold;
+            margin-top: 5px;
         }
+    .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+
+h1 {
+    position: sticky;
+    top: 60px;
+    background-color: white;
+    z-index: 900;
+    padding: 10px 0;
+}
 .apresentacao {
 color: rgb(0, 0, 0);
     background-color: #e8e1e1;
