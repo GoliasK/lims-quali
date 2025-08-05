@@ -2,7 +2,7 @@
 // Arquivo: atualizar_maquinas.php
 
 // Conexão com o banco de dados "maquinas"
-$servername = "localhost";
+$servername = "localhost"; 
 $username   = "root";
 $password   = "";
 $database   = "maquinas";
@@ -62,8 +62,12 @@ if ($result && $result->num_rows > 0) {
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atualizar Máquinas Analise Macrografica</title>
+    
+  <link rel="stylesheet" href="./css/style.css">
     <style>
   body {
     font-family: 'Segoe UI', sans-serif;
@@ -140,9 +144,68 @@ if ($result && $result->num_rows > 0) {
   input[type="submit"]:hover {
     background-color: #005fa3;
   }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
 
-    </style>
+    .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+
+
+
+    .container {
+      width: 80%;
+      margin: 50px auto 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      position: sticky;
+      top: 60px;
+      background-color: white;
+      z-index: 900;
+      padding: 10px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      background-color: #1e16b5;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #9c9ca4;
+    }
+    
+    
+  </style>
 </head>
+
+<body>
+
+  <header class="cabecalho">
+    <nav class="cabecalho__menu">
+      <a class="cabecalho__menu__link" href="index.html">Home</a>
+      <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+      <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+      <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+      <a class="cabecalho__menu__link" href="selecionaros.html" class ="btn">Relatórios</a>
+    </nav>
+  </header>
 <body>
     <h1>Atualizar Máquinas da Analise Metalografica</h1>
 
