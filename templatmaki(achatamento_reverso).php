@@ -62,167 +62,8 @@ if ($result && $result->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <title>Atualizar Máquinas</title>
+  <link rel="stylesheet" href="./css/style.css">
     <style>
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-th, td {
-    border: 1px solid #dddddd;
-    text-align: left;
-    padding: 10px;
-    height: 30px;
-}
-
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    margin-left: 250px;
-    margin-right: 250px;
-    max-width: 1000px; 
-}
-.table-container table {
-    width: 100%;
-}
-input[type="number"] {
-    width: 55px; /* Define a largura desejada */
-    height: 22px; /* Define a altura desejada */
-    border: none; /* Remove a borda */
-    text-align: center; /* Centraliza o texto horizontalmente */
-    padding: 0; /* Remove o preenchimento interno */
-    background-color: #8a8a8aff; /* Define a cor de fundo */
-    color: #000000ff; /* Define a cor do texto para ser a mesma do fundo */
-}
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0; /* Defina a cor de fundo da página */
-}
-table {
-    width: 100%;
-    max-width: 1920px; /* Defina o tamanho máximo da tabela */
-    margin: 0 auto; /* Centraliza a tabela na página */
-    border-collapse: collapse;
-}
-table td {
-    padding: 10px; /* Espaçamento entre as células */
-    border: 1px solid #ccc; /* Borda entre as células */
-    text-align: left;
-}
-input[type="text"] {
-    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color:rgba(174, 174, 174, 1); /* Defina a cor de fundo dos campos de entrada */
-    text-align: left; /* Alinha o texto centralmente */
-}
-.titulo-destaque{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.left-column, .right-column {
-    width: 50%;
-    text-align: center; /* Centraliza o conteúdo na coluna */
-}
-.bts{
-    background-color: transparent;
-    border: 1px solid #ccc;
-    color: #555;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
-.escolha_titulo{
-    font-size: 32px;
-}
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin: 20px auto;
-    gap: 20px;
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-.tabela_maquina td {
-    white-space: nowrap; /* Garante que o conteúdo fique em uma única linha */
-    overflow: hidden;    /* Impede o conteúdo de ultrapassar os limites da célula */
-    text-overflow: ellipsis; /* Adiciona "..." caso o texto exceda o espaço */
-}
-
-.tabela_maquina td, .tabela_maquina th {
-    word-wrap: normal; /* Impede a quebra automática de palavras */
-}
-
-
-th, td {
-    border: 1px solid black;
-    padding: 8px;
-    text-align: left;
-}
-button {
-  float: left;         /* Alinha o botão à esquerda */
-  font-size: 1.2em;     /* Aumenta o tamanho da fonte em 20% */
-  padding: 10px 20px;   /* Ajusta o espaçamento interno para deixar o botão maior */
- 
-  float: right;
-  background-color:rgba(34, 34, 75, 1); 
-}
-
-
-
-
-.tabela-titulo {
-    text-align: center;
-    font-weight: bold;
-    background-color: #f0f0f0;
-    padding: 10px;
-    border: 1px solid black;
-    font-size: 16px;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    font-size: 16px;
-    text-align: center; /* Centraliza o texto horizontalmente */
-}
-
-table th, table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: Left; /* Centraliza o texto horizontalmente */
-    vertical-align: middle; /* Centraliza o texto verticalmente */
-}
-
-table thead td {
-    font-weight: bold;
-    text-align: center;
-    padding: 10px;
-}
-
-
-
-table tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-table tr:hover {
-    background-color: #ddd;
-}
-
-table td[colspan] {
-    text-align: left;
-    font-size: 18px;
-    font-weight: bold;
-}
   body {
     font-family: 'Segoe UI', sans-serif;
     background-color: #f4f4f4;
@@ -298,9 +139,80 @@ table td[colspan] {
   input[type="submit"]:hover {
     background-color: #005fa3;
   }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
 
-    </style>
+    .cabecalho {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fundo branco para não ficar transparente */
+    z-index: 1000; /* Para manter-se acima dos outros elementos */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
+}
+       .bts{
+  background-color: #424243;
+  border: 1px solid #ccc;
+  color: #000000;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+
+    .container {
+      width: 80%;
+      margin: 50px auto 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      position: sticky;
+      top: 60px;
+      background-color: white;
+      z-index: 900;
+      padding: 10px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      background-color: #1e16b5;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #9c9ca4;
+    }
+    
+    
+  </style>
 </head>
+
+<body>
+
+  <header class="cabecalho">
+    <nav class="cabecalho__menu">
+      <a class="cabecalho__menu__link" href="index.html">Home</a>
+      <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+      <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+      <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+      <a class="cabecalho__menu__link" href="selecionaros.html" class ="btn">Relatórios</a>
+    </nav>
+  </header>
 <body>
     <h1>Atualizar Máquinas da Analise Achatamento Reverso</h1>
 
@@ -398,7 +310,7 @@ table td[colspan] {
         <input type="hidden" name="certificado_de_calibracao_termohigrometro" value="<?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?>">
 
         <br>
-        <button type="submit">Salvar Atualizações</button>
+        <button class="bts" type="submit">Salvar Atualizações</button>
     </form>
 
     <?php

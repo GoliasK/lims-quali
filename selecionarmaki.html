@@ -18,15 +18,18 @@
   }
 
 
-.bts {
-  background-color: #4CAF50;
-  color: white;
-  padding: 10px 25px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
+    .bts{
+  background-color: #424243;
+  border: 1px solid #ccc;
+  color: #000000;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .bts:hover {
@@ -95,7 +98,7 @@ color: rgb(0, 0, 0);
       <option value="ensaio_tracao_solda_asme_ix"     >Maquina de Tração de Solda ASME IX</option>
       <option value="impacto_charpy"                  >Maquina de Impacto Charpy</option>
     </select><br><br>
-    <button type="submit">Enviar</button>
+    <button class="bts" type="submit">Enviar</button>
   </form>
 </body>
 </html>

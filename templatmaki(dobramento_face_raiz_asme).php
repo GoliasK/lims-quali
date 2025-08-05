@@ -174,17 +174,19 @@ if ($result && $result->num_rows > 0) {
       padding: 10px 0;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      margin: 10px;
-      font-size: 18px;
-      background-color: #1e16b5;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
-    }
+       .bts{
+  background-color: #424243;
+  border: 1px solid #ccc;
+  color: #000000;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
 
     .btn:hover {
       background-color: #9c9ca4;
@@ -302,7 +304,7 @@ if ($result && $result->num_rows > 0) {
         <input type="hidden" name="certificado_de_calibracao_termohigrometro" value="<?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?>">
 
         <br>
-        <button type="submit">Salvar Atualizações</button>
+        <button class="bts" type="submit">Salvar Atualizações</button>
     </form>
 
     <?php

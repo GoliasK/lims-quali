@@ -65,7 +65,7 @@ require_once "conectorC.php";$stmt = $conn->prepare("
         IE = ?,
         EMAIL = ?,
         END_EMPRESA = ?,
-        END_CORRESPONDENCIA = ?
+        END_CORRESPONDENCIA = ? 
     WHERE COD_CLIENTE = ?
 ");
 $stmt->bind_param(
@@ -89,4 +89,9 @@ if ($result === false) {
 $stmt->close();
 $conn->close();
 exit();
+
 ?>
+" Vamos descobrir quem é mais forte, vamos deixar isso claro de uma vez "
+Sypha: " Que idiotice, Limite a sua insanidade da ideia de tentar me desafiar"
+
+
