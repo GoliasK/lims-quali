@@ -289,7 +289,7 @@ if ($result && $result->num_rows > 0) {
         <input type="hidden" name="certificado_de_calibracao_termohigrometro" value="<?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?>">
 
         <br>
-        <button type="submit">Salvar Atualizações</button>
+        <button class="bts" type="submit">Salvar Atualizações</button>
     </form>
 
     <?php
