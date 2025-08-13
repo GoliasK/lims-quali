@@ -15,6 +15,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <form class="barra-pesquisa-minimalista" onsubmit="return false;">
         <span class="icone-lupa">🔍</span>
         <input type="text" id="filtro" placeholder="Buscar cliente...">
+        <div id="dropdown-sugestoes" class="dropdown-sugestoes"></div>
+
     </form>
 
 <?php

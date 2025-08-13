@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@400;600&display=swap');
 
-:root{--cor-primaria:#134543;
-    --cor-secundaria:#4d686d;
-    --cor-morta:#433012;
-    --cor-viva:#120e27;
+:root{--cor-primaria:#555fa8;
+    --cor-secundaria:#9597bb;
+    --cor-morta: #d0d1d4;
+    --cor-viva:#0faeee;
 }
 *{
     margin: 0;

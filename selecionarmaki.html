@@ -40,6 +40,36 @@ color: rgb(0, 0, 0);
     background-color: #e8e1e1;
 
 }
+/* Estilo do campo select */
+#ordem_makiinput {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  appearance: none; /* remove seta padrão */
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+
+/* Efeito ao focar */
+#ordem_makiinput:focus {
+  border-color: #4c53af;
+  box-shadow: 0 0 0 3px rgba(76, 83, 175, 0.2);
+  outline: none;
+}
+
+/* Ajuste para evitar texto encostado na seta */
+#ordem_makiinput option {
+  padding: 10px;
+}
+
 
 </style>
 </head>

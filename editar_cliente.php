@@ -10,16 +10,16 @@ echo <<<HTML
 <style>
   body {
     font-family: 'Segoe UI', sans-serif;
-    background-color: #f4f4f4;
-    color: #222;
+    background-color: #ffffffff;
+    color: #d0d1d4;
     padding: 20px;
   }
 
   h2 {
     margin-top: 40px;
     font-size: 22px;
-    color: #333;
-    border-left: 5px solid #0077cc;
+    color: #d0d1d4;
+    border-left: 5px solid #0faeee;
     padding-left: 10px;
   }
 
@@ -27,7 +27,7 @@ echo <<<HTML
     width: 100%;
     border-collapse: collapse;
     margin: 20px 0;
-    background-color: #fff;
+    background-color: #ffffffff;
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -35,7 +35,7 @@ echo <<<HTML
 
   td, th {
     padding: 12px 16px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid  #d0d1d4;
     text-align: left;
     font-size: 14px;
   }
@@ -50,26 +50,29 @@ echo <<<HTML
 
   strong {
     font-weight: 600;
-    color: #333;
+    color:  #d0d1d4;
   }
 
   input[type="text"] {
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid #ccc;
+    border: 1px solid  #d0d1d4;
     border-radius: 4px;
     font-size: 14px;
     transition: border-color 0.3s;
   }
 
   input[type="text"]:focus {
-    border-color: #0077cc;
-    outline: none;
-    background-color: #fff;
-  }
+     padding: 8px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid  #d0d1d4;
+  background-color: #fff; /* se estiver em tema escuro, pode mudar */
+  color: #000;
+}
 
   input[type="submit"] {
-    background-color: #0077cc;
+    background-color: #0faeee;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -81,8 +84,9 @@ echo <<<HTML
   }
 
   input[type="submit"]:hover {
-    background-color: #005fa3;
+    background-color: #0faeee;
   }
+
 
 </style>
   
@@ -129,6 +133,7 @@ echo "<input type='hidden' name='versao' value='" . htmlspecialchars($versaoPara
 
 
         // Campos ocultos
+        // 
         echo "<input type='hidden' name='COD_CLIENTE' value='" . htmlspecialchars($cliente['COD_CLIENTE']) . "'>";
         echo "<input type='hidden' name='Endereco' value='" . htmlspecialchars($cliente['Endereco']) . "'>";
         // Campos para edição
@@ -146,6 +151,8 @@ echo "<input type='hidden' name='versao' value='" . htmlspecialchars($versaoPara
     } else {
         echo "<p style='color: red;'>Cliente não encontrado.</p>";
     }
+// Max: OK, Winchester: +/- Chrollo: Ok, Abigail: Ok, Vaticano: -/+  
+// considerando a parte que ta faltando de cada um eu vou precisar refazer parte da história 
 
     $stmt->close();
     $conn->close();

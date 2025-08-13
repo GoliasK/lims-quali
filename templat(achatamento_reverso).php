@@ -6,6 +6,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Gerar PDF com imagem</title>
+
+    <link rel='stylesheet' href='style.css'>
 <style>
 table {
     width: 100%;
@@ -169,6 +171,17 @@ color: rgb(0, 0, 0);
     <body class="apresentacao">
 <?php
 session_start();
+
+echo "<header class='cabecalho'>";
+            echo "<nav class='cabecalho__menu'>";
+                echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
+                echo "<a class='cabecalho__menu__link' href='cadastro.html'>Cadastro</a>";
+                echo "<a class='cabecalho__menu__link' href='banco-de-dados.html'>Banco de dados</a>";
+                echo "<a class='cabecalho__menu__link' href='editar.html'> Editar Amostras</a>";
+                echo "<a class='cabecalho__menu__link btn' href='selecionaros.html'>Relatórios</a>";
+
+            echo "</nav>";
+echo "</header>"; 
 $ordem_servico = $_SESSION['ordem_servico'];
 $servername = "localhost";
 $username = "root";

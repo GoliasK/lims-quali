@@ -54,6 +54,72 @@ color: rgb(0, 0, 0);
   transition: background-color 0.3s ease;
   width: 15%;
 }
+  input[type="text"] {
+     padding: 8px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff; /* se estiver em tema escuro, pode mudar */
+  color: #000;
+}
+/* container que posiciona o dropdown */
+.autocomplete {
+  position: relative;
+  width: 100%;
+  max-width: 520px; /* ajuste conforme necessário */
+}
+
+/* lista de sugestões */
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 10000;
+  display: none; /* mostrado via JS */
+  padding: 4px 0;
+}
+
+/* item da lista */
+.dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* hover/ativo */
+.dropdown-item:hover,
+.dropdown-item.active {
+  background-color: #eef6ff;
+}
+
+/* mensagem de 'nenhum resultado' */
+.dropdown-no-results {
+  padding: 10px 12px;
+  color: #666;
+  font-style: italic;
+}
+
+/* scrollbar discreta (WebKit) */
+.dropdown-list::-webkit-scrollbar { width: 7px; }
+.dropdown-list::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+/* responsivo */
+@media (max-width: 560px) {
+  .autocomplete { max-width: 100%; }
+  .dropdown-list { max-height: 180px; }
+}
+
 </style>
 </head>
     <body class="apresentacao">
@@ -76,16 +142,15 @@ color: rgb(0, 0, 0);
 
         <form action="editar_cliente.php" method="post">
             <div class="form-grid">
-                <div class="form-group">
-                    <label for="client">Cliente:</label>
-                    <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
-                    <select id="clientDropdown" name="clientDropdown"></select>
+               <div class="autocomplete">
+  <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
+  <div id="clientDropdown" class="dropdown-list" aria-hidden="true"></div>
+</div>
 
-                    <!-- Campo oculto que realmente será usado no PHP -->
-                    <input type="hidden" name="cliente_id" id="cliente_id">
+<!-- mantenha o hidden real -->
+<input type="hidden" name="cliente_id" id="cliente_id">
+<div id="clientCode"></div>
 
-                    <!-- Apenas para visualização do código -->
-                    <div id="clientCode"></div>
                 </div>
             </div>
             <button class="bts" type="submit">Buscar Cliente</button>
@@ -93,43 +158,114 @@ color: rgb(0, 0, 0);
     </div>
 </main>
 
-<script>
-$(document).ready(function() {
-    let selectedClientId = "";
+<script>$(document).ready(function() {
+  const $input = $('#client');
+  const $dropdown = $('#clientDropdown');
+  const $hidden = $('#cliente_id');
+  const $code = $('#clientCode');
 
-    // Quando usuário muda o item do dropdown
-    $('#clientDropdown').on('change', function() {
-        selectedClientId = $(this).find(':selected').data('client-id') || "";
-        $('#cliente_id').val(selectedClientId);
-        $('#clientCode').text("Código selecionado: " + selectedClientId);
+  // função que garante que item ativo fique visível no scroll
+  function ensureVisible($el, $container) {
+    if (!$el.length) return;
+    const elTop = $el.position().top;
+    const elBottom = elTop + $el.outerHeight();
+    const visibleTop = $container.scrollTop();
+    const visibleBottom = visibleTop + $container.height();
+    if (elBottom > visibleBottom) $container.scrollTop(visibleTop + (elBottom - visibleBottom));
+    if (elTop < visibleTop) $container.scrollTop(visibleTop + elTop);
+  }
+
+  // monta dropdown a partir do response (que pode ser <option>... ou html custom)
+  function buildDropdownFromResponse(responseHtml) {
+    // detecta se veio <option>
+    const $tmp = $('<select>').html(responseHtml);
+    let itemsHtml = '';
+
+    if ($tmp.find('option').length) {
+      $tmp.find('option').each(function() {
+        const id = $(this).data('client-id') || $(this).attr('value') || '';
+        const text = $(this).text();
+        itemsHtml += `<div class="dropdown-item" data-client-id="${id}">${text}</div>`;
+      });
+    } else {
+      // se o servidor já devolveu html pronto (por exemplo já com divs), usa direto
+      itemsHtml = responseHtml.trim();
+    }
+
+    if (!itemsHtml) itemsHtml = '<div class="dropdown-no-results">Nenhum resultado</div>';
+    $dropdown.html(itemsHtml).show().attr('aria-hidden', 'false');
+  }
+
+  // clique em item
+  $(document).on('click', '.dropdown-item', function() {
+    const name = $(this).text();
+    const id = $(this).data('client-id') || '';
+    $input.val(name);
+    $hidden.val(id);
+    $code.text('Código selecionado: ' + id);
+    $dropdown.empty().hide().attr('aria-hidden', 'true');
+  });
+
+  // esconder ao clicar fora
+  $(document).on('click', function(e) {
+    if (!$(e.target).closest('.autocomplete').length) {
+      $dropdown.hide().attr('aria-hidden', 'true');
+    }
+  });
+
+  // navegação por teclado (↑ ↓ Enter Esc)
+  $input.on('keydown', function(e) {
+    const $items = $dropdown.find('.dropdown-item');
+    if (!$items.length) return;
+
+    let $active = $items.filter('.active');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const $next = $active.length ? $active.nextAll('.dropdown-item').first() : $items.first();
+      $items.removeClass('active');
+      $next.addClass('active');
+      ensureVisible($next, $dropdown);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const $prev = $active.length ? $active.prevAll('.dropdown-item').first() : $items.last();
+      $items.removeClass('active');
+      $prev.addClass('active');
+      ensureVisible($prev, $dropdown);
+    } else if (e.key === 'Enter') {
+      const $sel = $items.filter('.active').first();
+      if ($sel.length) {
+        $sel.trigger('click');
+        e.preventDefault();
+      }
+    } else if (e.key === 'Escape') {
+      $dropdown.hide().attr('aria-hidden', 'true');
+    }
+  });
+
+  // AJAX de busca enquanto digita
+  $input.on('input', function() {
+    const searchTerm = $(this).val().trim();
+    if (searchTerm.length < 1) {
+      $dropdown.empty().hide().attr('aria-hidden','true');
+      $hidden.val('');
+      $code.empty();
+      return;
+    }
+
+    $.ajax({
+      url: 'select_clients.php',
+      type: 'GET',
+      data: { search: searchTerm },
+      success: function(response) {
+        buildDropdownFromResponse(response);
+        // opcional: marca o primeiro item como ativo para navegação por teclado
+        $dropdown.find('.dropdown-item').first().addClass('active');
+      },
+      error: function(jqXHR, textStatus, errorThrown) {
+        console.error("Erro: ", textStatus, errorThrown);
+      }
     });
-
-    // Busca via AJAX ao digitar no campo
-    $('#client').on('input', function() {
-        const searchTerm = $(this).val();
-        if (searchTerm.length >= 1) {
-            $.ajax({
-                url: 'select_clients.php',
-                type: 'GET',
-                data: { search: searchTerm },
-                success: function(response) {
-                    $('#clientDropdown').html(response);
-
-                    const selected = $('#clientDropdown').find(':selected');
-                    selectedClientId = selected.data('client-id') || "";
-                    $('#cliente_id').val(selectedClientId);
-                    $('#clientCode').text("Código selecionado: " + selectedClientId);
-                },
-                error: function(jqXHR, textStatus, errorThrown) {
-                    console.error("Erro: ", textStatus, errorThrown);
-                }
-            });
-        } else {
-            $('#clientDropdown').empty();
-            $('#clientCode').empty();
-            $('#cliente_id').val('');
-        }
-    });
+  });
 });
 </script>
 </body>

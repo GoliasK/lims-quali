@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@400;600&display=swap');
 
 
-:root {--blue:#192942;
+:root {--blue:#2f3092;
     --yellow: #ffb300 
 }
 
@@ -15,10 +15,10 @@ body {
 
     box-sizing: border-box;
     background-color: #000000;
-    color: #F6F6F6;
+    color: #ffffff;
 }
 .botao{
-    background-color: rgb(17, 51, 39);
+    background-color: #555fa8;
 }
 .cabecalho {
     display: flex;
@@ -34,14 +34,14 @@ body {
     gap: 50px;
 }
 .cabecalho__menu__link{
-    color: #526a82;
+    color: #9597bb;
     text-decoration: none;
 
 }
 .cabecalho__menu__link:hover {
     font-size: 26px;
     align-items:center;
-    color: #506f91;
+    color: #9597bb;
     font-weight: 400;
     text-decoration: none;
 }
@@ -54,14 +54,14 @@ body {
 .rodape {
     padding: 24px;
     color: #000000;
-    background-color: #15292e;
+    background-color: #2f3092;
     text-align: center;
     font-family: 'Montserrat', sans-serif;
     font-size: 24px;
     font-weight: 400;
 }
     .bts {
-      background-color: #1d3557;
+      background-color: #0faeee;
       color: white;
       padding: 12px 20px;
       border: none;
@@ -74,10 +74,10 @@ body {
     }
 
     .bts:hover {
-      background-color: #457b9d;
+      background-color: #0faeee;
     }
     .bts {
-    background-color: #1d3557;
+    background-color: #2f3092;
     color: white;
     padding: 12px 20px;
     border: none;

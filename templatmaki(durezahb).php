@@ -34,7 +34,8 @@ $sql = "SELECT
 $result = $conn->query($sql);
 
 if ($result && $result->num_rows > 0) {
-    // Se encontrou, armazena os dados do registro
+    // Se encontrou, armazena os dados do registro 
+    
     $row = $result->fetch_assoc();
 
     $codm = $row['CODM'];
@@ -213,8 +214,11 @@ if ($result && $result->num_rows > 0) {
 <body>
     <h1>Atualizar Máquinas da Dureza HB</h1>
 
-    <!-- Exibe os dados atuais do registro -->
-    <h2>Dados Atuais</h2>
+    <!-- Exibe os dados atuais do registro 
+
+-->
+
+<h2>Dados Atuais</h2>
     <table>
         <tr>
             <td><strong>CODM:</strong></td>
@@ -278,7 +282,7 @@ if ($result && $result->num_rows > 0) {
             <td><input type="text" id="certificado_de_calibracao_termohigrometroN" name="certificado_de_calibracao_termohigrometroN" maxlength="188"          value="<?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?>" ><br><br>            </td>
         </tr>
         </table>
-
+      
 
         <!-- Campos ocultos para enviar os dados atuais (caso precise usá-los na atualização) -->
         <input type="hidden" name="CODM" value="<?php echo htmlspecialchars($codm); ?>">
@@ -293,8 +297,10 @@ if ($result && $result->num_rows > 0) {
     </form>
 
     <?php
+
     // Fecha a conexão
     $conn->close();
     ?>
 </body>
 </html>
+
