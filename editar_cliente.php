@@ -11,14 +11,14 @@ echo <<<HTML
   body {
     font-family: 'Segoe UI', sans-serif;
     background-color: #ffffffff;
-    color: #d0d1d4;
+    color: #000000ff;
     padding: 20px;
   }
 
   h2 {
     margin-top: 40px;
     font-size: 22px;
-    color: #d0d1d4;
+    color: #000000ff;
     border-left: 5px solid #0faeee;
     padding-left: 10px;
   }
@@ -50,7 +50,7 @@ echo <<<HTML
 
   strong {
     font-weight: 600;
-    color:  #d0d1d4;
+    color:  #000000ff;
   }
 
   input[type="text"] {
