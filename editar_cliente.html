@@ -9,6 +9,64 @@ apenas eu e o Murrei (minha esquisofrenia), agora apenas o Murrei! -->
     <link rel="stylesheet" href="././css/stylec.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
+          :root{
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-ghost: #eef2ff;
+      --shadow: 0 8px 28px rgba(0,0,0,.08);
+      --radius: 14px;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    /* Base */
+    body.apresentacao{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Cabeçalho fixo (mesmo padrão da home) */
+    .cabecalho{
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .cabecalho__menu{
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      height: 60px;
+      padding: 0 16px;
+    }
+    .cabecalho__menu__link{
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .cabecalho__menu__link:hover{
+      background: var(--primary-ghost);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    main{ padding: 32px 16px; }
+
         .tabela-container {
             display: inline-block;
             margin-right: 20px;
@@ -22,13 +80,7 @@ apenas eu e o Murrei (minha esquisofrenia), agora apenas o Murrei! -->
             font-weight: bold;
             margin-top: 5px;
         }
-    .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
+
 
 h1 {
     position: sticky;
@@ -62,63 +114,83 @@ color: rgb(0, 0, 0);
   background-color: #fff; /* se estiver em tema escuro, pode mudar */
   color: #000;
 }
-/* container que posiciona o dropdown */
-.autocomplete {
-  position: relative;
-  width: 100%;
-  max-width: 520px; /* ajuste conforme necessário */
-}
+/* ---- NOVOS ESTILOS ---- */
 
-/* lista de sugestões */
-.dropdown-list {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
+/* Card centralizado */
+.card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
   background: #fff;
-  border: 1px solid #d0d1d4;
-  border-radius: 6px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-  max-height: 220px;
-  overflow-y: auto;
-  z-index: 10000;
-  display: none; /* mostrado via JS */
-  padding: 4px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* item da lista */
-.dropdown-item {
-  padding: 8px 12px;
-  cursor: pointer;
+/* Títulos mais modernos */
+.card h1 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: #0faeee;
+  text-align: center;
+}
+.card .descricao {
   font-size: 0.95rem;
-  color: #d0d1d4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #555;
+  text-align: center;
+  margin-bottom: 25px;
 }
 
-/* hover/ativo */
+/* Grid do formulário */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Input com destaque ao focar */
+.autocomplete input[type="text"] {
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+.autocomplete input[type="text"]:focus {
+  border-color: #0faeee;
+  box-shadow: 0 0 0 2px rgba(15,174,238,0.2);
+  outline: none;
+}
+
+/* Dropdown ajustado */
+.dropdown-list {
+  border-color: #ccc;
+}
+.dropdown-item {
+  color: #333; /* estava #d0d1d4 (muito claro) */
+}
 .dropdown-item:hover,
 .dropdown-item.active {
-  background-color: #9597bb;
+  background-color: #0faeee;
+  color: #fff;
 }
 
-/* mensagem de 'nenhum resultado' */
-.dropdown-no-results {
-  padding: 10px 12px;
-  color: #9597bb;
-  font-style: italic;
+/* Botão principal mais largo */
+.bts {
+  width: 100%;
+  max-width: 220px;
+  display: block;
+  margin: 20px auto 0;
+  font-weight: bold;
 }
 
-/* scrollbar discreta (WebKit) */
-.dropdown-list::-webkit-scrollbar { width: 7px; }
-.dropdown-list::-webkit-scrollbar-thumb { background: #d0d1d4; border-radius: 4px; }
-
-/* responsivo */
+/* Responsivo */
 @media (max-width: 560px) {
-  .autocomplete { max-width: 100%; }
-  .dropdown-list { max-height: 180px; }
+  .card { margin: 20px; padding: 20px; }
 }
+
+
 
 </style>
 </head>
@@ -135,33 +207,23 @@ color: rgb(0, 0, 0);
 <h1>Dados do Formulário - Banco de Dados</h1>
 
 <main class="apresentacao">
-    <div class="container">
+    <div class="container card">
         <h1>Formulário de Edição de Clientes</h1>
-        <h2> -- </h2>
-        <h2>Lembre-se que será registrado :</h2>
+        <p class="descricao">Selecione abaixo o cliente que deseja editar:</p>
 
         <form action="editar_cliente.php" method="post">
             <div class="form-grid">
-               <div class="autocomplete">
-  <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
-  <div id="clientDropdown" class="dropdown-list" aria-hidden="true"></div>
-</div>
-
-<!-- mantenha o hidden real
-
-
- 
--->
-<input type="hidden" name="cliente_id" id="cliente_id">
-<div id="clientCode"></div>
-
+                <div class="autocomplete">
+                    <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
+                    <div id="clientDropdown" class="dropdown-list" aria-hidden="true"></div>
                 </div>
+                <input type="hidden" name="cliente_id" id="cliente_id">
+                <div id="clientCode"></div>
             </div>
             <button class="bts" type="submit">Buscar Cliente</button>
         </form>
     </div>
 </main>
-
 <script>$(document).ready(function() {
   const $input = $('#client');
   const $dropdown = $('#clientDropdown');

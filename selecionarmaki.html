@@ -1,133 +1,222 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Cadastro</title>
-    <link rel="stylesheet" href="./css/stylec.css">
- <style>
-  .analise-container {
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    max-width: 1000px;
-    margin: auto;
-    margin-top: 20px;
-  }
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selecionar Máquina</title>
 
+  <!-- Seu CSS global, se existir -->
+  <link rel="stylesheet" href="./css/stylec.css" />
 
- .bts {
-  background-color: #9597bb; 
-  color: white;
-  padding: 10px 25px;
-  margin: 10px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  width: 15%;
-}
+  <style>
+    :root{
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-ghost: #eef2ff;
+      --shadow: 0 8px 28px rgba(0,0,0,.08);
+      --radius: 14px;
+      --border: #d1d5db;
+    }
 
-.bts:hover {
-  background-color: #2f3092;
-}
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
 
-.apresentacao {
-color: rgb(0, 0, 0);
-    background-color: #d0d1d4;
+    /* Base */
+    body.apresentacao{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-}
-/* Estilo do campo select */
-#ordem_makiinput {
-  width: 100%;
-  padding: 10px;
-  font-size: 1rem;
-  border-radius: 8px;
-  border: 1px solid #d0d1d4;
-  background-color: #fff;
-  color: #9597bb;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  appearance: none; /* remove seta padrão */
-  background-image: url("data:image/svg+xml;utf8,<svg fill='%23666' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 18px;
-}
+    /* Cabeçalho fixo (mesmo padrão da home) */
+    .cabecalho{
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .cabecalho__menu{
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      height: 60px;
+      padding: 0 16px;
+    }
+    .cabecalho__menu__link{
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .cabecalho__menu__link:hover{
+      background: var(--primary-ghost);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
 
-/* Efeito ao focar */
-#ordem_makiinput:focus {
-  border-color: #555fa8;
-  box-shadow: 0 0 0 3px #2f3092;
-  outline: none;
-}
+    main{ padding: 32px 16px; }
 
-/* Ajuste para evitar texto encostado na seta */
-#ordem_makiinput option {
-  padding: 10px;
-}
+    /* Cartão do formulário */
+    .form-card{
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 28px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .form-card h1{
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 32px);
+      color: #1e3a8a;
+      text-align: center;
+    }
+    .form-card p{
+      margin: 0 0 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
+    .form-group{
+      margin-bottom: 16px;
+    }
+    .form-group label{
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
 
-</style>
+    /* Select estilizado, acessível e consistente */
+    #ordem_makiinput{
+      width: 100%;
+      padding: 12px 44px 12px 12px; /* espaço extra p/ a seta */
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      appearance: none;
+      transition: border-color .2s, box-shadow .2s, transform .15s;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23666'><path fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 011.08 1.04l-4.25 4.25a.75.75 0 01-1.06 0L5.21 8.27a.75.75 0 01.02-1.06z' clip-rule='evenodd'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 18px;
+    }
+    #ordem_makiinput:focus{
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.25);
+    }
+
+    /* Botão primário (mesmo look dos botões da home) */
+    .actions{
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-start; /* mude para center se preferir centralizado */
+    }
+    .btn-primary{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-primary:hover{
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .btn-primary:focus-visible{
+      outline: 3px solid rgba(37,99,235,.35);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px){
+      .actions{ justify-content: stretch; }
+      .btn-primary{ width: 100%; }
+    }
+  </style>
 </head>
-    <body class="apresentacao">
-        <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
-                <a href="selecionaros.html" class ="btn">Relatórios</a>
-            </nav>
-</header>
-  <title>Selecionar Maquina</title>
+
+<body class="apresentacao">
+  <header class="cabecalho">
+    <nav class="cabecalho__menu">
+      <a class="cabecalho__menu__link" href="index.html">Home</a>
+      <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+      <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+      <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+      <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-card" aria-labelledby="titulo">
+      <h1 id="titulo">Selecionar Máquina</h1>
+      <p>Escolha a máquina que deseja atualizar</p>
+
+      <form id="osForm" action="maquina_teste.php" method="GET" novalidate>
+        <div class="form-group">
+          <label for="ordem_makiinput">Procedimentos/Métodos</label>
+          <select id="ordem_makiinput" name="tipo_teste" required>
+            <option value="">Selecione a máquina…</option>
+            <option value="analise_macrografica">Máquina de Macrografia</option>
+            <option value="analise_metalografica">Máquina de Metalografia</option>
+            <option value="analise_quimica">Máquina de Química</option>
+            <option value="ensaio_achatamento">Máquina de Achatamento</option>
+            <option value="ensaio_achatamento_reverso">Máquina de Achatamento Reverso</option>
+            <option value="ensaio_dobramento_face_raiz_asme">Máquina de Dobramento Face Raiz ASME</option>
+            <option value="ensaio_dobramento_lateral_asme">Máquina de Dobramento Lateral ASME</option>
+            <option value="ensaio_durezahb">Máquina de Dureza HB</option>
+            <option value="ensaio_durezahrc">Máquina de Dureza HRC</option>
+            <option value="ensaio_durezahv">Máquina de Dureza HV</option>
+            <option value="ensaio_expansao">Máquina de Expansão</option>
+            <option value="ensaio_flangamento">Máquina de Flangamento</option>
+            <option value="ensaio_tracao">Máquina de Tração</option>
+            <option value="ensaio_tracao_solda_asme_ix">Máquina de Tração de Solda ASME IX</option>
+            <option value="impacto_charpy">Máquina de Impacto Charpy</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" type="submit">Enviar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
   <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    // Validação simples para impedir submit sem seleção
+    document.addEventListener("DOMContentLoaded", function () {
       const form = document.getElementById("osForm");
       const selectInput = document.getElementById("ordem_makiinput");
 
-      form.addEventListener("submit", function(e) {
-        // Verifica se o valor selecionado é vazio
-        if (selectInput.value === "") {
-          // Impede o envio do formulário
+      form.addEventListener("submit", function (e) {
+        if (!selectInput.value) {
           e.preventDefault();
-          alert("Por favor, selecione uma máquina válida antes de enviar.");
+          alert("Por favor, selecione uma máquina antes de enviar.");
+          selectInput.focus();
         }
       });
     });
   </script>
-</head>
-<body class="apresentacao">
-  <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo_da_Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
-    <h1>Selecionar Maquina</h1>
-  </div>
-
-  <form id="osForm" action="maquina_teste.php" method="GET">
-    <label class="escolha_titulo" for="ordem_makiinput">Procedimentos/Métodos:</label><br>
-    <select id="ordem_makiinput" name="tipo_teste">
-      <option value="">Selecione a Maquina que vai atualizar: </option>
-      <option value="analise_macrografica"            >Maquina de Macrográfica</option>
-      <option value="analise_metalografica"           >Maquina de Metalográfica</option>
-      <option value="analise_quimica"                 >Maquina de Química</option>
-      <option value="ensaio_achatamento"              >Maquina de Achatamento</option>
-      <option value="ensaio_achatamento_reverso"      >Maquina de Achatamento Reverso</option>
-      <option value="ensaio_dobramento_face_raiz_asme">Maquina de Dobramento Face Raiz ASME</option>
-      <option value="ensaio_dobramento_lateral_asme"  >Maquina de Dobramento Lateral ASME</option>
-      <option value="ensaio_durezahb"                 >Maquina de Dureza HB</option>
-      <option value="ensaio_durezahrc"                >Maquina de Dureza HRC</option>
-      <option value="ensaio_durezahv"                 >Maquina de Dureza HV</option>
-      <option value="ensaio_expansao"                 >Maquina de Expansão</option>
-      <option value="ensaio_flangamento"              >Maquina de Flagamento</option>
-      <option value="ensaio_tracao"                   >Maquina de Tração</option>
-      <option value="ensaio_tracao_solda_asme_ix"     >Maquina de Tração de Solda ASME IX</option>
-      <option value="impacto_charpy"                  >Maquina de Impacto Charpy</option>
-    </select><br><br>
-    <button class="bts" type="submit">Enviar</button>
-  </form>
 </body>
 </html>

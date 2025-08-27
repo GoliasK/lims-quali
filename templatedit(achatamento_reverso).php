@@ -1,502 +1,388 @@
- <!-- 
-    Sendo Analizado: 0 
--->
+<?php
+// arquivo: ensaio_achatamento_reverso.php
+// Coloque este bloco PHP no topo do arquivo — antes de qualquer saída
+
+// Exibir erros em ambiente de desenvolvimento (remova em produção)
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+// Inicia sessão ANTES de qualquer saída
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+// Configurações do banco
+$servername = "localhost";
+$username   = "root";
+$password   = "";
+$port       = 3306;
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+// Conexões (cada DB em uma variável, para não sobrescrever)
+try {
+    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
+    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
+    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+} catch (mysqli_sql_exception $e) {
+    http_response_code(500);
+    die("Erro ao conectar com o banco de dados (verifique configurações).");
+}
+
+// --- Ler valores da sessão com fallback (evita warnings) ---
+$ordem_servico = (int)($_SESSION['ordem_servico'] ?? 0);
+$cliente_id    = str_pad((string)($_SESSION['cliente_id'] ?? 0), 4, "0", STR_PAD_LEFT);
+$os            = str_pad((string)($_SESSION['id'] ?? 0), 4, "0", STR_PAD_LEFT);
+$versao        = $_SESSION['versao'] ?? '';
+$cliente       = $_SESSION['cliente'] ?? '';
+$fornecedor    = $_SESSION['fornecedor'] ?? '';
+$end_empresa   = $_SESSION['END_EMPRESA'] ?? '';
+$data_entrada  = $_SESSION['data_entrada'] ?? null;
+$data_prevista = $_SESSION['data_prevista'] ?? null;
+
+// --- Processamento de upload (SE o formulário postar para esta mesma página) ---
+// (se seu formulário enviar para outro arquivo, esse bloco pode ser removido)
+$upload_message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_FILES['image']['name'])) {
+    $file = $_FILES['image'];
+    if ($file['error'] === UPLOAD_ERR_OK) {
+        // Limites/validações
+        $maxSize = 5 * 1024 * 1024; // 5 MB
+        if ($file['size'] > $maxSize) {
+            $upload_message = "Arquivo muito grande (máx 5MB).";
+        } else {
+            // checar MIME com finfo
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mime  = finfo_file($finfo, $file['tmp_name']);
+            finfo_close($finfo);
+            $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif'];
+            if (!isset($allowed[$mime])) {
+                $upload_message = "Tipo de arquivo não permitido. (png/jpg/gif apenas)";
+            } else {
+                // criar pasta uploads caso não exista
+                $uploadsDir = __DIR__ . DIRECTORY_SEPARATOR . 'uploads';
+                if (!is_dir($uploadsDir)) {
+                    mkdir($uploadsDir, 0755, true);
+                }
+                // gerar nome único e seguro
+                $ext = $allowed[$mime];
+                $safeName = preg_replace('/[^a-zA-Z0-9-_\.]/', '', pathinfo($file['name'], PATHINFO_FILENAME));
+                $finalName = time() . '_' . bin2hex(random_bytes(4)) . '_' . substr($safeName, 0, 30) . '.' . $ext;
+                $targetPath = $uploadsDir . DIRECTORY_SEPARATOR . $finalName;
+                if (move_uploaded_file($file['tmp_name'], $targetPath)) {
+                    // caminho relativo para uso na tag <img>
+                    $image_rel_path = 'uploads/' . $finalName;
+
+                    // atualizar DB (prepared statement)
+                    try {
+                        $stmtUpd = $dbRelatorios->prepare("UPDATE ensaio_achatamento_reverso SET image_path = ? WHERE id = ?");
+                        $stmtUpd->bind_param('si', $image_rel_path, $ordem_servico);
+                        $stmtUpd->execute();
+                        $upload_message = "Upload realizado com sucesso.";
+                        // atualizar variável para exibição abaixo
+                        $image_path = $image_rel_path;
+                    } catch (Throwable $e) {
+                        $upload_message = "Upload salvo, mas erro ao atualizar o banco: " . $e->getMessage();
+                    }
+                } else {
+                    $upload_message = "Falha ao mover o arquivo para o diretório final.";
+                }
+            }
+        }
+    } else {
+        $upload_message = "Erro no upload (código: {$file['error']}).";
+    }
+}
+
+// --- Buscar última revisão/registro do ensaio_achatamento_reverso para esta ordem ---
+$revisao = 1;
+$responsavel = $ensaio_achatamento_reverso = $num_relatorio = '';
+$conclusao = $comentarios = $procediment_ = '';
+$prioridade_1 = $prioridade_2 = $prioridade_3 = $prioridade_4 = '';
+$prioridade1 = $prioridade2 = $prioridade3 = $prioridade4 = '';
+$endereco = $observacao = $image_path = '';
+
+try {
+    $sql_revisao = "SELECT revisao AS max_revisao, sequencia, responsavel, ensaio_achatamento_reverso, num_relatorio, image_path,
+                           conclusao, comentarios, procediment, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4,
+                           prioridade1, prioridade2, prioridade3, prioridade4, endereco, observacao
+                    FROM ensaio_achatamento_reverso
+                    WHERE id = ?
+                    ORDER BY sequencia DESC, revisao DESC
+                    LIMIT 1";
+    $stmt = $dbRelatorios->prepare($sql_revisao);
+    $stmt->bind_param('i', $ordem_servico);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    if ($row = $res->fetch_assoc()) {
+        $max_revisao = isset($row['max_revisao']) ? (int)$row['max_revisao'] : 0;
+        $revisao = $max_revisao + 1; // próxima revisão
+        $responsavel = $row['responsavel'] ?? '';
+        $ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'] ?? '';
+        $num_relatorio = $row['num_relatorio'] ?? '';
+        $conclusao = $row['conclusao'] ?? '';
+        $image_path = $row['image_path'] ?? $image_path; // preferência pelo DB
+        $comentarios = $row['comentarios'] ?? '';
+        $procediment_ = $row['procediment_'] ?? '';
+        $prioridade_1 = $row['prioridade_1'] ?? '';
+        $prioridade_2 = $row['prioridade_2'] ?? '';
+        $prioridade_3 = $row['prioridade_3'] ?? '';
+        $prioridade_4 = $row['prioridade_4'] ?? '';
+        $procediment  = $row['procediment'] ?? '';
+        $prioridade1   = $row['prioridade1'] ?? '';
+        $prioridade2   = $row['prioridade2'] ?? '';
+        $prioridade3   = $row['prioridade3'] ?? '';
+        $prioridade4   = $row['prioridade4'] ?? '';
+        $endereco      = $row['endereco'] ?? '';
+        $observacao    = $row['observacao'] ?? '';
+    }
+} catch (Throwable $e) {
+    // se falhar, mantemos valores vazios e seguimos
+}
+
+// --- Buscar dados das máquinas (último registro) ---
+$codm = $versao_maquina = $maquina_de_ensaio = $modelo_maquina_de_ensaio = '';
+$certificado_maquina = $paquimetro_universal = $certificado_paquimetro = '';
+$termohigrometro = $certificado_termohigrometro = '';
+
+try {
+    $sqlMachines = "SELECT CODM, versao_maquina,
+                          maquina_de_ensaio_universal_ensaio_achatamento_reverso,
+                          modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio,
+                          paquimetro_universal, certificado_de_calibracao_paquimetro_universal,
+                          termohigrometro, certificado_de_calibracao_termohigrometro
+                   FROM ensaio_achatamento_reverso
+                   ORDER BY CODM DESC
+                   LIMIT 1";
+    $resM = $dbMaquinas->query($sqlMachines);
+    if ($resM && $resM->num_rows > 0) {
+        $mrow = $resM->fetch_assoc();
+        $codm = $mrow['CODM'] ?? '';
+        $versao_maquina = $mrow['versao_maquina'] ?? '';
+        $maquina_de_ensaio = $mrow['maquina_de_ensaio_universal_ensaio_achatamento_reverso'] ?? '';
+        $modelo_maquina_de_ensaio = $mrow['modelo_maquina_de_ensaio'] ?? '';
+        $certificado_maquina = $mrow['certificado_de_calibracao_maquina_de_ensaio'] ?? '';
+        $paquimetro_universal = $mrow['paquimetro_universal'] ?? '';
+        $certificado_paquimetro = $mrow['certificado_de_calibracao_paquimetro_universal'] ?? '';
+        $termohigrometro = $mrow['termohigrometro'] ?? '';
+        $certificado_termohigrometro = $mrow['certificado_de_calibracao_termohigrometro'] ?? '';
+    }
+} catch (Throwable $e) {
+    // silencioso
+}
+
+// --- Número do relatório (fallback se não veio do DB) ---
+if (empty($num_relatorio)) {
+    $ano = date("y");
+    $cod_teste = 6;
+    $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+}
+
+// Close optional: we can keep DBs open until end of script
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Gerar PDF com imagem</title>
-<link rel='stylesheet' href='style.css'>
+<title>Ensaio de Achatamento Reverso</title>
+<link rel="stylesheet" href="style.css">
 <style>
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-th, td {
-    border: 1px solid #dddddd;
-    text-align: center;
-    padding: 10px;
-    height: 30px;
-}
-
-
-input[type="number"] {
-    width: 80px; /* Define a largura desejada */
-    height: 22px; /* Define a altura desejada */
-    border: none; /* Remove a borda */
-    text-align: center; /* Centraliza o texto horizontalmente */
-    padding: 0; /* Remove o preenchimento interno */
-    background-color: #706a94ff; /* Define a cor de fundo */
-    color: #000000ff; /* Define a cor do texto para ser a mesma do fundo */
-}
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0; /* Defina a cor de fundo da página */
-}
-
-input[type="text"] {
-    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-    text-align: center; /* Alinha o texto centralmente */
-}
-.titulo-destaque{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.left-column, .right-column {
-    width: 50%;
-    text-align: center; /* Centraliza o conteúdo na coluna */
-}
-.bts{
-    background-color: transparent;
-    border: 1px solid #ccc;
-    color: #555;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
-.escolha_titulo{
-    font-size: 32px;
-}
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    border: 1px solid #ccc;
-    width: 100%;
-    margin: 20px auto;
-    gap: 20px;
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-.tabela_maquina td {
-    white-space: nowrap; /* Garante que o conteúdo fique em uma única linha */
-    overflow: hidden;    /* Impede o conteúdo de ultrapassar os limites da célula */
-    text-overflow: ellipsis; /* Adiciona "..." caso o texto exceda o espaço */
-    border: 2px solid #ccc;
-}
-
-.tabela_maquina td, .tabela_maquina th {
-    word-wrap: normal; /* Impede a quebra automática de palavras */
-   border: 1px solid black;
-}
-
-
-th, td {
-    border: 1px solid black;
-    padding: 8px;
-    text-align: left;
-}
-
-.tabela-titulo {
-    text-align: center;
-    font-weight: bold;
-    background-color: #f0f0f0;
-    padding: 10px;
-    border: 1px solid black;
-    font-size: 16px;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    font-size: 16px;
-    text-align: center;
-}
-
-table thead td {
-    font-weight: bold;
-        text-align: center;
-    padding: 10px;
-    border: 1px solid black;
-}
-
-table th, table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    border: 1px solid black;
-}
-
-table tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-table tr:hover {
-    background-color: #ddd;
-}
-
-table td[colspan] {
-    text-align: center;
-    font-size: 18px;
-    font-weight: bold;
-}
-.header-relatorio {
-    display: flex;
-    justify-content: space-between; /* Separa os elementos nas extremidades */
-    align-items: center; /* Alinha verticalmente ao centro */
-    margin-bottom: 20px;
-    padding: 10px;
-    border-bottom: 2px solid #333; /* Linha separadora */
-}
-
-.responsavel {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-select {
-    margin-top: 5px;
-    padding: 5px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-}
-.apresentacao {
-color: rgb(0, 0, 0);
-    background-color: #e8e1e1;
-
-}
-
+/* --- CSS no mesmo estilo moderno que combinamos anteriormente --- */
+  :root{
+    --bg:#d0d1d4;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e5e7eb;
+    --primary:#2563eb;--primary-2:#1e40af;--radius:12px;
+    --shadow:0 1px 2px rgba(16,24,40,.08),0 2px 10px rgba(16,24,40,.06);
+  }
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.35}
+.cabecalho{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border)}
+.cabecalho__menu{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap}
+.cabecalho__menu__link{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text);border:1px solid transparent}
+.cabecalho__menu__link:hover{background:#f1f5f9;border-color:var(--border)}
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.header-relatorio{display:flex;justify-content:space-between;align-items:center;gap:16px;border:none;padding:0;margin-bottom:8px}
+.header-relatorio h1{margin:0;font-size:24px}
+.responsavel label{font-size:.9rem;color:var(--muted)}
+h1,h2,h3{margin:8px 0 12px} h2{font-size:18px} h3{font-size:16px;color:var(--muted)}
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=number],select,textarea,input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.95rem}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.grid{display:grid;gap:12px}.grid-2{grid-template-columns:1fr}@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
+.table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem}
+.table thead th{background:#f8fafc;font-weight:600;text-align:left;padding:12px;border-top:1px solid var(--border);border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.table tbody td{padding:12px;border-left:1px solid var(--border);border-right:1px solid var(--border);vertical-align:top}
+.table tbody tr+tr td{border-top:1px solid var(--border)}
+.table thead tr:first-child th:first-child{border-top-left-radius:10px}
+.table thead tr:first-child th:last-child{border-top-right-radius:10px}
+.table tbody tr:last-child td:first-child{border-bottom-left-radius:10px;border-bottom:1px solid var(--border)}
+.table tbody tr:last-child td:last-child{border-bottom-right-radius:10px;border-bottom:1px solid var(--border)}
+.tabela-titulo{text-align:center;font-weight:600;padding:8px 0}
+.bts{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600;transition:transform .05s ease,background .2s ease}
+.bts:hover{background:var(--primary-2)} .bts:active{transform:translateY(1px)}
+.muted{color:var(--muted)} .mb-0{margin-bottom:0}
+.material-image{max-width:280px; display:block; margin-top:8px; border-radius:8px; border:1px solid var(--border)}
 </style>
 </head>
-    <body class="apresentacao">
-<?php
-session_start();
-echo "<header class='cabecalho'>";
-            echo "<nav class='cabecalho__menu'>";
-                echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
-                echo "<a class='cabecalho__menu__link' href='cadastro.html'>Cadastro</a>";
-                echo "<a class='cabecalho__menu__link' href='banco-de-dados.html'>Banco de dados</a>";
-                echo "<a class='cabecalho__menu__link' href='editar.html'> Editar Amostras</a>";
-                echo "<a class='cabecalho__menu__link btn' href='selecionaros.html'>Relatórios</a>";
+<body class="apresentacao">
 
-            echo "</nav>";
-echo "</header>"; 
-// Configurações de banco de dados
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
+<header class="cabecalho">
+  <nav class="cabecalho__menu">
+    <a class="cabecalho__menu__link" href="index.html">Home</a>
+    <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+    <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+    <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+  </nav>
+</header>
 
-// Conexão com o banco de dados 'cadastro'
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+<main class="container">
 
-$database_relatorios = "relatorios";
-$ronn = new mysqli($servername, $username, $password, $database_relatorios);
-if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-}
+  <?php if (!empty($upload_message)): ?>
+    <div class="card" style="border-left:4px solid #60a5fa; margin-bottom:12px;">
+      <?php echo htmlspecialchars($upload_message); ?>
+    </div>
+  <?php endif; ?>
 
-$ordem_servico = $_SESSION['ordem_servico'];
+  <form id="pdfForm" action="reotnemahcaedit.php" method="post" enctype="multipart/form-data">
+    <div class="header-relatorio card">
+      <h1 class="mb-0">Ensaio de Achatamento Reverso</h1>
+      <div class="responsavel">
+        <label for="responsavel">Responsável pelo Relatório</label>
+        <select id="responsavel" name="responsavel" required>
+          <option value="<?php echo htmlspecialchars($responsavel); ?>"><?php echo htmlspecialchars($responsavel ?: 'Selecione um responsável'); ?></option>
+          <option value="Johnny Pereira">Johnny Pereira</option>
+          <option value="Leonardo Martins">Leonardo Martins</option>
+          <option value="Jean C. Santos">Jean C. Santos</option>
+          <option value="Vinicius Santo">Vinicius Santo</option>
+          <option value="Julia">Julia</option>
+          <option value="Marizete">Marizete</option>
+          <option value="Mateus">Mateus</option>
+          <option value="Marcus P">Marcus P</option>
+        </select>
+      </div>
+    </div>
 
-// Verificar e processar upload de nova imagem
-if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
-    $uploadDir = '/path/to/upload/directory'; // Atualize este caminho para o diretório de upload desejado
-    $uploadFile = $uploadDir . '/' . basename($_FILES['image']['name']);
-    if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile)) {
-        $image_path = $uploadFile;
+    <section class="card">
+      <h2>Informações do Cliente</h2>
+      <p class="muted">Versão: <?php echo htmlspecialchars($versao); ?></p>
+      <p class="muted">Nome do Cliente: <?php echo htmlspecialchars($cliente); ?></p>
+      <p class="muted">Nome do Fornecedor: <?php echo htmlspecialchars($fornecedor); ?></p>
+      <p class="muted">Endereço: <?php echo htmlspecialchars($end_empresa); ?></p>
+      <h3>Número de Relatório: <?php echo htmlspecialchars($num_relatorio); ?></h3>
+      <h2>Teste Solicitado</h2>
+      <p class="muted">Ensaio de Achatamento Reverso</p>
+    </section>
 
-        // Atualizar caminho da imagem no banco de dados
-        $sql_update_image = "UPDATE ensaio_achatamento_reverso SET image_path = '$image_path' WHERE id = '$ordem_servico'";
-        if (!$ronn->query($sql_update_image)) {
-            echo "Erro ao atualizar caminho da imagem: " . $ronn->error;
-        }
-    } else {
-        echo "Erro ao fazer upload da imagem.";
-    }
-}
-$sql_revisao = "SELECT revisao AS max_revisao, sequencia AS max_sequencia, 
-responsavel, ensaio_achatamento_reverso, num_relatorio, 
-image_path, conclusao, comentarios, procediment, procediment_, 
-prioridade_1, prioridade_2, prioridade_3, prioridade_4, 
-prioridade1, prioridade2, prioridade3, prioridade4, 
-endereco, observacao
-FROM ensaio_achatamento_reverso 
-WHERE id = ? 
-ORDER BY sequencia DESC, revisao DESC 
-LIMIT 1";
+    <section class="card">
+      <h2>Resultados / Imagem</h2>
+      <div class="grid grid-2">
+        <div>
+          <label for="image">Enviar nova imagem</label>
+          <input type="file" id="image" name="image" accept="image/*">
+        </div>
+        <div>
+          <label>Imagem usada atualmente</label>
+          <?php if (!empty($image_path)): ?>
+            <img class="material-image" src="<?php echo htmlspecialchars($image_path); ?>" alt="Imagem do material">
+          <?php else: ?>
+            <div class="muted">Nenhuma imagem disponível</div>
+          <?php endif; ?>
+          <input type="hidden" name="current_image" value="<?php echo htmlspecialchars($image_path); ?>">
+        </div>
+      </div>
+    </section>
 
-$stmt = $ronn->prepare($sql_revisao);
-$stmt->bind_param("i", $ordem_servico);
-$stmt->execute();
-$result_revisao = $stmt->get_result();
+    <section class="card">
+      <h2>Conclusão / Observação</h2>
+      <label for="conclusao">Conclusão</label>
+      <input type="text" id="conclusao" name="conclusao" maxlength="196" value="<?php echo htmlspecialchars($conclusao); ?>">
+      <label for="comentarios">Comentários</label>
+      <input type="text" id="comentarios" name="comentarios" maxlength="196" value="<?php echo htmlspecialchars($comentarios); ?>">
+    </section>
 
-if ($row = $result_revisao->fetch_assoc()) {
-$max_revisao = $row['max_revisao'] + 1?? 1; // Se não existir, começa em 1
-$responsavel = $row['responsavel'];
-$ensaio_achatamento_reverso = $row['ensaio_achatamento_reverso'];
-$num_relatorio = $row['num_relatorio'];
-$conclusao = $row['conclusao'];
-$image_path = $row['image_path'];
-$comentarios = $row['comentarios'];
-$procediment_ = $row['procediment_'];
-$prioridade_1 = $row['prioridade_1'];
-$prioridade_2 = $row['prioridade_2'];
-$prioridade_3 = $row['prioridade_3'];
-$prioridade_4 = $row['prioridade_4'];
-$procediment = $row['procediment'];
-$prioridade1 = $row['prioridade1'];
-$prioridade2 = $row['prioridade2'];
-$prioridade3 = $row['prioridade3'];
-$prioridade4 = $row['prioridade4'];
-$endereco = $row['endereco'];
-$observacao = $row['observacao'];
-$revisao = $max_revisao;
-} else {
-echo "Erro ao executar a consulta: " . $stmt->error;
-}
+    <section class="grid grid-2">
+      <div class="card">
+        <div class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</div>
+        <table class="table">
+          <tbody>
+            <tr><td>▪ <?php echo htmlspecialchars($maquina_de_ensaio); ?></td><td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio); ?></td></tr>
+            <tr><td>Certificado de Calibração n°</td><td><?php echo htmlspecialchars($certificado_maquina); ?></td></tr>
+            <tr><td>▪ <?php echo htmlspecialchars($paquimetro_universal); ?></td><td><?php echo htmlspecialchars($certificado_paquimetro); ?></td></tr>
+            <tr><td>▪ <?php echo htmlspecialchars($termohigrometro); ?></td><td><?php echo htmlspecialchars($certificado_termohigrometro); ?></td></tr>
+          </tbody>
+        </table>
+      </div>
 
+      <div class="card">
+        <div class="tabela-titulo">Condições Ambientais dos Ensaios</div>
+        <table class="table">
+          <tbody>
+            <tr><td>Temperatura de realização do ensaio/análise</td><td>22°C</td></tr>
+            <tr><td>Condições Ambientais</td><td><?php echo htmlspecialchars($observacao); ?></td></tr>
+            <tr><td>Temperatura</td><td>22°C</td></tr>
+            <tr><td>Umidade</td><td>50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-$ano = date("y");
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
-$cod_teste = 6;
-// $revisao -= 1;
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$database   = "maquinas";
+    <section class="card">
+      <h2>Procedimentos / Métodos</h2>
+      <div class="grid grid-2">
+        <div>
+          <label for="procedimentInput">Procedimento principal</label>
+          <select id="procedimentInput" name="procediment">
+            <option value="<?php echo htmlspecialchars($procediment ?? ''); ?>"><?php echo htmlspecialchars($procediment_ ?? ''); ?></option>
+            <option value="1">Os corpos de prova foram preparados e analisados de acordo com IT 001 e IT 005.</option>
+            <option value="2">ASTM E 3 e ASTM E 112.</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
 
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
+        <div>
+          <label>Prioridades</label>
+          <select name="prioridade1">
+            <option value="<?php echo htmlspecialchars($prioridade1 ?? ''); ?>"><?php echo htmlspecialchars($prioridade_1 ?? ''); ?></option>
+            <option value="">Nenhuma</option>
+            <option value="1">Prioridade 1</option>
+          </select>
+          <br><br>
+          <select name="prioridade2">
+            <option value="<?php echo htmlspecialchars($prioridade2 ?? ''); ?>"><?php echo htmlspecialchars($prioridade_2 ?? ''); ?></option>
+            <option value="">Nenhuma</option>
+            <option value="1">Prioridade 2</option>
+          </select>
+        </div>
+      </div>
+    </section>
 
-// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
-$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
-
-// Query para buscar o registro atual na tabela 'ensaio_achatamento_reverso'
-$sql = "SELECT 
-            CODM,
-            versao_maquina,
-            maquina_de_ensaio_universal_ensaio_achatamento_reverso,
-            modelo_maquina_de_ensaio,
-            certificado_de_calibracao_maquina_de_ensaio,
-            paquimetro_universal,
-            certificado_de_calibracao_paquimetro_universal,
-            termohigrometro,
-            certificado_de_calibracao_termohigrometro
-        FROM ensaio_achatamento_reverso
-        
-        ORDER BY CODM DESC
-        LIMIT 1";
-
-
-$result = $ronn->query($sql);
-
-if ($result && $result->num_rows > 0) {
-    // Se encontrou, armazena os dados do registro
-    $row = $result->fetch_assoc();
-
-    $codm = $row['CODM'];
-    $versao_maquina = $row['versao_maquina'];
-    $maquina_de_ensaio_universal_ensaio_achatamento_reverso = $row['maquina_de_ensaio_universal_ensaio_achatamento_reverso'];
-    $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio  = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $paquimetro_universal = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'];
-    $termohigrometro      = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
-} else {
-    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_achatamento_reverso = 
-    $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = 
-    $paquimetro_universal = $certificado_de_calibracao_paquimetro_universal = 
-    $termohigrometro = $certificado_calibracao_termohigrometro = 
-    $certificado_de_calibracao_termohigrometro = "";
-    echo "<p>Registro não encontrado.</p>";
-}
-
-?>
-
-<form id="pdfForm" action="reotnemahcaedit.php" method="post" enctype="multipart/form-data">
-<div class="header-relatorio"><h1>Ensaio de Achatamento Reverso.</h1>
-
-<div class="responsavel">
-    <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required >
-    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
-        <option value="Johnny Pereira">Johnny Pereira</option>
-        <option value="Leonardo Martins">Leonardo Martins</option>
-        <option value="Jean C. Santos">Jean C. Santos</option>
-        <option value="Vinicius Santo">Vinicius Santo</option>
-        <option value="Julia">Julia</option>
-        <option value="Marizete">Marizete</option>
-        <option value="Mateus">Mateus</option>
-        <option value="Marcus P">Marcus P</option>
-    </select>
-</div>
-</div>    
-    <h2>Informações do Cliente</h2>
-    <p>Versão: <?php echo htmlspecialchars($_SESSION['versao']); ?></p>
-    <p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente']); ?></p>
-    <p>Nome do Fornecedor: <?php echo htmlspecialchars($_SESSION['fornecedor'] ); ?></p>
-    <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?></label>
-    <h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
-    <h2>Teste Solicitado</h2>
-    <p>Teste(s)/Análise(s) Solicitado(a): Ensaio de Achatamento Reverso</p>
-    <h2>Resultados</h2>
-    <table>
-    <tr>
-    <?php echo $_SESSION['material']; ?>
-    </tr>
-    <th></th>
-    <tr>
-    <input type="file" name="imagemNova"><br>
-        <p>Essa foi a imagem usada:</p>
-        <img class="material-image" src="<?php echo isset($image_path) ? $image_path : ''; ?>" alt="imagem do material"><br>
-        <input type="hidden" name="image" value="<?php echo isset($image_path) ? $image_path : ''; ?>">
-    </table>
-    </table>
-            <h2>Conclusão/Observação</h2>
-            <label for="conclusao">Conclusão:</label><br>
-            <input type="text" id="conclusao"   name="conclusao"   maxlength="196"        value="<?php echo $conclusao; ?>" ><br>
-            <label for="comentarios">Comentários:</label><br>
-            <input type="text" id="comentarios" name="comentarios" maxlength="196"        value="<?php echo $comentarios;?>" ><br><br>
-            <div class="table-container">
-            <table class="tabela_maquina">
-            <thead>
-            <tr>
-                <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
-            </tr>
+    <section class="card">
+      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
+      <table class="table">
+        <thead>
+          <tr><th>Data de Recepção</th><th>Data de Conclusão</th><th>Responsável Técnico 1</th><th>Responsável Técnico 2</th></tr>
         </thead>
         <tbody>
-        <tr>
-            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_ensaio_achatamento_reverso ); ?></td>
-            <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
-        </tr>
-        <tr>
-            <td>Certificado de Calibração n°</td>
-            
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio ); ?></td>
-        </tr>
-        <tr>
-            <td>▪ <?php echo htmlspecialchars($paquimetro_universal ); ?></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>Certificado de Calibração n°</td>
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_paquimetro_universal ); ?></td>
-        </tr>
-        <tr>
-            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>Certificado de Calibração n°</td>
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
-        </tr>
-    </tbody>
-</table>
-<table class="tabela_maquina">
-<thead>
-            <tr>
-                <th colspan="2" class="tabela-titulo">Condições Ambientais dos Ensaios</th>
-            </tr>
-        </thead>
-    <tbody>
-        <tr>
-            <td>Temperatura de realização do ensaio/análise</td>
-            <td>22°C</td>
-        </tr>
-        <tr>
-            <td>Condições Ambientais</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>Temperatura</td>
-            <td>22°C</td>
-        </tr>
-        <tr>
-            <td>Umidade</td>
-            <td>50%</td>
-        </tr>
-    </tbody>
-</table>
-    </div>
-                <tbody>
-                    <tr>
-    <td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-        <td> <select id="procedimentInput" name="procediment" >
-        <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value=""> </option>
-            </select></td><br>
-            <td> <select id="prioridade1Input" name="prioridade1" >
-            <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade2Input" name="prioridade2" >
-            <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade3Input" name="prioridade3" >
-            <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td><br>
-            <td> <select id="prioridade4Input" name="prioridade4" >
-            <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
-                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
-                <option value="2">ASTM E 3 e ASTM E 112.</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select></td>
-            </tr>
-    </tbody>
-    <table>
-    <thead>
-        <tr>
-            <td class="ativa" colspan="4">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-        </tr>
-        <tr>
-            <th>Data de Recepção</th>
-            <th>Data de Conclusão</th>
-            <th>Responsável Técnico 1</th>
-            <th>Responsável Técnico 2</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
-            <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
-            <td>"Leonardo Martins T.<br>Técnico de Laboratório"</td>
-            <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
-        </tr>
-    </tbody>
-    </table>
-    
-    <h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
-  
-<button class="bts" type="submit" name="submit">Cadastrar</button>
-    </form>
-</div>
+          <tr>
+            <td><?php echo $data_entrada ? htmlspecialchars(date('d/m/Y', strtotime($data_entrada))) : '-'; ?></td>
+            <td><?php echo $data_prevista ? htmlspecialchars(date('d/m/Y', strtotime($data_prevista))) : '-'; ?></td>
+            <td>Leonardo Martins T.<br><span class="muted">Técnico de Laboratório</span></td>
+            <td>Johnny A. Pereira<br><span class="muted">Técnico Responsável</span><br>CREA SP 5063009411</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="muted" style="margin-top:12px">
+        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
+        Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars((string)$revisao); ?>
+      </p>
+    </section>
+
+    <button class="bts" type="submit" name="submit">Cadastrar</button>
+  </form>
+</main>
 
 </body>
 </html>

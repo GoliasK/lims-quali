@@ -33,16 +33,98 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
            while ($row = $result->fetch_assoc()) {
 
 
-            echo " <style>";
-            echo ".tabela-container {";
-            echo "    display: inline-block;";
-            echo "     margin-right: 20px; /* Margem entre as tabelas */";
-            echo "  }";
-            echo ".input-group {";
-            echo "    display: flex;";
-            echo "     align-items: center;";
-            echo " }";
-            echo " </style>";
+echo <<<'CSS'
+<style>
+:root  {
+  --primary: #2563eb;         /* azul principal */
+  --primary-dark: #1e3a8a;
+  --surface: #ffffff;         /* fundo dos cards */
+  --background: #f1f5f9;      /* fundo geral */
+  --border: #e2e8f0;
+  --text: #1f2937;
+  --radius: 8px;
+  --shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 24px;
+}
+
+/* Títulos */
+h2 {
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+  margin: 10px 0;
+  text-align: center;
+}
+
+/* Container das tabelas como cards */
+.tabela-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin: 16px auto;
+  display: inline-block;
+  min-width: 90%;
+}
+
+/* Tabelas leves */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+td:first-child {
+  font-weight: 500;
+  color: var(--primary-dark);
+}
+
+/* Inputs modernos */
+input[type="text"],
+input[type="number"] {
+  width: 100px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 0.9rem;
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  transition: all 0.2s;
+}
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* Botão moderno */
+input[type="submit"] {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  cursor: pointer;
+  display: block;
+  margin: 24px auto 0 auto;
+  transition: background 0.3s ease;
+}
+input[type="submit"]:hover {
+  background: var(--primary-dark);
+}
+</style>
+CSS;
             // Iterar sobre os resultados da consulta
 echo "<div class='tabela-container'>";
 echo "<h2>Análise ou Ensaios</h2>";

@@ -168,30 +168,86 @@ if ($result && $result->num_rows > 0) {
 
     h1 {
       position: sticky;
-      top: 60px;
+      top: 90px;
       background-color: white;
       z-index: 900;
       padding: 10px 0;
     }
 
-       .bts{
-  background-color: #424243;
-  border: 1px solid #ccc;
-  color: #000000;
-  padding: 10px 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      background-color: #1e16b5;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
 
     .btn:hover {
       background-color: #9c9ca4;
     }
     
+                   :root{
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-ghost: #eef2ff;
+      --shadow: 0 8px 28px rgba(0,0,0,.08);
+      --radius: 14px;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    /* Base */
+    body.apresentacao{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Cabeçalho fixo (mesmo padrão da home) */
+    .cabecalho{
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .cabecalho__menu{
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      height: 60px;
+      padding: 0 16px;
+    }
+    .cabecalho__menu__link{
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .cabecalho__menu__link:hover{
+      background: var(--primary-ghost);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    main{ padding: 32px 16px; }
+
     
   </style>
 </head>

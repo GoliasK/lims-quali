@@ -175,6 +175,92 @@ color: rgb(0, 0, 0);
     background-color: #d0d1d4;
 
 }
+/* Define uma base limpa para a página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e5e7eb; /* cinza claro */
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Cabeçalho fixo já existente, apenas ajuste */
+header {
+    background-color: #fff;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Seção de upload */
+.upload-section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.upload-section h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Botão de enviar arquivo */
+button, input[type="submit"] {
+    background-color: #2563eb; /* azul suave */
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #1e40af; /* azul mais escuro ao passar o mouse */
+}
+
+/* Formulário de cadastro */
+.form-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.form-container h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.3);
+}
 
 </style>
 </head>
@@ -189,13 +275,15 @@ color: rgb(0, 0, 0);
             </nav>
 </header>
 <main >
+  <div class="upload-section">
     <h2>Upload de Arquivo Excel - Clientes</h2>
     <form action="inserir_bancos.php" method="post" enctype="multipart/form-data">
         Selecione o arquivo Excel:
         <input type="file" name="arquivo_excel" id="arquivo_excel">
         <input  class="bts" type="submit" value="Enviar Arquivo" name="submit">
     </form>
-<div class="analise-container">
+    </div>
+<div class="form-container">
   <h2>Formulário de Cadastro</h2>
   <form action="ponte.php" method="post">
     <div class="form-grid">
@@ -240,7 +328,7 @@ color: rgb(0, 0, 0);
     <input type="hidden" id="secreto" name="secreto">
 
 </main> 
-<div class="analise-container">
+<div class="form-container">
   <h2>Análises Contratadas</h2>
   <div class="analise-grid">
     <div class="analise-item">
@@ -294,7 +382,7 @@ color: rgb(0, 0, 0);
   <input type="hidden" id="macrografica_ASME_IXInput" name="macrografica_ASME_IX">
 </div>
 
-<div class="analise-container">
+<div class="form-container">
   <h2>Ensaios ou Análises</h2>
   <div class="analise-grid">
     <div class="analise-item">
@@ -337,7 +425,7 @@ color: rgb(0, 0, 0);
   <input type="hidden" id="tratamento_térmico_CPSInput" name="tratamento_térmico_CPS">
   <input type="hidden" id="medicao_camada_endurecimentoInput" name="medicao_camada_endurecimento">
 </div>
-    <div class="analise-container">
+    <div class="form-container">
     <h2>Soldas</h2>
     <div class="analise-grid">
         
@@ -361,7 +449,7 @@ color: rgb(0, 0, 0);
     </div>
     </div>
 
-<div class="analise-container">
+<div class="form-container">
   <h2>Finalização do Cadastro</h2>
   <div class="analise-grid">
     
