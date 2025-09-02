@@ -115,6 +115,7 @@ if ($flash_msg) {
 <meta charset="utf-8">
 <title>Análise Macrográfica — Template</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
 <!-- Estilização embutida (pode mover pra style.css) -->
 <style>
   :root{

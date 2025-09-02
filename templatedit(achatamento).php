@@ -204,7 +204,11 @@ $num_relatorio = $num_relatorio ?: "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{
   .cabecalho__menu__link{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text)}
   .container{max-width:1100px;margin:24px auto;padding:0 16px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+   .header-relatorio{display:flex;justify-content:space-between;align-items:center;gap:16px;border:none;padding:0;margin-bottom:8px}
+  .header-relatorio h1{margin:0;font-size:24px}
+  .responsavel label{font-size:.9rem;color:var(--muted)}
   h1{margin:0 0 8px;font-size:24px} h2{font-size:18px;margin:12px 0}
+  h1,h2,h3{margin:8px 0 12px} h2{font-size:18px} h3{font-size:16px;color:var(--muted)}
   label{display:block;color:var(--muted);margin-bottom:6px}
   input[type="text"], input[type="file"], select, textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff}
   textarea{min-height:90px}
@@ -214,6 +218,8 @@ $num_relatorio = $num_relatorio ?: "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{
   .material-image1,.material-image2{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;margin-top:8px}
   .bts{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer}
   .muted{color:var(--muted)}
+
+</style>
 </style>
 </head>
 <body>
@@ -227,17 +233,21 @@ $num_relatorio = $num_relatorio ?: "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{
   </nav>
 </header>
 
+
 <main class="container">
-  <form id="pdfForm" action="reachamentoedit.php" method="post" enctype="multipart/form-data">
-    <div class="card header-relatorio">
-      <div>
-        <h1>Ensaio de Achatamento</h1>
-        <p class="muted">Número de Relatório: <?php echo htmlspecialchars($num_relatorio); ?></p>
-      </div>
-      <div>
+  <?php if (!empty($_SESSION['mensagem'])): ?>
+    <div class="card" style="border-left:4px solid #f59e0b">
+      <?php echo $_SESSION['mensagem']; unset($_SESSION['mensagem']); ?>
+    </div>
+  <?php endif; ?>
+
+  <form id="pdfForm" method="POST" action="reachamento.php" enctype="multipart/form-data">
+    <div class="header-relatorio card">
+      <h1 class="mb-0">Ensaio de Achatamento</h1>
+      <div class="responsavel">
         <label for="responsavel">Responsável pelo Relatório</label>
         <select id="responsavel" name="responsavel" required>
-          <option value="<?php echo htmlspecialchars($responsavel); ?>"><?php echo htmlspecialchars($responsavel ?: 'Selecione'); ?></option>
+          <option value="">Selecione um responsável</option>
           <option value="Johnny Pereira">Johnny Pereira</option>
           <option value="Leonardo Martins">Leonardo Martins</option>
           <option value="Jean C. Santos">Jean C. Santos</option>
@@ -250,13 +260,17 @@ $num_relatorio = $num_relatorio ?: "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{
       </div>
     </div>
 
+ 
     <section class="card">
       <h2>Informações do Cliente</h2>
       <p class="muted">Versão: <?php echo htmlspecialchars($versao); ?></p>
       <p class="muted">Nome do Cliente: <?php echo htmlspecialchars($cliente); ?></p>
       <p class="muted">Endereço: <?php echo htmlspecialchars($endereco); ?></p>
       <p class="muted">Ordem de Serviço: <?php echo htmlspecialchars($ordem_servico); ?></p>
+      <h2>Teste Solicitado</h2>
+      <p class="muted">Teste(s)/Análise(s): Ensaio de Achatamento</p>
     </section>
+
 
     <section class="card">
       <h2>Resultados / Imagens</h2>
@@ -346,8 +360,24 @@ $num_relatorio = $num_relatorio ?: "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{
             <option value="3">3</option><option value="4">4</option><option value="5">5</option>
           </select>
         </div>
-
-        <!-- Você pode adicionar prioridade2/3/4 aqui se quiser -->
+        <div>
+          <label for="prioridade2Input">Prioridade 2</label>
+          <select id="prioridade2Input" name="prioridade2">
+            <option value="<?php echo htmlspecialchars($prioridade2); ?>"><?php echo htmlspecialchars($prioridade_2 ?: 'Selecione'); ?></option>
+            <option value="1">IT 001 e IT 005</option>
+            <option value="2">ASTM E 3 e ASTM E 112</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+                <div>
+          <label for="prioridade3Input">Prioridade 3</label>
+          <select id="prioridade3Input" name="prioridade3">
+            <option value="<?php echo htmlspecialchars($prioridade3); ?>"><?php echo htmlspecialchars($prioridade_3 ?: 'Selecione'); ?></option>
+            <option value="1">IT 001 e IT 005</option>
+            <option value="2">ASTM E 3 e ASTM E 112</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
       </div>
     </section>
 
@@ -371,9 +401,8 @@ $num_relatorio = $num_relatorio ?: "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{
           </tr>
         </tbody>
       </table>
+         <p class="muted">Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars($revisao); ?></p>
     </section>
-
-    <p class="muted">Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars($revisao); ?></p>
     <button class="bts" type="submit" name="submit">Cadastrar</button>
   </form>
 </main>

@@ -1,638 +1,439 @@
-<!DOCTYPE html>
+<?php
+// arquivo: templat_dureza_hv.php  (use este nome ou o que preferir)
+
+// --- DEV: exibir erros só em ambiente de desenvolvimento
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
+// --- Inicia sessão ANTES de qualquer saída
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+/*
+  Segurança/robustez:
+  - usamos fallback (??) para chaves de sessão que talvez não existam ainda.
+  - usamos prepared statements para consultar o banco.
+  - não imprimimos mensagens de erro sensíveis no browser (podemos logar).
+*/
+
+// --- Variáveis de sessão (com fallback)
+$ordem_servico = (int) ($_SESSION['ordem_servico'] ?? 0);
+$cliente_id    = str_pad((string)($_SESSION['cliente_id'] ?? 0), 4, "0", STR_PAD_LEFT);
+$os            = str_pad((string)($_SESSION['id'] ?? 0), 4, "0", STR_PAD_LEFT);
+$versao_sess   = $_SESSION['versao'] ?? '';
+$cliente_nome  = $_SESSION['cliente'] ?? '';
+$end_empresa   = $_SESSION['END_EMPRESA'] ?? '';
+$material_info = $_SESSION['material'] ?? '';
+
+// --- DB configuration
+$DB_HOST = 'localhost';
+$DB_USER = 'root';
+$DB_PASS = '';
+$DB_PORT = 3306;
+
+try {
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    $dbRel = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'relatorios', $DB_PORT);
+    $dbMaquinas = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'maquinas', $DB_PORT);
+} catch (mysqli_sql_exception $e) {
+    // Em produção, registar o erro em log em vez de exibir
+    http_response_code(500);
+    die("Erro ao conectar ao banco de dados.");
+}
+
+// --- Funções utilitárias
+function safe($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+function fallbackNumber($v) { return ($v === null || $v === '') ? '' : $v; }
+function hyphenIfEmpty($v) { return ($v === null || $v === '') ? '-' : $v; }
+
+// --- Número do relatório
+$ano = date("y");
+$cod_teste = 11; // conforme seu código
+// vamos determinar a revisão (pegando MAX(revisao) e somando 1) e pegar o último registro por sequencia
+$revisao = 1;
+try {
+    // 1) obter max revisão
+    $stmtR = $dbRel->prepare("SELECT MAX(revisao) AS max_revisao FROM ensaio_durezahv WHERE id = ?");
+    $stmtR->bind_param("i", $ordem_servico);
+    $stmtR->execute();
+    $resR = $stmtR->get_result();
+    $rowR = $resR->fetch_assoc();
+    $maxRev = $rowR['max_revisao'] !== null ? (int)$rowR['max_revisao'] : 0;
+    $revisao = $maxRev + 1;
+} catch (Throwable $e) {
+    // silent fallback revisao = 1
+    $revisao = 1;
+}
+
+// 2) pegar o registro mais recente (ORDER BY sequencia DESC LIMIT 1)
+$nucleo1 = $nucleo2 = $nucleo3 = $nucleom = $nponton = '';
+$superficie1 = $superficie2 = $superficie3 = $superficiem = $sponton = '';
+$responsavel = '';
+$conclusao = $comentarios = $procediment = '';
+$prioridade1 = $prioridade2 = $prioridade3 = $prioridade4 = '';
+$maquina_modelo = $certificado_maquina = $termohigrometro = $certif_termohigro = '';
+$ensaio_durezahv = '';
+
+try {
+    $stmt = $dbRel->prepare("
+        SELECT responsavel, ensaio_durezahv, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4,
+               nucleo1, nucleo2, nucleo3, nucleom, nponton,
+               superficie1, superficie2, superficie3, superficiem, sponton
+        FROM ensaio_durezahv
+        WHERE id = ?
+        ORDER BY sequencia DESC
+        LIMIT 1
+    ");
+    $stmt->bind_param("i", $ordem_servico);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    if ($res && $res->num_rows > 0) {
+        $row = $res->fetch_assoc();
+        $responsavel  = $row['responsavel'] ?? '';
+        $ensaio_durezahv = $row['ensaio_durezahv'] ?? '';
+        $conclusao    = $row['conclusao'] ?? '';
+        $comentarios  = $row['comentarios'] ?? '';
+        $procediment  = $row['procediment'] ?? '';
+        $prioridade1  = $row['prioridade1'] ?? '';
+        $prioridade2  = $row['prioridade2'] ?? '';
+        $prioridade3  = $row['prioridade3'] ?? '';
+        $prioridade4  = $row['prioridade4'] ?? '';
+        $nucleo1       = fallbackNumber($row['nucleo1'] ?? '');
+        $nucleo2       = fallbackNumber($row['nucleo2'] ?? '');
+        $nucleo3       = fallbackNumber($row['nucleo3'] ?? '');
+        $nucleom       = fallbackNumber($row['nucleom'] ?? '');
+        $nponton       = fallbackNumber($row['nponton'] ?? '');
+        $superficie1   = fallbackNumber($row['superficie1'] ?? '');
+        $superficie2   = fallbackNumber($row['superficie2'] ?? '');
+        $superficie3   = fallbackNumber($row['superficie3'] ?? '');
+        $superficiem   = fallbackNumber($row['superficiem'] ?? '');
+        $sponton       = fallbackNumber($row['sponton'] ?? '');
+    }
+} catch (Throwable $e) {
+    // continuar com valores vazios
+}
+
+// 3) buscar info da máquina (último registro na tabela de máquinas)
+try {
+    $stmtM = $dbMaquinas->prepare("
+        SELECT maquina_de_ensaio_universal_durometro_vickers_marca_microtest AS marca,
+               modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio,
+               termohigrometro, certificado_de_calibracao_termohigrometro
+        FROM ensaio_durezahv
+        ORDER BY CODM DESC
+        LIMIT 1
+    ");
+    $stmtM->execute();
+    $rm = $stmtM->get_result();
+    if ($rm && $rm->num_rows > 0) {
+        $rowm = $rm->fetch_assoc();
+        $maquina_modelo = $rowm['marca'] ?? '';
+        $modelo_maquina  = $rowm['modelo_maquina_de_ensaio'] ?? '';
+        $certificado_maquina = $rowm['certificado_de_calibracao_maquina_de_ensaio'] ?? '';
+        $termohigrometro = $rowm['termohigrometro'] ?? '';
+        $certif_termohigro = $rowm['certificado_de_calibracao_termohigrometro'] ?? '';
+    }
+} catch (Throwable $e) {
+    // ignore
+}
+
+$num_relatorio = "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R" . str_pad((string)$revisao, 2, "0", STR_PAD_LEFT);
+
+// --- Mapear códigos de procedimento/prioridade para texto (mantive sua lógica, usando int cast)
+function mapProcedimento($code) {
+    $code = (int) $code;
+    switch ($code) {
+        case 1: return "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
+        case 2: return "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        case 3: return "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
+        case 4: return "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        case 5: return "Procedimento interno IT 001.";
+        default: return "";
+    }
+}
+
+$procediment_text = mapProcedimento($procediment);
+$prioridade_1_text = mapProcedimento($prioridade1);
+$prioridade_2_text = mapProcedimento($prioridade2);
+$prioridade_3_text = mapProcedimento($prioridade3);
+$prioridade_4_text = mapProcedimento($prioridade4);
+
+// --- pronto. Agora a saída HTML (após todo o processamento)
+?><!doctype html>
 <html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<title>Gerar PDF com imagem</title>
-<link rel='stylesheet' href='style.css'>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Ensaio Microdureza Vickers (HV)</title>
+
+<!-- CSS: mantive o estilo moderno que usamos antes -->
 <style>
-table {
-    width: 100%;
-    border-collapse: collapse;
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --primary-2: #1e40af;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16,24,40,.08),0 2px 10px rgba(16,24,40,.06);
 }
-th, td {
-    border: 1px solid #dddddd;
-    text-align: center;
-    padding: 10px;
-    height: 30px;
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.cabecalho{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:10}
+.cabecalho__menu{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap}
+.cabecalho__menu__link{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.header-relatorio{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+.header-relatorio h1{margin:0;font-size:22px}
+.responsavel label{font-size:.9rem;color:var(--muted)}
+label{display:block;margin-bottom:6px;color:var(--muted)}
+input[type="text"],input[type="number"],select,textarea,input[type="file"]{
+  width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.95rem
 }
-
-
-input[type="number"] {
-    width: 80px; /* Define a largura desejada */
-    height: 22px; /* Define a altura desejada */
-    border: none; /* Remove a borda */
-    text-align: center; /* Centraliza o texto horizontalmente */
-    padding: 0; /* Remove o preenchimento interno */
-    background-color: #706a94ff; /* Define a cor de fundo */
-    color: #000000ff; /* Define a cor do texto para ser a mesma do fundo */
-}
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0; /* Defina a cor de fundo da página */
-}
-
-input[type="text"] {
-    width: calc(100% - 20px); /* Define a largura máxima do campo de entrada */
-    background-color: #ffffff; /* Defina a cor de fundo dos campos de entrada */
-    text-align: center; /* Alinha o texto centralmente */
-}
-.titulo-destaque{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.left-column, .right-column {
-    width: 50%;
-    text-align: center; /* Centraliza o conteúdo na coluna */
-}
-.bts{
-    background-color: transparent;
-    border: 1px solid #ccc;
-    color: #555;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-}
-.escolha_titulo{
-    font-size: 32px;
-}
-.table-container {
-    display: flex;
-    justify-content: space-between;
-    border: 1px solid #ccc;
-    width: 100%;
-    margin: 20px auto;
-    gap: 20px;
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-.tabela_maquina td {
-    white-space: nowrap; /* Garante que o conteúdo fique em uma única linha */
-    overflow: hidden;    /* Impede o conteúdo de ultrapassar os limites da célula */
-    text-overflow: ellipsis; /* Adiciona "..." caso o texto exceda o espaço */
-    border: 2px solid #ccc;
-}
-
-.tabela_maquina td, .tabela_maquina th {
-    word-wrap: normal; /* Impede a quebra automática de palavras */
-   border: 1px solid black;
-}
-
-
-th, td {
-    border: 1px solid black;
-    padding: 8px;
-    text-align: left;
-}
-
-.tabela-titulo {
-    text-align: center;
-    font-weight: bold;
-    background-color: #f0f0f0;
-    padding: 10px;
-    border: 1px solid black;
-    font-size: 16px;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    font-size: 16px;
-    text-align: center;
-}
-
-table thead td {
-    font-weight: bold;
-        text-align: center;
-    padding: 10px;
-    border: 1px solid black;
-}
-
-table th, table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    border: 1px solid black;
-}
-
-table tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
-
-table tr:hover {
-    background-color: #ddd;
-}
-
-table td[colspan] {
-    text-align: center;
-    font-size: 18px;
-    font-weight: bold;
-}
-.header-relatorio {
-    display: flex;
-    justify-content: space-between; /* Separa os elementos nas extremidades */
-    align-items: center; /* Alinha verticalmente ao centro */
-    margin-bottom: 20px;
-    padding: 10px;
-    border-bottom: 2px solid #333; /* Linha separadora */
-}
-
-.responsavel {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-select {
-    margin-top: 5px;
-    padding: 5px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-}
-.apresentacao {
-color: rgb(0, 0, 0);
-    background-color: #e8e1e1;
-
-}
-
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.grid{display:grid;gap:12px}
+.grid-2{grid-template-columns:1fr}
+@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
+.table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;margin:12px 0}
+.table thead th{background:#f8fafc;font-weight:600;text-align:center;padding:12px;border:1px solid var(--border)}
+.table tbody td{padding:12px;border:1px solid var(--border);vertical-align:top}
+.tabela-titulo{text-align:center;font-weight:600;padding:8px 0}
+.bts{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+.muted{color:var(--muted)}
+.small { font-size: .9rem; color: var(--muted); }
 </style>
+
+<script>
+// calcula média (3 pontos) e atualiza campo readOnly
+function calculateMean(ids, avgId) {
+    let sum = 0, count = 0;
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const v = parseFloat(el.value);
+        if (!isNaN(v)) { sum += v; count++; }
+    });
+    const avg = (count > 0) ? (sum / count).toFixed(3) : '';
+    const out = document.getElementById(avgId);
+    if (out) out.value = avg;
+}
+
+function setupListeners(ids, avgId) {
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => calculateMean(ids, avgId));
+    });
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    setupListeners(['ponton1','ponton2','ponton3'], 'medion');
+    setupListeners(['pontos1','pontos2','pontos3'], 'medios');
+    // Inicializa valores (caso já existam)
+    calculateMean(['ponton1','ponton2','ponton3'], 'medion');
+    calculateMean(['pontos1','pontos2','pontos3'], 'medios');
+});
+</script>
+
 </head>
-    <body class="apresentacao">
+<body>
+<header class="cabecalho">
+  <nav class="cabecalho__menu container">
+    <a class="cabecalho__menu__link" href="index.html">Home</a>
+    <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+    <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+    <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+  </nav>
+</header>
 
-<?php
-session_start();
-echo "<header class='cabecalho'>";
-            echo "<nav class='cabecalho__menu'>";
-                echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
-                echo "<a class='cabecalho__menu__link' href='cadastro.html'>Cadastro</a>";
-                echo "<a class='cabecalho__menu__link' href='banco-de-dados.html'>Banco de dados</a>";
-                echo "<a class='cabecalho__menu__link' href='editar.html'> Editar Amostras</a>";
-                echo "<a class='cabecalho__menu__link btn' href='selecionaros.html'>Relatórios</a>";
+<main class="container">
+  <form method="POST" action="redureahvedit.php" enctype="multipart/form-data">
 
-            echo "</nav>";
-echo "</header>"; 
-$ordem_servico = $_SESSION['ordem_servico'];
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
+    <div class="header-relatorio card">
+      <h1>Análise de Microdureza Vickers (HV)</h1>
+      <div class="responsavel">
+        <label for="responsavel">Responsável pelo Relatório:</label>
+        <select id="responsavel" name="responsavel" required>
+          <option value="<?php echo safe($responsavel); ?>"><?php echo safe($responsavel ?: 'Selecione um responsável'); ?></option>
+          <option value="Johnny Pereira">Johnny Pereira</option>
+          <option value="Leonardo Martins">Leonardo Martins</option>
+          <option value="Jean C. Santos">Jean C. Santos</option>
+          <option value="Vinicius Santo">Vinicius Santo</option>
+          <option value="Julia">Julia</option>
+          <option value="Marizete">Marizete</option>
+          <option value="Mateus">Mateus</option>
+          <option value="Marcus P">Marcus P</option>
+        </select>
+      </div>
+    </div>
 
-$conn = new mysqli($servername, $username, $password, $database);
+    <section class="card">
+      <h2>Informações do Cliente</h2>
+      <p class="muted">Versão: <?php echo safe($versao_sess); ?></p>
+      <p class="muted">Nome do Cliente: <?php echo safe($cliente_nome); ?></p>
+      <p class="muted">Endereço: <?php echo safe($end_empresa); ?></p>
+      <h3>Número de Relatório: <?php echo safe($num_relatorio); ?></h3>
+      <h2>Teste Solicitado</h2>
+      <p class="small">Ensaio de Microdureza Vickers (HV)</p>
+    </section>
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+    <section class="card">
+      <h2>Resultados</h2>
+      <div class="small"><?php echo safe($material_info); ?></div>
 
-$database_relatorios = "relatorios";
-$ronn = new mysqli($servername, $username, $password, $database_relatorios);
-
-if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-}
-
-$database_material = "material";
-$port = 3306;
-$monn = new mysqli($servername, $username, $password, $database_material, $port);
-
-if ($monn->connect_error) {
-    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
-}
-$ano = date("y"); // Obtém o ano atual
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT); // Código do cliente formatado com 4 dígitos
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT); // Número da ordem de serviço formatado com 4 dígitos
-$cod_teste = 11; // Código do teste (fixo neste caso)
-
-$sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, responsavel, ensaio_durezahv, endereco, conclusao, comentarios, procediment, prioridade1, prioridade2, prioridade3, prioridade4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie2, superficie3, superficiem, sponton
-                FROM ensaio_durezahv 
-                WHERE id = '$ordem_servico' 
-                AND sequencia = (SELECT MAX(sequencia) FROM ensaio_durezahv WHERE id = '$ordem_servico')";
-$result_revisao = $ronn->query($sql_revisao);
-    
-if ($result_revisao) {
-    $row = $result_revisao->fetch_assoc();
-    if ($row['max_revisao'] !== null) {
-        $max_revisao = $row['max_revisao'] + 1;
-    } else {
-        $max_revisao = 1;
-    }
-    function substituir_php_por_hifen($string) {
-        return empty($string) ? '-' : $string;
-    }
-        $responsavel  =$row['responsavel'];
-        $nucleo1     =  substituir_php_por_hifen($row['nucleo1']);
-        $nucleo2     =  substituir_php_por_hifen($row['nucleo2']);
-        $nucleo3     =  substituir_php_por_hifen($row['nucleo3']);
-        $nucleom     =  substituir_php_por_hifen($row['nucleom']);
-        $nponton     =  substituir_php_por_hifen($row['nponton']);
-        $sponton     =  substituir_php_por_hifen($row['sponton']);
-        $endereco    =  $row['endereco'];
-        $conclusao   =  $row['conclusao'];
-        $comentarios =  $row['comentarios'];
-        $procediment =  $row['procediment'];
-        $prioridade1 =  $row['prioridade1'];
-        $prioridade2 =  $row['prioridade2'];
-        $prioridade3 =  $row['prioridade3'];
-        $prioridade4 =  $row['prioridade4'];
-        $superficie1 =  substituir_php_por_hifen($row['superficie1']);
-        $superficie2 =  substituir_php_por_hifen($row['superficie2']);
-        $superficie3 =  substituir_php_por_hifen($row['superficie3']);
-        $superficiem =  substituir_php_por_hifen($row['superficiem']);
-        $ensaio_durezahv  =$row['ensaio_durezahv'];
-    $revisao = $max_revisao;
-} else {
-    echo "Erro ao executar a consulta: " . $conn->error;
-}
-
-$_SESSION['revisao'] = $max_revisao;
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
-
- $procediment_ = '';
- $prioridade_1 = '';
- $prioridade_2 = '';
- $prioridade_3 = '';
- $prioridade_4 = '';
-
- switch ($procediment) {
-    case 1:
-        $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $procediment_ = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-        break;
-    case 4:
-      $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-      case 5:
-        $procediment_="Procedimento interno IT 001.";
-    default:
-        echo  " ";
-        break;
-  }
-  switch ($prioridade1) {
-      case 1:
-          $prioridade_1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-          break;
-      case 2:
-          $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-          break;
-      case 3:
-          $prioridade_1 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-          break;
-      case 4:
-          $prioridade_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-          break;
-      case 5:
-          $prioridade_1 = "Procedimento interno IT 001.";
-      default:
-          echo " ";
-          break;
-    }
-    switch ($prioridade2) {
-      case 1:
-          $prioridade_2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-          break;
-      case 2:
-          $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-          break;
-      case 3:
-          $prioridade_2 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-          break;
-      case 4:
-          $prioridade_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-          break;
-      case 5:
-          $prioridade_2 = "Procedimento interno IT 001.";
-      default:
-          echo "";
-          break;
-    }
-    switch ($prioridade3) {
-      case 1:
-          $prioridade_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-          break;
-      case 2:
-          $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-          break;
-      case 3:
-          $prioridade_3 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-          break;
-      case 4:
-          $prioridade_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-          break;
-      case 5:
-          $prioridade_3 = "Procedimento interno IT 001.";
-      default:
-          echo "";
-          break;
-    }
-    switch ($prioridade4) {
-      case 1:
-          $prioridade_4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-          break;
-      case 2:
-          $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-          break;
-      case 3:
-          $prioridade_4 = "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d).";
-          break;
-      case 4:
-          $prioridade_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-          break;
-      case 5:
-          $prioridade_4 = "Procedimento interno IT 001.";
-      default:
-          echo "";
-          break;
-    }
-    $database   = "maquinas";
-
-    $ronn = new mysqli($servername, $username, $password, $database);
-    if ($ronn->connect_error) {
-        die("Connection failed: " . $ronn->connect_error);
-    }
-    
-    // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
-    $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-    $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
-    
-    // Query para buscar o registro atual na tabela 'ensaio_durezahv'
-    $sql = "SELECT 
-                CODM,
-                versao_maquina,
-                maquina_de_ensaio_universal_durometro_vickers_marca_microtest,
-                modelo_maquina_de_ensaio,
-                certificado_de_calibracao_maquina_de_ensaio,
-                termohigrometro,
-                certificado_de_calibracao_termohigrometro
-            FROM ensaio_durezahv
-            
-            ORDER BY CODM DESC
-            LIMIT 1";
-    
-    
-    $result = $ronn->query($sql);
-    
-    if ($result && $result->num_rows > 0) {
-        // Se encontrou, armazena os dados do registro
-        $row = $result->fetch_assoc();
-    
-        $codm                     = $row['CODM'];
-        $versao_maquina           = $row['versao_maquina'];
-        $maquina_de_ensaio_universal_durometro_vickers_marca_microtest = $row['maquina_de_ensaio_universal_durometro_vickers_marca_microtest'];
-        $modelo_maquina_de_ensaio = $row['modelo_maquina_de_ensaio'];
-        $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'];
-        $termohigrometro          = $row['termohigrometro'];
-        $certificado_de_calibracao_termohigrometro = $row['certificado_de_calibracao_termohigrometro'];
-    } else {
-        // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-        $codm = $versao_maquina = $maquina_de_ensaio_universal_durometro_vickers_marca_microtest = 
-        $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = 
-        $termohigrometro = $certificado_calibracao_termohigrometro = 
-        $certificado_de_calibracao_termohigrometro = "";
-        echo "<p>Registro não encontrado.</p>";
-    }
-?>
- <script>
-        function calculateSumAndAverage(ids, avgId) {
-            let sum = 0;
-            let count = 0;
-            ids.forEach(id => {
-                let value = parseFloat(document.getElementById(id).value);
-                if (!isNaN(value)) {
-                    sum += value;
-                    count++;
-                }
-            });
-            let average = count > 0 ? (sum / count).toFixed(3) : 0;
-            document.getElementById(avgId).value = average;
-        }
-
-        function setupEventListeners(ids, avgId) {
-            ids.forEach(id => {
-                document.getElementById(id).addEventListener('input', () => {
-                    calculateSumAndAverage(ids, avgId);
-                });
-            });
-        }
-        window.onload = function() {
-            setupEventListeners(['ponton1', 'ponton2', 'ponton3'], 'medion');
-            setupEventListeners(['pontos1', 'pontos2', 'pontos3'], 'medios');
-        }
-    </script>
-<form id="pdfForm" method="POST" action="redureahvedit.php">
-
-<div class="header-relatorio"><h1>Ensaio de Microdureeza Vickers (HV).</h1>
-
-<div class="responsavel">
-    <label for="responsavel">Responsável pelo Relatório:</label>
-    <select id="responsavel" name="responsavel" required >
-    <option value="<?php echo $responsavel; ?>"><?php echo $responsavel; ?></option>
-        <option value="Johnny Pereira">Johnny Pereira</option>
-        <option value="Leonardo Martins">Leonardo Martins</option>
-        <option value="Jean C. Santos">Jean C. Santos</option>
-        <option value="Vinicius Santo">Vinicius Santo</option>
-        <option value="Julia">Julia</option>
-        <option value="Marizete">Marizete</option>
-        <option value="Mateus">Mateus</option>
-        <option value="Marcus P">Marcus P</option>
-    </select>
-</div>
-</div>
-<h2>Informações do Cliente</h2>    
-<p>Versão: <?php echo htmlspecialchars($_SESSION['versao'] ); ?></p>
-<p>Nome do Cliente: <?php echo htmlspecialchars($_SESSION['cliente'] ); ?></p>
-    <label for="endereco">Endereço: <?php echo htmlspecialchars($_SESSION['END_EMPRESA'] ); ?></label>
-<h3>Número de Relatório: <?php echo $num_relatorio; ?></h3>
-<h2>Teste Solicitado</h2>  
-<p>Teste(s)/Análise(s) Solicitado(a):Ensaio de Microdureeza Vickers (HV)</p>
-
-<h2>Resultados</h2>
-<table>
-    <tr> <?php echo $_SESSION['material']; ?> <th>
-<p>Região</p>
-
-<th class="left-column">Vickers (HV)</th>
-<th class="right-column">Especificado pela norma</th>
-</table>
-<table>
-<tr></tr>   
-<th></th>
-        <th>Ponto 01</th>
-        <th>Ponto 02</th>
-        <th>Ponto 03</th>
-        <th>Média</th>
-        <th>Vickers (HV)</th>
-    </tr>
-    <tr>
-<td>Núcleo</td>
-<th><input type="number" id="ponton1" name="nucleo1" maxlength="7"      value="<?php echo $nucleo1 ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-<th><input type="number" id="ponton2" name="nucleo2" maxlength="7"      value="<?php echo $nucleo2 ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-<th><input type="number" id="ponton3" name="nucleo3" maxlength="7"      value="<?php echo $nucleo3 ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-<th><input type="number" id="medion"  name="nucleom" maxlength="7"      value="<?php echo $nucleom ?>" step="0.001" readonly></th>
-<th><input type="number" id="pontonn" name="nponton" maxlength="7"      value="<?php echo $nponton ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-</tr>
-<tr>
-<td>Superficie</td>
-<th><input type="number" id="pontos1" name="superficie1" maxlength="7"  value="<?php echo $superficie1 ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-<th><input type="number" id="pontos2" name="superficie2" maxlength="7"  value="<?php echo $superficie2 ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-<th><input type="number" id="pontos3" name="superficie3" maxlength="7"  value="<?php echo $superficie3 ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-<th><input type="number" id="medios"  name="superficiem" maxlength="7"  value="<?php echo $superficiem ?>" step="0.001" readonly></th>
-<th><input type="number" id="pontons" name="sponton"     maxlength="7"  value="<?php echo $sponton     ?>" step="0.001" max="9999.99" 
-oninput="if(this.value > 9999.99) this.value = 9999.99; if(this.value < 0) this.value = '';"></td> 
-</tr>
-</table>
-
-<h2>Conclusão/Observação</h2>
-
-<label for="conclusao">Conclusão:</label><br>
-<input type="text" id="conclusao"   name="conclusao"   maxlength="196"    value="<?php echo $conclusao ?>" ><br>
-<label for="comentarios">Comentários:</label><br>
-<input type="text" id="comentarios" name="comentarios" maxlength="196"    value="<?php echo $comentarios ?>" ><br><br>
-<div class="table-container">
-<table class="tabela_maquina">
-<thead>
-            <tr>
-                <th colspan="3" class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</th>
-            </tr>
+      <table class="table" aria-describedby="result-title">
+        <thead>
+          <tr>
+            <th>Região</th>
+            <th>Ponto 01</th>
+            <th>Ponto 02</th>
+            <th>Ponto 03</th>
+            <th>Média</th>
+            <th>Vickers (HV) / Especificado</th>
+          </tr>
         </thead>
         <tbody>
-        <tr>
-            <td>▪ <?php echo htmlspecialchars($maquina_de_ensaio_universal_durometro_vickers_marca_microtest ); ?></td>
-            <td>Modelo: <?php echo htmlspecialchars($modelo_maquina_de_ensaio ); ?></td>
-        </tr>
-        <tr>
-            <td>Certificado de Calibração n°</td>
-            
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_maquina_de_ensaio	 ); ?></td>
-        </tr>
+          <tr>
+            <td>Núcleo</td>
+            <td><input type="number" id="ponton1" name="nucleo1" step="0.001" max="9999.99" min="0" value="<?php echo safe($nucleo1); ?>"></td>
+            <td><input type="number" id="ponton2" name="nucleo2" step="0.001" max="9999.99" min="0" value="<?php echo safe($nucleo2); ?>"></td>
+            <td><input type="number" id="ponton3" name="nucleo3" step="0.001" max="9999.99" min="0" value="<?php echo safe($nucleo3); ?>"></td>
+            <td><input type="number" id="medion" name="nucleom" step="0.001" readonly value="<?php echo safe($nucleom); ?>"></td>
+            <td><input type="number" id="pontonn" name="nponton" step="0.001" max="9999.99" min="0" value="<?php echo safe($nponton); ?>"></td>
+          </tr>
 
-        <tr>
-            <td>▪ <?php echo htmlspecialchars($termohigrometro ); ?></td>
-            <td></td>
-        </tr>
-        <tr>
-            <td>Certificado de Calibração n°</td>
-            <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro ); ?></td>
-        </tr>
-    </tbody>
-</table>
+          <tr>
+            <td>Superfície</td>
+            <td><input type="number" id="pontos1" name="superficie1" step="0.001" max="9999.99" min="0" value="<?php echo safe($superficie1); ?>"></td>
+            <td><input type="number" id="pontos2" name="superficie2" step="0.001" max="9999.99" min="0" value="<?php echo safe($superficie2); ?>"></td>
+            <td><input type="number" id="pontos3" name="superficie3" step="0.001" max="9999.99" min="0" value="<?php echo safe($superficie3); ?>"></td>
+            <td><input type="number" id="medios" name="superficiem" step="0.001" readonly value="<?php echo safe($superficiem); ?>"></td>
+            <td><input type="number" id="pontons" name="sponton" step="0.001" max="9999.99" min="0" value="<?php echo safe($sponton); ?>"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-<table class="tabela_maquina">
-<thead>
-            <tr>
-                <th colspan="2" class="tabela-titulo">Condições Ambientais dos Ensaios</th>
-            </tr>
+    <section class="card">
+      <h2>Conclusão / Observação</h2>
+      <label for="conclusao">Conclusão</label>
+      <input type="text" id="conclusao" name="conclusao" maxlength="196" value="<?php echo safe($conclusao); ?>">
+
+      <label for="comentarios">Comentários</label>
+      <input type="text" id="comentarios" name="comentarios" maxlength="196" value="<?php echo safe($comentarios); ?>">
+    </section>
+
+    <section class="grid grid-2">
+      <div class="card">
+        <div class="tabela-titulo">Equipamentos Utilizados na Realização dos Ensaios</div>
+        <table class="table">
+          <tbody>
+            <tr><td>▪ <?php echo safe($maquina_modelo); ?></td><td>Modelo: <?php echo safe($modelo_maquina ?? ''); ?></td></tr>
+            <tr><td>Certificado de Calibração n°</td><td><?php echo safe($certificado_maquina ?? ''); ?></td></tr>
+            <tr><td>▪ Termohigrometro</td><td><?php echo safe($termohigrometro ?? ''); ?></td></tr>
+            <tr><td>Certificado de Calibração n°</td><td><?php echo safe($certif_termohigro ?? ''); ?></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="tabela-titulo">Condições Ambientais dos Ensaios</div>
+        <table class="table">
+          <tbody>
+            <tr><td>Temperatura de realização do ensaio/análise</td><td>22°C</td></tr>
+            <tr><td>Condições Ambientais</td><td></td></tr>
+            <tr><td>Temperatura</td><td>22°C</td></tr>
+            <tr><td>Umidade</td><td>50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Procedimentos / Métodos</h2>
+      <label for="procedimentInput">Procedimento principal</label>
+      <select id="procedimentInput" name="procediment">
+        <option value="<?php echo safe($procediment); ?>"><?php echo safe($procediment_text ?: 'Selecione o procedimento'); ?></option>
+        <option value="1">IT 018</option>
+        <option value="2">ASTM E 10, E 370, E 140</option>
+        <option value="3">Observação geral (escopo)</option>
+      </select>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+        <div>
+          <label for="prioridade1Input">Prioridade 1</label>
+          <select id="prioridade1Input" name="prioridade1">
+            <option value="<?php echo safe($prioridade1); ?>"><?php echo safe($prioridade_1_text ?: 'Selecione prioridade'); ?></option>
+            <option value="1">IT 021</option>
+            <option value="2">QW-152 / QW-153</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+        <div>
+          <label for="prioridade2Input">Prioridade 2</label>
+          <select id="prioridade2Input" name="prioridade2">
+            <option value="<?php echo safe($prioridade2); ?>"><?php echo safe($prioridade_2_text ?: 'Selecione prioridade'); ?></option>
+            <option value="1">IT 021</option>
+            <option value="2">QW-152 / QW-153</option>
+            <option value="3">Outros</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+        <div>
+          <label for="prioridade3Input">Prioridade 3</label>
+          <select id="prioridade3Input" name="prioridade3">
+            <option value="<?php echo safe($prioridade3); ?>"><?php echo safe($prioridade_3_text ?: ''); ?></option>
+            <option value="1">IT 021</option>
+            <option value="2">QW-152 / QW-153</option>
+          </select>
+        </div>
+        <div>
+          <label for="prioridade4Input">Prioridade 4</label>
+          <select id="prioridade4Input" name="prioridade4">
+            <option value="<?php echo safe($prioridade4); ?>"><?php echo safe($prioridade_4_text ?: ''); ?></option>
+            <option value="1">IT 021</option>
+            <option value="2">QW-152 / QW-153</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
+      <table class="table">
+        <thead>
+          <tr><th>Data de Recepção</th><th>Data de Conclusão</th><th>Responsável Técnico 1</th><th>Responsável Técnico 2</th></tr>
         </thead>
-<tbody>
-<tr>
-    <td>Temperatura de realização do ensaio/análise</td>
-    <td>22°C</td>
-</tr>
-<tr>
-    <td>Condições Ambientais</td>
-    <td></td>
-</tr>
-<tr>
-    <td>Temperatura</td>
-    <td>22°C</td>
-</tr>
-<tr>
-    <td>Umidade</td>
-    <td>50%</td>
-</tr>
-</tbody>
-</table>
-</div>
-<tbody>
-    <tr>
-<td><label class="escolha_titulo" for="procedimentInput">Procedimentos/Métodos:</label></td><br>
-    <td> <select id="procedimentInput"    name="procediment" >
-        <option value="<?php echo $procediment; ?>"> <?php echo $procediment_; ?> </option>
-        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-    </select></td><br>
-    <td> <select id="prioridade1Input" name="prioridade1" >
-        <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
-        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-    </select></td><br>
-    <td> <select id="prioridade2Input" name="prioridade2" >
-        <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?> </option>
-        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-    </select></td><br>
-    <td> <select id="prioridade3Input" name="prioridade3" >
-        <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?> </option>
-        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-    </select></td><br>
-    <td> <select id="prioridade4Input" name="prioridade4" >
-        <option value="<?php echo $prioridade4; ?>"><?php echo $prioridade_4; ?> </option>
-        <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
-        <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-        <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-    </select></td>
-        </tr>
-  
-</tbody>
-<table>
-    <thead>
-        <tr>
-            <td class="ativa" colspan="4">Datas de Recepção, Conclusão e Responsáveis Técnicos</td>
-        </tr>
-        <tr>
-            <th>Data de Recepção</th>
-            <th>Data de Conclusão</th>
-            <th>Responsável Técnico 1</th>
-            <th>Responsável Técnico 2</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_entrada']))); ?></td>
-            <td><?php echo htmlspecialchars(date('d/m/Y', strtotime($_SESSION['data_prevista']))); ?></td>
-            <td>"Leonardo Martins T.<br>Técnico de Laboratório"</td>
-            <td>"Johnny A. Pereira<br>Técnico Responsável<br>CREA SP 5063009411"</td>
-        </tr>
-    </tbody>
-</table>
+        <tbody>
+          <tr>
+            <td><?php echo safe($_SESSION['data_entrada'] ? date('d/m/Y', strtotime($_SESSION['data_entrada'])) : '-'); ?></td>
+            <td><?php echo safe($_SESSION['data_prevista'] ? date('d/m/Y', strtotime($_SESSION['data_prevista'])) : '-'); ?></td>
+            <td>Leonardo Martins T.<br><span class="small">Técnico de Laboratório</span></td>
+            <td>Johnny A. Pereira<br><span class="small">Técnico Responsável</span><br>CREA SP 5063009411</td>
+          </tr>
+        </tbody>
+      </table>
 
-<h4>Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório Formulário n° QS-LAB-002 Rev.: 00<?php echo $revisao?>'</h4> 
-  
-<button class="bts" type="submit" name="submit">Cadastrar</button>
-</form>
-</div>
+      <p class="small muted" style="margin-top:12px">
+        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
+        Formulário n° QS-LAB-002 Rev.: <?php echo safe(str_pad((string)$revisao,2,"0",STR_PAD_LEFT)); ?>
+      </p>
+    </section>
 
+    <div style="text-align:center;margin-bottom:40px">
+      <button class="bts" type="submit">Cadastrar</button>
+    </div>
+
+  </form>
+</main>
 </body>
 </html>

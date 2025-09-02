@@ -145,42 +145,41 @@ $num_relatorio = "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{$revisao}";
 <head>
 <meta charset="utf-8">
 <title>Ensaio de Tração</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- estilo interno parecido com o template anterior (copiar para style.css se preferir) -->
+<link rel="stylesheet" href="style.css">
 <style>
   :root{
     --bg:#d0d1d4;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e5e7eb;
     --primary:#2563eb;--primary-2:#1e40af;--radius:12px;
     --shadow:0 1px 2px rgba(16,24,40,.08),0 2px 10px rgba(16,24,40,.06);
   }
-*{box-sizing:border-box} body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0}
-.cabecalho{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:10}
-.cabecalho__menu{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap}
-.cabecalho__menu__link{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text)}
-.container{max-width:1100px;margin:24px auto;padding:0 16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
-.header-relatorio{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
-.header-relatorio h1{margin:0;font-size:22px}
-.responsavel label{font-size:.95rem;color:var(--muted)}
-h1,h2,h3{margin:8px 0 12px} h2{font-size:18px} h3{font-size:16px;color:var(--muted)}
-label{display:block;font-size:.95rem;color:var(--muted);margin-bottom:6px}
-input[type=text], input[type=number], select, textarea, input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.95rem}
-textarea{min-height:90px}
-input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
-.grid{display:grid;gap:12px}
-.grid-2{grid-template-columns:1fr}
-@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
-.table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem}
-.table thead th{background:#f8fafc;font-weight:600;text-align:left;padding:12px;border-top:1px solid var(--border)}
-.table tbody td{padding:12px;border-left:1px solid var(--border);border-right:1px solid var(--border);vertical-align:top}
-.table tbody tr + tr td{border-top:1px solid var(--border)}
-.tabela-titulo{text-align:center;font-weight:600;padding:8px 0}
-.bts{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
-.muted{color:var(--muted)}
-.small{font-size:.9rem}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0}
+  .cabecalho{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);z-index:10}
+  .cabecalho__menu{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap}
+  .cabecalho__menu__link{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text)}
+  main.container{max-width:1100px;margin:24px auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  .header-relatorio{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+  h1{margin:0;font-size:24px}
+  h2{margin:8px 0 12px;font-size:18px}
+  .muted{color:var(--muted)}
+  label{display:block;margin-bottom:6px;color:var(--muted)}
+  input[type=text], input[type=number], select, textarea, input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+  textarea{min-height:90px}
+  input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+  .grid{display:grid;gap:12px}.grid-2{grid-template-columns:1fr}@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
+  .table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;margin-top:12px}
+  .table thead th{background:#f8fafc;padding:12px;text-align:left;border:1px solid var(--border)}
+  .table tbody td{padding:12px;border:1px solid var(--border);vertical-align:middle}
+  .tabela-titulo{text-align:center;font-weight:600;padding:8px 0}
+  .bts{background:var(--primary);color:#fff;padding:10px 16px;border-radius:10px;border:none;cursor:pointer}
+  .bts:hover{background:var(--primary-2)}
+  .apresentacao{background:var(--bg)}
+  .small{font-size:.9rem;color:var(--muted)}
 </style>
 </head>
-<body>
+<body class="apresentacao">
+
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="index.html">Home</a>
@@ -191,6 +190,7 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
   </nav>
 </header>
 
+
 <main class="container">
   <?php if (!empty($_SESSION['mensagem'])): ?>
     <div class="card" style="border-left:4px solid #f59e0b;">
@@ -200,7 +200,7 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
 
   <form method="post" action="retesticida.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
-      <h1 class="small">Ensaio de Tração</h1>
+      <h1 >Ensaio de Tração</h1>
       <div class="responsavel">
         <label for="responsavel">Responsável pelo Relatório</label>
         <select id="responsavel" name="responsavel" required>

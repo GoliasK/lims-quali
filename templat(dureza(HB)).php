@@ -166,6 +166,7 @@ try {
   <?php endif; ?>
 
   <form id="pdfForm" method="POST" action="redureahb.php" class="card">
+    <section class="card">
     <div class="header-relatorio">
       <h1 class="mb-0">Ensaio de Dureza Brinell (HBw)</h1>
       <div class="responsavel">
@@ -183,7 +184,7 @@ try {
         </select>
       </div>
     </div>
-
+</section>
     <section class="card">
       <h2>Informações do Cliente</h2>
       <p class="muted">Versão: <?php echo htmlspecialchars($versao); ?></p>
@@ -196,7 +197,6 @@ try {
 
     <section class="card">
       <h2>Resultados</h2>
-
       <div style="margin-bottom:12px"><?php echo htmlspecialchars($materialLabel); ?></div>
 
       <table class="table-compact" style="width:100%; margin-bottom:12px;">

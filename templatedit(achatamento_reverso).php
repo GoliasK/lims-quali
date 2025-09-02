@@ -342,18 +342,37 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
         </div>
 
         <div>
-          <label>Prioridades</label>
-          <select name="prioridade1">
-            <option value="<?php echo htmlspecialchars($prioridade1 ?? ''); ?>"><?php echo htmlspecialchars($prioridade_1 ?? ''); ?></option>
-            <option value="">Nenhuma</option>
-            <option value="1">Prioridade 1</option>
-          </select>
-          <br><br>
-          <select name="prioridade2">
-            <option value="<?php echo htmlspecialchars($prioridade2 ?? ''); ?>"><?php echo htmlspecialchars($prioridade_2 ?? ''); ?></option>
-            <option value="">Nenhuma</option>
-            <option value="1">Prioridade 2</option>
-          </select>
+          <label>Prioridades 1</label>
+          <select id="prioridade1Input" name="prioridade1" >
+            <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            </div>
+            <div>
+           <label>Prioridades 2</label>
+          <select id="prioridade2Input" name="prioridade2" >
+            <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?></option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+         <div>
+           <label>Prioridades 3</label>
+          <select id="prioridade3Input" name="prioridade3" >
+            <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?></option>
+                <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
+                <option value="2">ASTM E 3 e ASTM E 112.</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
         </div>
       </div>
     </section>

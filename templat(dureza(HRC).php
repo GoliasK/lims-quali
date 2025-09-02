@@ -133,8 +133,8 @@ try {
   </nav>
 </header>
 
-<main class="container">
 
+<main class="container">
   <?php if (!empty($_SESSION['mensagem'])): ?>
     <div class="card" style="border-left:4px solid #f59e0b">
       <?php echo $_SESSION['mensagem']; unset($_SESSION['mensagem']); ?>
@@ -142,7 +142,6 @@ try {
   <?php endif; ?>
 
   <form id="pdfForm" method="POST" action="redureahrc.php" enctype="multipart/form-data">
-
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Dureza Brinell (HBw)</h1>
       <div class="responsavel">
