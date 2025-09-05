@@ -1,13 +1,201 @@
-<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
-apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<?php
+// editar_metais.php - refatorado e coeso
+// Ajuste o caminho do include se necessário.
+require_once __DIR__ . '/conectorM.php'; // espera que este arquivo configure $conn (mysqli)
+
+// Helper para imprimir com segurança
+function h($s){ return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8'); }
+
+$numeroversao = $_POST['numeroversao'] ?? null;
+$especificacao = null;
+$metais = null;
+$message = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $numeroversao) {
+    // Busca a última versão da tabela especificacao (campo CODM igual ao numeroversao)
+    $stmt = $conn->prepare("
+        SELECT * 
+        FROM especificacao 
+        WHERE CODM = ? 
+        ORDER BY versao DESC 
+        LIMIT 1
+    ");
+    if ($stmt) {
+        $stmt->bind_param('s', $numeroversao);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        $especificacao = $res->fetch_assoc();
+        $stmt->close();
+    } else {
+        $message = "Erro na query de especificação: " . $conn->error;
+    }
+  }
+
+// Não fechamos $conn ainda; a página pode submeter para processamento posterior (process_edits_metais.php)
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editar Metais</title>
+<style>
+:root{
+  --primary:#2563eb; 
+  --primary-dark:#1e40af;
+  --surface:#fff;
+  --bg:#f8fafc;
+  --border:#e5e7eb;
+  --text:#1f2937;
+  --radius:12px;
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0; background:var(--bg);
+  color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  padding:24px;
+}
+
+.cabecalho{ margin-bottom:24px; text-align:center; }
+.cabecalho__menu__link{ color:var(--primary); text-decoration:none; margin:0 10px; }
+.cabecalho__menu__link:hover{ color:var(--primary-dark); }
+
+/* cartão/section */
+.tabela-container{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+  margin:20px auto;
+  max-width:1100px;
+}
+.tabela-container > h2{
+  margin:0 0 14px 0;
+  font-size:1.05rem; font-weight:700; color:var(--primary-dark);
+  padding-bottom:6px; border-bottom:2px solid var(--border);
+}
+
+/* ===== GRID RESPONSIVO DE 12 COLUNAS ===== */
+.grid-form{
+  display:grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap:12px;
+}
+
+/* cada campo */
+.field{
+  grid-column: span 3;              /* 4 campos por linha no desktop */
+  display:grid;
+  grid-template-rows: auto auto;
+  align-items:start;
+  background:#fafafa;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+/* rótulo (texto) */
+.field > span{
+  font-size:.85rem; font-weight:600; color:#374151;
+  margin-bottom:6px; line-height:1.2;
+  overflow-wrap:anywhere;           /* quebra rótulos longos */
+  word-break:break-word;
+  hyphens:auto;
+}
+
+/* input/select */
+.field > input,
+.field > select,
+.field > textarea{
+  width:100%;
+  min-width:0;                      /* permite encolher no grid */
+  max-width:100%;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fff;
+  font-size:.95rem;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.field > input:focus,
+.field > select:focus,
+.field > textarea:focus{
+  outline:none;
+  border-color:#93c5fd;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(37,99,235,.25);
+}
+
+/* utilitários de largura */
+.field--wide  { grid-column: span 6; }  /* metade da linha */
+.field--full  { grid-column: span 12; } /* linha inteira */
+
+/* pares (min/max) lado a lado, opcionais */
+.pair{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+/* responsividade */
+@media (max-width: 1100px){
+  .field{ grid-column: span 4; }   /* 3 por linha */
+}
+@media (max-width: 900px){
+  .field{ grid-column: span 6; }   /* 2 por linha */
+}
+@media (max-width: 600px){
+  body{ padding:14px; }
+  .tabela-container{ padding:16px; }
+  .field{ grid-column: span 12; }  /* 1 por linha no mobile */
+}
+
+/* botão salvar */
+.btn-salvar{
+  display:block; margin:24px auto 0;
+  padding:12px 28px; border:0; border-radius:20px;
+  font-weight:700; color:#fff; cursor:pointer;
+  background:linear-gradient(135deg, var(--primary), #38bdf8);
+  box-shadow:0 6px 16px rgba(37,99,235,.25);
+}
+.btn-salvar:hover{ transform:translateY(-1px); }
+</style>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{
+    --bg:#f6f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e5e7eb;
+    --primary:#2563eb;--primary-2:#1e40af;--radius:12px;
+    --shadow:0 1px 2px rgba(16,24,40,.08),0 2px 10px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.35}
+  .cabecalho{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border)}
+  .cabecalho__menu{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap}
+  .cabecalho__menu__link{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text);border:1px solid transparent}
+  .cabecalho__menu__link:hover{background:#f1f5f9;border-color:var(--border)}
+  .container{max-width:1100px;margin:24px auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  .header-relatorio{display:flex;justify-content:space-between;align-items:center;gap:16px;border:none;padding:0;margin-bottom:8px}
+  .header-relatorio h1{margin:0;font-size:24px}
+  .responsavel label{font-size:.9rem;color:var(--muted)}
+  h1,h2,h3{margin:8px 0 12px} h2{font-size:18px} h3{font-size:16px;color:var(--muted)}
+
+</style>
+</head>
+<body class="apresentacao">
+
+<header class="cabecalho">
+  <nav class="cabecalho__menu">
+    <a class="cabecalho__menu__link" href="index.html">Home</a>
+    <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+    <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+    <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+  </nav>
+</header>
+
 <?php
 // Inclua o arquivo de conexão com o banco de dados
-require_once "conectorM.php";
-echo "<header class='cabecalho'>";
-echo     "<nav class='cabecalho__menu'>";
-echo     "<a class='cabecalho__menu__link' href='banco_de_metais.html'> Banco dos Metais</a>";
-echo "<form method='post' action='process_edits_metais.php'>"; // Adicione um formulário e especifique a ação e o método
-// Verifique se o formulário foi enviado
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Verifique se o campo numeroversao foi enviado
     if(isset($_POST['numeroversao'])) {
@@ -33,617 +221,84 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
            while ($row = $result->fetch_assoc()) {
 
 
-echo <<<'CSS'
-<style>
-:root  {
-  --primary: #2563eb;         /* azul principal */
-  --primary-dark: #1e3a8a;
-  --surface: #ffffff;         /* fundo dos cards */
-  --background: #f1f5f9;      /* fundo geral */
-  --border: #e2e8f0;
-  --text: #1f2937;
-  --radius: 8px;
-  --shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-body {
-  background: var(--background);
-  color: var(--text);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 24px;
-}
-
-/* Títulos */
-h2 {
-  color: var(--primary-dark);
-  font-size: 1.2rem;
-  margin: 10px 0;
-  text-align: center;
-}
-
-/* Container das tabelas como cards */
-.tabela-container {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 16px;
-  margin: 16px auto;
-  display: inline-block;
-  min-width: 90%;
-}
-
-/* Tabelas leves */
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-td {
-  padding: 6px 10px;
-  font-size: 0.9rem;
-  vertical-align: middle;
-}
-td:first-child {
-  font-weight: 500;
-  color: var(--primary-dark);
-}
-
-/* Inputs modernos */
-input[type="text"],
-input[type="number"] {
-  width: 100px;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: #fff;
-  font-size: 0.9rem;
-  color: var(--text);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
-  transition: all 0.2s;
-}
-input[type="text"]:focus,
-input[type="number"]:focus {
-  border-color: var(--primary);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
-}
-
-/* Botão moderno */
-input[type="submit"] {
-  background: var(--primary);
-  color: #fff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: var(--radius);
-  font-size: 1rem;
-  cursor: pointer;
-  display: block;
-  margin: 24px auto 0 auto;
-  transition: background 0.3s ease;
-}
-input[type="submit"]:hover {
-  background: var(--primary-dark);
-}
-</style>
-CSS;
+            echo " <style>";
+            echo ".tabela-container {";
+            echo "    display: inline-block;";
+            echo "     margin-right: 20px; /* Margem entre as tabelas */";
+            echo "  }";
+            echo ".input-group {";
+            echo "    display: flex;";
+            echo "     align-items: center;";
+            echo " }";
+            echo " </style>";
             // Iterar sobre os resultados da consulta
+// Primeiro bloco de informações gerais
 echo "<div class='tabela-container'>";
 echo "<h2>Análise ou Ensaios</h2>";
-
-echo "<tr>";
-echo "<td>CODM: </td>";
-echo "<td><input type='text' name='CODM' value='" . $row["CODM"] . "'></td>";
-
-echo "<tr>";
-echo "<td> Versão: </td>";
-echo "<td><input type='text' name='versao' value='" . $row["versao"] . "'> </td>";
-
-echo "<tr>";
-echo "<td> Amostra: </td>";
-echo "<td><input type='text' name='amostra' value='" . $row["amostra"] . "'> </td>";
-
-echo "<tr>";
-echo "<td>fornecedor: </td>";
-echo "<td><input type='text' name='fornecedor' value='" . $row["fornecedor"] . "'></td>";
-echo "</tr>";
-echo "</tr>";
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<h2>Composição (% peso)</h2>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
 while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>C_min: </td>";
-    echo "<td><input type='text' name='C_min' value='" . $row["C_min"] . "'></td>";
-    
-    echo "<td>Mn_min: </td>";
-    echo "<td><input type='text' name='Mn_min' value='" . $row["Mn_min"] . "'></td>";
-    
-    echo "<td>P_min: </td>";
-    echo "<td><input type='text' name='P_min' value='" . $row["P_min"] . "'></td>";
-    
-    echo "<td>S_min: </td>";
-    echo "<td><input type='text' name='S_min' value='" . $row["S_min"] . "'></td>";
-    
-    echo "<td>Si_min: </td>";
-    echo "<td><input type='text' name='Si_min' value='" . $row["Si_min"] . "'></td>";
-    
-    echo "<td>Cr_min: </td>";
-    echo "<td><input type='text' name='Cr_min' value='" . $row["Cr_min"] . "'></td>";
-    
-    echo "<td>Ni_min: </td>";
-    echo "<td><input type='text' name='Ni_min' value='" . $row["Ni_min"] . "'></td>";
-    
-    echo "<td>Mo_min: </td>";
-    echo "<td><input type='text' name='Mo_min' value='" . $row["Mo_min"] . "'></td>";
-    
-    echo "<td>Cu_min: </td>";
-    echo "<td><input type='text' name='Cu_min' value='" . $row["Cu_min"] . "'></td>";
-    
-    echo "<td>N_min: </td>";
-    echo "<td><input type='text' name='N_min' value='" . $row["N_min"] . "'></td>";
-    
-    echo "<td>Al_min: </td>";
-    echo "<td><input type='text' name='Al_min' value='" . $row["Al_min"] . "'></td>";
-    
-    echo "<td>V_min: </td>";
-    echo "<td><input type='text' name='V_min' value='" . $row["V_min"] . "'></td>";
-
-    echo "<td>W_min: </td>";
-    echo "<td><input type='text' name='W_min' value='" . $row["W_min"] . "'></td>";
-    
-   echo "</tr>";
-    
+    echo "<table>";
+    echo "<tr><td>CODM:</td><td><input type='text' name='CODM' value='" . $row["CODM"] . "'></td></tr>";
+    echo "<tr><td>Versão:</td><td><input type='text' name='versao' value='" . $row["versao"] . "'></td></tr>";
+    echo "<tr><td>Amostra:</td><td><input type='text' name='amostra' value='" . $row["amostra"] . "'></td></tr>";
+    echo "<tr><td>Fornecedor:</td><td><input type='text' name='fornecedor' value='" . $row["fornecedor"] . "'></td></tr>";
+    echo "</table>";
 }
-
-echo "</tbody>";
-echo "</table>";
 echo "</div>";
 
-// Segunda tabela
-echo "<div class='tabela-container'>";
-
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
+// Reinicia ponteiro para reutilizar $result
 mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
+$row = $result->fetch_assoc();
 
-    echo "<td>C_max: </td>";
-    echo "<td><input type='text' name='C_max' value='" . $row["C_max"] . "'></td>";
-    
-    echo "<td>Mn_max: </td>";
-    echo "<td><input type='text' name='Mn_max' value='" . $row["Mn_max"] . "'></td>";
-    
-    echo "<td>P_max: </td>";
-    echo "<td><input type='text' name='P_max' value='" . $row["P_max"] . "'></td>";
-    
-    echo "<td>S_max: </td>";
-    echo "<td><input type='text' name='S_max' value='" . $row["S_max"] . "'></td>";
-    
-    echo "<td>Si_max: </td>";
-    echo "<td><input type='text' name='Si_max' value='" . $row["Si_max"] . "'></td>";
-    
-    echo "<td>Cr_max: </td>";
-    echo "<td><input type='text' name='Cr_max' value='" . $row["Cr_max"] . "'></td>";
-    
-    echo "<td>Ni_max: </td>";
-    echo "<td><input type='text' name='Ni_max' value='" . $row["Ni_max"] . "'></td>";
-    
-    echo "<td>Mo_max: </td>";
-    echo "<td><input type='text' name='Mo_max' value='" . $row["Mo_max"] . "'></td>";
-    
-    echo "<td>Cu_max: </td>";
-    echo "<td><input type='text' name='Cu_max' value='" . $row["Cu_max"] . "'></td>";
-    
-    echo "<td>N_max: </td>";
-    echo "<td><input type='text' name='N_max' value='" . $row["N_max"] . "'></td>";
-    
-    echo "<td>Al_max: </td>";
-    echo "<td><input type='text' name='Al_max' value='" . $row["Al_max"] . "'></td>";
-    
-    echo "<td>V_max: </td>";
-    echo "<td><input type='text' name='V_max' value='" . $row["V_max"] . "'></td>"; 
-
-    echo "<td>W_max: </td>";
-    echo "<td><input type='text' name='W_max' value='" . $row["W_max"] . "'></td>";
-    
-
-    
+// Helper para imprimir tabelas de min/max
+function renderTabela($titulo, $campos, $row) {
+    echo "<div class='tabela-container'>";
+    echo "<h2>{$titulo}</h2>";
+    echo "<div class='grid-form'>";
+    foreach ($campos as $campo) {
+        echo "<div class='field'>";
+        echo "<span>{$campo} (min)</span>";
+        echo "<input type='text' name='{$campo}_min' value='" . h($row["{$campo}_min"] ?? '') . "'>";
+        echo "</div>";
+        echo "<div class='field'>";
+        echo "<span>{$campo} (max)</span>";
+        echo "<input type='text' name='{$campo}_max' value='" . h($row["{$campo}_max"] ?? '') . "'>";
+        echo "</div>";
+    }
+    echo "</div>"; // fecha grid-form
+    echo "</div>"; // fecha tabela-container
 }
+echo "<br>";
 
-echo "</tbody>";
-echo "</table>";
+// Agora você só lista os campos em arrays
+renderTabela("Composição (% peso)", [
+    "C","Mn","P","S","Si","Cr","Ni","Mo","Cu","N","Al","V","W","Co","Ti","Pb","B","Ca","Mg","Ce","Zr","Ta","Sn"
+], $row);
+
+renderTabela("Ensaio de Tração", [
+    "Limite_Resistencia","Limite_Escoamento","Alongamento","Reducao_Area"
+], $row);
+
+renderTabela("Ensaio de Dureza - Núcleo", [
+    "Dureza_Brinell","Dureza_Rockwell_C","Dureza_Rockwell_A","Dureza_Vickers",
+    "Dureza_BrinellN","Dureza_RockwellN_C","Dureza_RockwellN_A","Dureza_VickersN"
+], $row);
+
+renderTabela("Ensaio de Dureza - Superfície", [
+    "Dureza_BrinellS","Dureza_RockwellS_C","Dureza_RockwellS_A","Dureza_VickersS",
+    "Impacto_Charpy","Camada_Endurecida"
+], $row);
 echo "</div>";
 
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<h2>Composição (% peso)</h2>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>Co_min: </td>";
-    echo "<td><input type='text' name='Co_min' value='" . $row["Co_min"] . "'></td>";
-    
-    echo "<td>Ti_min: </td>";
-    echo "<td><input type='text' name='Ti_min' value='" . $row["Ti_min"] . "'></td>";
-    
-    echo "<td>Pb_min: </td>";
-    echo "<td><input type='text' name='Pb_min' value='" . $row["Pb_min"] . "'></td>";
-    
-    echo "<td>B_min: </td>";
-    echo "<td><input type='text' name='B_min' value='" . $row["B_min"] . "'></td>";
-    
-    echo "<td>Ca_min: </td>";
-    echo "<td><input type='text' name='Ca_min' value='" . $row["Ca_min"] . "'></td>";
-    
-    echo "<td>Mg_min: </td>";
-    echo "<td><input type='text' name='Mg_min' value='" . $row["Mg_min"] . "'></td>";
-    
-    echo "<td>Ce_min: </td>";
-    echo "<td><input type='text' name='Ce_min' value='" . $row["Ce_min"] . "'></td>";
-    
-    echo "<td>Zr_min: </td>";
-    echo "<td><input type='text' name='Zr_min' value='" . $row["Zr_min"] . "'></td>";
-    
-    echo "<td>Ta_min: </td>";
-    echo "<td><input type='text' name='Ta_min' value='" . $row["Ta_min"] . "'></td>";
-    
-    echo "<td>Sn_min: </td>";
-    echo "<td><input type='text' name='Sn_min' value='" . $row["Sn_min"] . "'></td>";
-    
-
-    
-    echo "</tr>";
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>Co_max: </td>";
-    echo "<td><input type='text' name='Co_max' value='" . $row["Co_max"] . "'></td>";
-    
-    echo "<td>Ti_max: </td>";
-    echo "<td><input type='text' name='Ti_max' value='" . $row["Ti_max"] . "'></td>";
-    
-    echo "<td>Pb_max: </td>";
-    echo "<td><input type='text' name='Pb_max' value='" . $row["Pb_max"] . "'></td>";
-    
-    echo "<td>B_max: </td>";
-    echo "<td><input type='text' name='B_max' value='" . $row["B_max"] . "'></td>";
-    
-    echo "<td>Ca_max: </td>";
-    echo "<td><input type='text' name='Ca_max' value='" . $row["Ca_max"] . "'></td>";
-    
-    echo "<td>Mg_max: </td>";
-    echo "<td><input type='text' name='Mg_max' value='" . $row["Mg_max"] . "'></td>";
-    
-    echo "<td>Ce_max: </td>";
-    echo "<td><input type='text' name='Ce_max' value='" . $row["Ce_max"] . "'></td>";
-    
-    echo "<td>Zr_max: </td>";
-    echo "<td><input type='text' name='Zr_max' value='" . $row["Zr_max"] . "'></td>";
-    
-    echo "<td>Ta_max: </td>";
-    echo "<td><input type='text' name='Ta_max' value='" . $row["Ta_max"] . "'></td>";
-    
-    echo "<td>Sn_max: </td>";
-    echo "<td><input type='text' name='Sn_max' value='" . $row["Sn_max"] . "'></td>";
-
-    
-    echo "</tr>";
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<h2>Ensaio de Tração</h2>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-    
-    echo "<td>Limite_Resistencia_min: </td>";
-    echo "<td><input type='text' name='Limite_Resistencia_min' value='" . $row["Limite_Resistencia_min"] . "'></td>";
-    
-    echo "<td>Limite_Escoamento_min: </td>";
-    echo "<td><input type='text' name='Limite_Escoamento_min' value='" . $row["Limite_Escoamento_min"] . "'></td>";
-    
-    echo "<td>Alongamento_min: </td>";
-    echo "<td><input type='text' name='Alongamento_min' value='" . $row["Alongamento_min"] . "'></td>";
-    
-    echo "<td>Reducao_Area_min: </td>";
-    echo "<td><input type='text' name='Reducao_Area_min' value='" . $row["Reducao_Area_min"] . "'></td>";
-    
-
-        
-    echo "</tr>";
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    
-    echo "<td>Limite_Resistencia_max: </td>";
-    echo "<td><input type='text' name='Limite_Resistencia_max' value='" . $row["Limite_Resistencia_max"] . "'></td>";
-    
-    echo "<td>Limite_Escoamento_max: </td>";
-    echo "<td><input type='text' name='Limite_Escoamento_max' value='" . $row["Limite_Escoamento_max"] . "'></td>";
-    
-    echo "<td>Alongamento_max: </td>";
-    echo "<td><input type='text' name='Alongamento_max' value='" . $row["Alongamento_max"] . "'></td>";
-    
-    echo "<td>Reducao_Area_max: </td>";
-    echo "<td><input type='text' name='Reducao_Area_max' value='" . $row["Reducao_Area_max"] . "'></td>";
-    
-    
-
-    echo "</tr>";
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<h2>Ensaio de Dureza - Núcleo</h2>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>Dureza_Brinell_min: </td>";
-    echo "<td><input type='text' name='Dureza_Brinell_min' value='" . $row["Dureza_Brinell_min"] . "'></td>";
-    
-    echo "<td>Dureza_Rockwell_C_min: </td>";
-    echo "<td><input type='text' name='Dureza_Rockwell_C_min' value='" . $row["Dureza_Rockwell_C_min"] . "'></td>";
-    
-    echo "<td>Dureza_Rockwell_A_min: </td>";
-    echo "<td><input type='text' name='Dureza_Rockwell_A_min' value='" . $row["Dureza_Rockwell_A_min"] . "'></td>";
-    
-    echo "<td>Dureza_Vickers_min: </td>";
-    echo "<td><input type='text' name='Dureza_Vickers_min' value='" . $row["Dureza_Vickers_min"] . "'></td>";
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-
-    echo "<td>Dureza_BrinellN_min: </td>";
-    echo "<td><input type='text' name='Dureza_BrinellN_min' value='" . $row["Dureza_BrinellN_min"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellN_C_min: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellN_C_min' value='" . $row["Dureza_RockwellN_C_min"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellN_A_min: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellN_A_min' value='" . $row["Dureza_RockwellN_A_min"] . "'></td>";
-    
-    echo "<td>Dureza_VickersN_min: </td>";
-    echo "<td><input type='text' name='Dureza_VickersN_min' value='" . $row["Dureza_VickersN_min"] . "'></td>";
-    
-    echo "</tr>";
-    
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<h2>Ensaio de Dureza - Núcleo</h2>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>Dureza_Brinell_max: </td>";
-    echo "<td><input type='text' name='Dureza_Brinell_max' value='" . $row["Dureza_Brinell_max"] . "'></td>";
-    
-    echo "<td>Dureza_Rockwell_C_max: </td>";
-    echo "<td><input type='text' name='Dureza_Rockwell_C_max' value='" . $row["Dureza_Rockwell_C_max"] . "'></td>";
-    
-    echo "<td>Dureza_Rockwell_A_max: </td>";
-    echo "<td><input type='text' name='Dureza_Rockwell_A_max' value='" . $row["Dureza_Rockwell_A_max"] . "'></td>";
-    
-    echo "<td>Dureza_Vickers_max: </td>";
-    echo "<td><input type='text' name='Dureza_Vickers_max' value='" . $row["Dureza_Vickers_max"] . "'></td>";
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-
-    echo "<td>Dureza_BrinellN_max: </td>";
-    echo "<td><input type='text' name='Dureza_BrinellN_max' value='" . $row["Dureza_BrinellN_max"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellN_C_max: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellN_C_max' value='" . $row["Dureza_RockwellN_C_max"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellN_A_max: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellN_A_max' value='" . $row["Dureza_RockwellN_A_max"] . "'></td>";
-    
-    echo "<td>Dureza_VickersN_max: </td>";
-    echo "<td><input type='text' name='Dureza_VickersN_max' value='" . $row["Dureza_VickersN_max"] . "'></td>";
-    
-    echo "</tr>";
-    
-    
-    
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<h2>Ensaio de Dureza - Superfície</h2>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>Dureza_BrinellS_min: </td>";
-    echo "<td><input type='text' name='Dureza_BrinellS_min' value='" . $row["Dureza_BrinellS_min"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellS_C_min: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellS_C_min' value='" . $row["Dureza_RockwellS_C_min"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellS_A_min: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellS_A_min' value='" . $row["Dureza_RockwellS_A_min"] . "'></td>";
-    
-    echo "<td>Dureza_VickersS_min: </td>";
-    echo "<td><input type='text' name='Dureza_VickersS_min' value='" . $row["Dureza_VickersS_min"] . "'></td>";
-    
-    echo "<td>Impacto_Charpy_min: </td>";
-    echo "<td><input type='text' name='Impacto_Charpy_min' value='" . $row["Impacto_Charpy_min"] . "'></td>";
-    
-    echo "<td>Camada_Endurecida_min: </td>";
-    echo "<td><input type='text' name='Camada_Endurecida_min' value='" . $row["Camada_Endurecida_min"] . "'></td>";
-    
-    
-    echo "</tr>";
-    
-
-}
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-
-// Segunda tabela
-echo "<div class='tabela-container'>";
-echo "<table style='float: left;'>";
-echo "<tbody>";
-
-// Reinicie o resultado e itere novamente para a segunda tabela
-mysqli_data_seek($result, 0);
-while ($row = $result->fetch_assoc()) {
-    echo "<tr>";
-
-    echo "<td>Dureza_BrinellS_max: </td>";
-    echo "<td><input type='text' name='Dureza_BrinellS_max' value='" . $row["Dureza_BrinellS_max"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellS_C_max: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellS_C_max' value='" . $row["Dureza_RockwellS_C_max"] . "'></td>";
-    
-    echo "<td>Dureza_RockwellS_A_max: </td>";
-    echo "<td><input type='text' name='Dureza_RockwellS_A_max' value='" . $row["Dureza_RockwellS_A_max"] . "'></td>";
-    
-    echo "<td>Dureza_VickersS_max: </td>";
-    echo "<td><input type='text' name='Dureza_VickersS_max' value='" . $row["Dureza_VickersS_max"] . "'></td>";
-    
-    echo "<td>Impacto_Charpy_max: </td>";
-    echo "<td><input type='text' name='Impacto_Charpy_max' value='" . $row["Impacto_Charpy_max"] . "'></td>";
-        
-    echo "<td>Camada_Endurecida_max: </td>";
-    echo "<td><input type='text' name='Camada_Endurecida_max' value='" . $row["Camada_Endurecida_max"] . "'></td>";
-    
-    echo "</tr>";
-    
-
-           }
-
-
-echo "</tbody>";
-echo "</table>";
-echo "</div>";
-}
-
-} else {
+}} else {
     // Se o campo numeroversao não foi enviado, exiba uma mensagem de erro
     echo "O campo 'numeroversao' não foi enviado.";
 }
 } else {
 // Se o formulário não foi enviado, exiba uma mensagem de erro
 echo "O formulário não foi enviado.";
-}
+}}
 echo "<input type='hidden' name='numeroversao' value='" . $numeroversao . "'>"; // Adicione um campo oculto para armazenar a versão atual
+echo "<br>";
 echo "<td><input type='submit' value='Save Changes'></td>"; // Adicionar um botão de envio
 echo "</form>"; 
 

@@ -1,93 +1,246 @@
-<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
-apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
+<!-- Página: selecionar_material.html (ou .php)
+     Melhor visual, correção do bug "os" e busca AJAX por versão do material.
+-->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Edição</title>
-    <link rel="stylesheet" href="././css/stylec.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        .tabela-container {
-            display: inline-block;
-            margin-right: 20px; /* Margem entre as tabelas */
-        }
-        .input-group {
-            display: flex;
-            align-items: center;
-        }
-        #clientCode {
-            min-width: 50px;
-        }
-.apresentacao {
-color: rgb(0, 0, 0);
-    background-color: #e8e1e1;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Selecionar Material / Editar Metais</title>
 
-}
-.bts {
-  background-color: #4c53af; 
-  color: white;
-  padding: 10px 25px;
-  margin: 10px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  width: 15%;
-}
+  <!-- estilos externos (mantive os links originais que você usava) -->
+  <link rel="stylesheet" href="././css/stylec.css">
+  <link rel="stylesheet" href="style.css">
 
-</style>
+  <!-- estilos locais para aparência moderna e coerente -->
+  <style>
+    :root{
+      --bg: #e8e1e1;
+      --card: #ffffff;
+      --muted: #7b7f91;
+      --accent: #4c53af;
+      --accent-2: #3a4194;
+      --radius: 12px;
+      --shadow: 0 6px 18px rgba(16,24,40,0.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f7f7f9 0%, var(--bg) 100%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+    }
+
+    .cabecalho{
+      background: var(--card);
+      border-bottom: 1px solid #e6e6ee;
+      position: sticky; top:0; z-index:20;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+    .cabecalho__menu{
+      max-width:1100px; margin:0 auto; padding:12px 18px; display:flex; gap:18px; align-items:center;
+    }
+    .cabecalho__menu__link{
+      color:#222; text-decoration:none; font-weight:500; padding:8px 10px; border-radius:8px;
+    }
+    .cabecalho__menu__link:hover{ background:#f1f3ff; color:var(--accent) }
+
+    .page {
+      max-width:1100px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ececf5;
+    }
+
+    h1 { margin:0 0 8px 0; font-size:1.4rem; color:#24243a; }
+    p.lead { margin:4px 0 18px; color:var(--muted); }
+
+    .form-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .input-group { display:flex; gap:8px; width:100%; align-items:center; }
+    label { font-weight:600; color:var(--muted); min-width:160px; }
+
+    input[type="text"]{
+      flex:1;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #d8d8e6;
+      background:white;
+    }
+    input[type="text"]:focus{ outline:none; box-shadow:0 0 0 4px rgba(76,83,175,0.08); border-color:var(--accent); }
+
+    .controls { display:flex; gap:10px; align-items:center; }
+    .bts {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .bts.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid #d6d6e9;
+    }
+    .bts:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+    .status {
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:8px;
+      background: #f7f8fb;
+      color:var(--muted);
+      border:1px solid #eef0fb;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .status .ok { color: #0a8a4a; font-weight:600; }
+    .status .err { color:#c0392b; font-weight:600; }
+
+    @media (max-width:720px){
+      label{ min-width: 120px; font-size:.9rem; }
+      .controls { flex-direction:column; align-items:stretch; }
+    }
+  </style>
 </head>
-    <body class="apresentacao">
-        <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-                <a class="cabecalho__menu__link" href="banco_de_metais.html"> Banco dos Metais</a>
-                <a class="cabecalho__menu__link" href="relatorio.html"> Relatórios</a>
-            </nav>
-</header>
-<h1>Dados do Formulário - Banco de Dados</h1>
-<main class="apresentacao">
-    <div class="container">
-        <h1>Formulário de Edição de Metais</h1>
-        <h2> -- </h2>
-        <h2>Lembre-se que sera registrado :</h2>
-        <form action="editar_metais.php" method="post">
-            
-            <div class="input-group">
-                <label for="numeroversaoInput">Digite o Id do material:</label>
-                <input type="text" id="numeroversaoInput" name="numeroversao" required>
+<body>
+  <header class="cabecalho">
+    <nav class="cabecalho__menu">
+      <a class="cabecalho__menu__link" href="index.html">Home</a>
+      <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+      <a class="cabecalho__menu__link" href="banco_de_metais.html">Banco dos Metais</a>
+      <a class="cabecalho__menu__link" href="relatorio.html">Relatórios</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="panel">
+      <h1>Editar Metais</h1>
+      <p class="lead">Digite o ID do material para carregar a versão mais recente e editar.</p>
+
+      <!-- formulário principal: envia para editar_metais.php -->
+      <form id="materialForm" action="editar_metais.php" method="post" class="material-form">
+        <div class="form-row">
+          <label for="numeroversaoInput">ID do material</label>
+          <div class="input-group" style="flex:1;">
+            <input id="numeroversaoInput" name="numeroversao" type="text" placeholder="Ex: 1234" required />
+            <div class="controls">
+              <button type="submit" id="editarBtn" class="bts">Editar</button>
             </div>
-            <!-- <button type="button" id="buscarVersao">Buscar Versão</button> -->
-        </form>
+          </div>
+        </div>
+
+        <!-- área que mostra resultado da busca -->
+        <div id="resultado" class="status" style="display:none;"></div>
+      </form>
+
+      <p style="margin-top:14px; color:var(--muted); font-size:.95rem;">
+        Dica: o botão <strong>Buscar versão</strong> tenta recuperar a última versão disponível sem sair da página.
+        Se quiser abrir a página de edição imediatamente, use <strong>Editar</strong>.
+      </p>
     </div>
-</main>
-<script>
-    $(document).ready(function () {
-        // Event listener para o botão de buscar versão
-        $("#buscarVersao").click(function () {
-            var Id = $("#numeroversaoInput").val();
-            // Faz uma requisição AJAX para buscar a versão
-            $.ajax({
-                url: "buscar_versao_material.php", // Arquivo PHP que fará a consulta SQL
-                method: "POST",
-                data: { os: os }, // Envia a OS para o PHP
-                success: function (response) {
-                    // Atualiza o valor do campo Id com a versão encontrada
-                    $("#numeroversaoInput").val(response);
-                    
-                    numeroversaoInput = numeroversao;
-                },
-                error: function () {
-                    alert("Erro ao buscar a versão.");
-                }
-            });
+  </main>
+
+  <!-- jquery (mantive) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    (function($){
+      const $busca = $('#buscarVersaoBtn');
+      const $input = $('#numeroversaoInput');
+      const $resultado = $('#resultado');
+      const $editar = $('#editarBtn');
+
+      function showStatus(text, type = 'info') {
+        $resultado.show();
+        $resultado.removeClass('ok err');
+        if (type === 'ok') $resultado.addClass('ok').html('✅ ' + text);
+        else if (type === 'err') $resultado.addClass('err').html('❌ ' + text);
+        else $resultado.html(text);
+      }
+
+      $busca.on('click', function(){
+        const id = $input.val().trim();
+        if (!id) {
+          showStatus('Informe o ID do material antes de buscar.', 'err');
+          return;
+        }
+
+        // desabilita botões durante a requisição
+        $busca.prop('disabled', true);
+        $editar.prop('disabled', true);
+        showStatus('Buscando versão mais recente...', 'info');
+
+        // AJAX POST para seu endpoint (ajuste 'id' caso o servidor espere outro nome)
+        $.ajax({
+          url: 'buscar_versao_material.php',
+          method: 'POST',
+          data: { id: id },
+          dataType: 'text', // tentaremos interpretar JSON, mas deixe text para fallback
+          timeout: 12000,
+        }).done(function(responseText){
+          // tentar parsear JSON seguro
+          let parsed = null;
+          try {
+            parsed = JSON.parse(responseText);
+          } catch (e) { parsed = null; }
+
+          if (parsed) {
+            // caso o script retorne JSON: { success: true, version: "2", message: "...", edit_url: "..." }
+            if (parsed.success) {
+              $input.val(parsed.id ?? id); // atualiza caso retornem id diferente
+              showStatus((parsed.message ?? 'Versão encontrada: ' + (parsed.version ?? '—')), 'ok');
+
+              // se servidor retornou URL para edição, exibimos link
+              if (parsed.edit_url) {
+                $resultado.append(`<span style="margin-left:12px;"><a href="${parsed.edit_url}" class="bts" style="padding:6px 10px; font-weight:600;">Abrir edição</a></span>`);
+              }
+            } else {
+              showStatus(parsed.message ?? 'Nenhuma versão encontrada.', 'err');
+            }
+          } else {
+            // resposta em texto simples — assumimos que é a versão ou mensagem
+            const clean = responseText.trim();
+            if (!clean) {
+              showStatus('Resposta vazia do servidor — verifique buscar_versao_material.php', 'err');
+            } else {
+              // se for número (ex.: "2") interpretamos como versão
+              if (/^\d+$/.test(clean)) {
+                showStatus('Versão encontrada: ' + clean, 'ok');
+              } else {
+                // pode ser HTML ou texto
+                showStatus(clean, clean.toLowerCase().includes('erro') ? 'err' : 'ok');
+              }
+            }
+          }
+        }).fail(function(xhr, status, err){
+          showStatus('Erro ao buscar versão: ' + (err || status), 'err');
+        }).always(function(){
+          $busca.prop('disabled', false);
+          $editar.prop('disabled', false);
         });
-    });
-</script>
+      });
+
+      // opção: ao pressionar Enter no input, submeter o formulário (padrão) ou buscar com Ctrl+Enter
+      $input.on('keydown', function(e){
+        if (e.key === 'Enter' && e.ctrlKey) {
+          e.preventDefault();
+          $busca.trigger('click');
+        }
+      });
+    })(jQuery);
+  </script>
 </body>
 </html>

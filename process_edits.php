@@ -3,13 +3,41 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 
 session_start();
-$requiredFields = ['os', 'amostra', 'material', 'cliente', 'cliente_id'];
+$requiredFields = ['os', 'amostra', 'material', 'cliente'];
 foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
         echo "Error: Required field '$field' is missing.";
         exit();
     }
 }
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "cliente";
+$port = 3306;
+$donn = new mysqli($servername, $username, $password, $database, $port);
+if ($donn->connect_error) {
+    die("Connection failed: " . $donn->connect_error);
+}
+if (isset($_POST['cliente_id'])) {
+    $cliente_id = $_POST['cliente_id'];
+
+    $sql = "SELECT COD FROM clientes WHERE COD_CLIENTE = ? ORDER BY COD DESC LIMIT 1";
+    $stmt = $donn->prepare($sql);
+    $stmt->bind_param('s', $cliente_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        $cod_cliente = $row['COD'];
+    } else {
+        die("Cliente não encontrado.");
+    }
+}
+
+echo "Cliente ID: " . htmlspecialchars($cliente_id) . "<br>";
+echo "Cod Cliente: " . htmlspecialchars($cod_cliente) . "<br>";
 $data = [
     'analise_falhas' => null,
     'analise_macrografica' => null,
@@ -79,6 +107,8 @@ foreach ($_POST as $key => $value) {
         $data[$key] = trim($value);
     }
 }
+$data['cliente_id'] = $cliente_id;  // COD_CLIENTE
+$data['cliente']    = $cod_cliente; // COD
 require_once "conectorS.php";
 
 // Prepare and bind parameters
@@ -150,30 +180,27 @@ $database = "relatorios";
 $port = 3306;
 $ronn = new mysqli($servername, $username, $password, $database);
 function registrar($tabela, $data, $versao, $ronn) {
-    // Verifica se há dados para inserir na tabela
     if (!empty($data)) {
-        // Lista de colunas disponíveis na tabela
         $colunas = array('id_cod', 'COD', 'versao', 'id', $tabela, 'estadoSQL');
-        // Lista de valores a serem inseridos
-        $valores = array($data['cliente_id'], $data['cliente'], $versao, $data['os'], $data[$tabela], '1'); // Assumindo que o estadoSQL seja '1' inicialmente
-        // Monta a consulta SQL dinamicamente
-        $sql = "INSERT INTO $tabela (";
-        $sql .= implode(", ", $colunas);
-        $sql .= ") VALUES (";
-        $sql .= rtrim(str_repeat("?, ", count($colunas)), ", ");
-        $sql .= ")";
-        // Prepara a consulta SQL
+        $valores = array(
+            $data['cliente_id'],  // COD_CLIENTE
+            $data['cliente'],     // COD
+            $versao,
+            $data['os'],
+            $data[$tabela],
+            '1'
+        );
+
+        $sql = "INSERT INTO $tabela (" . implode(", ", $colunas) . ") VALUES (" . rtrim(str_repeat("?, ", count($colunas)), ", ") . ")";
         $stmt = $ronn->prepare($sql);
-        // Verifica se a preparação da consulta foi bem-sucedida
+
         if ($stmt) {
-            // Liga os parâmetros da consulta
-            $tipos = str_repeat("s", count($colunas)); // Supondo que todos os valores sejam strings
+            $tipos = str_repeat("s", count($colunas)); 
             $stmt->bind_param($tipos, ...$valores);
-            // Executa a consulta
             $stmt->execute();
-            // Verifica se a inserção foi bem-sucedida
+
             if ($stmt->affected_rows > 0) {
-                echo "Inserção em $tabela realizada com sucesso." . "<br>";
+                echo "Inserção em $tabela realizada com sucesso.<br>";
             } else {
                 echo "Não foi realizada a inserção em $tabela.";
             }
@@ -217,5 +244,5 @@ registrar('qualificação', $data,$versao, $ronn);
 registrar('teste_de_fratura_ASME_IX', $data,$versao, $ronn);
 registrar('teste_fratura_AWS1', $data,$versao, $ronn);
 registrar('tratamento_térmico_CPS', $data, $versao, $ronn);
-header("Location: index.html");
+// header("Location: index.html");
 ?>

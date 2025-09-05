@@ -1,103 +1,156 @@
-<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
-apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Edição</title>
-    <link rel='stylesheet' href='style.css'>
-    <link rel="stylesheet" href="././css/stylec.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        .tabela-container {
-            display: inline-block;
-            margin-right: 20px; /* Margem entre as tabelas */
-        }
-        .input-group {
-            display: flex;
-            align-items: center;
-        }
-        #clientCode {
-            min-width: 50px;
-        }
-.apresentacao {
-color: rgb(0, 0, 0);
-    background-color: #e8e1e1;
-
-} 
-   .cabecalho {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fundo branco para não ficar transparente */
-    z-index: 1000; /* Para manter-se acima dos outros elementos */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-}
-
-.bts {
-  background-color: #4c53af; 
-  color: white;
-  padding: 10px 25px;
-  margin: 10px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  width: 15%;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+  <title>Formulário de Edição</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    :root {
+      --bg:#d0d1d4; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb;
+      --primary:#2563eb; --primary-2:#1e40af; --radius:12px;
+      --shadow:0 1px 2px rgba(16,24,40,.08),0 2px 10px rgba(16,24,40,.06);
+    }
+    *{box-sizing:border-box}
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .cabecalho {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .cabecalho__menu {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cabecalho__menu__link {
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+    .cabecalho__menu__link:hover {
+      background: #f1f5f9;
+      border-color: var(--border);
+    }
+    .container {
+      max-width: 800px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 20px;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 10px 0;
+      color: var(--muted);
+      font-weight: normal;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-weight: 500;
+      font-size: .95rem;
+    }
+    input[type="text"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: .95rem;
+    }
+    .bts {
+      background-color: var(--primary); 
+      color: white;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      align-self: flex-start;
+    }
+    .bts:hover {
+      background-color: var(--primary-2);
+    }
+  </style>
 </head>
-    <body class="apresentacao">
-        <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <a class="cabecalho__menu__link" href="banco-de-dados-Solda.html">Consultar Banco de Soldas</a>
-                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
-                <a class="cabecalho__menu__link" hred="relatorio.html" class ="btn"> Relatórios</a>
-            </nav>
+<body>
+<header class="cabecalho">
+  <nav class="cabecalho__menu">
+    <a class="cabecalho__menu__link" href="index.html">Home</a>
+    <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+    <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+    <a class="cabecalho__menu__link" href="relatorio.html">Relatórios</a>
+  </nav>
 </header>
-<h1>Dados do Formulário - Banco de Dados</h1>
-<main class="apresentacao">
-    <div class="container">
-        <h1>Formulário de Edição de Cadastro</h1>
-        <h2> -- </h2>
-        <h2>Lembre-se que sera registrado :</h2>
-        <form action="editar.php" method="post">
-            <div class="input-group">
-                <label for="numeroversaoInput">Número de OS:</label>
-                <input type="text" id="numeroversaoInput" name="numeroversao" required>
-            </div>
-            <!-- <button type="button" id="buscarVersao">Buscar Versão</button> -->
-        </form>
-    </div>
-     <button class="bts" type="submit">Buscar</button>
-</main>
+
+<div class="container">
+  <div class="card">
+    <h1>Formulário de Edição de Cadastro</h1>
+    <h2>Preencha a OS e clique em buscar</h2>
+    <h2>Será registrado o número informado:</h2>
+
+    <form action="editar.php" method="post">
+      <div class="input-group">
+        <label for="numeroversaoInput">Número de OS:</label>
+        <input type="text" id="numeroversaoInput" name="numeroversao" required>
+      </div>
+      <button class="bts" type="submit">Buscar</button>
+    </form>
+  </div>
+</div>
+
 <script>
-    $(document).ready(function () {
-        // Event listener para o botão de buscar versão
-        $("#buscarVersao").click(function () {
-            var os = $("#numeroversaoInput").val();
-            // Faz uma requisição AJAX para buscar a versão
-            $.ajax({
-                url: "buscar_versao.php", // Arquivo PHP que fará a consulta SQL
-                method: "POST",
-                data: { os: os }, // Envia a OS para o PHP
-                success: function (response) {
-                    // Atualiza o valor do campo numeroversao com a versão encontrada
-                    $("#numeroversaoInput").val(response);
-                    
-                    numeroversaoInput = numeroversao;
-                },
-                error: function () {
-                    alert("Erro ao buscar a versão.");
-                }
-            });
-        });
+$(document).ready(function () {
+  // Exemplo: caso queira usar AJAX para buscar versão antes de enviar
+  // (Opcional — se for usar, troque o type="submit" por type="button")
+  $("#buscarVersao").click(function () {
+    var os = $("#numeroversaoInput").val();
+    $.ajax({
+      url: "buscar_versao.php",
+      method: "POST",
+      data: { os: os },
+      success: function (response) {
+        $("#numeroversaoInput").val(response);
+      },
+      error: function () {
+        alert("Erro ao buscar a versão.");
+      }
     });
+  });
+});
 </script>
 </body>
 </html>
