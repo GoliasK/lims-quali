@@ -11,6 +11,19 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     <style>
 /* --- Layout geral --- */
 body.apresentacao {
+:root{
+      --bg: #d0d1d4;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --primary-ghost: #eef2ff;
+      --shadow: 0 8px 28px rgba(0,0,0,.08);
+      --radius: 14px;
+      --border: #d1d5db;
+    }
+
   background: var(--bg);
   color: var(--text);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -116,7 +129,7 @@ input[type="number"]:focus {
         .cabecalho {
             position: sticky;
             top: 0;
-            background-color: white;
+            background-color: #d0d1d4;
             z-index: 1000;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
@@ -149,18 +162,7 @@ input[type="number"]:focus {
             width: 50%;
             text-align: center;
         }
-               :root{
-      --bg: #f3f4f6;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --primary-ghost: #eef2ff;
-      --shadow: 0 8px 28px rgba(0,0,0,.08);
-      --radius: 14px;
-      --border: #d1d5db;
-    }
+
 
     * { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -206,6 +208,29 @@ input[type="number"]:focus {
     }
 
     main{ padding: 32px 16px; }
+/* Cards para seções */
+section.card {
+  background: #d0d1d4;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1200px;
+}
+
+section.card h3 {
+  text-align: left;
+  margin-bottom: 12px;
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--primary-ghost);
+  padding-bottom: 4px;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 30px;
+}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
 
     </style>
 </head>
@@ -225,6 +250,7 @@ input[type="number"]:focus {
     <h3>Use sempre letra maiúscula e "," durante os registros.</h3>
 
     <form action="cadastrar_material.php" method="post">
+<section class="card">
         <table>
             <tbody>
                 <tr>
@@ -295,7 +321,9 @@ input[type="number"]:focus {
             </tr>
         </tbody>
     </table>
+ </section>
 
+<section class="card">
     <h3>Composição (% peso)</h3>
 <table>
         <thead>
@@ -348,7 +376,9 @@ input[type="number"]:focus {
     </tr>
 </tbody>
 </table>
+ </section>
 
+<section class="card">
 <h3>Ensaio de Tração</h3>
 <table>
     <thead>
@@ -379,7 +409,9 @@ input[type="number"]:focus {
                 </tr>
             </tbody>
         </table>
+ </section>
 
+<section class="card">
 <h3>Ensaio de Dureza - Núcleo</h3>
 <table>
     <thead>
@@ -411,6 +443,9 @@ input[type="number"]:focus {
         
 </tbody>
 </table>
+</section>
+
+<section class="card">
 <h3>Ensaio de Dureza - Núcleo</h3>
 <table>
     <thead>
@@ -442,6 +477,9 @@ input[type="number"]:focus {
         
 </tbody>
 </table>
+ </section>
+
+<section class="card">
 <h3>Ensaio de Dureza - Superfície </h3>
 <table>
     <thead>
@@ -473,6 +511,9 @@ input[type="number"]:focus {
         
 </tbody>
 </table>
+ </section>
+
+<section class="card">
 <div class="table-container">
     <div>
         <h3>Ensaio de Impacto Charpy</h3>
@@ -498,6 +539,10 @@ input[type="number"]:focus {
         </table>
     </div>
     <div>
+ </section>
+
+<section class="card">
+
         <h3>Camada Endurecida</h3>
         <table >
             <thead>
@@ -521,7 +566,7 @@ input[type="number"]:focus {
     </div>
 </div>
 </div>
-
+ </section>
 <button class="bts" type="submit" id="submit" name="submit">Cadastrar</button>
 <input type="hidden" id="hiddenInput" name="hiddenInput">
 </form>
