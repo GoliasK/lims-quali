@@ -13,6 +13,19 @@ Em analize: 0
         <link rel="stylesheet" href="././css/stylec.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <style>
+            h1.titulo {
+position: static ;
+top: auto !important;
+width: 100% !important;
+max-width: 50% !important;
+display: block !important;
+box-sizing: border-box;
+padding: 15px 20px;
+background-color: #f9f9f9;
+color: #000;
+font-size: 1.8rem;
+}
+
         table {
             width: 100%;
             border-collapse: separate;
@@ -39,6 +52,11 @@ Em analize: 0
             background-color: #ddd;
         }
         .cabecalho {
+              width: 100%;
+            max-width: 100%;    /* garante que não trave */
+            display: flex;      /* para distribuir itens */
+            justify-content: space-around; /* ou space-between */
+            align-items: center;
             position: sticky;
             top: 0;
             background-color: white; /* Fundo branco para não ficar transparente */
@@ -49,13 +67,16 @@ Em analize: 0
             color: rgb(0, 0, 0);
             background-color: #e8e1e1;
         }
-        h1 {
+        /* h1 {
+            width: 100%;
+            display: flex;
             position: sticky;
             top: 60px;
             background-color: white;
-            z-index: 900;
             padding: 10px 0;
-        }
+        } */
+
+
         
   .barra-pesquisa-minimalista {
     position: fixed;
@@ -90,6 +111,7 @@ Em analize: 0
     color: #aaa;
     font-size: 16px;
   }
+  
 </style>
 </head>
     <body class="apresentacao">
@@ -104,7 +126,7 @@ Em analize: 0
         </nav>
     </header>
 
-    <h1>Dados do Formulário - Banco de Dados</h1>
+    <h1 class="titulo">Dados do Formulário - Banco de Dados</h1>
     <br>
    <form class="barra-pesquisa-minimalista" method="GET" action="consultar_banco.php">
     <span class="icone-lupa">🔍</span>

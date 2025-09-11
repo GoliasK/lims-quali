@@ -43,28 +43,46 @@ if ($result->num_rows > 0) {
     $hoje = new DateTime();
 
     while ($row = $result->fetch_assoc()) {
+        // preparar datas
         $dataPrevista = !empty($row["data_prevista"]) ? new DateTime($row["data_prevista"]) : null;
-        $dataSaida = !empty($row["data_saida"]) ? new DateTime($row["data_saida"]) : null;
+        $dataSaida    = !empty($row["data_saida"])    ? new DateTime($row["data_saida"])    : null;
 
-        // Definir cor da célula
-        $corSaida = "";
-if (!$dataSaida) {
-    // Ainda não entregue
-    if ($dataPrevista && $dataPrevista < $hoje) {
-        $corSaida = "style='background-color:#ff9999;'"; // vermelho claro (atrasado e não entregue)
-    } else {
-        $corSaida = "style='background-color:#eee;'"; // cinza (em andamento, dentro do prazo)
-    }
-} else {
-    // Já entregue
-    if ($dataPrevista && $dataSaida > $dataPrevista) {
-        $corSaida = "style='background-color:#cc0000; color:#fff;'"; // vermelho escuro (entregue atrasado)
-    } else {
-        $corSaida = "style='background-color:#fff;'"; // branco (entregue no prazo)
-    }
-}
+        // cores e status
+        $statusTexto = "";
+        $corSaida    = "background-color:#fff; color:#000;";
 
+        if ($dataSaida && $dataPrevista) {
+            // já entregue
+            if ($dataSaida <= $dataPrevista) {
+                $statusTexto = "Finalizado dentro do prazo";
+                $corSaida = "background-color:#22ff00; color:#000;"; // branco
+            } else {
+                $statusTexto = "Finalizado com atraso";
+                $corSaida = "background-color:#000; color:#f00;"; // preto fundo, texto vermelho
+            }
+        } else {
+            // não entregue ainda
+            if ($dataPrevista) {
+                $horasRestantes = ($dataPrevista->getTimestamp() - $hoje->getTimestamp())/3600;
+                if ($horasRestantes > 18) {
+                    $statusTexto = "Andamento";
+                    $corSaida = "background-color:#ffff55; color:#000;"; // amarelo
+                } elseif ($horasRestantes <= 18 && $horasRestantes > 0) {
+                    $statusTexto = "Acabando";
+                    $corSaida = "background-color:#f00; color:#fff;"; // vermelho
+                } else {
+                    $statusTexto = "ATRASADO";
+                    $corSaida = "background-color:#000; color:#f00;"; // preto fundo, texto vermelho
+                }
+            }
+        }
 
+        // datas em formato brasileiro
+        $dataEntradaBr  = !empty($row["data_entrada"]) ? (new DateTime($row["data_entrada"]))->format("d/m/Y") : "";
+        $dataPrevistaBr = $dataPrevista ? $dataPrevista->format("d/m/Y") : "";
+        $dataSaidaBr    = $dataSaida ? $dataSaida->format("d/m/Y") : "";
+
+        // imprimir linha
         echo "<tr>";
         echo "<td>" . $row["id"] . "</td>";
         echo "<td>" . $row["versao"] . "</td>";
@@ -73,17 +91,11 @@ if (!$dataSaida) {
         echo "<td>" . $row["fornecedor"] . "</td>";
         echo "<td>" . $row["material"] . "</td>";
         echo "<td>" . $row["cliente_id"] . "</td>";
-// Converter para formato brasileiro
-$dataEntradaBr  = !empty($row["data_entrada"]) ? (new DateTime($row["data_entrada"]))->format("d/m/Y") : "";
-$dataPrevistaBr = !empty($row["data_prevista"]) ? (new DateTime($row["data_prevista"]))->format("d/m/Y") : "";
-$dataSaidaBr    = $dataSaida ? $dataSaida->format("d/m/Y") : "";
+        echo "<td>$dataEntradaBr</td>";
+        echo "<td>$dataPrevistaBr</td>";
+        echo "<td style='$corSaida'>$dataSaidaBr<br><small>$statusTexto</small></td>";
 
-echo "<td>$dataEntradaBr</td>";
-echo "<td>$dataPrevistaBr</td>";
-echo "<td $corSaida>$dataSaidaBr</td>";
-
-
-        // Botão de entregue
+        // botões
         if (!$dataSaida) {
             echo "<td>
                     <form method='POST' action='marcar_entregue.php' style='display:inline;'>
@@ -92,8 +104,7 @@ echo "<td $corSaida>$dataSaidaBr</td>";
                     </form>
                     <form method='POST' action='marcar_entregue.php' style='display:inline;'>
                         <input type='hidden' name='id' value='" . $row["id"] . "'>
-                        <input type='date' name='data_custom'>
-                        <button type='submit'>Salvar</button>
+                    
                     </form>
                   </td>";
         } else {
@@ -102,6 +113,7 @@ echo "<td $corSaida>$dataSaidaBr</td>";
 
         echo "</tr>";
     }
+
     echo "</table>";
 } else {
     echo "<p>Nenhum registro encontrado.</p>";
