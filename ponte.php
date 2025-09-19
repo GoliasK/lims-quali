@@ -1,6 +1,7 @@
 <!-- Bem para aquele que vir a ler esse código futuramente, eu gostaria de dizer que enquanto eu codava ele, apenas duas pessoas entendiam como ele funcionava 
 apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
+
 //funcional 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Capturando os dados do formulário

@@ -228,10 +228,12 @@ if ($result && $result->num_rows > 0) {
 
         echo "</tr>";
     }
-    echo "</table>";
+    echo "</table>";    
 } else {
     echo "<p>Nenhum registro encontrado.</p>";
 }
+// 
+// 
 
 $conn->close();
 ?>
