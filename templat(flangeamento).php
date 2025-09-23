@@ -308,6 +308,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
             <option value="2">ASTM E 3 e ASTM E 112</option>
           </select>
         </div>
+                <div>
+          <label for="prioridade1Input">Prioridade 1</label>
+          <select id="procedimentInput" name="prioridade1" >
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+        </div>
+         <div>
+          <label for="prioridade3Input">Prioridade 3</label>
+          <select id="procedimentInput" name="prioridade3" >
+                            <option value=" ">Selecione o procedimento: </option>
+                            <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
+                            <option value="3">3Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas.</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+        </div>
       </div>
     </section>
 

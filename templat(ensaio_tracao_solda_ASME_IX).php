@@ -321,7 +321,33 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
         </div>
         <div>
           <label for="prioridade1Input">Prioridade 1</label>
-          <select id="prioridade1Input" name="prioridade1"><option value="">Selecione</option><option>QW-152</option></select>
+          <select id="prioridade1Input" name="prioridade1"><option value="">Selecione</option>
+           <option value="">Selecione o procedimento</option>
+            <option value="1">QW-152 / QW-153 (ASME IX)</option>
+            <option value="2">Preparação conforme QW-462.1(a)</option>
+            <option value="3">Procedimento interno IT 001</option>
+            <option value="4">Confecção pelo cliente</option>
+             </select>
+        </div>
+                <div>
+          <label for="prioridade1Input">Prioridade 1</label>
+          <select id="procedimentInput" name="prioridade1" >
+                            <option value="">Selecione o procedimento</option>
+            <option value="1">QW-152 / QW-153 (ASME IX)</option>
+            <option value="2">Preparação conforme QW-462.1(a)</option>
+            <option value="3">Procedimento interno IT 001</option>
+            <option value="4">Confecção pelo cliente</option>
+                        </select>
+        </div>
+         <div>
+          <label for="prioridade3Input">Prioridade 3</label>
+          <select id="procedimentInput" name="prioridade3" >
+                       <option value="">Selecione o procedimento</option>
+            <option value="1">QW-152 / QW-153 (ASME IX)</option>
+            <option value="2">Preparação conforme QW-462.1(a)</option>
+            <option value="3">Procedimento interno IT 001</option>
+            <option value="4">Confecção pelo cliente</option>
+                        </select>
         </div>
       </div>
     </section>
