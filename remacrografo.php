@@ -622,7 +622,7 @@ doc.setFontSize(10);  // Definindo o tamanho da fonte
           var imagem_logo = document.getElementById('imagem_logo');
           var imagem_QRcode = document.getElementById('imagem_QRcode');
           doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
-          doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
+          doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);  
           // É aqui que finaliza o arquivo 
           var num_relatorio = '<?php echo $num_relatorio; ?>';
           doc.save(num_relatorio + '.pdf');

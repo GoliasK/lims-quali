@@ -214,21 +214,21 @@ try {
         <tbody>
           <tr>
             <td>Núcleo</td>
-            <td><input type="number" id="ponton1" name="nucleo1" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="number" id="ponton2" name="nucleo2" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="number" id="ponton3" name="nucleo3" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="number" id="medion" name="nucleom" placeholder="-" step="0.001" readonly></td>
-            <td><input type="number" id="pontonn" name="nponton" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="text" name="especificado_nucleo" placeholder="-" ></td>
+            <td><input type="number" id="ponton1" name="nucleo1" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="number" id="ponton2" name="nucleo2" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="number" id="ponton3" name="nucleo3" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="number" id="medion" name="nucleom" readonly></td>
+            <td><input type="number" id="pontonn" name="nponton" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="text" name="nucleo_especificado" placeholder="-"></td>
           </tr>
           <tr>
             <td>Superfície</td>
-            <td><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="number" id="medios" name="superficiem" placeholder="-" step="0.001" readonly></td>
-            <td><input type="number" id="pontons" name="sponton" placeholder="-" step="0.001" max="99999.99" min="0"></td>
-            <td><input type="text" name="especificado_superficie" placeholder="-"></td>
+            <td><input type="number" id="pontos1" name="superficie1" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="number" id="pontos2" name="superficie2" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="number" id="pontos3" name="superficie3" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="number" id="medios" name="superficiem" readonly></td>
+            <td><input type="number" id="pontons" name="sponton" placeholder="-" step="0.001" min="0" max="9999.99"></td>
+            <td><input type="text" name="superficie_especificado" placeholder="-"></td>
           </tr>
         </tbody>
       </table>
@@ -290,7 +290,7 @@ try {
         </div>
         <div>
           <label for="prioridade1Input">Prioridade 1</label>
-          <select id="procedimentInput" name="procediment" >
+          <select id="procedimentInput" name="prioridade1" >
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
@@ -301,7 +301,7 @@ try {
         </div>
          <div>
           <label for="prioridade3Input">Prioridade 3</label>
-          <select id="procedimentInput" name="procediment" >
+          <select id="procedimentInput" name="prioridade3" >
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
@@ -312,7 +312,7 @@ try {
         </div>
          <div>
           <label for="prioridade4Input">Prioridade 4</label>
-          <select id="procedimentInput" name="procediment" >
+          <select id="procedimentInput" name="prioridade4" >
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
@@ -357,5 +357,36 @@ try {
   </form>
 </main>
 
+<script>
+// Funções para calcular médias automaticamente
+function calculateAverage(ids, outId) {
+  let sum = 0, count = 0;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const v = parseFloat(el.value);
+    if (!isNaN(v)) { sum += v; count++; }
+  });
+  const avg = count > 0 ? (sum / count).toFixed(3) : '';
+  const out = document.getElementById(outId);
+  if (out) out.value = avg;
+}
+
+function bindAverage(ids, outId) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ calculateAverage(ids, outId); });
+  });
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  bindAverage(['ponton1','ponton2','ponton3'], 'medion');
+  bindAverage(['pontos1','pontos2','pontos3'], 'medios');
+  // inicializa já com valores, se houver
+  calculateAverage(['ponton1','ponton2','ponton3'], 'medion');
+  calculateAverage(['pontos1','pontos2','pontos3'], 'medios');
+});
+</script>
 </body>
 </html>

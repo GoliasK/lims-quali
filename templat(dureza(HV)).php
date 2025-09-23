@@ -387,6 +387,36 @@ try {
     <button class="bts" type="submit" name="submit">Cadastrar</button>
   </form>
 </main>
+<script>
+// Funções para calcular médias automaticamente
+function calculateAverage(ids, outId) {
+  let sum = 0, count = 0;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const v = parseFloat(el.value);
+    if (!isNaN(v)) { sum += v; count++; }
+  });
+  const avg = count > 0 ? (sum / count).toFixed(3) : '';
+  const out = document.getElementById(outId);
+  if (out) out.value = avg;
+}
 
+function bindAverage(ids, outId) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ calculateAverage(ids, outId); });
+  });
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  bindAverage(['ponton1','ponton2','ponton3'], 'medion');
+  bindAverage(['pontos1','pontos2','pontos3'], 'medios');
+  // inicializa já com valores, se houver
+  calculateAverage(['ponton1','ponton2','ponton3'], 'medion');
+  calculateAverage(['pontos1','pontos2','pontos3'], 'medios');
+});
+</script>
 </body>
 </html>

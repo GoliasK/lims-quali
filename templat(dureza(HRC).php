@@ -266,7 +266,7 @@ try {
         </div>
         <div>
           <label for="prioridade1Input">Prioridade 1</label>
-          <select id="procedimentInput" name="procediment" >
+          <select id="procedimentInput" name="prioridade1" >
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
@@ -277,7 +277,7 @@ try {
         </div>
         <div>
           <label for="prioridade3Input">Prioridade </label>
-          <select id="procedimentInput" name="procediment" >
+          <select id="procedimentInput" name="prioridade3" >
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
@@ -288,7 +288,7 @@ try {
         </div>
         <div>
           <label for="prioridade4Input">Prioridade 4</label>
-          <select id="procedimentInput" name="procediment" >
+          <select id="procedimentInput" name="prioridade4" >
                             <option value=" ">Selecione o procedimento: </option>
                             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018.</option>
                             <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
