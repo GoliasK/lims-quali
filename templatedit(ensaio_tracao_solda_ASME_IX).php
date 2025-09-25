@@ -407,20 +407,32 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
 
         <label>Prioridades</label>
         <select name="prioridade1"><option value="<?php echo s($prioridade1); ?>"><?php echo s($prioridade1_text ?: '—'); ?></option>
-            <option value="1">QW-152 / QW-153</option><option value="2">QW-462.1(a)</option><option value="3">IT 001</option>
-            <option value="4">Pelo cliente</option><option value="5">Outro</option></select>
+            <option value="1">QW-152 / QW-153</option>
+            <option value="2">QW-462.1(a)</option>
+            <option value="3">IT 001</option>
+            <option value="4">Pelo cliente</option>
+            <option value="5">Outro</option></select>
 
         <select name="prioridade2"><option value="<?php echo s($prioridade2); ?>"><?php echo s($prioridade2_text ?: '—'); ?></option>
-            <option value="1">QW-152 / QW-153</option><option value="2">QW-462.1(a)</option><option value="3">IT 001</option>
-            <option value="4">Pelo cliente</option><option value="5">Outro</option></select>
+            <option value="1">QW-152 / QW-153</option>
+            <option value="2">QW-462.1(a)</option>
+            <option value="3">IT 001</option>
+            <option value="4">Pelo cliente</option>
+            <option value="5">Outro</option></select>
 
         <select name="prioridade3"><option value="<?php echo s($prioridade3); ?>"><?php echo s($prioridade3_text ?: '—'); ?></option>
-            <option value="1">QW-152 / QW-153</option><option value="2">QW-462.1(a)</option><option value="3">IT 001</option>
-            <option value="4">Pelo cliente</option><option value="5">Outro</option></select>
+            <option value="1">QW-152 / QW-153</option>
+            <option value="2">QW-462.1(a)</option>
+            <option value="3">IT 001</option>
+            <option value="4">Pelo cliente</option>
+            <option value="5">Outro</option></select>
 
         <select name="prioridade4"><option value="<?php echo s($prioridade4); ?>"><?php echo s($prioridade4_text ?: '—'); ?></option>
-            <option value="1">QW-152 / QW-153</option><option value="2">QW-462.1(a)</option><option value="3">IT 001</option>
-            <option value="4">Pelo cliente</option><option value="5">Outro</option></select>
+            <option value="1">QW-152 / QW-153</option>
+            <option value="2">QW-462.1(a)</option>
+            <option value="3">IT 001</option>
+            <option value="4">Pelo cliente</option>
+            <option value="5">Outro</option></select>
       </div>
     </section>
 

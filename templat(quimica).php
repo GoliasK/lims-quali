@@ -352,7 +352,7 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
                     </select>
         </div>
         <div>
-          <label for="prioridade1Input">Prioridade 1</label>
+          <label for="prioridade2Input">Prioridade 2</label>
           <select id="prioridade2Input" name="prioridade2" >
                     <option value=" ">Selecione o procedimento: </option>
                         <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.</option>

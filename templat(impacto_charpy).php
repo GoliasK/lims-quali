@@ -309,7 +309,7 @@ try {
           </select>
         </div>
         <div>
-          <label for="prioridade3Input">Prioridade 1</label>
+          <label for="prioridade3Input">Prioridade 3</label>
           <select id="prioridade3Input" name="prioridade3">
             <option value=" ">Selecione o procedimento: </option>
                             <option value="1"> Os corpos de prova foram ensaiados conforme procedimento Interno IT 006, ASTM E 23, ASTM A 370</option>

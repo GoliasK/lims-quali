@@ -320,7 +320,7 @@ try {
         </div>
         <div>
           <label for="prioridade1Input">Prioridade 1</label>
-          <select id="prioridade1Input" name="prioridade1Input" >
+          <select id="prioridade1Input" name="prioridade1" >
             <option value=" ">Selecione o procedimento: </option>
             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
             <option value="2">ASTM E 3 e ASTM E 112.</option>

@@ -240,8 +240,8 @@ try {
           <input type="text" id="caracteristicas" name="caracteristicas" maxlength="92" value="<?php echo htmlspecialchars($caracteristicas); ?>">
           <label for="observacao" style="margin-top:8px">Observação</label>
           <input type="text" id="observacao" name="observacao" maxlength="98" value="<?php echo htmlspecialchars($observacao); ?>">
-          <label for="reagente_quimico" style="margin-top:8px">Reagente Químico</label>
-          <input type="text" id="reagente_quimico" name="reagente_quimico" maxlength="50" value="<?php echo htmlspecialchars($reagente_quimico); ?>">
+          <label for="reagente_químico" style="margin-top:8px">Reagente Químico</label>
+          <input type="text" id="reagente_químico" name="reagente_químico" maxlength="50" value="<?php echo htmlspecialchars($reagente_quimico); ?>">
         </div>
       </div>
     </section>
@@ -288,7 +288,72 @@ try {
       </div>
     </section>
     
-<select id="procedimentInput" name="procediment">
+        <section class="card">
+      <h2>Procedimentos / Métodos</h2>
+      <div class="grid grid-2">
+        <div>
+          <label for="procedimentInput">Procedimento principal</label>
+          <select id="procedimentInput" name="procediment">
+            <?php if ($procediment): ?>
+              <option value="<?php echo htmlspecialchars($procediment); ?>">
+                <?php echo htmlspecialchars($procediment_label ?: $procediment); ?>
+              </option>
+            <?php else: ?>
+              <option value="">Selecione o procedimento</option>
+            <?php endif; ?>
+            <option value="1">IT 001 e IT 005</option>
+            <option value="2">ASTM E 3 e ASTM E 112</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div>
+          <label for="prioridade1Input">Prioridade 1</label>
+          <select id="prioridade1Input" name="prioridade1">
+            <?php if ($prioridade1): ?>
+              <option value="<?php echo htmlspecialchars($prioridade1); ?>">
+                <?php echo htmlspecialchars($prioridade1_label ?: $prioridade1); ?>
+              </option>
+            <?php else: ?>
+              <option value="">Selecione o procedimento</option>
+            <?php endif; ?>
+            <option value="1">IT 001 e IT 005</option>
+            <option value="2">ASTM E 3 e ASTM E 112</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div>
+          <label for="prioridade2Input">Prioridade 2</label>
+          <select id="prioridade2Input" name="prioridade2">
+            <?php if ($prioridade2): ?>
+              <option value="<?php echo htmlspecialchars($prioridade2); ?>">
+                <?php echo htmlspecialchars($prioridade2_label ?: $prioridade2); ?>
+              </option>
+            <?php else: ?>
+              <option value="">Selecione o procedimento</option>
+            <?php endif; ?>
+            <option value="1">IT 001 e IT 005</option>
+            <option value="2">ASTM E 3 e ASTM E 112</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+        <div>
+          <label for="prioridade3Input">Prioridade 3</label>
+          <select id="prioridade3Input" name="prioridade3">
+            <?php if ($prioridade3): ?>
+              <option value="<?php echo htmlspecialchars($prioridade3); ?>">
+                <?php echo htmlspecialchars($prioridade3_label ?: $prioridade3); ?>
+              </option>
+            <?php else: ?>
+              <option value="">Selecione o procedimento</option>
+            <?php endif; ?>
+            <option value="1">IT 001 e IT 005</option>
+            <option value="2">ASTM E 3 e ASTM E 112</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+        </div>
+      </div>
+    </section>
+<!-- <select id="procedimentInput" name="procediment">
   <?php if ($procediment !== ''): ?>
     <option value="<?php echo htmlspecialchars($procediment); ?>" selected>
       <?php echo htmlspecialchars($procediment_ ?: $procediment); ?>
@@ -299,7 +364,7 @@ try {
   <option value="1">
     Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.
   </option>
-</select>
+</select> -->
 
 
     <section class="card">

@@ -373,7 +373,8 @@ if ($result && $result->num_rows > 0) {
     </form>
 
     <?php
-    // Fecha a conexão
+//   
+
     $conn->close();
     ?>
 </body>

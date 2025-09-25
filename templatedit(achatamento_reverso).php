@@ -289,7 +289,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
           <?php else: ?>
             <div class="muted">Nenhuma imagem disponível</div>
           <?php endif; ?>
-          <input type="hidden" name="current_image" value="<?php echo htmlspecialchars($image_path); ?>">
+          <input type="hidden" name="image" value="<?php echo htmlspecialchars($image_path); ?>">
         </div>
       </div>
     </section>

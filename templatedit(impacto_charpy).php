@@ -279,8 +279,8 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
   .responsavel label{font-size:.9rem;color:var(--muted)}
   h1,h2,h3{margin:8px 0 12px} h2{font-size:18px} h3{font-size:16px;color:var(--muted)}
   label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
-  input[type=text],input[type=number],select,textarea,input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.95rem}
-  textarea{min-height:90px;resize:vertical}
+  input[type=text],input[type=number],select,textarea,input[type=file]{width:100%;padding:9px 5px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.95rem}
+  textarea{min-height:80px;resize:vertical}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
   .grid{display:grid;gap:12px}.grid-2{grid-template-columns:1fr}@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
   .table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem}
@@ -292,7 +292,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
   .bts:hover{background:var(--primary-2)} .bts:active{transform:translateY(1px)}
   .muted{color:var(--muted)} .mb-0{margin-bottom:0}
   /* energy table small inputs side-by-side */
-  .dims-inline input[type=number]{ width: 30% ; display:inline-block; margin-right:4%; }
+  .dims-inline input[type=number]{ width: 24% ; display:inline-block; margin-right:4%; }
   .energy-grid{ display:grid; grid-template-columns: repeat(8,1fr); gap:8px; align-items:center; }
   .energy-grid label{ font-weight:600; font-size:0.85rem }
   .energy-grid .col-span-2{ grid-column: span 2; }
@@ -416,7 +416,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
         <div>
           <label for="procedimentInput">Procedimento principal</label>
           <select id="procedimentInput" name="procediment">
-            <option value="<?php echo h($procediment_); ?>"><?php echo h($procediment_ ?: 'Selecione o procedimento'); ?></option>
+            <option value="<?php echo h($procediment_); ?>"><?php echo h($procediment ?: 'Selecione o procedimento'); ?></option>
             <option value="1">IT 006, ASTM E 23, ASTM A 370</option>
             <option value="2">IT 007, ASTM E 23, ASTM A 370, API-RP-2A</option>
             <option value="3">3</option>
@@ -428,7 +428,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
         <div>
           <label for="prioridade1Input">Prioridade 1</label>
           <select id="prioridade1Input" name="prioridade1">
-            <option value="<?php echo h($prioridade_1); ?>"><?php echo h($prioridade_1 ?: 'Selecione'); ?></option>
+            <option value="<?php echo h($prioridade_1); ?>"><?php echo h($prioridade1 ?: 'Selecione'); ?></option>
             <option value="1">IT 006, ASTM E 23, ASTM A 370</option>
             <option value="2">IT 007, ASTM E 23, ASTM A 370, API-RP-2A</option>
             <option value="3">3</option><option value="4">4</option><option value="5">5</option>
@@ -438,7 +438,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
         <div>
           <label for="prioridade2Input">Prioridade 2</label>
           <select id="prioridade2Input" name="prioridade2">
-            <option value="<?php echo h($prioridade_2); ?>"><?php echo h($prioridade_2 ?: 'Selecione'); ?></option>
+            <option value="<?php echo h($prioridade_2); ?>"><?php echo h($prioridade2 ?: 'Selecione'); ?></option>
             <option value="1">IT 006, ASTM E 23, ASTM A 370</option>
             <option value="2">IT 007, ASTM E 23, ASTM A 370, API-RP-2A</option>
             <option value="3">3</option><option value="4">4</option><option value="5">5</option>
@@ -448,7 +448,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
         <div>
           <label for="prioridade3Input">Prioridade 3</label>
           <select id="prioridade3Input" name="prioridade3">
-            <option value="<?php echo h($prioridade_3); ?>"><?php echo h($prioridade_3 ?: 'Selecione'); ?></option>
+            <option value="<?php echo h($prioridade_3); ?>"><?php echo h($prioridade3 ?: 'Selecione'); ?></option>
             <option value="1">IT 006, ASTM E 23, ASTM A 370</option>
             <option value="2">IT 007, ASTM E 23, ASTM A 370, API-RP-2A</option>
             <option value="3">3</option><option value="4">4</option><option value="5">5</option>

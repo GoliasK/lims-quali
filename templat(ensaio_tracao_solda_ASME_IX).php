@@ -330,8 +330,8 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
              </select>
         </div>
                 <div>
-          <label for="prioridade1Input">Prioridade 1</label>
-          <select id="procedimentInput" name="prioridade1" >
+          <label for="prioridade2Input">Prioridade 2</label>
+          <select id="procedimentInput" name="prioridade2" >
                             <option value="">Selecione o procedimento</option>
             <option value="1">QW-152 / QW-153 (ASME IX)</option>
             <option value="2">Preparação conforme QW-462.1(a)</option>

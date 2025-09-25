@@ -347,11 +347,11 @@ document.addEventListener('DOMContentLoaded', function() {
           <label for="procedimentInput">Procedimento principal</label>
           <select id="procedimentInput" name="procediment">
             <option value="<?php echo h($procediment); ?>"><?php echo h($procediment_ ?: 'Selecione o procedimento'); ?></option>
-            <option value="1">IT 018</option>
-            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-            <option value="3">Resultados têm significação restrita (ex.: cláusula)</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
+            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)..</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option value="5">Procedimento interno IT 001.</option>
           </select>
         </div>
 
@@ -359,9 +359,11 @@ document.addEventListener('DOMContentLoaded', function() {
           <label for="prioridade1Input">Prioridade 1</label>
           <select id="prioridade1Input" name="prioridade1">
             <option value="<?php echo h($prioridade1); ?>"><?php echo h($prioridade_1 ?: '—'); ?></option>
-            <option value="1">IT 018</option>
-            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-            <option value="3">...</option>
+           <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)..</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option value="5">Procedimento interno IT 001.</option>
           </select>
         </div>
 
@@ -369,9 +371,11 @@ document.addEventListener('DOMContentLoaded', function() {
           <label for="prioridade2Input">Prioridade 2</label>
           <select id="prioridade2Input" name="prioridade2">
             <option value="<?php echo h($prioridade2); ?>"><?php echo h($prioridade_2 ?: '—'); ?></option>
-            <option value="1">IT 018</option>
-            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-            <option value="3">...</option>
+           <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)..</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option value="5">Procedimento interno IT 001.</option>
           </select>
         </div>
 
@@ -379,9 +383,11 @@ document.addEventListener('DOMContentLoaded', function() {
           <label for="prioridade3Input">Prioridade 3</label>
           <select id="prioridade3Input" name="prioridade3">
             <option value="<?php echo h($prioridade3); ?>"><?php echo h($prioridade_3 ?: '—'); ?></option>
-            <option value="1">IT 018</option>
-            <option value="2">ASTM E 10, ASTM E 370 e ASTM E 140</option>
-            <option value="3">...</option>
+            <option value="1">As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 018.</option>
+                            <option value="2">Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.</option>
+                            <option value="3">Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)..</option>
+                            <option value="4">O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.</option>
+                            <option value="5">Procedimento interno IT 001.</option>
           </select>
         </div>
       </div>

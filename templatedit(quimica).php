@@ -361,7 +361,8 @@ $prioridade_4_text = mapProcedureText($analise['prioridade4'] ?? 0);
           <option value="5">IT 001</option>
         </select>
         </div>
-        <div>
+        <div>   
+
         <br><br>
         <select name="prioridade2"><option value="<?php echo h($analise['prioridade2']); ?>"><?php echo h($prioridade_2_text ?: 'Selecione'); ?></option>
           <option value="1">IT 021</option>

@@ -108,23 +108,107 @@ $identificacao4 = $record['identificação4'] ?? ($record['identificacao4'] ?? '
 $ensaio_flag = $record['ensaio_dobramento_face_raiz_asme'] ?? '';
 
 // ---------- mapear texto das opções (se forem códigos numéricos) ----------
-function mapProcedimento(int $code): string {
-    switch ($code) {
-        case 1: return "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
-        case 2: return "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
-        case 3: return "Procedimento interno IT 002.";
-        case 4: return "4.";
-        case 5: return "5.";
-        default: return "";
-    }
-}
+$procediment_ = '';
+$prioridade_1 = '';
+$prioridade_2 = '';
+$prioridade_3 = '';
+$prioridade_4 = '';
 
-$procediment_text = is_numeric($procediment) ? mapProcedimento((int)$procediment) : $procediment;
-$prioridade_1_text = is_numeric($prioridade1) ? mapProcedimento((int)$prioridade1) : $prioridade1;
-$prioridade_2_text = is_numeric($prioridade2) ? mapProcedimento((int)$prioridade2) : $prioridade2;
-$prioridade_3_text = is_numeric($prioridade3) ? mapProcedimento((int)$prioridade3) : $prioridade3;
-$prioridade_4_text = is_numeric($prioridade4) ? mapProcedimento((int)$prioridade4) : $prioridade4;
-
+switch ($procediment) {
+   case 1:
+       $procediment_ = "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+       break;
+   case 2:
+       $procediment_ = "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+       break;
+   case 3:
+       $procediment_ = "Procedimento interno IT 002.";
+       break;
+   case 4:
+     $procediment_ ="4.";
+       break;
+     case 5:
+       $procediment_="5.";
+   default:
+       echo  " ";
+       break;
+ }
+ switch ($prioridade1) {
+     case 1:
+         $prioridade_1 = "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_1 = "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_1 = "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_1 = "4.";
+         break;
+     case 5:
+         $prioridade_1 = "5.";
+     default:
+         echo " ";
+         break;
+   }
+   switch ($prioridade2) {
+     case 1:
+         $prioridade_2 =  "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_2 =  "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_2 =  "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_2 = "4.";
+         break;
+     case 5:
+         $prioridade_2 = "5.";
+     default:
+         echo "";
+         break;
+   }
+   switch ($prioridade3) {
+     case 1:
+         $prioridade_3 =  "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_3 = "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_3 = "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_3 = "4.";
+         break;
+     case 5:
+         $prioridade_3 = "5.";
+     default:
+         echo "";
+         break;
+   }
+   switch ($prioridade4) {
+     case 1:
+         $prioridade_4 =  "Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09.";
+         break;
+     case 2:
+         $prioridade_4 =  "Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09.";
+         break;
+     case 3:
+         $prioridade_4 =  "Procedimento interno IT 002.";
+         break;
+     case 4:
+         $prioridade_4 = "4.";
+         break;
+     case 5:
+         $prioridade_4 = "5.";
+     default:
+         echo "";
+         break;
+   }
 // ---------- buscar dados de equipamentos (último registro na tabela de máquinas específica) ----------
 try {
     $stmt = $dbMachines->prepare("SELECT CODM, versao_maquina, maquina_de_ensaio_universal_ensaio_dobramento_face_raiz_asme, modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio, paquimetro_universal, certificado_de_calibracao_paquimetro_universal, termohigrometro, certificado_de_calibracao_termohigrometro FROM ensaio_dobramento_face_raiz_asme ORDER BY CODM DESC LIMIT 1");
@@ -299,43 +383,49 @@ $num_relatorio = "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R00{$revisao}";
         <div class="grid grid-2">
           <div>
             <label for="procedimentInput">Procedimento principal</label>
-            <select id="procedimentInput" name="procediment">
-              <option value="<?php echo s($procediment); ?>"><?php echo s($procediment_text ?: 'Selecione'); ?></option>
-              <option value="1">Figura 8 - CSA W47.1-09</option>
-              <option value="2">Figura 18 - CSA W47.1-09</option>
-              <option value="3">Procedimento interno IT 002</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
+             <td> <select id="procedimentInput" name="procediment" >
+                    <option value="<?php echo $procediment; ?>"><?php echo $procediment_; ?></option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
             </select>
           </div>
 
           <div>
             <label>Prioridade 1</label>
             <select name="prioridade1">
-              <option value="<?php echo s($prioridade1); ?>"><?php echo s($prioridade_1_text ?: '—'); ?></option>
-              <option value="1">Figura 8 - CSA W47.1-09</option>
-              <option value="2">Figura 18 - CSA W47.1-09</option>
-              <option value="3">Procedimento interno IT 002</option>
+                 <option value="<?php echo $prioridade1; ?>"><?php echo $prioridade_1; ?></option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
             </select>
           </div>
 
           <div>
             <label>Prioridade 2</label>
             <select name="prioridade2">
-              <option value="<?php echo s($prioridade2); ?>"><?php echo s($prioridade_2_text ?: '—'); ?></option>
-              <option value="1">Figura 8 - CSA W47.1-09</option>
-              <option value="2">Figura 18 - CSA W47.1-09</option>
-              <option value="3">Procedimento interno IT 002</option>
+            <option value="<?php echo $prioridade2; ?>"><?php echo $prioridade_2; ?></option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
             </select>
           </div>
 
           <div>
             <label>Prioridade 3</label>
             <select name="prioridade3">
-              <option value="<?php echo s($prioridade3); ?>"><?php echo s($prioridade_3_text ?: '—'); ?></option>
-              <option value="1">Figura 8 - CSA W47.1-09</option>
-              <option value="2">Figura 18 - CSA W47.1-09</option>
-              <option value="3">Procedimento interno IT 002</option>
+             <option value="<?php echo $prioridade3; ?>"><?php echo $prioridade_3; ?></option>
+                        <option value="1">Os corpos de prova foram preparados conforme figura 8 da norma CSA W47.1-09;</option>
+                        <option value="2">Os ensaios foram realizados conforme figura 18 da norma CSA W47.1-09;</option>
+                        <option value="3">Procedimento interno IT 002</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
             </select>
           </div>
         </div>
