@@ -1,6 +1,11 @@
-<!-- Bem para aquele que vir a ler esse código futuramente, eu gostaria de dizer que enquanto eu codava ele, apenas duas pessoas entendiam como ele funcionava 
-apenas eu e o Murrei (minha esquizofrenia), agora apenas o Murrei! -->
 <?php
+require_once "config.php";
+
+// Conexões específicas para CADA banco
+$donn = connectToDatabase("cliente");      // Banco 'cliente'
+$fonn = connectToDatabase("cadastro");     // Banco 'cadastro'  
+$monn = connectToDatabase("material");     // Banco 'material'
+$ronn = connectToDatabase("relatorios");   // Banco 'relatorios'
 
 //funcional 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -31,7 +36,6 @@ $analise_quimica            = $_POST['analise_quimica'];
 $ensaio_desgaste            = $_POST['ensaio_desgaste'];
 $ensaio_durezaHB            = $_POST['ensaio_durezaHB'];
 $ensaio_durezaHV            = $_POST['ensaio_durezaHV'];
-$ensaio_expansao            = $_POST['ensaio_expansao'];
 $ensaio_expansao            = $_POST['ensaio_expansao'];
 $ensaio_durezaHRC           = $_POST['ensaio_durezaHRC'];
 $camada_endurecida          = $_POST['camada_endurecida'];
@@ -75,44 +79,7 @@ if ($prioridade == 0) {
     $tempo_finalizacao = date('Y-m-d H:i:s', strtotime('+72 hours'));
 }
 $estadoSql = 0;
-// Abrindo as passagens do SQL ( atualmente pelo XAMMP)
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cliente";
-$port = 3306;
-$donn = new mysqli($servername, $username, $password, $database, $port);
-if ($donn->connect_error) {
-    die("Connection failed: " . $donn->connect_error);
-}
-require_once "conectorS.php";
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
-$port = 3306;
-$fonn = new mysqli($servername, $username, $password, $database, $port);
-if ($fonn->connect_error) {
-    die("Connection failed: " . $fonn->connect_error);
-}
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "material";
-$port = 3306;
-$monn = new mysqli($servername, $username, $password, $database, $port);
-if ($monn->connect_error) {
-    die("Connection failed: " . $monn->connect_error);
-}
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "relatorios";
-$port = 3306;
-$ronn = new mysqli($servername, $username, $password, $database, $port);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
+
 if (isset($_POST['materialDropdown'])) {
     $sql = "SELECT amostra FROM especificacao WHERE CODM = ?";
     $stmt = $monn->prepare($sql);
@@ -191,7 +158,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
         $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("iiiissss",$versao, $Ano, $cliente_id, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
+        $stmt->bind_param("iiiissss",$versao, $Ano,. $cliente_id, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);
         $stmt->execute();
         $sqlInsert1 = "INSERT INTO relatorios.especificacao (estadoSql, COD, id_cod, id, versao,especificacao)  VALUES (?,?,?,?,?,?)";
         $stmt3 = $ronn->prepare($sqlInsert1);

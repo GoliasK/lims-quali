@@ -1,66 +1,40 @@
 <?php
+require_once 'config.php';
+
 $ordem_servico = $_GET['ordem_servico'];
+
 // Establish a connection to the database
-try {
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "cadastro";
-    $port = 3306;
-    
-    // Crie a conexão com o banco de dados
-    $conn = new mysqli($servername, $username, $password, $dbname);
-    
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    echo "Connection failed: ". $e->getMessage();
-}
+$conn = connectToDatabase('cadastro');
 
 // Prepare and bind
-$stmt = $conn->prepare($sql = "SELECT COD_CLIENTE FROM analise_falhas WHERE id = $ordem_servico ORDER BY versao DESC LIMIT 1");
-$result =  $conn;
-
- $result->prepare("SELECT * FROM analise_falhas WHERE versao=?");
-$result->bindParam(1, $_GET['id']);
+$stmt = $conn->prepare("SELECT COD_CLIENTE FROM analise_falhas WHERE id = ? ORDER BY versao DESC LIMIT 1");
+$stmt->bind_param("s", $ordem_servico);
 
 // Execute the prepared statement
-if ($result->execute()) {
-    $row = $result->fetch();
+if ($stmt->execute()) {
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
 
-$stmt->bindParam('id', $id);
-echo $stmt;
+    if ($row) {
+        $COD_CLIENTE = $row['COD_CLIENTE'];
 
-// Set parameters
-$id = $_GET['ordem_servico'];                                                                                                         
+        // Assuming you want to do something with the other columns as well
+        // You would need to select them in the query above
+        // For example: SELECT COD_CLIENTE, estadoSql, COD, analise_falhas, conclusao, comentarios FROM ...
 
-echo $id;
-// Execute query
-$stmt->execute();
-echo $id;
-// Check if record exists
-if ($stmt->rowCount() > 0) {
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    $estadoSql = $row['estadoSql'];
-    $COD = $row['COD'];
-    $COD_CLIENTE = $row['COD_CLIENTE'];
-    $analise_falhas = $row['analise_falhas'];
-    $conclusao = $row['conclusao'];
-    $comentarios = $row['comentarios'];
-
-    // Present the required client information in the report page
-    echo "<h1>Client Information</h1>";
-    echo "<p><strong>Client Name:</strong> ". $COD. "</p>";
-    echo "<p><strong>Client Code:</strong> ". $COD_CLIENTE. "</p>";
-    echo "<p><strong>Number of Tests:</strong> ". $analise_falhas. "</p>";
-    echo "<p><strong>Conclusion:</strong> ". $conclusao. "</p>";
-    echo "<p><strong>Comments:</strong> ". $comentarios. "</p>";
-} else {
-    echo "No records found.";
+        // Present the required client information in the report page
+        echo "<h1>Client Information</h1>";
+        // echo "<p><strong>Client Name:</strong> ". $row['COD'] . "</p>"; // Uncomment if you select this column
+        echo "<p><strong>Client Code:</strong> ". $COD_CLIENTE . "</p>";
+        // echo "<p><strong>Number of Tests:</strong> ". $row['analise_falhas'] . "</p>"; // Uncomment if you select this column
+        // echo "<p><strong>Conclusion:</strong> ". $row['conclusao'] . "</p>"; // Uncomment if you select this column
+        // echo "<p><strong>Comments:</strong> ". $row['comentarios'] . "</p>"; // Uncomment if you select this column
+    } else {
+        echo "No records found.";
+    }
 }
 
-$conn = null;
-}
+$conn->close();
 ?>
 
 <!-- Title: Generating a Report Page for Fault Analysis Testing

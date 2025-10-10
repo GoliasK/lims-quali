@@ -255,7 +255,7 @@ $num_relatorio = $protocolData['num_relatorio'] ?: ("$ano.$cliente_id.$os.0$cod_
 <title>Ensaio de Expansão — Editar</title>
 
 <style>
-  :root{
+  :root{ 
     --bg:#d0d1d4;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e5e7eb;
     --primary:#2563eb;--primary-2:#1e40af;--radius:12px;
     --shadow:0 1px 2px rgba(16,24,40,.08),0 2px 10px rgba(16,24,40,.06);
@@ -289,6 +289,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 .bts{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600;transition:transform .05s ease,background .2s ease}
 .bts:hover{background:var(--primary-2)} .bts:active{transform:translateY(1px)}
 .muted{color:var(--muted)} .mb-0{margin-bottom:0}
+ .material-image1,.material-image2{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;margin-top:8px}
+ 
 </style>
 </head>
 <body>
@@ -307,8 +309,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
   <?php foreach ($messages as $m): ?>
     <div class="message <?php echo $m['type']==='error' ? 'error' : 'success'; ?>"><?php echo safe($m['text']); ?></div>
   <?php endforeach; ?>
+  <form id="pdfForm" action="rexpansinismoedit.php" method="post" enctype="multipart/form-data">
 
-  <form class="card" method="post" enctype="multipart/form-data" action="<?php echo safe($_SERVER['PHP_SELF']); ?>">
+
+
     <div class="header-relatorio">
       <h1>Análise — Ensaio de Expansão</h1>
       <div class="responsavel">
@@ -333,26 +337,38 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
       <h2>Resultados</h2>
       <p class="small-muted"><?php echo nl2br(safe($material_text)); ?></p>
 
+      <h2>Resultados / Imagens</h2>
+
       <div class="grid grid-2" style="align-items:start;">
         <div>
           <label for="image1">Imagem 1 (substituir)</label>
           <input type="file" name="image1" id="image1" accept="image/*">
           <?php if (!empty($protocolData['image1_path'])): ?>
             <p class="small-muted">Imagem atual:</p>
-            <img class="preview-img" src="<?php echo safe($protocolData['image1_path']); ?>" alt="Imagem 1">
+            <img class="material-image1" src="<?php echo safe($protocolData['image1_path']); ?>" alt="Imagem 1">
+            <input type="hidden" name="image1" value="<?php echo safe($protocolData['image1_path']); ?>">
+           <?php else: ?>
+            <p class="muted">Nenhuma imagem 1 disponível.</p>
           <?php endif; ?>
         </div>
 
+
+
+        
         <div>
           <label for="image2">Imagem 2 (substituir)</label>
           <input type="file" name="image2" id="image2" accept="image/*">
           <?php if (!empty($protocolData['image2_path'])): ?>
             <p class="small-muted">Imagem atual:</p>
-            <img class="preview-img" src="<?php echo safe($protocolData['image2_path']); ?>" alt="Imagem 2">
+            <img class="material-image2" src="<?php echo safe($protocolData['image2_path']); ?>" alt="Imagem 2">
+            <input type="hidden" name="image2" value="<?php echo safe($protocolData['image2_path']); ?>">
+           <?php else: ?>
+            <p class="muted">Nenhuma imagem 2 disponível.</p>
           <?php endif; ?>
         </div>
       </div>
     </section>
+
 
     <section class="card">
       <h2>Conclusão / Observação</h2>

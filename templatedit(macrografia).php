@@ -263,7 +263,7 @@ try {
           <?php if (!empty($image_path)): ?>
             <p class="muted" style="margin:8px 0 4px">Imagem atual:</p>
             <img class="img-prev" src="<?php echo htmlspecialchars($image_path); ?>" alt="Imagem do material">
-            <input type="hidden" name="image_atual" value="<?php echo htmlspecialchars($image_path); ?>">
+            <input type="hidden" name="image" value="<?php echo htmlspecialchars($image_path); ?>">
           <?php endif; ?>
         </div>
         <div>
