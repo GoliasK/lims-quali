@@ -1,29 +1,20 @@
 <?php
-// ENSAIO_EXPANSAO TEMPLATE — substitua o arquivo atual por este
-// Exibe erros em ambiente de desenvolvimento (remova/ajuste em produção)
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Inicia a sessão ANTES de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// --- Configurações de DB ---
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // Ativa exceções mysqli (bom para debugar)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Conexões — separadas por DB (assim não sobrescrevemos variáveis)
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material",   $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados (verifique credenciais).");

@@ -1,11 +1,8 @@
 <?php
 declare(strict_types=1);
-// ENSAIO: Ensaio de Dobramento – CSA W47.1-09 (refatorado / moderno)
-// --- IMPORTANTE: nenhum output antes do session_start() ---
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
+// --- IMPORTANTE: nenhum output antes do session_start() ---
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
@@ -15,16 +12,10 @@ function s($v): string {
     return htmlspecialchars((string)($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE);
 }
 
-// ---------- CONFIGURAÇÃO DO BANCO ----------
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
-
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
-    $dbRel = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'relatorios', $DB_PORT);
-    $dbMachines = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'maquinas', $DB_PORT);
+    $dbRel = connectToDatabase('relatorios');
+    $dbMachines = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     // Em produção você deveria logar o erro em arquivo em vez de exibir

@@ -1,26 +1,18 @@
 <?php
-// enxerto padrão para dev — remova display_errors em produção
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // 1) start session BEFORE any output
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// 2) configurações de DB (ajuste se necessário)
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // 3) conectar aos bancos (cada DB em uma variável)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material",   $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados. Consulte o administrador.");
@@ -79,11 +71,6 @@ $termohigrometro            = '';
 $cert_calib_termohigrometro = '';
 $codm                       = '';
 $database   = "maquinas";
-
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
 $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);

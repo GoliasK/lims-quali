@@ -1,30 +1,19 @@
 <?php
-// arquivo: template_ensaio_dobramento_asme.php
-// Versão refatorada: sessão no topo, conexões seguras, UI limpa
-
-// Mostrar erros em ambiente de desenvolvimento (remova em produção)
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Iniciar sessão ANTES de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// ---------- configurações de BD ----------
-$host = 'localhost';
-$user = 'root';
-$pass = '';
-$port = 3306;
-
 // Ativa exceptions do mysqli para pegar erros com try/catch
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $dbCadastro   = new mysqli($host, $user, $pass, 'cadastro', $port);
-    $dbRelatorios = new mysqli($host, $user, $pass, 'relatorios', $port);
-    $dbMaterial   = new mysqli($host, $user, $pass, 'material', $port);
-    $dbMaquinas   = new mysqli($host, $user, $pass, 'maquinas', $port);
+    $dbCadastro   = connectToDatabase('cadastro');
+    $dbRelatorios = connectToDatabase('relatorios');
+    $dbMaterial   = connectToDatabase('material');
+    $dbMaquinas   = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     // Erro de conexão
     http_response_code(500);

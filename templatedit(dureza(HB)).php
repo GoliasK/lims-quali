@@ -1,26 +1,18 @@
 <?php
-// --- Topo: configurações e sessão (NUNCA enviar saída antes daqui) ---
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
-
-// --- Config DB ---
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
 
 // ativa exceptions no mysqli
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Conexões (cada DB em sua variável)
 try {
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas", $port);
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro ao conectar ao banco de dados.");

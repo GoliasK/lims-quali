@@ -1,30 +1,19 @@
 <?php
-// templat_macrografica.php
-// Desenvolvido para substituir seu template de Análise Macrográfica
-// -------------------- TOPO DO ARQUIVO (sem saída antes daqui) --------------------
-
-ini_set('display_errors', '1'); // REMOVA em produção
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // start session before any HTML
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// DB config
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // ativa exceptions do mysqli (útil em desenvolvimento)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Conexões (separadas por responsabilidade)
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro", $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas", $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados. (verifique configs)");

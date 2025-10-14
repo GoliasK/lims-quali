@@ -1,31 +1,20 @@
 <?php
-// templat_dureza_brinell.php
-// Versão reescrita com sessão no topo, consultas preparadas, HTML limpo e CSS moderno.
-
-// Mostra erros em dev (remova em produção)
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Inicia sessão antes de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// --- Config DB ---
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // Função utilitária para mostrar valores seguros no HTML
 function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
 // Conectar bancos (tratamento simples)
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro", $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas", $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     // Em produção, logue. Aqui exibimos erro simples.
     die("Erro de conexão com o banco.");

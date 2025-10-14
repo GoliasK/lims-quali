@@ -1,10 +1,5 @@
 <?php
-// ENSAIO_FLANGEAMENTO TEMPLATE - arquivo PHP completo
-// Colar inteiro no lugar do seu atual. Não deixe espaços/UTF-8 BOM antes de <?php
-
-// DEV: Mostrar erros (remova/ajuste em produção)
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // ------------------------------------------------------
 // Inicie a sessão ANTES de qualquer saída
@@ -13,21 +8,15 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 // ------------------------------------------------------
-// Configuração de banco (ajuste se necessário)
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // Ativa relatórios de erros do mysqli (útil em DEV)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Tente estabelecer conexões com os DBs (captura erro)
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro", $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas", $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     // Em produção, remova a mensagem detalhada

@@ -1,39 +1,17 @@
 <?php
-// analise_quimica_template.php
-// Coloque todo o PHP no topo (antes de qualquer saída)
-
-// DEBUG (remova/ajuste em produção)
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Inicia sessão antes de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Dados de conexão
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
-// Função utilitária para conectar (lança exceção em erro)
-function db_connect($dbname) {
-    global $servername, $username, $password, $port;
-    $m = new mysqli($servername, $username, $password, $dbname, $port);
-    if ($m->connect_error) {
-        throw new Exception("DB connect error ({$dbname}): " . $m->connect_error);
-    }
-    $m->set_charset('utf8mb4');
-    return $m;
-}
-
 // Conectar aos DBs usados (capturamos erros)
 try {
-    $dbRel = db_connect("relatorios");
-    $dbMat = db_connect("material");
-    $dbMaq = db_connect("maquinas");
-    $dbCad = db_connect("cadastro");
+    $dbRel = connectToDatabase("relatorios");
+    $dbMat = connectToDatabase("material");
+    $dbMaq = connectToDatabase("maquinas");
+    $dbCad = connectToDatabase("cadastro");
 } catch (Throwable $e) {
     // Em vez de expor detalhes de erro, mostramos mensagem genérica
     http_response_code(500);

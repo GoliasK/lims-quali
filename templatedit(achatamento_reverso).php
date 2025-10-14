@@ -1,29 +1,18 @@
 <?php
-// arquivo: ensaio_achatamento_reverso.php
-// Coloque este bloco PHP no topo do arquivo — antes de qualquer saída
-
-// Exibir erros em ambiente de desenvolvimento (remova em produção)
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Inicia sessão ANTES de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Configurações do banco
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Conexões (cada DB em uma variável, para não sobrescrever)
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro ao conectar com o banco de dados (verifique configurações).");

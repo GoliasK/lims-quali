@@ -1,10 +1,5 @@
 <?php
-// ensaio_dureza_brinell_hbw.php
-// Arquivo gerado com layout moderno e correções de segurança/estrutura
-
-// --- Configuração inicial: exibir erros durante desenvolvimento ---
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Inicia a sessão ANTES de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -12,19 +7,14 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 // --- Conexões com bancos ---
-$servername = "localhost";
-$username = "root";
-$password = "";
-$port = 3306;
-
 // Ativar exceções para mysqli (útil durante dev)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro", $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas", $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     // Em produção você pode logar este erro e mostrar mensagem genérica
     http_response_code(500);

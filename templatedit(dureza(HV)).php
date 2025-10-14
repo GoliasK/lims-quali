@@ -1,9 +1,5 @@
 <?php
-// arquivo: templat_dureza_hv.php  (use este nome ou o que preferir)
-
-// --- DEV: exibir erros só em ambiente de desenvolvimento
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // --- Inicia sessão ANTES de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -26,16 +22,10 @@ $cliente_nome  = $_SESSION['cliente'] ?? '';
 $end_empresa   = $_SESSION['END_EMPRESA'] ?? '';
 $material_info = $_SESSION['material'] ?? '';
 
-// --- DB configuration
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
-
 try {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-    $dbRel = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'relatorios', $DB_PORT);
-    $dbMaquinas = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'maquinas', $DB_PORT);
+    $dbRel = connectToDatabase('relatorios');
+    $dbMaquinas = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     // Em produção, registar o erro em log em vez de exibir
     http_response_code(500);

@@ -1,29 +1,20 @@
 <?php
-// template_ensaio_durezahb.php
-// --- topo: configurações e conexões ---
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // iniciar sessão antes de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// credenciais DB
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // ativar report de erro do mysqli
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // criar conexões (cada DB em variável separada)
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material",   $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados. Verifique as configurações.");

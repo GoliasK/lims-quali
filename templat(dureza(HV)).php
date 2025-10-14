@@ -1,28 +1,19 @@
 <?php
-// --- TOPO ABSOLUTO DO ARQUIVO ---
-// Exibir erros em dev (remova em produção)
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // Sessão antes de QUALQUER saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Config DB
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
-
 // Mysqli com exceptions
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material",   $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco.");

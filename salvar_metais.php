@@ -1,12 +1,8 @@
 <?php
-// Conexão com o banco de dados
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "material";
+require_once 'config.php';
 
 // Criar a conexão
-$conn = new mysqli($servername, $username, $password, $dbname);
+$conn = connectToDatabase('material');
 
 // Verificar conexão
 if ($conn->connect_error) {

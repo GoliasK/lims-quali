@@ -1,29 +1,18 @@
 <?php
-// ensaio_achatamento_template.php
-// Versão reescrita e segura do seu formulário de "Ensaio de Achatamento".
-
-// --- CONFIG / DEBUG (remova em produção) ---
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // --- INICIA SESSÃO ANTES DE QUALQUER SAÍDA ---
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// --- DB CONFIG ---
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
-
 // Ativa relatório de erro do mysqli para exceções
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // --- CRIA CONEXÕES (uma para relatórios, outra para máquinas etc.) ---
 try {
-    $dbRel = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'relatorios', $DB_PORT);
-    $dbMaq = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'maquinas',   $DB_PORT);
+    $dbRel = connectToDatabase('relatorios');
+    $dbMaq = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     exit('Erro de conexão ao banco de dados. Contate o administrador.');

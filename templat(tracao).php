@@ -1,31 +1,20 @@
 <?php
-// ENSAIO_TRACAO.PHP - Versão refatorada
-// Instruções: salve como UTF-8 sem BOM e coloque no servidor.
-
-// Mostrar erros em ambiente de desenvolvimento (remova em produção)
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
+require_once 'config.php';
 
 // START SESSION antes de qualquer saída
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// DB config
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
-
 // Ativa relatórios de erro do mysqli (exceções)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 // Conectar aos bancos necessários
 try {
-    $dbCadastro   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'cadastro',   $DB_PORT);
-    $dbRelatorios = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'relatorios', $DB_PORT);
-    $dbMaterial   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'material',   $DB_PORT);
-    $dbMaquinas   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, 'maquinas',   $DB_PORT);
+    $dbCadastro   = connectToDatabase('cadastro');
+    $dbRelatorios = connectToDatabase('relatorios');
+    $dbMaterial   = connectToDatabase('material');
+    $dbMaquinas   = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die('Erro de conexão com o banco de dados.');
