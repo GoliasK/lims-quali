@@ -167,110 +167,54 @@
         <h1 class="titulo">Dados do Formulário - Banco de Dados</h1>
         
         <div class="barra-pesquisa-container">
-            <form class="barra-pesquisa-minimalista" method="GET" action="consultar_banco.php">
-                <span class="icone-lupa">🔍</span>
-                <input type="text" id="cliente" name="cliente" placeholder="Buscar cliente...">
-            </form>
-            <div class="suggestions-dropdown" id="suggestions-dropdown"></div>
-        </div>
+<form class="barra-pesquisa-minimalista" method="GET" action="actions/consultar_banco.php">
+      <input type="text" name="search" placeholder="Buscar por cliente..." value="">
+      <button type="submit">Buscar</button>
+    </form>
 
-        <!-- Container for the database records -->
-        <div id="registros">
-            <!-- Os registros do banco de dados serão carregados aqui -->
-        </div>
-        <div id="pagination">
-            <!-- A paginação será carregada aqui -->
-        </div>
-    </div>
+    <div id="clientes-lista"></div>
+    <div id="paginacao"></div>
 
-<script>
-    function carregarRegistros(cliente = '', page = 1) {
-        const xhr = new XMLHttpRequest();
-        let url = `consultar_banco.php?page=${page}`;
-        if (cliente) {
-            url += '&cliente=' + encodeURIComponent(cliente);
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const page = urlParams.get('page') || 1;
+        const searchTerm = urlParams.get('search') || '';
+
+        function carregarClientes(page, searchTerm) {
+          let url = `actions/consultar_banco.php?page=${page}`;
+          if (searchTerm) {
+            url += `&search=${encodeURIComponent(searchTerm)}`;
+          }
+
+          fetch(url)
+            .then(response => response.text())
+            .then(data => {
+              document.getElementById('clientes-lista').innerHTML = data;
+            })
+            .catch(error => console.error('Erro ao carregar clientes:', error));
         }
-        xhr.open('GET', url, true);
-        xhr.onload = function () {
-            if (xhr.status === 200) {
-                try {
-                    const response = JSON.parse(xhr.responseText);
-                    document.getElementById('registros').innerHTML = response.table;
-                    document.getElementById('pagination').innerHTML = response.pagination;
-                } catch (e) {
-                    document.getElementById('registros').innerHTML = "<p>Erro ao processar a resposta do servidor.</p>";
-                }
-            } else {
-                document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
-            }
-        };
-        xhr.onerror = function () {
-            document.getElementById('registros').innerHTML = "<p>Erro na requisição AJAX.</p>";
-        };
-        xhr.send();
-    }
 
-    // Chamada inicial
-    window.onload = function () {
-        carregarRegistros();
-    };
+        carregarClientes(page, searchTerm);
 
-    document.addEventListener('DOMContentLoaded', function () {
-        const searchInput = document.getElementById('cliente');
-        const suggestionsDropdown = document.getElementById('suggestions-dropdown');
-
-        searchInput.addEventListener('keyup', function () {
-            const searchTerm = searchInput.value;
-            if (searchTerm.length > 2) {
-                const xhr = new XMLHttpRequest();
-                xhr.open('GET', `buscar_clientes.php?term=${encodeURIComponent(searchTerm)}`, true);
-                xhr.onload = function () {
-                    if (xhr.status === 200) {
-                        try {
-                            const suggestions = JSON.parse(xhr.responseText);
-                            suggestionsDropdown.innerHTML = '';
-                            if (suggestions.length > 0) {
-                                suggestions.forEach(suggestion => {
-                                    const item = document.createElement('div');
-                                    item.classList.add('suggestion-item');
-                                    item.textContent = suggestion;
-                                    item.addEventListener('click', function () {
-                                        searchInput.value = suggestion;
-                                        suggestionsDropdown.style.display = 'none';
-                                        carregarRegistros(suggestion, 1);
-                                    });
-                                    suggestionsDropdown.appendChild(item);
-                                });
-                                suggestionsDropdown.style.display = 'block';
-                            } else {
-                                suggestionsDropdown.style.display = 'none';
-                            }
-                        } catch (e) {
-                            suggestionsDropdown.style.display = 'none';
-                        }
-                    }
-                };
-                xhr.send();
-            } else {
-                suggestionsDropdown.style.display = 'none';
-            }
+        // Live search (opcional, mas melhora a UX)
+        const searchInput = document.querySelector('input[name="search"]');
+        searchInput.addEventListener('keyup', function() {
+          const currentSearch = this.value;
+          // Sugestões em tempo real
+          if (currentSearch.length > 2) {
+            const xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+              if (xhr.readyState === 4 && xhr.status === 200) {
+                // Atualizar uma lista de sugestões (opcional)
+              }
+            };
+            xhr.open('GET', `actions/buscar_clientes.php?term=${encodeURIComponent(currentSearch)}`, true);
+            xhr.send();
+          }
         });
-
-        document.addEventListener('click', function (e) {
-            if (!e.target.closest('.barra-pesquisa-container')) {
-                suggestionsDropdown.style.display = 'none';
-            }
-        });
-
-        const form = document.querySelector('.barra-pesquisa-minimalista');
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            const cliente = searchInput.value;
-            suggestionsDropdown.style.display = 'none';
-            carregarRegistros(cliente, 1);
-        });
-    });
-</script>
+      });
+    </script>
 
 </body>
 

@@ -277,7 +277,7 @@ button:hover, input[type="submit"]:hover {
 <main >
   <div class="upload-section">
     <h2>Upload de Arquivo Excel - Clientes</h2>
-    <form action="inserir_bancos.php" method="post" enctype="multipart/form-data">
+    <form action="actions/inserir_bancos.php" method="post" enctype="multipart/form-data">
         Selecione o arquivo Excel:
         <input type="file" name="arquivo_excel" id="arquivo_excel">
         <input  class="bts" type="submit" value="Enviar Arquivo" name="submit">
@@ -285,7 +285,7 @@ button:hover, input[type="submit"]:hover {
     </div>
 <div class="form-container">
   <h2>Formulário de Cadastro</h2>
-  <form action="ponte.php" method="post">
+  <form action="actions/ponte.php" method="post">
     <div class="form-grid">
       <div class="form-group">
         <label for="client">Cliente:</label>
@@ -503,7 +503,7 @@ $(document).ready(function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
-                url: 'select_clients.php',
+                url: 'actions/select_clients.php',
                 type: 'GET',
                 data: {
                     search: searchTerm,
@@ -549,7 +549,7 @@ $(document).ready(function() {
         const searchTerm = $(this).val();
         if (searchTerm.length >= 1) {
             $.ajax({
-                url: 'select_metais.php',
+                url: 'actions/select_metais.php',
                 type: 'GET',
                 data: {
                     search: searchTerm,

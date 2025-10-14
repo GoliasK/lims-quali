@@ -211,116 +211,24 @@ color: rgb(0, 0, 0);
         <h1>Formulário de Edição de Clientes</h1>
         <p class="descricao">Selecione abaixo o cliente que deseja editar:</p>
 
-        <form action="editar_cliente.php" method="post">
-            <div class="form-grid">
-                <div class="autocomplete">
-                    <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
-                    <div id="clientDropdown" class="dropdown-list" aria-hidden="true"></div>
-                </div>
-                <input type="hidden" name="cliente_id" id="cliente_id">
-                <div id="clientCode"></div>
-            </div>
-            <button class="bts" type="submit">Buscar Cliente</button>
-        </form>
-    </div>
-</main>
-<script>$(document).ready(function() {
-  const $input = $('#client');
-  const $dropdown = $('#clientDropdown');
-  const $hidden = $('#cliente_id');
-  const $code = $('#clientCode');
-
-  // função que garante que item ativo fique visível no scroll
-  function ensureVisible($el, $container) {
-    if (!$el.length) return;
-    const elTop = $el.position().top;
-    const elBottom = elTop + $el.outerHeight();
-    const visibleTop = $container.scrollTop();
-    const visibleBottom = visibleTop + $container.height();
-    if (elBottom > visibleBottom) $container.scrollTop(visibleTop + (elBottom - visibleBottom));
-    if (elTop < visibleTop) $container.scrollTop(visibleTop + elTop);
-  }
-
-  // monta dropdown a partir do response (que pode ser <option>... ou html custom)
-  function buildDropdownFromResponse(responseHtml) {
-    // detecta se veio <option>
-    const $tmp = $('<select>').html(responseHtml);
-    let itemsHtml = '';
-
-    if ($tmp.find('option').length) {
-      $tmp.find('option').each(function() {
-        const id = $(this).data('client-id') || $(this).attr('value') || '';
-        const text = $(this).text();
-        itemsHtml += `<div class="dropdown-item" data-client-id="${id}">${text}</div>`;
-      });
-    } else {
-      // se o servidor já devolveu html pronto (por exemplo já com divs), usa direto
-      itemsHtml = responseHtml.trim();
-    }
-
-    if (!itemsHtml) itemsHtml = '<div class="dropdown-no-results">Nenhum resultado</div>';
-    $dropdown.html(itemsHtml).show().attr('aria-hidden', 'false');
-  }
-
-  // clique em item
-  $(document).on('click', '.dropdown-item', function() {
-    const name = $(this).text();
-    const id = $(this).data('client-id') || '';
-    $input.val(name);
-    $hidden.val(id);
-    $code.text('Código selecionado: ' + id);
-    $dropdown.empty().hide().attr('aria-hidden', 'true');
-  });
-
-  // esconder ao clicar fora
-  $(document).on('click', function(e) {
-    if (!$(e.target).closest('.autocomplete').length) {
-      $dropdown.hide().attr('aria-hidden', 'true');
-    }
-  });
-
-  // navegação por teclado (↑ ↓ Enter Esc)
-  $input.on('keydown', function(e) {
-    const $items = $dropdown.find('.dropdown-item');
-    if (!$items.length) return;
-
-    let $active = $items.filter('.active');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      const $next = $active.length ? $active.nextAll('.dropdown-item').first() : $items.first();
-      $items.removeClass('active');
-      $next.addClass('active');
-      ensureVisible($next, $dropdown);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const $prev = $active.length ? $active.prevAll('.dropdown-item').first() : $items.last();
-      $items.removeClass('active');
-      $prev.addClass('active');
-      ensureVisible($prev, $dropdown);
-    } else if (e.key === 'Enter') {
-      const $sel = $items.filter('.active').first();
-      if ($sel.length) {
-        $sel.trigger('click');
-        e.preventDefault();
-      }
-    } else if (e.key === 'Escape') {
-      $dropdown.hide().attr('aria-hidden', 'true');
-    }
-  });
-
-  // AJAX de busca enquanto digita
-  $input.on('input', function() {
-    const searchTerm = $(this).val().trim();
-    if (searchTerm.length < 1) {
-      $dropdown.empty().hide().attr('aria-hidden','true');
-      $hidden.val('');
-      $code.empty();
-      return;
-    }
-
-    $.ajax({
-      url: 'select_clients.php',
-      type: 'GET',
+        <form action="actions/editar_cliente.php" method="post">
+              <div class="input-group">
+                <label for="numeroversaoInput">Número de OS:</label>
+                <input type="text" id="numeroversaoInput" name="numeroversao" required>
+              </div>
+              <button class="bts" type="submit">Buscar</button>
+            </form>
+          </div>
+        </div>
+        
+        <script>
+        $(document).ready(function () {
+          // Exemplo: caso queira usar AJAX para buscar versão antes de enviar
+          // (Opcional — se for usar, troque o type="submit" por type="button")
+          $("#buscarVersao").click(function () {
+            var os = $("#numeroversaoInput").val();
+            $.ajax({
+              url: "actions/select_clients.php",      type: 'GET',
       data: { search: searchTerm },
       success: function(response) {
         buildDropdownFromResponse(response);

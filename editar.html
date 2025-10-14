@@ -122,7 +122,7 @@
     <h2>Preencha a OS e clique em buscar</h2>
     <h2>Será registrado o número informado:</h2>
 
-    <form action="editar.php" method="post">
+    <form action="actions/editar.php" method="post">
       <div class="input-group">
         <label for="numeroversaoInput">Número de OS:</label>
         <input type="text" id="numeroversaoInput" name="numeroversao" required>
@@ -139,7 +139,7 @@ $(document).ready(function () {
   $("#buscarVersao").click(function () {
     var os = $("#numeroversaoInput").val();
     $.ajax({
-      url: "buscar_versao.php",
+      url: "actions/buscar_versao.php",
       method: "POST",
       data: { os: os },
       success: function (response) {
