@@ -9,14 +9,8 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('relatorios');
 // Consulta para obter o número total de revisões e a última revisão da OS
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_achatamento, image1_path, image2_path 
                 FROM ensaio_achatamento 
@@ -82,10 +76,11 @@ if ($uploadOk == 0) {
 $responsavel  = $_POST['responsavel'];
 $conclusao   = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
-$procediment = $_POST['procediment'];
+$procediment = isset($_POST['procediment']) ? $_POST['procediment'] : '';
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
 $prioridade3 = $_POST['prioridade3'];                                                       
+$prioridade4 = isset($_POST['prioridade4']) ? $_POST['prioridade4'] : '';                                                       
 $endereco    = $_SESSION['END_EMPRESA'];
 echo $num_relatorio . '<br>';
 echo "conclusao: "              . $conclusao               . "<br>";
@@ -192,6 +187,25 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
+  switch ($prioridade4) {
+    case 1:
+        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        break;
+    case 2:
+        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
+        break;
+    case 3:
+        $prioridade_4 = "3";
+        break;
+    case 4:
+        $prioridade_4 = "4";
+        break;
+    case 5:
+        $prioridade_4 = "5";
+    default:
+        echo " ";
+        break;
+  }
 
   $tmp_name = $_FILES["image1"]["tmp_name"];
   $image1FileType = strtolower(pathinfo($_FILES["image1"]["name"], PATHINFO_EXTENSION));
@@ -223,12 +237,7 @@ if ($conn->query($sql_insert) === TRUE) {
 }
 
 
-$database   = "maquinas";
-
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
+$ronn = connectToDatabase('maquinas');
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
 $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
@@ -475,8 +484,8 @@ doc.line(9, ypagina, 200, ypagina); // Linha superior
 ypagina += 5.5;
 doc.line(9, ypagina, 200, ypagina); // Linha inferior
 ypagina += 1;
-doc.addImage('<?php echo $image1_date;?>', 'JPEG', 15, ypagina, 85, 75);
-doc.addImage('<?php echo $image2_date;?>', 'JPEG', 110, ypagina, 85, 75);
+doc.addImage('<?php echo $image1_date;?>', '<?php echo strtoupper($image1FileType);?>', 15, ypagina, 85, 75);
+doc.addImage('<?php echo $image2_date;?>', '<?php echo strtoupper($image2FileType);?>', 110, ypagina, 85, 75);
 yTbaixo =ypagina +76;
 doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
 ypagina = yTbaixo-5.4;

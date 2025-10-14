@@ -10,15 +10,8 @@ foreach ($requiredFields as $field) {
         exit();
     }
 }
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cliente";
-$port = 3306;
-$donn = new mysqli($servername, $username, $password, $database, $port);
-if ($donn->connect_error) {
-    die("Connection failed: " . $donn->connect_error);
-}
+require_once 'config.php';
+$donn = connectToDatabase('cliente');
 if (isset($_POST['cliente_id'])) {
     $cliente_id = $_POST['cliente_id'];
 
@@ -173,12 +166,7 @@ if (!empty($data['qualificação']) || !empty($data['especificacao'])) {
         echo "não foi ";
     }
 }
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "relatorios";
-$port = 3306;
-$ronn = new mysqli($servername, $username, $password, $database);
+$ronn = connectToDatabase('relatorios');
 function registrar($tabela, $data, $versao, $ronn) {
     if (!empty($data)) {
         $colunas = array('id_cod', 'COD', 'versao', 'id', $tabela, 'estadoSQL');

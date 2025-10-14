@@ -40,32 +40,51 @@
 </form>
 
 <?php
-// Conexão com o banco de dados
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "cadastro";
+// Inclui o arquivo de configuração para centralizar as credenciais do banco de dados
+require_once 'config.php';
 
-// Criar conexão
-$conn = new mysqli($servername, $username, $password, $dbname);
+// Conexão com o banco de dados 'cadastro' usando a função do config.php
+$conn = connectToDatabase("cadastro");
 
-// Verificar conexão
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
+// Configurações de paginação
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+$records_per_page = 25; // Número de registros por página
+$offset = ($page - 1) * $records_per_page;
 
+// Lógica de filtro
 $filter_cliente = isset($_GET['filter_cliente']) ? $_GET['filter_cliente'] : '';
+$search_term = "%" . $filter_cliente . "%";
+
+// Obter o número total de registros para a paginação
+$total_sql = "SELECT COUNT(*) FROM amostra";
 if (!empty($filter_cliente)) {
-    $sql = "SELECT * FROM amostra WHERE cliente LIKE ? ORDER BY versao DESC";
-    $stmt = $conn->prepare($sql);
-    $search_term = "%" . $filter_cliente . "%";
-    $stmt->bind_param("s", $search_term);
-    $stmt->execute();
-    $result = $stmt->get_result();
+    $total_sql .= " WHERE cliente LIKE ?";
+    $total_stmt = $conn->prepare($total_sql);
+    $total_stmt->bind_param("s", $search_term);
 } else {
-    $sql = "SELECT * FROM amostra ORDER BY versao DESC";
-    $result = $conn->query($sql);
+    $total_stmt = $conn->prepare($total_sql);
 }
+$total_stmt->execute();
+$total_result = $total_stmt->get_result();
+$total_records = $total_result->fetch_row()[0];
+$total_pages = ceil($total_records / $records_per_page);
+
+// Obter os registros para a página atual
+$sql = "SELECT * FROM amostra";
+if (!empty($filter_cliente)) {
+    $sql .= " WHERE cliente LIKE ?";
+}
+$sql .= " ORDER BY versao DESC LIMIT ? OFFSET ?";
+
+$stmt = $conn->prepare($sql);
+if (!empty($filter_cliente)) {
+    // Adicionado 'i' para os tipos de bind_param para LIMIT e OFFSET
+    $stmt->bind_param("sii", $search_term, $records_per_page, $offset);
+} else {
+    $stmt->bind_param("ii", $records_per_page, $offset);
+}
+$stmt->execute();
+$result = $stmt->get_result();
 
 // Verifica se há resultados
 if ($result && $result->num_rows > 0) {
@@ -108,7 +127,7 @@ if ($result && $result->num_rows > 0) {
         <th>Tratamento Térmico CPS</th>
         <th>Medicao Camada Endurecimento</th>
         <th>Ensaio Traçâo Solda AWSD1</th>
-        <th>Ensaio Solda ASME IX</th>
+        <th>Ensaio Traçâo Solda ASME IX</th>
         <th>Qualificação de Soldador</th>
         <th>Especificação de Soldador</th>
         <th>Prioridade</th>
@@ -228,12 +247,52 @@ if ($result && $result->num_rows > 0) {
 
         echo "</tr>";
     }
-    echo "</table>";    
+    echo "</table>";
+
+    // Links de paginação
+    echo "<div class='pagination' style='text-align: center; margin-top: 20px; font-size: 18px;'>";
+    $query_params = !empty($filter_cliente) ? "&filter_cliente=" . urlencode($filter_cliente) : "";
+
+    if ($page > 1) {
+        echo "<a href='?page=" . ($page - 1) . $query_params . "' style='text-decoration: none; padding: 5px 10px; border: 1px solid #ccc; margin: 2px;'>&laquo; Anterior</a> ";
+    }
+
+    // Lógica para mostrar um número limitado de páginas
+    $range = 2;
+    $start = max(1, $page - $range);
+    $end = min($total_pages, $page + $range);
+
+    if ($start > 1) {
+        echo "<a href='?page=1" . $query_params . "' style='text-decoration: none; padding: 5px 10px; border: 1px solid #ccc; margin: 2px;'>1</a> ";
+        if ($start > 2) {
+            echo "<span>...</span> ";
+        }
+    }
+
+    for ($i = $start; $i <= $end; $i++) {
+        if ($i == $page) {
+            echo "<strong style='padding: 5px 10px; border: 1px solid #000; background-color: #f0f0f0; margin: 2px;'>$i</strong> ";
+        } else {
+            echo "<a href='?page=$i" . $query_params . "' style='text-decoration: none; padding: 5px 10px; border: 1px solid #ccc; margin: 2px;'>$i</a> ";
+        }
+    }
+
+    if ($end < $total_pages) {
+        if ($end < $total_pages - 1) {
+            echo "<span>...</span> ";
+        }
+        echo "<a href='?page=$total_pages" . $query_params . "' style='text-decoration: none; padding: 5px 10px; border: 1px solid #ccc; margin: 2px;'>$total_pages</a> ";
+    }
+
+
+    if ($page < $total_pages) {
+        echo "<a href='?page=" . ($page + 1) . $query_params . "' style='text-decoration: none; padding: 5px 10px; border: 1px solid #ccc; margin: 2px;'>Próximo &raquo;</a>";
+    }
+    echo "</div>";
+
 } else {
     echo "<p>Nenhum registro encontrado.</p>";
 }
-// 
-// 
 
 $conn->close();
 ?>

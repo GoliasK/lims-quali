@@ -1,32 +1,51 @@
 <?php
-// Conexão com o banco de dados
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "cadastro";
+require_once 'config.php';
 
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
+// Conexão com o banco de dados
+$conn = connectToDatabase('cadastro');
 
 $filter_cliente = isset($_GET['cliente']) ? $_GET['cliente'] : '';
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$records_per_page = 20;
+$offset = ($page - 1) * $records_per_page;
 
+// Get total number of records
+$count_sql = "SELECT COUNT(*) as total FROM amostra";
 if (!empty($filter_cliente)) {
-    $sql = "SELECT * FROM amostra WHERE cliente LIKE ? ORDER BY versao DESC";
-    $stmt = $conn->prepare($sql);
+    $count_sql .= " WHERE cliente LIKE ?";
+    $stmt_count = $conn->prepare($count_sql);
     $search_term = "%" . $filter_cliente . "%";
-    $stmt->bind_param("s", $search_term);
-    $stmt->execute();
-    $result = $stmt->get_result();
+    $stmt_count->bind_param("s", $search_term);
 } else {
-    $sql = "SELECT * FROM amostra ORDER BY versao DESC";
-    $result = $conn->query($sql);
+    $stmt_count = $conn->prepare($count_sql);
+}
+$stmt_count->execute();
+$result_count = $stmt_count->get_result();
+$total_records = $result_count->fetch_assoc()['total'];
+$total_pages = ceil($total_records / $records_per_page);
+
+// Get records for the current page
+$sql = "SELECT * FROM amostra";
+if (!empty($filter_cliente)) {
+    $sql .= " WHERE cliente LIKE ?";
+}
+$sql .= " ORDER BY versao DESC LIMIT ? OFFSET ?";
+
+$stmt = $conn->prepare($sql);
+if (!empty($filter_cliente)) {
+    $search_term = "%" . $filter_cliente . "%";
+    $stmt->bind_param("sii", $search_term, $records_per_page, $offset);
+} else {
+    $stmt->bind_param("ii", $records_per_page, $offset);
 }
 
+$stmt->execute();
+$result = $stmt->get_result();
+
+$table_html = '';
 if ($result->num_rows > 0) {
-    echo "<table id='tabela'>";
-    echo "<thead><tr>
+    $table_html .= "<table id='tabela'>";
+    $table_html .= "<thead><tr>
             <th>O.S.</th>
             <th>Versão</th>
             <th>Cliente</th>
@@ -83,41 +102,73 @@ if ($result->num_rows > 0) {
         $dataSaidaBr    = $dataSaida ? $dataSaida->format("d/m/Y") : "";
 
         // imprimir linha
-        echo "<tr>";
-        echo "<td>" . $row["id"] . "</td>";
-        echo "<td>" . $row["versao"] . "</td>";
-        echo "<td>" . $row["cliente"] . "</td>";
-        echo "<td>" . $row["amostra"] . "</td>";
-        echo "<td>" . $row["fornecedor"] . "</td>";
-        echo "<td>" . $row["material"] . "</td>";
-        echo "<td>" . $row["cliente_id"] . "</td>";
-        echo "<td>$dataEntradaBr</td>";
-        echo "<td>$dataPrevistaBr</td>";
-        echo "<td style='$corSaida'>$dataSaidaBr<br><small>$statusTexto</small></td>";
+        $table_html .= "<tr>";
+        $table_html .= "<td>" . $row["id"] . "</td>";
+        $table_html .= "<td>" . $row["versao"] . "</td>";
+        $table_html .= "<td>" . $row["cliente"] . "</td>";
+        $table_html .= "<td>" . $row["amostra"] . "</td>";
+        $table_html .= "<td>" . $row["fornecedor"] . "</td>";
+        $table_html .= "<td>" . $row["material"] . "</td>";
+        $table_html .= "<td>" . $row["cliente_id"] . "</td>";
+        $table_html .= "<td>$dataEntradaBr</td>";
+        $table_html .= "<td>$dataPrevistaBr</td>";
+        $table_html .= "<td style='$corSaida'>$dataSaidaBr<br><small>$statusTexto</small></td>";
 
         // botões
         if (!$dataSaida) {
-            echo "<td>
+            $table_html .= "<td>
                     <form method='POST' action='marcar_entregue.php' style='display:inline;'>
                         <input type='hidden' name='id' value='" . $row["id"] . "'>
                         <button type='submit'>Entregue hoje</button>
                     </form>
-                    <form method='POST' action='marcar_entregue.php' style='display:inline;'>
-                        <input type='hidden' name='id' value='" . $row["id"] . "'>
-                    
-                    </form>
                   </td>";
         } else {
-            echo "<td>✔️ Entregue</td>";
+            $table_html .= "<td>✔️ Entregue</td>";
         }
 
-        echo "</tr>";
+        $table_html .= "</tr>";
     }
 
-    echo "</table>";
+    $table_html .= "</table>";
 } else {
-    echo "<p>Nenhum registro encontrado.</p>";
+    $table_html = "<p>Nenhum registro encontrado.</p>";
 }
 
+function build_pagination($page, $total_pages, $filter_cliente) {
+    $pagination_html = '';
+    if ($total_pages > 1) {
+        $pagination_html .= '<div class="pagination">';
+        $range = 2;
+
+        if ($page > 1) {
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', 1)"><< Primeira</a>';
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . ($page - 1) . ')">< Anterior</a>';
+        }
+
+        for ($i = ($page - $range); $i < (($page + $range) + 1); $i++) {
+            if (($i > 0) && ($i <= $total_pages)) {
+                if ($i == $page) {
+                    $pagination_html .= '<a href="#" class="active">' . $i . '</a>';
+                } else {
+                    $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . $i . ')">' . $i . '</a>';
+                }
+            }
+        }
+
+        if ($page < $total_pages) {
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . ($page + 1) . ')">Próxima ></a>';
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . $total_pages . ')">Última >></a>';
+        }
+
+        $pagination_html .= '</div>';
+    }
+    return $pagination_html;
+}
+
+$pagination_html = build_pagination($page, $total_pages, $filter_cliente);
+
 $conn->close();
+
+header('Content-Type: application/json');
+echo json_encode(['table' => $table_html, 'pagination' => $pagination_html]);
 ?>

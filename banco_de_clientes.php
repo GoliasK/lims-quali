@@ -37,15 +37,8 @@ echo '<thead><tr>
     <th>END_CORRESPONDENCIA</th>
 </tr></thead>';
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "cliente";
-
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('cliente');
 
 // Pega apenas a última versão de cada cliente
 $sql = "

@@ -6,14 +6,8 @@ session_start();
 
 ini_set('default_charset', 'UTF-8');
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "maquinas";   
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('maquinas');
 
 
 

@@ -7,20 +7,8 @@ if(isset($_POST['ordem_servico'])) {
     // Aqui você irá se conectar ao banco de dados para recuperar os dados da OS com base no número da OS fornecido
     // Substitua os valores de conexão abaixo com suas próprias credenciais de banco de dados
 
-    // Estabelecer a conexão com o banco de dados
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $database = "cadastro";
-    $port = 3306;
-    
-    // Crie a conexão com o banco de dados
-    $conn = new mysqli($servername, $username, $password, $database);
-
-    // Verifica se a conexão foi estabelecida com sucesso
-    if ($conn->connect_error) {
-        die("Falha na conexão com o banco de dados: " . $conn->connect_error);
-    }
+require_once 'config.php';
+$conn = connectToDatabase('cadastro');
  // Consulta SQL para verificar se a OS existe na tabela amostra
  $sql = "SELECT versao FROM amostra WHERE id = '$ordem_servico'ORDER BY versao DESC LIMIT 1";
 

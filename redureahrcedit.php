@@ -8,14 +8,8 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('relatorios');
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_durezahrc  
                 FROM ensaio_durezahrc 
                 WHERE id = ?";
@@ -180,12 +174,7 @@ echo "Dados inseridos com sucesso!";
 } else {
 echo "Erro ao inserir dados: " . $conn->error;
 }
-$database   = "maquinas";
-
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
+$ronn = connectToDatabase('maquinas');
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';

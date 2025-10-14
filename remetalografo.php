@@ -10,14 +10,8 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('relatorios');
 
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_metalografica, image_path 
                 FROM analise_metalografica 
@@ -75,6 +69,7 @@ $comentarios = $_POST['comentarios'];
 $procediment = $_POST['procediment'];
 $prioridade1 = $_POST['prioridade1'];
 $prioridade2 = $_POST['prioridade2'];
+$prioridade3 = $_POST['prioridade3'];
 
 $endereco    = $_SESSION['END_EMPRESA'];
 echo $num_relatorio . '<br>';
@@ -162,6 +157,26 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
+  switch ($prioridade3) {
+    case 1:
+        $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
+        break;
+    case 2:
+        $prioridade_3 = "ASTM E 3 e ASTM E 112.";
+        break;
+    case 3:
+        $prioridade_3 = "3";
+        break;
+    case 4:
+        $prioridade_3 = "4";
+        break;
+    case 5:
+        $prioridade_3 = "5";
+    default:
+        echo "";
+        break;
+  }
+echo "Prioridade 3: " . $prioridade_3 . "<br>";
 
 if (!file_exists('image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
@@ -194,12 +209,7 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-$database   = "maquinas";
-
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
+$ronn = connectToDatabase('maquinas');
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';

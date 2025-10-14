@@ -1,16 +1,8 @@
 <?php
 session_start();
 
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$database   = "maquinas";
-
-// Conectar ao banco de dados
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados: " . $ronn->connect_error);
-}
+require_once 'config.php';
+$ronn = connectToDatabase('maquinas');
 
 // Array com os nomes válidos (deve ser em minúsculas, conforme seus nomes de tabela)
 $tabelasValidas = [

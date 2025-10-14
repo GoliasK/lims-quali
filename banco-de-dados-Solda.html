@@ -1,129 +1,205 @@
-<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
-apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <!DOCTYPE html>
 <html lang="pt-br">
-  <head>
+<head>
     <meta charset="UTF-8">
-    <meta content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BANCO DE SOLDA</title>
+    <title>Banco de Dados de Solda</title>
         <link rel='stylesheet' href='style.css'>
         <link rel="stylesheet" href="././css/stylec.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <style>
-        table {
-            width: 100%;
-            border-collapse: separate;
-            color: #000000;
-        }
-        td, th {
-            text-align: center;
-            padding: 8px;
-            border-bottom: 1px solid #ddd;
-            color: #000000;
-        }
-        th {
-            background-color: #f0f0f0;
-            font-size: 20px;
-            height: 50px;
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background-color: #f8f9fa;
+                color: #212529;
+            }
 
-            font-weight: bold;
-            color: #000000;
-        }
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-        tr:hover {
-            background-color: #ddd;
-        }
-        .cabecalho {
-            position: sticky;
-            top: 0;
-            background-color: white; /* Fundo branco para não ficar transparente */
-            z-index: 1000; /* Para manter-se acima dos outros elementos */
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-        }
-        .apresentacao {
-            color: rgb(0, 0, 0);
-            background-color: #e8e1e1;
-        }
-        h1 {
-            position: sticky;
-            top: 60px;
-            background-color: white;
-            z-index: 900;
-            padding: 10px 0;
-        }
-        
-  .barra-pesquisa-minimalista {
-    position: fixed;
-    top: 70px;
-    right: 20px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    background-color: #1e1e1e;
-    border: 1px solid #444;
-    border-radius: 8px;
-    padding: 6px 10px;
-    width: 240px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  }
+            .container {
+                max-width: 1200px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #fff;
+                border-radius: 8px;
+                box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            }
 
-  .barra-pesquisa-minimalista input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #eee;
-    font-size: 14px;
-    flex-grow: 1;
-    padding-left: 8px;
-  }
+            h1.titulo {
+                text-align: center;
+                margin-bottom: 20px;
+                color: #343a40;
+            }
 
-  .barra-pesquisa-minimalista input::placeholder {
-    color: #777;
-  }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                color: #212529;
+            }
+            td, th {
+                text-align: left;
+                padding: 15px;
+                border-bottom: 1px solid #dee2e6;
+            }
+            th {
+                background-color: #e9ecef;
+                font-weight: 600;
+            }
+            tr:nth-child(even) {
+                background-color: #f8f9fa;
+            }
+            tr:hover {
+                background-color: #e9ecef;
+            }
+            .cabecalho {
+                width: 100%;
+                max-width: 100%;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                background-color: white;
+                z-index: 1000;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .apresentacao {
+                background-color: #f8f9fa;
+            }
 
-  .barra-pesquisa-minimalista .icone-lupa {
-    color: #aaa;
-    font-size: 16px;
-  }
+            .barra-pesquisa-container {
+                position: relative;
+                display: flex;
+                justify-content: flex-end;
+                margin-bottom: 20px;
+            }
 
-</style>
+            .barra-pesquisa-minimalista {
+                display: flex;
+                align-items: center;
+                background-color: #fff;
+                border: 1px solid #ced4da;
+                border-radius: 8px;
+                padding: 6px 12px;
+                width: 300px;
+            }
+
+            .barra-pesquisa-minimalista input {
+                background: transparent;
+                border: none;
+                outline: none;
+                color: #495057;
+                font-size: 16px;
+                flex-grow: 1;
+                padding-left: 8px;
+            }
+
+            .barra-pesquisa-minimalista input::placeholder {
+                color: #6c757d;
+            }
+
+            .barra-pesquisa-minimalista .icone-lupa {
+                color: #6c757d;
+                font-size: 16px;
+            }
+
+            .suggestions-dropdown {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 300px;
+                background-color: #fff;
+                border: 1px solid #ced4da;
+                border-top: none;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 8px 8px rgba(0,0,0,0.1);
+                z-index: 999;
+                display: none;
+            }
+
+            .suggestion-item {
+                padding: 12px;
+                cursor: pointer;
+            }
+
+            .suggestion-item:hover {
+                background-color: #f8f9fa;
+            }
+
+            .pagination {
+                display: flex;
+                justify-content: center;
+                padding: 20px 0;
+            }
+
+            .pagination a {
+                color: #007bff;
+                padding: 8px 16px;
+                text-decoration: none;
+                transition: background-color .3s;
+                border: 1px solid #dee2e6;
+                margin: 0 4px;
+                border-radius: 4px;
+            }
+
+            .pagination a.active {
+                background-color: #007bff;
+                color: white;
+                border: 1px solid #007bff;
+            }
+
+            .pagination a:hover:not(.active) {background-color: #e9ecef;}
+  
+        </style>
 </head>
     <body class="apresentacao">
- 
-        <header class="cabecalho">
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-                <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-                <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
-                <a class="cabecalho__menu__link" href="selecionaros.html" class ="btn">Relatórios</a>
-            </nav>
-</header>
-        <!-- <script src="script.js"></script> -->
+    <header class="cabecalho">
+        <nav class="cabecalho__menu">
+            <a class="cabecalho__menu__link" href="index.html">Home</a>
+            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados-Solda.html">Consultar Banco de Soldas</a>
+            <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
+            <a class="cabecalho__menu__link" href="selecionaros.html" >Relatórios</a>
+        </nav>
     </header>
-    <h1>Dados do Formulário - Banco de Dados</h1>
-<form class="barra-pesquisa-minimalista" method="GET">
-    <span class="icone-lupa">🔍</span>
-    <input type="text" id="cliente" name="cliente" placeholder="Buscar cliente...">
-</form>
 
-    <div id="registros">
-  </div>
+    <div class="container">
+        <h1 class="titulo">Dados do Formulário - Banco de Dados de Solda</h1>
+        
+        <div class="barra-pesquisa-container">
+            <form class="barra-pesquisa-minimalista" method="GET" action="consultar_banco_Solda.php">
+                <span class="icone-lupa">🔍</span>
+                <input type="text" id="cliente" name="cliente" placeholder="Buscar cliente...">
+            </form>
+            <div class="suggestions-dropdown" id="suggestions-dropdown"></div>
+        </div>
+
+        <!-- Container for the database records -->
+        <div id="registros">
+            <!-- Os registros do banco de dados serão carregados aqui -->
+        </div>
+        <div id="pagination">
+            <!-- A paginação será carregada aqui -->
+        </div>
+    </div>
 
 <script>
-    function carregarRegistros(cliente = '') {
+    function carregarRegistros(cliente = '', page = 1) {
         const xhr = new XMLHttpRequest();
-        let url = 'consultar_banco_Solda.php';
+        let url = `consultar_banco_Solda.php?page=${page}`;
         if (cliente) {
-            url += '?cliente=' + encodeURIComponent(cliente);
+            url += '&cliente=' + encodeURIComponent(cliente);
         }
         xhr.open('GET', url, true);
         xhr.onload = function () {
             if (xhr.status === 200) {
-                document.getElementById('registros').innerHTML = xhr.responseText;
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    document.getElementById('registros').innerHTML = response.table;
+                    document.getElementById('pagination').innerHTML = response.pagination;
+                } catch (e) {
+                    document.getElementById('registros').innerHTML = "<p>Erro ao processar a resposta do servidor.</p>";
+                }
             } else {
                 document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
             }
@@ -134,21 +210,68 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         xhr.send();
     }
 
-    // Carrega todos os registros inicialmente
+    // Chamada inicial
     window.onload = function () {
         carregarRegistros();
     };
 
-    // Captura o envio da barra de pesquisa e aplica filtro
     document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('cliente');
+        const suggestionsDropdown = document.getElementById('suggestions-dropdown');
+
+        searchInput.addEventListener('keyup', function () {
+            const searchTerm = searchInput.value;
+            if (searchTerm.length > 2) {
+                const xhr = new XMLHttpRequest();
+                xhr.open('GET', `buscar_clientes_solda.php?term=${encodeURIComponent(searchTerm)}`, true);
+                xhr.onload = function () {
+                    if (xhr.status === 200) {
+                        try {
+                            const suggestions = JSON.parse(xhr.responseText);
+                            suggestionsDropdown.innerHTML = '';
+                            if (suggestions.length > 0) {
+                                suggestions.forEach(suggestion => {
+                                    const item = document.createElement('div');
+                                    item.classList.add('suggestion-item');
+                                    item.textContent = suggestion;
+                                    item.addEventListener('click', function () {
+                                        searchInput.value = suggestion;
+                                        suggestionsDropdown.style.display = 'none';
+                                        carregarRegistros(suggestion, 1);
+                                    });
+                                    suggestionsDropdown.appendChild(item);
+                                });
+                                suggestionsDropdown.style.display = 'block';
+                            } else {
+                                suggestionsDropdown.style.display = 'none';
+                            }
+                        } catch (e) {
+                            suggestionsDropdown.style.display = 'none';
+                        }
+                    }
+                };
+                xhr.send();
+            } else {
+                suggestionsDropdown.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.barra-pesquisa-container')) {
+                suggestionsDropdown.style.display = 'none';
+            }
+        });
+
         const form = document.querySelector('.barra-pesquisa-minimalista');
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            const cliente = document.getElementById('cliente').value;
-            carregarRegistros(cliente);
+            const cliente = searchInput.value;
+            suggestionsDropdown.style.display = 'none';
+            carregarRegistros(cliente, 1);
         });
     });
 </script>
 
 </body>
+
 </html>

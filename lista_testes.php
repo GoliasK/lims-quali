@@ -134,14 +134,8 @@ session_start();
 $ordem_servico = $_POST['ordem_servico'];
 $_SESSION['ordem_servico'] = $ordem_servico;
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("<p class='info'>Erro de conexão: " . $conn->connect_error . "</p>");
-}
+require_once 'config.php';
+$conn = connectToDatabase('cadastro');
 
 // Buscar versão da amostra
 $sql3 = "SELECT versao FROM amostra WHERE id = '$ordem_servico' ORDER BY versao DESC LIMIT 1";
@@ -158,7 +152,7 @@ $stmtc->fetch();
 $stmtc->close();
 
 // Buscar endereço do cliente
-$gonn = new mysqli($servername, $username, $password, "cliente");
+$gonn = connectToDatabase('cliente');
 $stmt2 = $gonn->prepare("
     SELECT END_EMPRESA FROM clientes 
     WHERE COD_CLIENTE = ? 
@@ -180,7 +174,7 @@ echo "<p class='info'>Endereço: {$_SESSION['END_EMPRESA']}</p>";
 // Listar testes
 $tiposTeste = ['analise_macrografica', 'analise_metalografica', 'analise_quimica', 'impacto_charpy', 'ensaio_achatamento', 'ensaio_achatamento_reverso', 'ensaio_dobramento_face_raiz_asme', 'ensaio_dobramento_lateral_ASME', 'ensaio_durezaHRC', 'ensaio_durezaHB', 'ensaio_durezaHV', 'ensaio_expansao', 'ensaio_flangamento', 'ensaio_tracao', 'ensaio_tracao_solda_ASME_IX',]; // (mantém igual)
 $opcoesDestacadas = ['analise_macrografica', 'analise_metalografica', 'analise_quimica', 'ensaio_durezaHRC', 'ensaio_durezaHB', 'ensaio_durezaHV', 'impacto_charpy', 'ensaio_expansao', 'ensaio_dobramento_face_raiz_asme', 'ensaio_tracao_solda_ASME_IX', 'ensaio_dobramento_lateral_ASME', 'ensaio_flangamento', 'ensaio_achatamento', 'ensaio_tracao', 'ensaio_achatamento_reverso']; // (mantém igual)
-$ronn = new mysqli($servername, $username, $password, "relatorios");
+$ronn = connectToDatabase('relatorios');
 
 echo "<table class='table'><thead><tr><th>Lista de testes</th><th>Estado</th></tr></thead><tbody>";
 foreach ($tiposTeste as $tipoTeste) {

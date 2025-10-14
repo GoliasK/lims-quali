@@ -1,22 +1,17 @@
 <?php
 session_start();
 
-// --- Função de conexão ---
-function conectarBanco($dbname) {
-    $conn = new mysqli("localhost", "root", "", $dbname, 3306);
-    if ($conn->connect_error) {
-        die("Erro na conexão com $dbname: " . $conn->connect_error);
-    }
-    return $conn;
-}
+require_once 'config.php';
+
+
 
 $ordem_servico = $_POST['ordem_servico'] ?? null;
 $_SESSION['ordem_servico'] = $ordem_servico;
 
 // --- Buscar dados principais ---
-$connCadastro = conectarBanco("cadastro");
-$connCliente  = conectarBanco("cliente");
-$connRelatorios = conectarBanco("relatorios");
+$connCadastro = connectToDatabase("cadastro");
+$connCliente  = connectToDatabase("cliente");
+$connRelatorios = connectToDatabase("relatorios");
 
 // Endereço do cliente
 $resCliente = $connCliente->query("SELECT Endereco FROM clientes LIMIT 1");

@@ -9,14 +9,8 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$dbname     = "relatorios";
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('relatorios');
 
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_quimica 
                 FROM analise_quimica 
@@ -210,12 +204,7 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-$database   = "maquinas";
-
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
+$ronn = connectToDatabase('maquinas');
 $sql = "SELECT 
             CODM,
             versao_maquina,

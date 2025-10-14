@@ -2,37 +2,15 @@
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'];
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
-$conn = new mysqli($servername, $username, $password, $database);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('cadastro');
 echo '1';
-$database_relatorios = "relatorios";
-$ronn = new mysqli($servername, $username, $password, $database_relatorios);
+$ronn = connectToDatabase('relatorios');
 
-if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-}
-
-$database_material = "material";
-$port = 3306;
-$monn = new mysqli($servername, $username, $password, $database_material, $port);
-
-if ($monn->connect_error) {
-    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
-}
+$monn = connectToDatabase('material');
 echo '2';
 
-    // Conexão com o banco de dados
-    $pdo = new PDO('mysql:host=localhost;dbname=relatorios', 'root', '');
-
-    // Configura para lançar uma exceção em caso de erro
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    // Conexão com o banco de dados (já estabelecida como $ronn)
 
     // Variável para armazenar a versão atual
     $versao = htmlspecialchars($_SESSION['versao']);
@@ -46,10 +24,10 @@ ORDER BY versao DESC
 LIMIT 1";
 
 // Preparar a consulta
-$stmt = $pdo->prepare($sql);
+$stmt = $ronn->prepare($sql);
 // Bind do parâmetro
 // Bind do parâmetro
-$stmt->bindParam(':ordem_servico', $ordem_servico, PDO::PARAM_INT); // Corrigido o nome do parâmetro e adicionado ':' antes do nome do placeholder
+$stmt->bind_param('i', $ordem_servico); // Using mysqli bind_param
 
 echo '4';
 // ta seguinte pra dar continuidade nisso eu vou precisar antes terminar de organizer o relatório em si, então é necessário terminar e finalizar o relatório inicial 

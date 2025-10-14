@@ -9,14 +9,8 @@ $COD =$_SESSION['cliente'];
 echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('relatorios');
 // Consulta para obter o número total de revisões e a última revisão da OS
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
                        ensaio_achatamento_reverso, image_path 
@@ -125,7 +119,7 @@ switch ($procediment) {
       $procediment_ = "ASTM E 3 e ASTM E 112.";
       break;
   case 3:
-      $procediment_ = "3";
+      $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
       break;
   case 4:
     $procediment_ ="4";
@@ -232,12 +226,7 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-$database   = "maquinas";
-
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$ronn = connectToDatabase('maquinas');
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
@@ -260,7 +249,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $conn->query($sql);
+$result = $ronn->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
@@ -304,6 +293,7 @@ $text10 ='Umidade		50%';
 $text11 ='   ' . $termohigrometro;
 $text12 ='Certificado Calibração n°:       ' . $cert5;
 
+$ronn->close();
 $conn->close();
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';

@@ -1,5 +1,3 @@
-version: "3.9"
-
 volumes:
   db_data: {} # volume para persistência do banco MySQL
 

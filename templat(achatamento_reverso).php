@@ -262,6 +262,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
             <option value="">Selecione o procedimento</option>
             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
             <option value="2">ASTM A 370, ASTM A 450 e ASTM 530.</option>
+            <option value="3">3.</option>
           </select>
         </div>
         <div>

@@ -3,16 +3,8 @@
 require 'vendor/autoload.php'; // PhpSpreadsheet autoload
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
-// Database connection
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
-
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+require_once 'config.php';
+$conn = connectToDatabase('cadastro');
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_FILES["arquivo_excel"])) {
 try {

@@ -15,15 +15,9 @@ if (!$ordem_servico || !$COD) {
 echo 'cliente ' . htmlspecialchars($COD) . '<br>';
 echo htmlspecialchars($versao) . '<br>';
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "relatorios";
-$conn = new mysqli($servername, $username, $password, $dbname);
+require_once 'config.php';
 
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
+$conn = connectToDatabase('relatorios');
 
 $sql_revisao = "SELECT MAX(revisao) AS max_revisao, ensaio_flangamento, image1_path, image2_path FROM ensaio_flangamento WHERE id = ?";
 $stmt = $conn->prepare($sql_revisao);
