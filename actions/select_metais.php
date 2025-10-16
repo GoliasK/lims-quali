@@ -2,7 +2,8 @@
 
 <?php
 // Inclua a lógica de conexão com o banco de dados
-require_once 'conectorM.php';
+require_once '../config.php';
+$conn = connectToDatabase('material');
 
 // Verifica se o termo de pesquisa foi recebido da requisição AJAX
 $searchTerm = isset($_GET['search']) ? $_GET['search'] : '';

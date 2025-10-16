@@ -1,7 +1,8 @@
 <?php
 // editar_metais.php - refatorado e coeso
 // Ajuste o caminho do include se necessário.
-require_once __DIR__ . '/conectorM.php'; // espera que este arquivo configure $conn (mysqli)
+require_once __DIR__ . '/../config.php';
+$conn = connectToDatabase('material');
 
 // Helper para imprimir com segurança
 function h($s){ return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8'); }

@@ -52,7 +52,9 @@ if ($versao == 0) {// Versão 0
 }
 
 
-require_once "conectorC.php";$stmt = $conn->prepare("
+require_once '../config.php';
+$conn = connectToDatabase('cliente');
+$stmt = $conn->prepare("
     UPDATE clientes SET
         versao = ?,
         Endereco = ?,

@@ -41,7 +41,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_dir = "image-app/uploads/";
+$target_dir = "../image-app/uploads/";
 $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
@@ -276,8 +276,8 @@ $text12 ='Certificado Calibração n°:       ' . $cert5;
 $conn->close();
 ?>
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
     <h1>Gerar PDF</h1>
   </div>
   <input type="file" id="imagem_usuario" onchange="converterImagem()">

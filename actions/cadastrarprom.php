@@ -1,19 +1,8 @@
 <?php
+require_once '../config.php';
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "trabalho";
-$port = 3306;
-
-$conn = new mysqli($servername, $username, $password, $database, $port);
-
-// Verifica a conexão
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-} else {
-    echo "Conexão bem-sucedida!";
-}
+// Conexão com o banco de dados usando a função centralizada
+$conn = connectToDatabase('trabalho');
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Obtém os valores dos campos do formulário

@@ -2,7 +2,8 @@
 apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 // Inclua a lógica de conexão com o banco de dados
-require_once 'conector.php';
+require_once '../config.php';
+$conn = connectToDatabase('cliente');
 
 // Verifica se o termo de pesquisa foi recebido da requisição AJAX
 $searchTerm = isset($_GET['search']) ? $_GET['search'] : '';

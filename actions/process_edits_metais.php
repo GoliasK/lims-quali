@@ -122,7 +122,8 @@ foreach ($_POST as $key => $value) {
         $data[$key] = trim($value);
         }
 }
-require_once "conectorM.php";
+require_once '../config.php';
+$conn = connectToDatabase('material');
 $stmt = $conn->prepare(
     "   INSERT INTO especificacao (
         amostra,versao, CODM, fornecedor,

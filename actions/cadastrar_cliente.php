@@ -5,7 +5,8 @@ Em analize: 0
 <?php
 
 // Inclui o arquivo de conexão com o banco de dados
-require_once 'conector.php';
+require_once '../config.php';
+$conn = connectToDatabase('cliente');
 
 // Verifica se os dados do formulário foram submetidos
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

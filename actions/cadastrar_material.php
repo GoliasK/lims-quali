@@ -1,6 +1,7 @@
 <?php
 // Inclua o arquivo de conexão com o banco de dados
-require_once 'ConectorM.php';
+require_once '../config.php';
+$conn = connectToDatabase('material');
 
 // Consulta SQL para obter o máximo da coluna 'versao'
 $query_numero_relatorio ="SELECT CODM FROM especificacao ORDER BY versao DESC LIMIT 1;";

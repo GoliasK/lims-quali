@@ -150,7 +150,7 @@ switch ($prioridade1) {
         break;
   }
   
-  $upload_dir = 'image-app/uploads/';
+  $upload_dir = '../image-app/uploads/';
 
   $image1_path = isset($_POST['image1']) ? $_POST['image1'] : '';
   $image2_path = isset($_POST['image2']) ? $_POST['image2'] : '';
@@ -247,8 +247,8 @@ echo "Erro ao inserir dados: " . $conn->error;
   $conn->close();
   ?>
     <div id="header">
-      <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-      <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+      <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+      <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
       <h1>Gerar PDF</h1>
     </div>
     <input type="file" id="imagem_usuario" onchange="converterImagem()">

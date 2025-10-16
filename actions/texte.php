@@ -22,17 +22,9 @@
     <?php
     // Verifica se a variável $_POST["submit"] está definida
     if(isset($_POST["submit"])) {
+        require_once '../config.php';
         // Conexão com o banco de dados
-        $servername = "localhost";
-        $username = "root";
-        $password = "";
-        $database = "imagens_devmedia";
-        $conn = new mysqli($servername, $username, $password, $database);
-
-        // Verificar a conexão
-        if ($conn->connect_error) {
-            die("Falha na conexão: " . $conn->connect_error);
-        }
+        $conn = connectToDatabase('imagens_devmedia');
 
         // Verifica se um arquivo foi enviado
         if(isset($_FILES["imagem"]) && $_FILES["imagem"]["error"] == 0) {

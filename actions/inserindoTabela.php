@@ -3,8 +3,9 @@
 já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  
 Em analize: 0 
 --><?php
-require_once 'C:\xampp\htdocs\vendor\autoload.php';
-require_once 'conector.php';
+require_once __DIR__ . '/../vendor/autoload.php';
+require_once '../config.php';
+$conn = connectToDatabase('cliente');
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 

@@ -38,7 +38,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_dir = "image-app/uploads/";
+$target_dir = "../image-app/uploads/";
 $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
@@ -159,19 +159,19 @@ switch ($prioridade1) {
         echo " ";
         break;
   }
-if (!file_exists('image-app/uploads/')) {
-    mkdir('image-app/uploads/', 0777, true);
+if (!file_exists('../image-app/uploads/')) {
+    mkdir('../image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
     echo "The uploads directory already exists.";
 }
-if (is_writable('image-app/uploads/') === false) {
+if (is_writable('../image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";
 }
 
-$upload_dir = 'image-app/uploads/';
+$upload_dir = '../image-app/uploads/';
 
 $image1_path = isset($_POST['image1']) ? $_POST['image1'] : '';
 $image2_path = isset($_POST['image2']) ? $_POST['image2'] : '';
@@ -272,8 +272,8 @@ function is_filled($value) {
 ?>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>

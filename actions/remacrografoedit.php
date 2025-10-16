@@ -166,7 +166,7 @@ switch ($prioridade1) {
     $image_path = isset($_POST['image']) ? $_POST['image'] : '';
 
     // Diretório de upload
-    $uploadDir = 'image-app/uploads/';
+    $uploadDir = '../image-app/uploads/';
     
     // Certifique-se de que o diretório de upload existe e é gravável
     if (!file_exists($uploadDir)) {
@@ -288,8 +288,8 @@ $text13 ='   '.$maquina_auxiliar;
 $conn->close();
 ?>
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
     <h1>Gerar PDF</h1>
   </div>
   <input type="file" id="imagem_usuario" onchange="converterImagem()">

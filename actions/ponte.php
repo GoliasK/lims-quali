@@ -1,5 +1,5 @@
 <?php
-require_once "config.php";
+require_once "../config.php";
 
 // Conexões específicas para CADA banco
 $donn = connectToDatabase("cliente");      // Banco 'cliente'
@@ -66,6 +66,7 @@ if ($prioridade == 0) {
 }
 $estadoSql = 0;
 
+$materialid = null;
 if (isset($_POST['materialDropdown'])) {
     $sql = "SELECT amostra FROM especificacao WHERE CODM = ?";
     $stmt = $monn->prepare($sql);
@@ -131,7 +132,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
             $stmt4->bind_param("isiisi", $estadoSql, $cliente, $cliente_id, $sequencia, $versao, $especificacao);
             $stmt4->execute();
     } elseif (!empty($especificacao_procedimento)) { // Se apenas especificacao_procedimento tiver valor                
-        $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, Tecnico Responsavel)
+        $sql = "INSERT INTO solda (versao, Ano, Cod, Sequencia, EPS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $fonn->prepare($sql);
         $stmt->bind_param("iiiissss",$versao, $Ano, $cliente_id, $sequencia, $EPS,  $amostra,$cliente, $tecnico_responsavel);
@@ -141,7 +142,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
                 $stmt3->bind_param("isiisi", $estadoSql, $cliente, $cliente_id, $sequencia, $versao, $qualificação);
                 $stmt3->execute();
     } elseif (!empty($qualificacao_soldador)) { // Se apenas qualificacao_soldador tiver valor
-        $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, Tecnico Responsavel)
+        $sql = "INSERT INTO solda (versao,Ano, Cod, Sequencia, RQS, IdentificacaoCupom,Cliente, TecnicoResponsavel)
             VALUES (?,?, ?, ?, ?, ?, ?, ?)";
         $stmt = $fonn->prepare($sql);
         $stmt->bind_param("iiiissss",$versao, $Ano, $cliente_id, $sequencia, $RQS, $amostra,$cliente, $tecnico_responsavel);

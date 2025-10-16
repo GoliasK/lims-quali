@@ -16,8 +16,8 @@
   <div id="conteudo">
      <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
     bem com isso agora o cabeçalho ta quase pronto, só falta o N° de Relatório aparecer  -->
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
      <!-- numero do relatório : 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
 
@@ -28,32 +28,12 @@
 <!--     <div id="conteudo"> -->
     <?php
 session_start();
+require_once '../config.php';
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
-
-$conn = new mysqli($servername, $username, $password, $database);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$database_relatorios = "relatorios";
-$ronn = new mysqli($servername, $username, $password, $database_relatorios);
-
-if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-}
-
-$database_material = "material";
-$port = 3306;
-$monn = new mysqli($servername, $username, $password, $database_material, $port);
-
-if ($monn->connect_error) {
-    die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
-}
+// Conexão com os bancos de dados usando a função centralizada
+$conn = connectToDatabase('cadastro');
+$ronn = connectToDatabase('relatorios');
+$monn = connectToDatabase('material');
 
 $stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ?");
 $stmtm->bind_param("s", $_SESSION['material']);

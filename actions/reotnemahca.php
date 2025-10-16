@@ -44,19 +44,17 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 // Agora, a variável $revisao tem o valor correto
 
 echo "se houver um caminho :" . $image_path . '<br>';
-if (!file_exists('image1-app/uploads/')) {
-    mkdir('image1-app/uploads/', 0777, true);
+if (!file_exists('../image-app/uploads/')) {
+    mkdir('../image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
-    echo "The uploads directory already exists.";
-}
-if (is_writable('image1-app/uploads/') === false) {
+    if (is_writable('../image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";
 }
 
-if (is_writable('image1-app/uploads/') === false) {
+if (is_writable('../image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";
@@ -69,7 +67,7 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_dir = "image-app/uploads/";
+$target_dir = "../image-app/uploads/";
 $uploadOk = 1;
 if ($uploadOk == 0) {
     echo "Sorry, your file was not uploaded.";
@@ -303,8 +301,8 @@ function is_filled($value) {
 ?>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>

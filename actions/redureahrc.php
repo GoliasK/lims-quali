@@ -32,13 +32,13 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
     die("Erro ao executar a consulta: " . $conn->error);
 }
 // Agora, a variável $revisao tem o valor correto
-if (!file_exists('image-app/uploads/')) {
-    mkdir('image-app/uploads/', 0777, true);
+if (!file_exists('../image-app/uploads/')) {
+    mkdir('../image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
     echo "The uploads directory already exists.";
 }
-if (is_writable('image-app/uploads/') === false) {
+if (is_writable('../image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";
@@ -189,12 +189,12 @@ if ($result->num_rows > 0) {
     default:
         echo " ";
         break;}
-if (!file_exists('image-app/uploads/')) {
-    mkdir('image-app/uploads/', 0777, true);
+if (!file_exists('../image-app/uploads/')) {
+    mkdir('../image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
     echo "The uploads directory already exists.";}
-if (is_writable('image-app/uploads/') === false) {
+if (is_writable('../image-app/uploads/') === false) {
     echo "The uploads directory is not writable.";
 } else {
     echo "The uploads directory is writable.";}
@@ -287,8 +287,8 @@ function is_filled($value) {
 ?>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>

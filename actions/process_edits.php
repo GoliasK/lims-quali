@@ -102,7 +102,7 @@ foreach ($_POST as $key => $value) {
 }
 $data['cliente_id'] = $cliente_id;  // COD_CLIENTE
 $data['cliente']    = $cod_cliente; // COD
-require_once "conectorS.php";
+$conn = connectToDatabase('cadastro');
 
 // Prepare and bind parameters
 $stmt = $conn->prepare("INSERT INTO amostra ( versao, id, cliente, amostra, material, cliente_id, 

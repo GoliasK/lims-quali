@@ -9,7 +9,8 @@ if(isset($_POST['os'])) {
     $os = $_POST['os'];
     
     // Conexão com o banco de dados
-    require_once "conectorM.php";
+    require_once '../config.php';
+    $conn = connectToDatabase('material');
 
     // Consulta SQL para buscar a última versao registrada para a OS fornecida
     $sql = "SELECT MAX(versao) AS ultima_versao FROM especificacao WHERE Id = ?";

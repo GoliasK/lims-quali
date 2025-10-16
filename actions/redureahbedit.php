@@ -157,7 +157,7 @@ $prioridade4 = $_POST['prioridade4'];
         echo " ";
         break;
   }
-if (!file_exists('image-app/uploads/')) {
+if (!file_exists('../image-app/uploads/')) {
     mkdir('image-app/uploads/', 0777, true);
     echo "The uploads directory was created.";
 } else {
@@ -253,8 +253,8 @@ function is_filled($value) {
 ?>
 
   <div id="header">
-    <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
     <h1>Gerar PDF</h1>
   </div>

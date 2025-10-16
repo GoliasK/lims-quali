@@ -291,7 +291,6 @@ button:hover, input[type="submit"]:hover {
         <label for="client">Cliente:</label>
         <input type="text" id="client" placeholder="Digite o nome do cliente..." name="cliente" required>
         <select id="clientDropdown"></select>
-        <span id="clientDropdown" name="clientDropdown"></span>
       </div>
 
       <div class="form-group">
@@ -480,8 +479,7 @@ button:hover, input[type="submit"]:hover {
 
   </div>
 
-  <!-- Cliente oculto e botão de envio -->
-  <input type="hidden" name="cliente" value="<?php echo $cliente; ?>">
+
   
   <div style="margin-top: 20px; text-align: center;">
     <button class="bts" type="submit" name="submit">Cadastrar</button>

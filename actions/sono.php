@@ -16,8 +16,8 @@
     <div id="conteudo">
         <!-- ok eu consegui fazer o qrcode aparecer junto com a imagem da Empresa
         bem com isso agora o cabeçalho tá quase pronto, só falta o N° de Relatório aparecer  -->
-        <img src="http://localhost/img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-        <img src="http://localhost/img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
+        <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
+        <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
 
         <!-- Número do relatório: 24(ano) . 0000(COD_CLIENT) . 0000(O.S) . 000(cod.teste) . R00 (revisão) -->
         <h1>Número de Relatório: <?php echo $num_relatorio; ?></h1>

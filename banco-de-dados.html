@@ -9,6 +9,9 @@
         <link rel="stylesheet" href="././css/stylec.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <style>
+            body.apresentacao {
+                display: block;
+            }
             body {
                 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
                 background-color: #f8f9fa;
@@ -169,12 +172,11 @@
         <div class="barra-pesquisa-container">
 <form class="barra-pesquisa-minimalista" method="GET" action="actions/consultar_banco.php">
       <input type="text" name="search" placeholder="Buscar por cliente..." value="">
+      <br>
       <button type="submit">Buscar</button>
     </form>
 
     <div id="clientes-lista"></div>
-    <div id="paginacao"></div>
-
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const urlParams = new URLSearchParams(window.location.search);
@@ -188,9 +190,11 @@
           }
 
           fetch(url)
-            .then(response => response.text())
+            .then(response => response.json()) // Alterado para json()
             .then(data => {
-              document.getElementById('clientes-lista').innerHTML = data;
+              // A resposta JSON tem duas chaves: 'table' e 'pagination'
+              document.getElementById('clientes-lista').innerHTML = data.table;
+              document.getElementById('paginacao').innerHTML = data.pagination;
             })
             .catch(error => console.error('Erro ao carregar clientes:', error));
         }
@@ -215,6 +219,7 @@
         });
       });
     </script>
+    <div id="paginacao"></div>
 
 </body>
 

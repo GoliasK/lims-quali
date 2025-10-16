@@ -1,6 +1,7 @@
 <?php
 // Inclua o arquivo de conexão com o banco de dados
-require_once 'conectorma.php';
+require_once '../config.php';
+$conn = connectToDatabase('maquinas');
 
 // Consulta SQL para obter o máximo da coluna 'versao'
 $query_numero_relatorio ="SELECT CODM FROM analise_macrografica ORDER BY versao_maquina DESC LIMIT 1;";
@@ -18,7 +19,7 @@ $maquina_de_ensaio_universal = substituir_php_por_hifen($_POST['maquina_de_ensai
 $modelo_maquina_de_ensaio = $_POST['modelo_maquina_de_ensaio'];
 $certificado_de_calibracao_maquina_de_ensaio =  substituir_php_por_hifen($_POST['certificado_de_calibracao_maquina_de_ensaio']);
 $paquimetro_universal =  substituir_php_por_hifen($_POST['paquimetro_universal']);
-$certificado_de_calibracao_paquimetro_universal	 =  substituir_php_por_hifen($_POST['certificado_de_calibracao_paquimetro_universal	']);
+$certificado_de_calibracao_paquimetro_universal =  substituir_php_por_hifen($_POST['certificado_de_calibracao_paquimetro_universal']);
 $termohigrometro =  substituir_php_por_hifen($_POST['termohigrometro']);
 $certificado_de_calibracao_termohigrometro =  substituir_php_por_hifen($_POST['certificado_de_calibracao_termohigrometro']);
 
@@ -32,7 +33,7 @@ $stmt = $conn->prepare("INSERT INTO analise_macrografica ($campos) VALUES ($plac
 
 // Vincule os parâmetros à declaração preparada
 $stmt->bind_param(str_repeat('s', substr_count($campos, ',') + 1), 
-    $Id, $versao_maquina, $maquina_de_ensaio_universal, $modelo_maquina_de_ensaio, $certificado_de_calibracao_maquina_de_ensaio, $paquimetro_universal, $certificado_de_calibracao_paquimetro_universal, $termohigrometro, $certificado_de_calibracao_termohigrometro);
+    $Id, $versao, $maquina_de_ensaio_universal, $modelo_maquina_de_ensaio, $certificado_de_calibracao_maquina_de_ensaio, $paquimetro_universal, $certificado_de_calibracao_paquimetro_universal, $termohigrometro, $certificado_de_calibracao_termohigrometro);
 
 // Execute a declaração preparada
 if ($stmt->execute()) {

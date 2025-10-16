@@ -1,6 +1,7 @@
 
 <?php
-require_once "conectorS.php";
+require_once '../config.php';
+$conn = connectToDatabase('cadastro');
 // Consulta SQL
 $sql = "SELECT id FROM amostra ORDER BY id DESC LIMIT 1;";
 $result = $conn->query($sql);
