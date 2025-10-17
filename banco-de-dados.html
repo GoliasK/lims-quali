@@ -39,7 +39,7 @@
                 color: #212529;
             }
             td, th {
-                text-align: left;
+                text-align: center;
                 padding: 15px;
                 border-bottom: 1px solid #dee2e6;
             }
@@ -161,6 +161,7 @@
             <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
             <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
             <a class="cabecalho__menu__link" href="banco-de-dados-Solda.html">Consultar Banco de Soldas</a>
+            <a class="cabecalho__menu__link" href="actions/consutar_B.php">Consulta Completa</a>
             <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
             <a class="cabecalho__menu__link" href="selecionaros.html" >Relatórios</a>
         </nav>
@@ -170,56 +171,52 @@
         <h1 class="titulo">Dados do Formulário - Banco de Dados</h1>
         
         <div class="barra-pesquisa-container">
-<form class="barra-pesquisa-minimalista" method="GET" action="actions/consultar_banco.php">
-      <input type="text" name="search" placeholder="Buscar por cliente..." value="">
-      <br>
-      <button type="submit">Buscar</button>
-    </form>
+            <form class="barra-pesquisa-minimalista" id="search-form">
+              <input type="text" name="search" placeholder="Buscar por cliente..." value="">
+              <br>
+              <button type="submit">Buscar</button>
+            </form>
+        </div>
 
-    <div id="clientes-lista"></div>
+        <div id="clientes-lista"></div>
+        <div id="paginacao"></div>
+    </div>
+    
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const page = urlParams.get('page') || 1;
-        const searchTerm = urlParams.get('search') || '';
-
-        function carregarClientes(page, searchTerm) {
+        // Make this function global so it can be called from the onclick attributes
+        function carregarClientes(searchTerm, page) {
           let url = `actions/consultar_banco.php?page=${page}`;
           if (searchTerm) {
-            url += `&search=${encodeURIComponent(searchTerm)}`;
+            url += `&cliente=${encodeURIComponent(searchTerm)}`;
           }
 
           fetch(url)
-            .then(response => response.json()) // Alterado para json()
+            .then(response => response.json())
             .then(data => {
-              // A resposta JSON tem duas chaves: 'table' e 'pagination'
               document.getElementById('clientes-lista').innerHTML = data.table;
               document.getElementById('paginacao').innerHTML = data.pagination;
             })
             .catch(error => console.error('Erro ao carregar clientes:', error));
         }
 
-        carregarClientes(page, searchTerm);
+      document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const page = urlParams.get('page') || 1;
+        const searchTerm = urlParams.get('search') || '';
+        
+        // Set the search input value from URL params
+        document.querySelector('input[name="search"]').value = searchTerm;
 
-        // Live search (opcional, mas melhora a UX)
-        const searchInput = document.querySelector('input[name="search"]');
-        searchInput.addEventListener('keyup', function() {
-          const currentSearch = this.value;
-          // Sugestões em tempo real
-          if (currentSearch.length > 2) {
-            const xhr = new XMLHttpRequest();
-            xhr.onreadystatechange = function() {
-              if (xhr.readyState === 4 && xhr.status === 200) {
-                // Atualizar uma lista de sugestões (opcional)
-              }
-            };
-            xhr.open('GET', `actions/buscar_clientes.php?term=${encodeURIComponent(currentSearch)}`, true);
-            xhr.send();
-          }
+        carregarClientes(searchTerm, page);
+
+        const searchForm = document.getElementById('search-form');
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newSearchTerm = document.querySelector('input[name="search"]').value;
+            carregarClientes(newSearchTerm, 1);
         });
       });
     </script>
-    <div id="paginacao"></div>
 
 </body>
 

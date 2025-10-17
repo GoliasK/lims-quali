@@ -112,14 +112,8 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
     </tr>
 
     <?php
-    // Conexão com o banco de dados
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "cadastro";
-
-    // Criar conexão
-    $conn = new mysqli($servername, $username, $password, $dbname);
+    require_once 'config.php';
+    $conn = connectToDatabase('cadastro');
 
     // Verificar conexão
     if ($conn->connect_error) {

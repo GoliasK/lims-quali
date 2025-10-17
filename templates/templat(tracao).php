@@ -187,7 +187,7 @@ $num_relatorio = "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R0{$revisao}";
     </div>
   <?php endif; ?>
 
-  <form method="post" action="retesticida.php" enctype="multipart/form-data">
+  <form method="post" action="../actions/retesticida.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 >Ensaio de Tração</h1>
       <div class="responsavel">

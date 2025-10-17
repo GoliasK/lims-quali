@@ -156,7 +156,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="redureahb.php" class="card">
+  <form id="pdfForm" method="POST" action="../actions/redureahb.php" class="card">
     <section class="card">
     <div class="header-relatorio">
       <h1 class="mb-0">Ensaio de Dureza Brinell (HBw)</h1>

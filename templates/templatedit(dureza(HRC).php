@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </header>
 
 <main class="container">
-  <form method="POST" action="redureahrcedit.php" enctype="multipart/form-data">
+  <form method="POST" action="../actions/redureahrcedit.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1>Ensaio de Dureza Brinell (HBw)</h1>
       <div style="min-width:220px">

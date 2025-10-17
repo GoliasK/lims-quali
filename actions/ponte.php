@@ -175,7 +175,7 @@ if (!empty($qualificacao_soldador) || !empty($especificacao_procedimento)) {
                 } else {
                     echo "Erro ao inserir dados na tabela $tabelaRelatorio: ". $stmt2->error;
                 }}}}
-     header( 'Location: cadastro.html?success=1' );
+     header( 'Location: ../cadastro.html?success=1' );
 
 //Fechamaento dos bancos pra não dar problema posteriormente 
 $fonn->close();

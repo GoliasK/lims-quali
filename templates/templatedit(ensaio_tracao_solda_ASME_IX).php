@@ -8,46 +8,43 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Config DB
-$servername = "localhost";
-$dbUser = "root";
-$dbPass = "";
-$port = 3306;
+require_once __DIR__ . '/../config.php';
 
-// Fallbacks de sessão (evitam warnings)
-$ordem_servico = (int) ($_SESSION['ordem_servico'] ?? 0);
-$cliente_id_raw = $_SESSION['cliente_id'] ?? 0;
-$cliente_id = str_pad((string)$cliente_id_raw, 4, "0", STR_PAD_LEFT);
-$os_raw = $_SESSION['id'] ?? 0;
-$os = str_pad((string)$os_raw, 4, "0", STR_PAD_LEFT);
-$versaoSess = $_SESSION['versao'] ?? '';
-$clienteSess = $_SESSION['cliente'] ?? '';
-$endEmpresa = $_SESSION['END_EMPRESA'] ?? '';
-$dataEntrada = $_SESSION['data_entrada'] ?? null;
-$dataPrevista = $_SESSION['data_prevista'] ?? null;
-
-// util: converte código para texto (procedimentos/prioridades)
-function descricaoProcedimento($code) {
-    $map = [
-        '1' => "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.",
-        '2' => "Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(a).",
-        '3' => "Procedimento interno IT 001",
-        '4' => "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.",
-        '5' => "Outro procedimento (descrição livre)."
-    ];
-    $k = (string)$code;
-    return $map[$k] ?? "";
+// --- Funções Helper ---
+function descricaoProcedimento($codigo) {
+    switch ($codigo) {
+        case '1': return 'QW-152 e QW-153 (ASME Seção IX)';
+        case '2': return 'QW-462.1(a) (préparação)';
+        case '3': return 'Procedimento interno IT 001';
+        case '4': return 'Procedimento realizado pelo cliente';
+        case '5': return 'Outro';
+        default: return '';
+    }
 }
 
-// safe outputs
-function s($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
-function safe_num_val($v) { return is_numeric($v) ? $v : ''; }
+function safe_num_val($val) {
+    return is_numeric($val) ? $val : 0;
+}
+
+function s($str) {
+    return htmlspecialchars((string)$str, ENT_QUOTES, 'UTF-8');
+}
+
+// --- Fallbacks de sessão ---
+$ordem_servico = (int)($_SESSION['ordem_servico'] ?? 0);
+$clienteSess   = $_SESSION['cliente'] ?? '';
+$cliente_id    = str_pad((string)($_SESSION['cliente_id'] ?? 0), 4, "0", STR_PAD_LEFT);
+$os            = str_pad((string)($_SESSION['id'] ?? 0), 4, "0", STR_PAD_LEFT);
+$versaoSess    = $_SESSION['versao'] ?? '';
+$dataEntrada   = $_SESSION['data_entrada'] ?? null;
+$dataPrevista  = $_SESSION['data_prevista'] ?? null;
+$endEmpresa    = $_SESSION['END_EMPRESA'] ?? '';
+
 
 // Conexões e consultas
 try {
-    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-    $dbRel = new mysqli($servername, $dbUser, $dbPass, "relatorios", $port);
-    $dbMaq = new mysqli($servername, $dbUser, $dbPass, "maquinas", $port);
+    $dbRel = connectToDatabase("relatorios");
+    $dbMaq = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados.");
@@ -246,7 +243,7 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
     <div class="notice card"><?php echo $_SESSION['mensagem']; unset($_SESSION['mensagem']); ?></div>
   <?php endif; ?>
 
-  <form method="POST" action="retrasolasmeix.php" class="card" enctype="multipart/form-data">
+  <form method="POST" action="../actions/retrasolasmeix.php" class="card" enctype="multipart/form-data">
     <div class="header-relatorio">
       <h1>Ensaio de Dobramento – Conforme norma CSA W47.1-09</h1>
       <div class="responsavel small-center">

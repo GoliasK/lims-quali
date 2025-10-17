@@ -10,19 +10,15 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Conexões DB
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
+require_once __DIR__ . '/../config.php';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro",   $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material",   $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas",   $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados.");
@@ -312,7 +308,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
 </header>
 
 <main class="container">
-  <form id="pdfForm" method="POST" action="reimpcharpiedit.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/reimpcharpiedit.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Impacto Charpy</h1>
       <div class="responsavel">

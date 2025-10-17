@@ -43,6 +43,17 @@
         <body class="apresentacao">
     <?php
     session_start();
+    require_once __DIR__ . '/../config.php';
+
+    try {
+        $dbCadastro   = connectToDatabase("cadastro");
+        $dbRelatorios = connectToDatabase("relatorios");
+        $dbMaterial   = connectToDatabase("material");
+        $dbMaquinas   = connectToDatabase("maquinas");
+    } catch (mysqli_sql_exception $e) {
+        http_response_code(500);
+        die("Erro de conexão com o banco de dados.");
+    }
     echo "<header class='cabecalho'>";
                 echo "<nav class='cabecalho__menu'>";
                     echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
@@ -54,33 +65,9 @@
                 echo "</nav>";
     echo "</header>"; 
     $ordem_servico = $_SESSION['ordem_servico'];
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $database = "cadastro";
 
-    $conn = new mysqli($servername, $username, $password, $database);
 
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
-
-    $database_relatorios = "relatorios";
-    $ronn = new mysqli($servername, $username, $password, $database_relatorios);
-
-    if ($ronn->connect_error) {
-        die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-    }
-
-    $database_material = "material";
-    $port = 3306;
-    $monn = new mysqli($servername, $username, $password, $database_material, $port);
-
-    if ($monn->connect_error) {
-        die("Falha na conexão com o banco de dados 'material': " . $monn->connect_error);
-    }
-
-    $stmtm = $monn->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");
+    $stmtm = $dbMaterial->prepare("SELECT Limite_Resistencia_min, Limite_Escoamento_min, Alongamento_min, Reducao_Area_min, Limite_Resistencia_max, Limite_Escoamento_max, Alongamento_max, Reducao_Area_max FROM especificacao WHERE amostra = ? AND versao = (SELECT MAX(versao) FROM especificacao WHERE amostra = ?)");
     $stmtm->bind_param("ss", $_SESSION['material'], $_SESSION['material']);
 
     $stmtm->execute();
@@ -108,7 +95,7 @@
                     FROM ensaio_tracao 
                     WHERE id = '$ordem_servico' 
                     AND sequencia = (SELECT MAX(sequencia) FROM ensaio_tracao WHERE id = '$ordem_servico')";
-    $result_revisao = $ronn->query($sql_revisao);
+    $result_revisao = $dbRelatorios->query($sql_revisao);
         
     if ($result_revisao) {
         $row = $result_revisao->fetch_assoc();
@@ -245,16 +232,11 @@
             echo "";
             break;
         }
-        $database   = "maquinas";
 
-        $ronn = new mysqli($servername, $username, $password, $database);
-        if ($ronn->connect_error) {
-            die("Connection failed: " . $ronn->connect_error);
-        }
         
         // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
         $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-        $versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+        $versao_maquina_param = $dbMaquinas->real_escape_string($versao_maquina_param);
         
         // Query para buscar o registro atual na tabela 'ensaio_tracao'
         $sql = "SELECT 
@@ -273,7 +255,7 @@
                 LIMIT 1";
         
         
-        $result = $ronn->query($sql);
+        $result = $dbMaquinas->query($sql);
         
         if ($result && $result->num_rows > 0) {
             // Se encontrou, armazena os dados do registro
@@ -299,7 +281,7 @@
     
     ?>
     <main class="container">
-    <form id="pdfForm" method="POST" action="retesticidaedit.php">
+    <form id="pdfForm" method="POST" action="../actions/retesticidaedit.php">
 
         <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Tração.</h1>

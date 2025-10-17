@@ -225,7 +225,12 @@ switch ($prioridade1) {
 } else {
     echo "Nenhum arquivo foi enviado.";
 }
-$image_date = base64_encode(file_get_contents($image_path));
+if (file_exists($image_path)) {
+    $image_date = base64_encode(file_get_contents($image_path));
+} else {
+    echo "<!-- Image not found at path: " . $image_path . " -->";
+    $image_date = ''; // or a placeholder image
+}
 $matrix           = $_POST['matrix'];
 $observacao       = $_POST['observacao'];
 $particularidades = $_POST['particularidades'];

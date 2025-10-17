@@ -10,13 +10,13 @@ echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
 require_once '../config.php';
-$conn = connectToDatabase('relatorios');
+$dbRelatorios = connectToDatabase('relatorios');
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
                        ensaio_expansao, image1_path, image2_path 
                 FROM ensaio_expansao 
                 WHERE id = ?";
 
-$stmt = $conn->prepare($sql_revisao);
+$stmt = $dbRelatorios->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
@@ -99,7 +99,7 @@ $prioridade_4 = '';
 $sql = "SHOW CREATE TABLE ensaio_expansao;";
 // Executando a consulta
 $sql = "SHOW CREATE TABLE ensaio_expansao;";
-$result = $conn->query($sql);
+$result = $dbRelatorios->query($sql);
 
 if ($result->num_rows > 0) {
     // Pegando o resultado
@@ -231,17 +231,19 @@ $estadoSql = 1;
 $id =$_SESSION['id'];
 
   $sql_insert = "INSERT INTO ensaio_expansao       (sequencia,    responsavel,      COD,    conclusao,    comentarios,     image1_path,     image2_path,     estadoSql,    versao,    id,    ensaio_expansao,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$sequencia', '$responsavel',   '$COD', '$conclusao', '$comentarios',  '$image1_path',  '$image2_path',  '$estadoSql', '$versao', '$id', '$ensaio_expansao', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
-if ($conn->query($sql_insert) === TRUE) {
+                                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+  $stmt_insert = $dbRelatorios->prepare($sql_insert);
+  $stmt_insert->bind_param("isssssisisiisssssssssssss", $sequencia, $responsavel, $COD, $conclusao, $comentarios, $image1_path, $image2_path, $estadoSql, $versao, $id, $ensaio_expansao, $revisao, $cliente_id, $num_relatorio, $procediment, $prioridade1, $prioridade2, $prioridade3, $prioridade4, $endereco, $procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4);
+  if ($stmt_insert->execute()) {
     echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+    echo "Erro ao inserir dados: " . $stmt_insert->error;
 }
-$ronn = connectToDatabase('maquinas');
+$dbMaquinas = connectToDatabase('maquinas');
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-$versao_maquina_param = $conn->real_escape_string($versao_maquina_param);
+$versao_maquina_param = $dbMaquinas->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'analise_macrografica'
 $sql = "SELECT 
@@ -260,7 +262,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $conn->query($sql);
+$result = $dbMaquinas->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
@@ -305,7 +307,8 @@ $text9 = 'Certificado Calibração n°:       ' . $cert3;
 $text10 ='Umidade		50%';
 $text11 ='   ' . $termohigrometro;
 $text12 ='Certificado Calibração n°:       ' . $cert5;
-$conn->close();
+$dbMaquinas->close();
+$dbRelatorios->close();
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';
 }

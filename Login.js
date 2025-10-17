@@ -51,7 +51,7 @@ const Login = (props) => {
   }
 
   const checkAccountExists = (callback) => {
-    fetch('http://localhost:3080/check-account', {
+    fetch('/check-account', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -66,7 +66,7 @@ const Login = (props) => {
 
   const logIn = () => {
     // Make an API call to the auth server to check if the email and password are valid
-    fetch('http://localhost:3080/auth', {
+    fetch('/auth', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

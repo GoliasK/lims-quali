@@ -10,14 +10,14 @@ echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
 echo $versao . '<br>';
 require_once '../config.php';
-$conn = connectToDatabase('relatorios');
+$dbRelatorios = connectToDatabase('relatorios');
 // Consulta para obter o número total de revisões e a última revisão da OS
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
                        ensaio_achatamento_reverso, image_path 
                 FROM ensaio_achatamento_reverso 
                 WHERE id = ?";
 
-$stmt = $conn->prepare($sql_revisao);
+$stmt = $dbRelatorios->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
@@ -37,7 +37,7 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 
     echo "Revisão: $revisao, Sequência: $sequencia";
 } else {
-    die("Erro ao executar a consulta: " . $stmt->error);
+    die("Erro ao executar a consulta: " . $dbRelatorios->error);
 }
 
 
@@ -96,7 +96,7 @@ $prioridade_4 = '';
 $sql = "SHOW CREATE TABLE ensaio_achatamento_reverso;";
 // Executando a consulta
 $sql = "SHOW CREATE TABLE ensaio_achatamento_reverso;";
-$result = $conn->query($sql);
+$result = $dbRelatorios->query($sql);
 
 if ($result->num_rows > 0) {
     // Pegando o resultado
@@ -218,17 +218,19 @@ switch ($prioridade1) {
 $estadoSql = 1;
 $id =$_SESSION['id'];
   $sql_insert = "INSERT INTO ensaio_achatamento_reverso    (sequencia,    responsavel,      COD,    conclusao,    comentarios,     image_path,      estadoSql,    versao,    id,    ensaio_achatamento_reverso,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                                  VALUES ('$sequencia', '$responsavel',   '$COD', '$conclusao', '$comentarios',  '$image_path',   '$estadoSql', '$versao', '$id', '$ensaio_achatamento_reverso', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
-if ($conn->query($sql_insert) === TRUE) {
+                                                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+  $stmt_insert = $dbRelatorios->prepare($sql_insert);
+  $stmt_insert->bind_param("isssssisisiissssssssssss", $sequencia, $responsavel, $COD, $conclusao, $comentarios, $image_path, $estadoSql, $versao, $id, $ensaio_achatamento_reverso, $revisao, $cliente_id, $num_relatorio, $procediment, $prioridade1, $prioridade2, $prioridade3, $prioridade4, $endereco, $procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4);
+  if ($stmt_insert->execute()) {
     echo "Dados inseridos com sucesso!";
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+    echo "Erro ao inserir dados: " . $stmt_insert->error;
 }
-$ronn = connectToDatabase('maquinas');
+$dbMaquinas = connectToDatabase('maquinas');
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-$versao_maquina_param = $conn->real_escape_string($versao_maquina_param);
+$versao_maquina_param = $dbMaquinas->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'analise_macrografica'
 $sql = "SELECT 
@@ -247,7 +249,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $ronn->query($sql);
+$result = $dbMaquinas->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
@@ -291,8 +293,8 @@ $text10 ='Umidade		50%';
 $text11 ='   ' . $termohigrometro;
 $text12 ='Certificado Calibração n°:       ' . $cert5;
 
-$ronn->close();
-$conn->close();
+$dbMaquinas->close();
+$dbRelatorios->close();
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';
 }

@@ -319,7 +319,7 @@ if ($result && $result->num_rows > 0) {
         </tr>
     </table>
 
-    <form id="pdfForm" method="POST" action="makiflagamento.php" enctype="multipart/form-data">
+    <form id="pdfForm" method="POST" action="../actions/makiflagamento.php" enctype="multipart/form-data">
 
 
 

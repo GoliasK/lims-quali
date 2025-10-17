@@ -11,28 +11,15 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// --- CONFIGURAÇÕES DB ---
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
-
-// --- Pasta de upload (relativa à raiz do projeto) ---
-define('UPLOAD_DIR', __DIR__ . '/uploads/ensaio_expansao'); // ajuste se quiser outro local
-define('UPLOAD_WEBPATH', 'uploads/ensaio_expansao'); // caminho público relativo para <img src="...">
-
-// cria pasta de upload se necessário
-if (!is_dir(UPLOAD_DIR)) {
-    mkdir(UPLOAD_DIR, 0755, true);
-}
+require_once __DIR__ . '/../config.php';
 
 // ativar exception mode
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $dbCadastro   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, "cadastro", $DB_PORT);
-    $dbRelatorios = new mysqli($DB_HOST, $DB_USER, $DB_PASS, "relatorios", $DB_PORT);
-    $dbMaquinas   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, "maquinas", $DB_PORT);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados. (verifique configurações)");
@@ -309,7 +296,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
   <?php foreach ($messages as $m): ?>
     <div class="message <?php echo $m['type']==='error' ? 'error' : 'success'; ?>"><?php echo safe($m['text']); ?></div>
   <?php endforeach; ?>
-  <form id="pdfForm" action="rexpansinismoedit.php" method="post" enctype="multipart/form-data">
+  <form id="pdfForm" action="../actions/rexpansinismoedit.php" method="post" enctype="multipart/form-data">
 
 
 

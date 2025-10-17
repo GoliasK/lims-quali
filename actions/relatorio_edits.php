@@ -98,17 +98,17 @@
             case 'ensaio_durezaHRC':
                 echo "<h2>Relatório do Teste de Ensaio de Dureza HRC</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
-                header("Location:templatedit(dureza(HRC).php");
+                header("Location: ../templates/templatedit(dureza(HRC).php");
                 break;
             case 'ensaio_durezaHB':
                 echo "<h2>Relatório do Teste de Ensaio de Dureza HB</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
-                header("Location:templatedit(dureza(HB)).php"); 
+                header("Location: ../templates/templatedit(dureza(HB)).php"); 
                 break;
             case 'ensaio_durezaHV':
                 echo "<h2>Relatório do Teste de Ensaio de Dureza HV</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
-                header("Location:templatedit(dureza(HV)).php"); 
+                header("Location: ../templates/templatedit(dureza(HV)).php"); 
                 break;
             case 'ensaio_dureza_N133_HV':
                 echo "<h2>Relatório do Teste de Ensaio de Dureza N133 HV</h2>";
@@ -117,7 +117,7 @@
             case 'ensaio_expansao':
                 echo "<h2>Relatório do Teste de Ensaio de Expansão</h2>";
                 // Adicione aqui os formulários ou campos de entrada específicos para este tipo de teste
-                header("Location:templatedit(expansao).php");
+                header("Location: ../templates/templatedit(expansao).php");
                 break;
             case 'ensaio_flangamento':
                 echo "<h2>Relatório do Teste de Ensaio de Flangamento</h2>";

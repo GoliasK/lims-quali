@@ -244,7 +244,7 @@ window.addEventListener('DOMContentLoaded', function() {
 </header>
 
 <main class="container">
-  <form method="POST" action="redureahvedit.php" enctype="multipart/form-data">
+  <form method="POST" action="../actions/redureahvedit.php" enctype="multipart/form-data">
 
     <div class="header-relatorio card">
       <h1>Análise de Microdureza Vickers (HV)</h1>

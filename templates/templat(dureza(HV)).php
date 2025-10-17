@@ -187,7 +187,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="redureahv.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/redureahv.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Microdureza Vickers (HV)</h1>
       <div class="responsavel">

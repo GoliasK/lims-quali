@@ -1,3 +1,5 @@
+<!-- Bem para aquele que vir a ler esse codigo futuramente, eu gostaria de dizer que enquanto eu codava ele,apenas duas pessoas entendia como ele funcionava 
+apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
 <?php
 require_once '../config.php';
 
@@ -45,20 +47,7 @@ $result = $stmt->get_result();
 $table_html = '';
 if ($result->num_rows > 0) {
     $table_html .= "<table id='tabela'>";
-    $table_html .= "<thead><tr>
-            <th>Ano</th>
-            <th>Cod</th>
-            <th>Sequência</th>
-            <th>Versão</th>
-            <th>SQL</th>
-            <th>RQL</th>
-            <th>Identificação Cupom</th>
-            <th>N° do Relatório</th>
-            <th>Cliente</th>
-            <th>Técnico Responsável</th>
-            <th>Observação</th>
-            <th>Status Envio</th>
-          </tr></thead>";
+    $table_html .= "<thead><tr>\n            <th>Ano</th>\n            <th>Cod</th>\n            <th>Sequência</th>\n            <th>Versão</th>\n            <th>SQL</th>\n            <th>RQL</th>\n            <th>Identificação Cupom</th>\n            <th>N° do Relatório</th>\n            <th>Cliente</th>\n            <th>Técnico Responsável</th>\n            <th>Observação</th>\n            <th>Status Envio</th>\n          </tr></thead>";
 
     while ($row = $result->fetch_assoc()) {
         $table_html .= "<tr>";
@@ -88,8 +77,8 @@ function build_pagination($page, $total_pages, $filter_cliente) {
         $range = 2;
 
         if ($page > 1) {
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', 1)"><< Primeira</a>';
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . ($page - 1) . ')">< Anterior</a>';
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\\' . $filter_cliente . '\\', 1)"><< Primeira</a>';
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\\' . $filter_cliente . '\\', ' . ($page - 1) . ')">< Anterior</a>';
         }
 
         for ($i = ($page - $range); $i < (($page + $range) + 1); $i++) {
@@ -97,14 +86,14 @@ function build_pagination($page, $total_pages, $filter_cliente) {
                 if ($i == $page) {
                     $pagination_html .= '<a href="#" class="active">' . $i . '</a>';
                 } else {
-                    $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . $i . ')">' . $i . '</a>';
+                    $pagination_html .= '<a href="#" onclick="carregarRegistros(\\' . $filter_cliente . '\\', ' . $i . ')">' . $i . '</a>';
                 }
             }
         }
 
         if ($page < $total_pages) {
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . ($page + 1) . ')">Próxima ></a>';
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . $total_pages . ')">Última >></a>';
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\\' . $filter_cliente . '\\', ' . ($page + 1) . ')">Próxima ></a>';
+            $pagination_html .= '<a href="#" onclick="carregarRegistros(\\' . $filter_cliente . '\\', ' . $total_pages . ')">Última >></a>';
         }
 
         $pagination_html .= '</div>';

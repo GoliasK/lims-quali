@@ -8,19 +8,15 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// --- 2) Configurações DB ---
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
-$DB_REL = 'relatorios'; // banco onde está a tabela ensaio_flangamento
+require_once __DIR__ . '/../config.php';
 
 // ativa exceções mysqli (ajuda a debugar)
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_REL, $DB_PORT);
-    $db->set_charset('utf8mb4');
+    $dbRelatorios = connectToDatabase('relatorios');
+    $dbCadastro = connectToDatabase('cadastro');
+    $dbMaquinas = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco de dados.");
@@ -122,20 +118,9 @@ $resp = [
     'certificado_termohigrometro' => '',
 ];
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "cadastro";
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
 
-$database_relatorios = "relatorios";
-$ronn = new mysqli($servername, $username, $password, $database_relatorios);
-if ($ronn->connect_error) {
-    die("Falha na conexão com o banco de dados 'relatorios': " . $ronn->connect_error);
-}
+
+
 
 $ordem_servico = $_SESSION['ordem_servico'];
 if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
@@ -144,8 +129,8 @@ if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
     if (move_uploaded_file($_FILES['image']['tmp_name'], $uploadFile)) {
         $image_path = $uploadFile;
         $sql_update_image = "UPDATE ensaio_flangamento SET image_path = '$image_path' WHERE id = '$ordem_servico'";
-        if (!$ronn->query($sql_update_image)) {
-            echo "Erro ao atualizar caminho da imagem: " . $ronn->error;
+        if (!$dbRelatorios->query($sql_update_image)) {
+            echo "Erro ao atualizar caminho da imagem: " . $dbRelatorios->error;
         }
     } else {
         echo "Erro ao fazer upload da imagem.";
@@ -155,7 +140,7 @@ $sql_revisao = "SELECT MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequen
                 FROM ensaio_flangamento 
                 WHERE id = '$ordem_servico' 
                 AND sequencia = (SELECT MAX(sequencia) FROM ensaio_flangamento WHERE id = '$ordem_servico')";
-$result_revisao = $ronn->query($sql_revisao);
+$result_revisao = $dbRelatorios->query($sql_revisao);
 
 if ($result_revisao) {
     $row = $result_revisao->fetch_assoc();
@@ -184,7 +169,7 @@ if ($result_revisao) {
     $endereco     =     $row['endereco'];
     $revisao      = $max_revisao;
 } else {
-    echo "Erro ao executar a consulta: " . $ronn->error;
+    echo "Erro ao executar a consulta: " . $dbRelatorios->error;
 }
 
 $ano = date("y");
@@ -192,16 +177,11 @@ $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = 13;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R00$revisao";
-$database   = "maquinas";
 
-$ronn = new mysqli($servername, $username, $password, $database);
-if ($ronn->connect_error) {
-    die("Connection failed: " . $ronn->connect_error);
-}
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+$versao_maquina_param = $dbMaquinas->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'ensaio_flangamento'
 $sql = "SELECT 
@@ -220,7 +200,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $ronn->query($sql);
+$result = $dbMaquinas->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
@@ -307,7 +287,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 </header>
 
 <main class="container">
-  <form id="pdfForm" action="reflangeamentoedit.php" method="post" enctype="multipart/form-data">
+  <form id="pdfForm" action="../actions/reflangeamentoedit.php" method="post" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Flangeamento</h1>
       <div class="responsavel">

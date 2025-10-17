@@ -167,9 +167,19 @@ switch ($prioridade1) {
       move_uploaded_file($_FILES['imagem2Nova']['tmp_name'], $image2_path);
   }
   
-      $image1_date = base64_encode(file_get_contents($image1_path));
+      if (file_exists($image1_path)) {
+          $image1_date = base64_encode(file_get_contents($image1_path));
+      } else {
+          echo "<!-- Image 1 not found at path: " . $image1_path . " -->";
+          $image1_date = ''; // or a placeholder image
+      }
   
-      $image2_date = base64_encode(file_get_contents($image2_path));
+      if (file_exists($image2_path)) {
+          $image2_date = base64_encode(file_get_contents($image2_path));
+      } else {
+          echo "<!-- Image 2 not found at path: " . $image2_path . " -->";
+          $image2_date = ''; // or a placeholder image
+      }
 
       $id =$_SESSION['id'];
       $sql_insert = "INSERT INTO ensaio_flangamento    (sequencia,    responsavel,    COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)

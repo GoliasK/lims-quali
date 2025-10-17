@@ -163,7 +163,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="remetalografo.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/remetalografo.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Análise Metalográfica</h1>
       <div class="responsavel">

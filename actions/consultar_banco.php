@@ -141,8 +141,8 @@ function build_pagination($page, $total_pages, $filter_cliente) {
         $range = 2;
 
         if ($page > 1) {
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', 1)"><< Primeira</a>';
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . ($page - 1) . ')">< Anterior</a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', 1)"><< Primeira</a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . ($page - 1) . ')">< Anterior</a>';
         }
 
         for ($i = ($page - $range); $i < (($page + $range) + 1); $i++) {
@@ -150,14 +150,14 @@ function build_pagination($page, $total_pages, $filter_cliente) {
                 if ($i == $page) {
                     $pagination_html .= '<a href="#" class="active">' . $i . '</a>';
                 } else {
-                    $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . $i . ')">' . $i . '</a>';
+                    $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . $i . ')">' . $i . '</a>';
                 }
             }
         }
 
         if ($page < $total_pages) {
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . ($page + 1) . ')">Próxima ></a>';
-            $pagination_html .= '<a href="#" onclick="carregarRegistros(\'' . $filter_cliente . '\', ' . $total_pages . ')">Última >></a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . ($page + 1) . ')">Próxima ></a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . $total_pages . ')">Última >></a>';
         }
 
         $pagination_html .= '</div>';

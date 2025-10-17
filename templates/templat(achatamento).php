@@ -73,7 +73,7 @@ $codm                       = '';
 $database   = "maquinas";
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['pindulo']) ? $_GET['pindulo'] : '';
-$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
+$versao_maquina_param = $dbMaquinas->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'ensaio_achatamento'
 $sql = "SELECT 
@@ -93,7 +93,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $ronn->query($sql);
+$result = $dbMaquinas->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
@@ -117,35 +117,7 @@ if ($result && $result->num_rows > 0) {
     echo "<p>Registro não encontrado.</p>";
 }
 
-try {
-    $sql = "SELECT 
-                CODM,
-                versao_maquina,
-                maquina_de_ensaio_universal_ensaio_achatamento,
-                modelo_maquina_de_ensaio,
-                certificado_de_calibracao_maquina_de_ensaio,
-                paquimetro_universal,
-                certificado_de_calibracao_paquimetro_universal,
-                termohigrometro,
-                certificado_de_calibracao_termohigrometro
-            FROM ensaio_achatamento
-            ORDER BY CODM DESC
-            LIMIT 1";
-    $res = $dbRelatorios->query($sql);
-    if ($res && $res->num_rows > 0) {
-        $row = $res->fetch_assoc();
-        $codm                       = $row['CODM'] ?? '';
-        $maquina_de_ensaio          = $row['maquina_de_ensaio_universal_ensaio_achatamento'] ?? '';
-        $modelo_maquina_de_ensaio   = $row['modelo_maquina_de_ensaio'] ?? '';
-        $cert_calib_maquina         = $row['certificado_de_calibracao_maquina_de_ensaio'] ?? '';
-        $paquimetro_universal       = $row['paquimetro_universal'] ?? '';
-        $cert_calib_paquimetro      = $row['certificado_de_calibracao_paquimetro_universal'] ?? '';
-        $termohigrometro            = $row['termohigrometro'] ?? '';
-        $cert_calib_termohigrometro = $row['certificado_de_calibracao_termohigrometro'] ?? '';
-    }
-} catch (Throwable $e) {
-    // em caso de erro, mantemos as variáveis vazias
-}
+
 
 // fim do bloco PHP preparatório — agora a saída HTML única e limpa
 ?>
@@ -207,7 +179,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="reachamento.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/reachamento.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Achatamento</h1>
       <div class="responsavel">

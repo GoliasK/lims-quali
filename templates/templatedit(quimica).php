@@ -13,19 +13,15 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// 2) Configuração do banco (ajuste conforme necessário)
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$port       = 3306;
+require_once __DIR__ . '/../config.php';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); // levantar exceções em erros mysqli
 
 try {
-    $dbCadastro   = new mysqli($servername, $username, $password, "cadastro", $port);
-    $dbRelatorios = new mysqli($servername, $username, $password, "relatorios", $port);
-    $dbMaterial   = new mysqli($servername, $username, $password, "material", $port);
-    $dbMaquinas   = new mysqli($servername, $username, $password, "maquinas", $port);
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaterial   = connectToDatabase("material");
+    $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
     die("Erro de conexão com o banco. Verifique as configurações.");
@@ -206,7 +202,7 @@ $prioridade_4_text = mapProcedureText($analise['prioridade4'] ?? 0);
 </header>
 
 <main class="container">
-  <form id="pdfForm" method="POST" action="requinstidaedits.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/requinstidaedits.php" enctype="multipart/form-data">
 
     <div class="header-relatorio card">
       <h1 class="mb-0">Análise Química</h1>

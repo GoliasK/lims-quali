@@ -205,7 +205,12 @@ switch ($prioridade1) {
 } else {
     echo "Nenhum arquivo foi enviado.";
 }
-$image_date = base64_encode(file_get_contents($image_path));
+if (file_exists($image_path)) {
+    $image_date = base64_encode(file_get_contents($image_path));
+} else {
+    echo "<!-- Image not found at path: " . $image_path . " -->";
+    $image_date = ''; // or a placeholder image
+}
 $image1_date = $image_date;
 $id =$_SESSION['id'];
 $sql_insert = "INSERT INTO ensaio_achatamento_reverso    (sequencia,    responsavel,      COD,    conclusao,    comentarios,     image_path,      estadoSql,    versao,    id,    ensaio_achatamento_reverso,    revisao,    id_cod,        num_relatorio,     procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)

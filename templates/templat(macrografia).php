@@ -161,7 +161,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
     </div>
   <?php endif; ?>
 
-  <form method="POST" action="remacrografo.php" enctype="multipart/form-data">
+  <form method="POST" action="../actions/remacrografo.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Análise Macrográfica</h1>
       <div class="responsavel">

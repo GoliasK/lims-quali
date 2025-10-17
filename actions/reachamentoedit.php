@@ -188,9 +188,19 @@ if (isset($_FILES['imagem2Nova']) && $_FILES['imagem2Nova']['error'] == UPLOAD_E
     move_uploaded_file($_FILES['imagem2Nova']['tmp_name'], $image2_path);
 }
 
-    $image1_date = base64_encode(file_get_contents($image1_path));
+    if (file_exists($image1_path)) {
+        $image1_date = base64_encode(file_get_contents($image1_path));
+    } else {
+        echo "<!-- Image 1 not found at path: " . $image1_path . " -->";
+        $image1_date = ''; // or a placeholder image
+    }
 
-    $image2_date = base64_encode(file_get_contents($image2_path));
+    if (file_exists($image2_path)) {
+        $image2_date = base64_encode(file_get_contents($image2_path));
+    } else {
+        echo "<!-- Image 2 not found at path: " . $image2_path . " -->";
+        $image2_date = ''; // or a placeholder image
+    }
 
 $estadoSql = 1;
 $id =$_SESSION['id'];

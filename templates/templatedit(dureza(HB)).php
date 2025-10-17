@@ -246,7 +246,7 @@ window.addEventListener('DOMContentLoaded', function () {
 </header>
 
 <main class="container">
-  <form id="pdfForm" method="POST" action="redureahbedit.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/redureahbedit.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1>Ensaio de Dureza Brinell (HBw)</h1>
       <div class="responsavel">

@@ -164,7 +164,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="redobralatasme.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/redobralatasme.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Dobramento — ASME IX</h1>
       <div class="responsavel">

@@ -207,7 +207,12 @@ if ($conn->query($sql_insert) === TRUE) {
 } else {
     echo "Erro ao inserir dados: " . $conn->error;
 }
-  $image_date = base64_encode(file_get_contents($image_path));
+  if (file_exists($image_path)) {
+    $image_date = base64_encode(file_get_contents($image_path));
+} else {
+    echo "<!-- Image not found at path: " . $image_path . " -->";
+    $image_date = ''; // or a placeholder image
+}
 $laudo            = $_POST['laudo'];
 $observacao       = $_POST['observacao'];
 $reagente_químico = $_POST['reagente_químico'];

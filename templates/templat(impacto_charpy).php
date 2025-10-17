@@ -141,7 +141,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="reimpchapi.php" autocomplete="off">
+  <form id="pdfForm" method="POST" action="../actions/reimpchapi.php" autocomplete="off">
     <div class="header-relatorio card">
       <h1>Ensaio de Impacto Charpy</h1>
       <div>

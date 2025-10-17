@@ -167,7 +167,7 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="requinstida.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/requinstida.php" enctype="multipart/form-data">
 
     <div class="header-relatorio card">
       <h1>Análise Química</h1>

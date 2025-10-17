@@ -164,7 +164,7 @@ try {
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="redobrafacasme.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/redobrafacasme.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Dobramento Face/Raiz – conforme CSA W47.1-09</h1>
       <div class="responsavel">

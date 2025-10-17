@@ -158,7 +158,7 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
     </div>
   <?php endif; ?>
 
-  <form id="pdfForm" method="POST" action="retrasolasmeix.php" enctype="multipart/form-data">
+  <form id="pdfForm" method="POST" action="../actions/retrasolasmeix.php" enctype="multipart/form-data">
     <div class="card header-relatorio">
       <h1>Ensaio de Dobramento – Conforme norma CSA W47.1-09 / ASME Seção IX</h1>
       <div class="responsavel">

@@ -1,20 +1,13 @@
 <?php
 // Arquivo: atualizar_maquinas.php
 
-// Conexão com o banco de dados "maquinas"
-$servername = "localhost";
-$username   = "root";
-$password   = "";
-$database   = "maquinas";
+require_once __DIR__ . '/../config.php';
 
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$dbMaquinas = connectToDatabase('maquinas');
 
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
 $versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-$versao_maquina_param = $conn->real_escape_string($versao_maquina_param);
+$versao_maquina_param = $dbMaquinas->real_escape_string($versao_maquina_param);
 
 // Query para buscar o registro atual na tabela 'ensaio_tracao'
 $sql = "SELECT 
@@ -33,7 +26,7 @@ $sql = "SELECT
         LIMIT 1";
 
 
-$result = $conn->query($sql);
+$result = $dbMaquinas->query($sql);
 
 if ($result && $result->num_rows > 0) {
     // Se encontrou, armazena os dados do registro
@@ -315,7 +308,7 @@ if ($result && $result->num_rows > 0) {
         </tr>
     </table>
 
-    <form id="pdfForm" method="POST" action="makitracao.php" enctype="multipart/form-data">
+    <form id="pdfForm" method="POST" action="../actions/makitracao.php" enctype="multipart/form-data">
 
 
 
@@ -375,7 +368,7 @@ if ($result && $result->num_rows > 0) {
     <?php
 //   
 
-    $conn->close();
+    $dbMaquinas->close();
     ?>
 </body>
 </html>

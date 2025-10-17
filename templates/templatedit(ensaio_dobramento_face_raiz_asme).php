@@ -269,7 +269,7 @@ $num_relatorio = "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R00{$revisao}";
       <div class="card" style="border-left:4px solid #f59e0b"><?php echo s($_SESSION['mensagem']); unset($_SESSION['mensagem']);?></div>
     <?php endif; ?>
   
-    <form method="post" action="redobrafacasmeedit.php" enctype="multipart/form-data">
+    <form method="post" action="../actions/redobrafacasmeedit.php" enctype="multipart/form-data">
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center">
