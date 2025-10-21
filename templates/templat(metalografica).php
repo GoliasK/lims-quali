@@ -200,7 +200,7 @@ try {
         <div><label for="particularidades">Particularidades</label><input type="text" id="particularidades" name="particularidades" maxlength="92"></div>
         <div><label for="caracteristicas">Características</label><input type="text" id="caracteristicas" name="caracteristicas" maxlength="93"></div>
         <div><label for="observacao">Observação</label><input type="text" id="observacao" name="observacao" maxlength="98"></div>
-        <div><label for="reagente_quimico">Reagente Químico</label><input type="text" id="reagente_quimico" name="reagente_químico" maxlength="14"></div>
+        <div><label for="reagente_químico">Reagente Químico</label><input type="text" id="reagente_químico" name="reagente_químico" maxlength="14"></div>
       </div>
     </section>
 

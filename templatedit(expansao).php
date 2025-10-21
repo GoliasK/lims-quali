@@ -11,15 +11,11 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// --- CONFIGURAÇÕES DB ---
-$DB_HOST = 'localhost';
-$DB_USER = 'root';
-$DB_PASS = '';
-$DB_PORT = 3306;
+require_once 'config.php';
 
 // --- Pasta de upload (relativa à raiz do projeto) ---
-define('UPLOAD_DIR', __DIR__ . '/uploads/ensaio_expansao'); // ajuste se quiser outro local
-define('UPLOAD_WEBPATH', 'uploads/ensaio_expansao'); // caminho público relativo para <img src="...">
+define('UPLOAD_DIR', __DIR__ . '/image-app/uploads'); // ajuste se quiser outro local
+define('UPLOAD_WEBPATH', 'image-app/uploads'); // caminho público relativo para <img src="...">
 
 // cria pasta de upload se necessário
 if (!is_dir(UPLOAD_DIR)) {
@@ -30,12 +26,12 @@ if (!is_dir(UPLOAD_DIR)) {
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $dbCadastro   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, "cadastro", $DB_PORT);
-    $dbRelatorios = new mysqli($DB_HOST, $DB_USER, $DB_PASS, "relatorios", $DB_PORT);
-    $dbMaquinas   = new mysqli($DB_HOST, $DB_USER, $DB_PASS, "maquinas", $DB_PORT);
-} catch (mysqli_sql_exception $e) {
+    $dbCadastro   = connectToDatabase("cadastro");
+    $dbRelatorios = connectToDatabase("relatorios");
+    $dbMaquinas   = connectToDatabase("maquinas");
+} catch (Exception $e) {
     http_response_code(500);
-    die("Erro de conexão com o banco de dados. (verifique configurações)");
+    die("Erro de conexão com o banco de dados: " . $e->getMessage());
 }
 
 // --- Helpers ---
@@ -245,6 +241,16 @@ $ano = date("y");
 $cod_teste = 12;
 $num_relatorio = $protocolData['num_relatorio'] ?: ("$ano.$cliente_id.$os.0$cod_teste.R00" . (int)$protocolData['revisao']);
 
+$image1_data_b64 = '';
+if (!empty($protocolData['image1_path']) && file_exists($protocolData['image1_path'])) {
+    $image1_data_b64 = base64_encode(file_get_contents($protocolData['image1_path']));
+}
+
+$image2_data_b64 = '';
+if (!empty($protocolData['image2_path']) && file_exists($protocolData['image2_path'])) {
+    $image2_data_b64 = base64_encode(file_get_contents($protocolData['image2_path']));
+}
+
 // === HTML de saída (após toda lógica PHP) ===
 ?><!doctype html>
 <html lang="pt-br">
@@ -252,6 +258,7 @@ $num_relatorio = $protocolData['num_relatorio'] ?: ("$ano.$cliente_id.$os.0$cod_
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
 <title>Ensaio de Expansão — Editar</title>
 
 <style>
@@ -309,7 +316,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
   <?php foreach ($messages as $m): ?>
     <div class="message <?php echo $m['type']==='error' ? 'error' : 'success'; ?>"><?php echo safe($m['text']); ?></div>
   <?php endforeach; ?>
-  <form id="pdfForm" action="rexpansinismoedit.php" method="post" enctype="multipart/form-data">
+  <form id="pdfForm" action="templatedit(expansao).php" method="post" enctype="multipart/form-data">
 
 
 
@@ -469,6 +476,81 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
     </div>
   </form>
 </main>
+
+  <!-- PDF Generation Logic -->
+  <div id="header" style="display:none;">
+    <img src="img/logo.png" alt="Logo da Empresa" id="imagem_logo">
+    <img src="img/QRcode.jpg" alt="QRcode" id="imagem_QRcode">
+  </div>
+  <script>
+    function gerarPDF(imagem1Data, imagem2Data) {
+        try {
+            var doc = new jsPDF();
+            var logo = document.getElementById('imagem_logo');
+            var qrcode = document.getElementById('imagem_QRcode');
+
+            // These variables are passed from PHP
+            var num_relatorio = <?php echo json_encode($num_relatorio); ?>;
+            var cliente = <?php echo json_encode($cliente); ?>;
+            var os = <?php echo json_encode($os); ?>;
+            var data_entrada = <?php echo json_encode($data_entrada ? date('d/m/Y', strtotime($data_entrada)) : '-'); ?>;
+            var data_prevista = <?php echo json_encode($data_prevista ? date('d/m/Y', strtotime($data_prevista)) : '-'); ?>;
+            var conclusao = <?php echo json_encode($protocolData['conclusao']); ?>;
+            var comentarios = <?php echo json_encode($protocolData['comentarios']); ?>;
+            var material_text = <?php echo json_encode($material_text); ?>;
+            var responsavel = <?php echo json_encode($protocolData['responsavel']); ?>;
+            
+            // PDF Header
+            if (logo.complete && logo.naturalHeight !== 0) doc.addImage(logo, 'PNG', 10, 8, 40, 12);
+            doc.setFontSize(10);
+            doc.text('Relatório de Ensaio - Expansão', 105, 15, null, null, 'center');
+            doc.rect(10, 25, 190, 25);
+            doc.text('Cliente: ' + cliente, 12, 30);
+            doc.text('O.S: ' + os, 12, 35);
+            doc.text('N° de Relatório: ' + num_relatorio, 12, 40);
+            doc.text('Data de Recebimento: ' + data_entrada, 12, 45);
+            doc.text('Data de Conclusão: ' + data_prevista, 120, 45);
+
+            // PDF Body
+            doc.text('Material/Descrição:\n' + material_text, 15, 60);
+            doc.text('Resultados Obtidos:', 15, 80);
+            
+            if (imagem1Data) {
+                doc.addImage(imagem1Data, 'JPEG', 15, 85, 85, 75);
+            }
+            if (imagem2Data) {
+                doc.addImage(imagem2Data, 'JPEG', 110, 85, 85, 75);
+            }
+
+            doc.text('Conclusão: ' + conclusao, 15, 170);
+            doc.text('Comentários: ' + comentarios, 15, 185);
+
+            // PDF Footer
+            doc.text('Responsável Técnico: ' + responsavel, 15, 250);
+            if (qrcode.complete && qrcode.naturalHeight !== 0) doc.addImage(qrcode, 'JPG', 170, 240, 30, 30);
+            
+            doc.save(num_relatorio + '.pdf');
+        } catch (e) {
+            console.error("Erro ao gerar PDF: ", e);
+            alert("Ocorreu um erro ao gerar o PDF. Verifique o console para mais detalhes.");
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($messages) && end($messages)['type'] === 'success'): ?>
+            var image1_b64 = '<?php echo $image1_data_b64; ?>';
+            var image2_b64 = '<?php echo $image2_data_b64; ?>';
+            
+            var image1_uri = image1_b64 ? 'data:image/jpeg;base64,' + image1_b64 : null;
+            var image2_uri = image2_b64 ? 'data:image/jpeg;base64,' + image2_b64 : null;
+
+            // Small delay to allow UI to update if needed, then generate PDF
+            setTimeout(function() {
+                gerarPDF(image1_uri, image2_uri);
+            }, 100);
+        <?php endif; ?>
+    });
+  </script>
 </body>
 </html>
       
