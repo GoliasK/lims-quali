@@ -256,11 +256,11 @@ $num_relatorio = "{$ano}.{$cliente_id}.{$os}.0{$cod_teste}.R00{$revisao}";
 <body>
   <header class="cabecalho">
     <nav class="cabecalho__menu container">
-      <a class="cabecalho__menu__link" href="index.html">Home</a>
-      <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-      <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-      <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
-      <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+    <a class="cabecalho__menu__link" href="/index.html">Home</a>
+    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
+    <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
     </nav>
   </header>
 

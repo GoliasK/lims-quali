@@ -141,7 +141,7 @@ try {
 
 <header class="cabecalho">
   <nav class="cabecalho__menu">
-    <a class="cabecalho__menu__link" href="index.html">Home</a>
+    <a class="cabecalho__menu__link" href="/index.html">Home</a>
     <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
     <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
     <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>

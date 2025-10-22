@@ -143,7 +143,7 @@ input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primar
 <body>
 <header class="cabecalho">
   <nav class="cabecalho__menu container">
-    <a class="cabecalho__menu__link" href="index.html">Home</a>
+    <a class="cabecalho__menu__link" href="/index.html">Home</a>
     <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
     <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
     <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
