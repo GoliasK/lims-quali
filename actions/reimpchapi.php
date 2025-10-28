@@ -1,13 +1,11 @@
 <!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
-já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
+ já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
 <?php
 session_start();
 $ordem_servico = $_SESSION['ordem_servico'] ;
 ini_set('default_charset', 'UTF-8');
 $COD =$_SESSION['cliente']; 
-echo 'cliente ' . $COD. '<br>';
 $versao = $_SESSION['versao'];
-echo $versao . '<br>';
 require_once '../config.php';
 $conn = connectToDatabase('relatorios');
 $sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, impacto_charpy  
@@ -26,19 +24,8 @@ if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
 
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
     $revisao = ($row['max_revisao'] <= 0) ? 0 : 0;
-} else {
-    die("Erro ao executar a consulta: " . $conn->error);
 }
-    mkdir('../image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
-} else {
-    echo "The uploads directory already exists.";
-}
-if (is_writable('../image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
-} else {
-    echo "The uploads directory is writable.";
-}
+
 $ano = date("y");
 $cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
 $os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
@@ -47,31 +34,26 @@ function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$responsavel  = $_POST['responsavel'];
-$impacset    = substituir_php_por_hifen($_POST['impacset']);
-$impaccp1    = substituir_php_por_hifen($_POST['impaccp1']);
-$impaccp2    = substituir_php_por_hifen($_POST['impaccp2']);
-$impaccp3    = substituir_php_por_hifen($_POST['impaccp3']);
-$impacmed    = substituir_php_por_hifen($_POST['impacmed']);
-$impacesp    = substituir_php_por_hifen($_POST['impacesp']);
-$largcp      = substituir_php_por_hifen($_POST['largcp']);
-$compcp      = substituir_php_por_hifen($_POST['compcp']);
-$altcp       = substituir_php_por_hifen($_POST['altcp']);
-$endereco    = $_SESSION['END_EMPRESA'];
-$conclusao   = $_POST['conclusao'];
-$comentarios = $_POST['comentarios'];
-$procediment = $_POST['procediment'];
-$prioridade1 = $_POST['prioridade1'];
-$prioridade2 = $_POST['prioridade2'];
-$prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
+$responsavel  = $_POST['responsavel'] ?? '';
+$impacset    = substituir_php_por_hifen($_POST['impacset'] ?? '');
+$impaccp1    = substituir_php_por_hifen($_POST['impaccp1'] ?? '');
+$impaccp2    = substituir_php_por_hifen($_POST['impaccp2'] ?? '');
+$impaccp3    = substituir_php_por_hifen($_POST['impaccp3'] ?? '');
+$impacmed    = substituir_php_por_hifen($_POST['impacmed'] ?? '');
+$impacesp    = substituir_php_por_hifen($_POST['impacesp'] ?? '');
+$largcp      = substituir_php_por_hifen($_POST['largcp'] ?? '');
+$compcp      = substituir_php_por_hifen($_POST['compcp'] ?? '');
+$altcp       = substituir_php_por_hifen($_POST['altcp'] ?? '');
+$endereco    = $_SESSION['END_EMPRESA'] ?? '';
+$conclusao   = $_POST['conclusao'] ?? '';
+$comentarios = $_POST['comentarios'] ?? '';
+$procediment = $_POST['procediment'] ?? '';
+$prioridade1 = $_POST['prioridade1'] ?? '';
+$prioridade2 = $_POST['prioridade2'] ?? '';
+$prioridade3 = $_POST['prioridade3'] ?? '';
+$prioridade4 = $_POST['prioridade4'] ?? '';
 
-echo $num_relatorio . '<br>';
-echo "conclusao: "              . $conclusao               . "<br>";
-echo "comentarios: "            . $comentarios             . "<br>";
-echo "procedimento: "           . $procediment             . "<br>";
-echo "impacto_charpy: "         . $impacto_charpy         . "<br>";
-echo "Codigo"                   . $cliente_id              . "<br>";
+
 $estadoSql =1;
 $procediment_ = '';
 $prioridade_1 = '';
@@ -89,10 +71,9 @@ if ($result->num_rows > 0) {
     $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
 
     // Exibindo formatado no HTML
-    echo "<h3>Comando SQL para criação da tabela:</h3>";
-    echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
+    
 } else {
-    echo "Nenhum resultado encontrado.";
+    
 }
   switch ($procediment) {
   case 1:
@@ -110,7 +91,7 @@ if ($result->num_rows > 0) {
     case 5:
       $procediment_ ="5";
   default:
-      echo  " ";
+      
       break;
   }
   switch ($prioridade1) {
@@ -129,7 +110,7 @@ if ($result->num_rows > 0) {
     case 5:
         $prioridade_1 = "5";
     default:
-        echo " ";
+        
         break;
   }
   switch ($prioridade2) {
@@ -148,7 +129,7 @@ if ($result->num_rows > 0) {
     case 5:
         $prioridade_2 = "5";
     default:
-        echo " ";
+        
         break;
   }
   switch ($prioridade3) {
@@ -167,7 +148,7 @@ if ($result->num_rows > 0) {
     case 5:
         $prioridade_3 = "5";
     default:
-        echo "";
+        
         break;
   }
   switch ($prioridade4) {
@@ -186,28 +167,27 @@ if ($result->num_rows > 0) {
     case 5:
         $prioridade_4 = "5";
     default:
-        echo " ";
+        
         break;
   }
 if (!file_exists('../image-app/uploads/')) {
     mkdir('../image-app/uploads/', 0777, true);
-    echo "The uploads directory was created.";
+    
 } else {
-    echo "The uploads directory already exists.";
+    
 }
 if (is_writable('../image-app/uploads/') === false) {
-    echo "The uploads directory is not writable.";
+    
 } else {
-    echo "The uploads directory is writable.";
+    
 }
 $estadoSql = 1;
 $id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO impacto_charpy  (sequencia,   responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )
-                                    VALUES ('$sequencia','$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
+  $sql_insert = "INSERT INTO impacto_charpy  (sequencia,   responsavel,    COD,    conclusao,    comentarios,    estadoSql,    versao,    id,    impacto_charpy,    revisao,    id_cod,        num_relatorio,    procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,    procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4,     impacset,     impaccp1,    impaccp2,       impaccp3,     impacmed,    impacesp,    largcp,    altcp,    compcp )\n                                    VALUES ('$sequencia','$responsavel', '$COD', '$conclusao', '$comentarios', '$estadoSql', '$versao', '$id', '$impacto_charpy', '$revisao', '$cliente_id', '$num_relatorio', '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco', '$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4',  '$impacset',  '$impaccp1', '$impaccp2',    '$impaccp3',  '$impacmed', '$impacesp', '$largcp', '$altcp', '$compcp')   ";
 if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
+    
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+    error_log("Erro ao inserir dados: " . $conn->error);
 }
 $ronn = connectToDatabase('maquinas');
 // Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
@@ -252,7 +232,7 @@ if ($result && $result->num_rows > 0) {
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
     $certificado_calibracao_termohigrometro = "";
     $certificado_de_calibracao_termohigrometro = "";
-    echo "<p>Registro não encontrado.</p>";
+    
 }
 $cert1 =$modelo_pindulo; 
 $cert3 =$certificado_de_calibracao_paquimetro_universal;
@@ -273,9 +253,14 @@ $text13 ='   ' . $termohigrometro;
 $text14 ='Certificado Calibração n°:       ' . $cert6;
 $conn->close();
 
-$medios = ($impaccp1 + $impaccp2 + $impaccp3) / 3;
+function safe_num_val($value) {
+    return is_numeric($value) ? floatval($value) : 0;
+}
 
-$pontons = $impaccp1 + $impaccp2 + $impaccp3  + $impacmed;
+$medios = (safe_num_val($impaccp1) + safe_num_val($impaccp2) + safe_num_val($impaccp3)) / 3;
+
+$pontons = safe_num_val($impaccp1) + safe_num_val($impaccp2) + safe_num_val($impaccp3)  + safe_num_val($impacmed);
+
 function is_filled($value) {
     return $value !== null && $value !== '' && $value !== '-';
 }
@@ -287,10 +272,14 @@ function is_filled($value) {
 
     <h1>Gerar PDF</h1>
   </div>
-  <input type="file" id="imagem_usuario" onchange="converterImagem()">
+  <input type="file" id="imagem_usuario">
   <div id="apresentar-imagem"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('imagem_usuario').addEventListener('change', converterImagem);
+    });
+
     function converterImagem(){
 function tratarValor(valor) {
     return (valor === "-") ? valor : valor.toString();
@@ -402,8 +391,6 @@ function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
 }
 
 
-
-
 function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
     var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
     if (parts.length < 2) {
@@ -477,6 +464,7 @@ drawCenteredText(doc,'ESPECIFICADO',  183, ypagina+1, maxWidth);
 ypagina += 9; // Ajuste o espaçamento conforme necessário
 
 // Adicione o segundo conjunto de texto, com quebras de linha
+
 
 drawCenteredText(doc,'CP1',  33, ypagina, maxWidth);
 drawCenteredText(doc,'CP2',  59.5, ypagina, maxWidth);

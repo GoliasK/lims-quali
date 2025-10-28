@@ -268,7 +268,7 @@ if ($result && $result->num_rows > 0) {
       <div class="grid grid-2">
         <div>
           <label for="procedimentInput">Procedimento principal</label>
-          <select id="procedimentInput" name="prioridade1" >
+          <select id="procedimentInput" name="procediment" >
             <option value=" ">Selecione o procedimento: </option>
             <option value="1">Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.</option>
             <option value="2">ASTM E 3 e ASTM E 112.</option>
@@ -288,7 +288,7 @@ if ($result && $result->num_rows > 0) {
             <option value="5">5</option>
         </select>
         </div>
-        <div>
+        <div> 
           <label for="prioridade2Input">Prioridade 2</label>
           <select id="prioridade2Input" name="prioridade2" >
         <option value=" ">Selecione o procedimento: </option>
