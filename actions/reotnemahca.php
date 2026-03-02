@@ -89,32 +89,32 @@ $prioridade_4 = '';
 switch ($procediment) {
     case 1: $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $procediment_ = "ASTM E 3 e ASTM E 112."; break;
-    case 3: $procediment_ = ' '; break;
-    case 4: $procediment_ = ' '; break;
+    case 3: $procediment_ = 'Opção 3'; break;
+    case 4: $procediment_ = 'Opção 4'; break;
 }
 switch ($prioridade1) {
     case 1: $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_1 = "ASTM E 3 e ASTM E 112."; break;
-    case 3: $prioridade_1 = ' '; break;
-    case 4: $prioridade_1 = ' '; break;
+    case 3: $prioridade_1 = 'Opção 3'; break;
+    case 4: $prioridade_1 = 'Opção 4'; break;
 }
 switch ($prioridade2) {
     case 1: $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_2 = "ASTM E 3 e ASTM E 112."; break;
-    case 3: $prioridade_2 = ' '; break;
-    case 4: $prioridade_2 = ' '; break;
+    case 3: $prioridade_2 = 'Opção 3'; break;
+    case 4: $prioridade_2 = 'Opção 4'; break;
 }
 switch ($prioridade3) {
     case 1: $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_3 = "ASTM E 3 e ASTM E 112."; break;
-    case 3: $prioridade_3 = ' '; break;
-    case 4: $prioridade_3 = ' '; break;
+    case 3: $prioridade_3 = 'Opção 3'; break;
+    case 4: $prioridade_3 = 'Opção 4'; break;
 }
 switch ($prioridade4) {
     case 1: $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_4 = "ASTM E 3 e ASTM E 112."; break;
-    case 3: $prioridade_4 = ' '; break;
-    case 4: $prioridade_4 = ' '; break;
+    case 3: $prioridade_4 = 'Opção 3'; break;
+    case 4: $prioridade_4 = 'Opção 4'; break;
 }
 
 // --- Image Handling ---

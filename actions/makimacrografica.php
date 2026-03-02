@@ -11,8 +11,7 @@ $conn = connectToDatabase('maquinas');
 
 
 
-$CODM   = $_POST['CODM'];
-$CODM   += 1; 
+$CODM   = intval($_POST['CODM']) + 1; 
 
 
 $versao_maquinaN = $_POST['versao_maquinaN'];

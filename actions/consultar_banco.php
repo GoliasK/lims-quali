@@ -45,7 +45,8 @@ $result = $stmt->get_result();
 $table_html = '';
 if ($result->num_rows > 0) {
     $table_html .= "<table id='tabela'>";
-    $table_html .= "<thead><tr>
+    $table_html .= '<thead>
+          <tr>
             <th>O.S.</th>
             <th>Versão</th>
             <th>Cliente</th>
@@ -56,8 +57,22 @@ if ($result->num_rows > 0) {
             <th>Data de Entrada</th>
             <th>Data Prevista</th>
             <th>Data Real de Saída</th>
-            <th>Ações</th>
-          </tr></thead>";
+            <th class="acoes-column">Ações</th>
+          </tr>
+          <tr id="filter-row">
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th><input type="text" onkeyup="filterTable()" placeholder="Filtrar..."></th>
+            <th></th>
+          </tr>
+        </thead>';
 
     $hoje = new DateTime();
 
@@ -114,16 +129,91 @@ if ($result->num_rows > 0) {
         $table_html .= "<td>$dataPrevistaBr</td>";
         $table_html .= "<td style='$corSaida'>$dataSaidaBr<br><small>$statusTexto</small></td>";
 
+        // Ensaios
+        $ensaios = [
+            'analise_metalografica' => 'Análise Metalográfica',
+            'analise_quimica' => 'Análise Química',
+            'ensaio_tracao' => 'Ensaio de Tração',
+            'ensaio_corrosao_G36' => 'Ensaio de Corrosão G36',
+            'ensaio_corrosão_G48' => 'Ensaio de Corrosão G48',
+            'ensaio_durezaHV' => 'Ensaio de Dureza HV',
+            'impacto_charpy' => 'Impacto Charpy',
+            'analise_macrografica' => 'Análise Macrografica',
+            'macrografia_ASMED1' => 'Macrografia ASMED1',
+            'macrografica_ASME_IX' => 'Macrografia ASME IX',
+            'ensaio_achatamento' => 'Ensaio de Achatamento',
+            'ensaio_achatamento_reverso' => 'Ensaio de Achatamento Reverso',
+            'ensaio_expansao' => 'Ensaio de Expansão',
+            'ensaio_dobramento_face_raiz_ASME' => 'Ensaio de Dobramento Face Raiz ASME',
+            'ensaio_dobramento_lateral_ASME' => 'Ensaio de Dobramento Lateral ASME',
+            'ensaio_durezaHB' => 'Ensaio de Dureza HB',
+            'ensaio_durezaHRC' => 'Ensaio de Dureza HRC',
+            'ensaio_flangeamento' => 'Ensaio de Flangeamento',
+            'camada_endurecida' => 'Camada Endurecida',
+            'qualificação' => 'Qualificação',
+            'especificacao' => 'Especificação',
+            'tratamento_térmico_CPS' => 'Tratamento Térmico CPS',
+            'analise_falhas' => 'Análise de Falhas',
+            'ensaio_desgaste' => 'Ensaio de Desgaste',
+            'ensaio_dobramento_face_raiz_AWSD1' => 'Ensaio de Dobramento Face Raiz AWSD1',
+            'ensaio_dobramento_lateral_AWSD1' => 'Ensaio de Dobramento Lateral AWSD1',
+            'ensaio_dureza_N133_HV' => 'Ensaio de Dureza N133 HV',
+            'ensaio_nick_breack' => 'Ensaio Nick Breack',
+            'ensaio_tracao_solda_AWSD1' => 'Ensaio de Tração Solda AWSD1',
+            'ensaio_tracao_solda_ASME_IX' => 'Ensaio de Tração Solda ASME IX',
+            'teste_de_fratura_ASME_IX' => 'Teste de Fratura ASME IX',
+            'teste_fratura_AWS1' => 'Teste Fratura AWS1',
+            'medicao_camada_endurecimento' => 'Medição Camada Endurecimento',
+            'dureza_de_superficie' => 'Dureza de Superfície',
+            'dureza_de_nucleo' => 'Dureza de Núcleo',
+            'analise_metalurgica' => 'Análise Metalúrgica',
+            'profundidade_de_camada_endurecida' => 'Profundidade de Camada Endurecida',
+            'ensaio_corrosao' => 'Ensaio de Corrosão',
+            'ensaio_dobramento' => 'Ensaio de Dobramento',
+            'ensaio_dimensional' => 'Ensaio Dimensional',
+            'salt_spray' => 'Salt Spray',
+            'dureza_superficie' => 'Dureza Superfície',
+            'dureza_nucleo' => 'Dureza Núcleo',
+            'microdureza_hv' => 'Microdureza HV',
+            'profundidade_camada' => 'Profundidade Camada',
+            'ensaio_tracao_cilindrico' => 'Ensaio de Tração Cilíndrico',
+            'ensaio_tracao_seccao' => 'Ensaio de Tração Seccao',
+            'ensaio_tracao_especial' => 'Ensaio de Tração Especial',
+            'ensaio_impacto_charpy_normal' => 'Ensaio de Impacto Charpy Normal',
+            'ensaio_impacto_charpy_subzero' => 'Ensaio de Impacto Charpy Subzero',
+            'qualificacao_soldador_rqs' => 'Qualificação Soldador RQS',
+            'especificacao_procedimento_eps' => 'Especificação Procedimento EPS',
+            'tratamento_termico_alivio_tensoes' => 'Tratamento Térmico Alívio Tensões',
+            'ensaio_dimensional_solda' => 'Ensaio Dimensional Solda',
+            'ensaio_corrosao_astm_a923a' => 'Ensaio de Corrosão ASTM A923A',
+            'ensaio_corrosao_astm_a262a' => 'Ensaio de Corrosão ASTM A262A',
+            'ensaio_corrosao_salt_spray_b117' => 'Ensaio de Corrosão Salt Spray B117',
+            'ensaio_desgaste_abrasivo_astm_g65' => 'Ensaio de Desgaste Abrasivo ASTM G65',
+            'analise_metalurgica_falhas' => 'Análise Metalúrgica Falhas',
+        ];
+
+        $ensaios_list_html = '';
+        foreach ($ensaios as $coluna => $nome_ensaio) {
+            if (isset($row[$coluna]) && $row[$coluna] == 1) { 
+                $ensaios_list_html .= '<li>✅ ' . $nome_ensaio . '</li>';
+            }
+        }
+
+        if (!empty($ensaios_list_html)) {
+            $ensaios_html = '<div class="tooltip"><span>Ver Ensaios</span><div class="tooltiptext"><ul class="ensaios-list">' . $ensaios_list_html . '</ul></div></div>';
+        } else {
+            $ensaios_html = '';
+        }
+
         // botões
         if (!$dataSaida) {
-            $table_html .= "<td>
-                    <form method='POST' action='marcar_entregue.php' style='display:inline;'>
-                        <input type='hidden' name='id' value='" . $row["id"] . "'>
-                        <button type='submit'>Entregue hoje</button>
-                    </form>
+            $table_html .= "<td class='acoes-column'>
+                    <input type='date' class='data-saida-input' data-id='" . $row["id"] . "' value='" . date('Y-m-d') . "'>
+                    <button class='btn-entregar' data-id='" . $row["id"] . "'>Marcar como Entregue</button>
+                    " . $ensaios_html . "
                   </td>";
         } else {
-            $table_html .= "<td>✔️ Entregue</td>";
+            $table_html .= "<td class='acoes-column'>✔️ Entregue " . $ensaios_html . "</td>";
         }
 
         $table_html .= "</tr>";
@@ -140,9 +230,11 @@ function build_pagination($page, $total_pages, $filter_cliente) {
         $pagination_html .= '<div class="pagination">';
         $range = 2;
 
+        $escaped_filter_cliente = htmlspecialchars($filter_cliente, ENT_QUOTES, 'UTF-8');
+
         if ($page > 1) {
-            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', 1)"><< Primeira</a>';
-            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . ($page - 1) . ')">< Anterior</a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $escaped_filter_cliente . '\', 1)"><< Primeira</a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $escaped_filter_cliente . '\', ' . ($page - 1) . ')">< Anterior</a>';
         }
 
         for ($i = ($page - $range); $i < (($page + $range) + 1); $i++) {
@@ -150,25 +242,31 @@ function build_pagination($page, $total_pages, $filter_cliente) {
                 if ($i == $page) {
                     $pagination_html .= '<a href="#" class="active">' . $i . '</a>';
                 } else {
-                    $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . $i . ')">' . $i . '</a>';
+                    $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $escaped_filter_cliente . '\', ' . $i . ')">' . $i . '</a>';
                 }
             }
         }
 
         if ($page < $total_pages) {
-            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . ($page + 1) . ')">Próxima ></a>';
-            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $filter_cliente . '\', ' . $total_pages . ')">Última >></a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $escaped_filter_cliente . '\', ' . ($page + 1) . ')">Próxima ></a>';
+            $pagination_html .= '<a href="#" onclick="carregarClientes(\''. $escaped_filter_cliente . '\', ' . $total_pages . ')">Última >></a>';
         }
 
         $pagination_html .= '</div>';
     }
     return $pagination_html;
-}
+} 
 
 $pagination_html = build_pagination($page, $total_pages, $filter_cliente);
 
 $conn->close();
 
 header('Content-Type: application/json');
-echo json_encode(['table' => $table_html, 'pagination' => $pagination_html]);
+
+$response = [
+    'table' => $table_html,
+    'pagination' => $pagination_html
+];
+
+echo json_encode($response);
 ?>

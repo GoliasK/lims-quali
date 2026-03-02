@@ -15,7 +15,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
     // Conexões
     $dbCadastro   = connectToDatabase("cadastro");
-    $dbRelatorios = connectToDatabase("relatorios");
+    $dbRelatorios = connectToDatabase("relatorio");
     $dbMaterial   = connectToDatabase("material");
     $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
@@ -66,12 +66,17 @@ $ano          = date("y");
 $cod_teste    = 2;
 $num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
 
-// --- Equipamentos (último registro) ---
+// --- Equipamentos (busca a versão correta baseada na data do relatório) ---
 $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio = $certificado_de_calibracao_maquina_de_ensaio = '';
 $paquimetro_universal = $certificado_de_calibracao_paquimetro_universal = '';
 $termohigrometro = $certificado_de_calibracao_termohigrometro = '';
+$maquina_auxiliar = ''; // Initialize this variable as well
 
 try {
+    // A data de entrada do relatório. Usa a data atual como fallback se não estiver na sessão.
+    $reportDate = $dataEntrada ?? date('Y-m-d H:i:s');
+
+    // Query para buscar a versão da máquina mais recente, mas anterior ou igual à data do relatório
     $sql = "
         SELECT CODM, versao_maquina,
                maquina_de_ensaio_universal_analise_metalografica,
@@ -83,22 +88,29 @@ try {
                termohigrometro,
                certificado_de_calibracao_termohigrometro
         FROM analise_metalografica
-        ORDER BY CODM DESC
+        WHERE data_modificacao <= ?
+        ORDER BY data_modificacao DESC
         LIMIT 1
     ";
-    $result = $dbMaquinas->query($sql);
-    if ($result && $result->num_rows) {
+    $stmt = $dbMaquinas->prepare($sql);
+    $stmt->bind_param("s", $reportDate);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result && $result->num_rows > 0) {
         $row = $result->fetch_assoc();
         $maquina_de_ensaio_universal               = $row['maquina_de_ensaio_universal_analise_metalografica'] ?? '';
         $modelo_maquina_de_ensaio                  = $row['modelo_maquina_de_ensaio'] ?? '';
         $certificado_de_calibracao_maquina_de_ensaio = $row['certificado_de_calibracao_maquina_de_ensaio'] ?? '';
         $paquimetro_universal                      = $row['paquimetro_universal'] ?? '';
         $certificado_de_calibracao_paquimetro_universal = $row['certificado_de_calibracao_paquimetro_universal'] ?? '';
+        $maquina_auxiliar                          = $row['maquina_auxiliar'] ?? '';
         $termohigrometro                           = $row['termohigrometro'] ?? '';
         $certificado_de_calibracao_termohigrometro = $row['certificado_de_calibracao_termohigrometro'] ?? '';
     }
 } catch (Throwable $e) {
-    // silencioso por enquanto
+    // Em um ambiente de produção, seria ideal logar este erro.
+    // error_log("Erro ao buscar dados da máquina: " . $e->getMessage());
 }
 ?>
 <!DOCTYPE html>
@@ -149,8 +161,8 @@ try {
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>
@@ -166,19 +178,23 @@ try {
   <form id="pdfForm" method="POST" action="../actions/remetalografo.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Análise Metalográfica</h1>
-      <div class="responsavel">
-        <label for="responsavel">Responsável pelo Relatório</label>
-        <select id="responsavel" name="responsavel" required>
-          <option value="">Selecione um responsável</option>
-          <option value="Johnny Pereira">Johnny Pereira</option>
-          <option value="Leonardo Martins">Leonardo Martins</option>
-          <option value="Jean C. Santos">Jean C. Santos</option>
-          <option value="Vinicius Santo">Vinicius Santo</option>
-          <option value="Julia">Julia</option>
-          <option value="Marizete">Marizete</option>
-          <option value="Mateus">Mateus</option>
-          <option value="Marcus P">Marcus P</option>
-        </select>
+      <div class="grid grid-2" style="align-items: end; gap: 16px;">
+        <div class="responsavel">
+          <label for="responsavel">Técnico Responsável</label>
+          <select id="responsavel" name="responsavel" required>
+            <option value="">Selecione um técnico</option>
+            <option value="Jean Carlos dos Santos">Jean Carlos dos Santos</option>
+            <option value="Vinícius Augusto do Espírito Santo">Vinícius Augusto do Espírito Santo</option>
+          </select>
+        </div>
+        <div class="responsavel">
+          <label for="supervisor">Supervisor</label>
+          <select id="supervisor" name="supervisor" required>
+            <option value="">Selecione um supervisor</option>
+            <option value="Leonardo Martins Tavares">Leonardo Martins Tavares</option>
+            <option value="Johnny A. Pereira">Johnny A. Pereira</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -186,7 +202,10 @@ try {
       <h2>Informações do Cliente</h2>
       <p class="muted">Versão: <?php echo htmlspecialchars($versao); ?></p>
       <p class="muted">Nome do Cliente: <?php echo htmlspecialchars($cliente); ?></p>
-      <p class="muted">Endereço: <?php echo htmlspecialchars($endEmpresa); ?></p>
+      <div class="input-group">
+        <label for="endereco_editavel">Endereço</label>
+        <input type="text" id="endereco_editavel" name="endereco_editavel" value="<?php echo htmlspecialchars($endEmpresa); ?>" maxlength="255">
+      </div>
       <h3>Número de Relatório: <?php echo htmlspecialchars($num_relatorio); ?></h3>
       <h2>Teste Solicitado</h2>
       <p class="muted">Teste(s)/Análise(s): Análise Metalográfica</p>
@@ -283,22 +302,18 @@ try {
     </section>
 
     <section class="card">
-      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
+      <div class="tabela-titulo">Datas de Recepção e Conclusão</div>
       <table class="table">
         <thead>
           <tr>
             <th>Data de Recepção</th>
             <th>Data de Conclusão</th>
-            <th>Responsável Técnico 1</th>
-            <th>Responsável Técnico 2</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><?php echo $dataEntrada ? htmlspecialchars(date('d/m/Y', strtotime($dataEntrada))) : '-'; ?></td>
             <td><?php echo $dataPrevista ? htmlspecialchars(date('d/m/Y', strtotime($dataPrevista))) : '-'; ?></td>
-            <td>Leonardo Martins T.<br><span class="muted">Técnico de Laboratório</span></td>
-            <td>Johnny A. Pereira<br><span class="muted">Técnico Responsável</span><br>CREA SP 5063009411</td>
           </tr>
         </tbody>
       </table>

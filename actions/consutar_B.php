@@ -1,3 +1,6 @@
+<?php
+require_once 'auth_check.php';
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -215,7 +218,7 @@ if ($result && $result->num_rows > 0) {
         echo "<td>" . $row["ensaio_durezaHV"] . "</td>";
         echo "<td>" . $row["ensaio_dureza_N133_HV"] . "</td>";
         echo "<td>" . $row["ensaio_expansao"] . "</td>";
-        echo "<td>" . $row["ensaio_flangamento"] . "</td>";
+        echo "<td>" . ($row["ensaio_flangamento"] ?? '') . "</td>";
         echo "<td>" . $row["ensaio_nick_breack"] . "</td>";
         echo "<td>" . $row["ensaio_tracao"] . "</td>";
         echo "<td>" . $row["teste_de_fratura_ASME_IX"] . "</td>";

@@ -314,29 +314,6 @@ $pdf_data = [
                     ypagina = yStart + (leftLines.length * 4.5) + 1;
                 }
             }
-            // Pega as coordenadas da tabela gerada
-const table = doc.lastAutoTable; 
-const headY = table.startY; // posição inicial Y do cabeçalho
-const headHeight = table.headHeight; // altura do cabeçalho
-
-// 🔹 Cor de preenchimento: cinza
-doc.setFillColor(192, 192, 192);
-
-// 🔹 Desenha um retângulo exatamente sobre o cabeçalho
-doc.rect(14, headY, 182, headHeight, 'F');
-// ↑ ajuste os valores (14 = margem esquerda, 182 = largura) conforme seu PDF
-
-// 🔹 Define cor e estilo do texto
-doc.setTextColor(0);
-doc.setFontSize(8);
-doc.setFont('helvetica', 'bold');
-
-// 🔹 Reescreve os textos do cabeçalho manualmente
-doc.text('CP', 20, headY + 5);
-doc.text('Tipo de Dobramento', 50, headY + 5);
-doc.text('Identificação', 110, headY + 5);
-doc.text('Dimensões das Descontinuidades (mm)', 140, headY + 5);
-
 
             const tamanhoQuadradinho = 1;
             ypagina += 1;

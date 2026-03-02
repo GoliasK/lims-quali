@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Erro ao inserir cliente: " . $conn->error;
     }
 }
-
+ header( 'Location: ../cadastro.php?success=1' );
 $conn->close();
 
 ?>

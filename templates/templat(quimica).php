@@ -8,7 +8,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 // Conectar aos DBs usados (capturamos erros)
 try {
-    $dbRel = connectToDatabase("relatorios");
+    $dbRel = connectToDatabase("relatorio");
     $dbMat = connectToDatabase("material");
     $dbMaq = connectToDatabase("maquinas");
     $dbCad = connectToDatabase("cadastro");
@@ -20,7 +20,7 @@ try {
 
 // Variáveis da sessão com fallback
 $ordem_servico = (int) ($_SESSION['ordem_servico'] ?? 0);
-$material      = (string) ($_SESSION['material'] ?? '');
+$material      = trim((string) ($_SESSION['material'] ?? ''));
 $versaoSess    = (string) ($_SESSION['versao'] ?? '');
 $cliente       = (string) ($_SESSION['cliente'] ?? '');
 $endEmpresa    = (string) ($_SESSION['END_EMPRESA'] ?? '');
@@ -95,7 +95,7 @@ try {
         $certificado_de_calibracao_termohigrometro = (string) ($r['certificado_de_calibracao_termohigrometro'] ?? '');
     }
 } catch (Throwable $e) {
-    // silenciar
+    // se erro, mantemos os valores padrão
 }
 
 // 4) Número de relatório
@@ -134,18 +134,20 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
   h2{margin:8px 0 12px;font-size:18px}
   .muted{color:var(--muted)}
   label{display:block;margin-bottom:6px;color:var(--muted)}
-  input[type=text], input[type=number], select, textarea, input[type=file]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+  .input-group { margin-bottom: 1px; }
+  input[type=text], input[type=number], select, textarea, input[type=file]{width:100%;padding:9px 1px;border:1px solid var(--border);border-radius:10px;background:#fff}
   textarea{min-height:90px}
   input:focus, select:focus, textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
   .grid{display:grid;gap:12px}.grid-2{grid-template-columns:1fr}@media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
   .table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;margin-top:12px}
   .table thead th{background:#f8fafc;padding:12px;text-align:left;border:1px solid var(--border)}
-  .table tbody td{padding:12px;border:1px solid var(--border);vertical-align:middle}
+  .table tbody td{padding:5px;border:1px solid var(--border);vertical-align:middle}
   .tabela-titulo{text-align:center;font-weight:600;padding:8px 0}
   .bts{background:var(--primary);color:#fff;padding:10px 16px;border-radius:10px;border:none;cursor:pointer}
   .bts:hover{background:var(--primary-2)}
   .apresentacao{background:var(--bg)}
   .small{font-size:.9rem;color:var(--muted)}
+  .chem-input { width: 80px; padding: 3px; }
 </style>
 </head>
 <body class="apresentacao">
@@ -153,8 +155,8 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>
@@ -171,19 +173,24 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
 
     <div class="header-relatorio card">
       <h1>Análise Química</h1>
-      <div>
-        <label for="responsavel">Responsável pelo Relatório</label>
-        <select id="responsavel" name="responsavel" required>
-          <option value="">Selecione um responsável</option>
-          <option value="Johnny Pereira">Johnny Pereira</option>
-          <option value="Leonardo Martins">Leonardo Martins</option>
-          <option value="Jean C. Santos">Jean C. Santos</option>
-          <option value="Vinicius Santo">Vinicius Santo</option>
-          <option value="Julia">Julia</option>
-          <option value="Marizete">Marizete</option>
-          <option value="Mateus">Mateus</option>
-          <option value="Marcus P">Marcus P</option>
-        </select>
+      <div class="grid grid-2" style="align-items: end; gap: 16px;">
+        <div class="responsavel">
+          <label for="responsavel">Técnico Responsável</label>
+          <select id="responsavel" name="responsavel" required>
+            <option value="">Selecione um técnico</option>
+            <option value="Jean Carlos dos Santos">Jean Carlos dos Santos</option>
+            <option value="Vinícius Augusto do Espírito Santo">Vinícius Augusto do Espírito Santo</option>
+            <option value="Fernando Penteado Schmidt">Fernando Penteado Schmidt</option>
+          </select>
+        </div>
+        <div class="responsavel">
+          <label for="supervisor">Supervisor</label>
+          <select id="supervisor" name="supervisor" required>
+            <option value="">Selecione um supervisor</option>
+            <option value="Leonardo Martins Tavares">Leonardo Martins Tavares</option>
+            <option value="Johnny A. Pereira">Johnny A. Pereira</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -191,7 +198,10 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
       <h2>Informações do Cliente</h2>
       <p class="small">Versão: <?php echo htmlspecialchars($versaoSess); ?></p>
       <p class="small">Nome do Cliente: <?php echo htmlspecialchars($cliente); ?></p>
-      <p class="small">Endereço: <?php echo htmlspecialchars($endEmpresa); ?></p>
+      <div class="input-group">
+          <label for="endereco_editavel">Endereço</label>
+          <input type="text" id="endereco_editavel" name="endereco_editavel" value="<?php echo htmlspecialchars($endEmpresa); ?>" maxlength="255">
+      </div>
       <h3>Número de Relatório: <?php echo htmlspecialchars($num_relatorio); ?></h3>
       <h2>Teste Solicitado</h2>
       <p class="muted">Teste(s)/Análise(s) Solicitado(a): Análise Química</p>
@@ -202,6 +212,7 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
       <p class="small">Amostra: <?php echo htmlspecialchars($material); ?></p>
 
       <!-- Tabela 1: principais elementos -->
+      <div style="overflow-x: auto;">
       <table class="table" aria-label="Composição principal">
         <thead>
           <tr>
@@ -213,20 +224,30 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
           <tr>
             <td class="small">Min.</td>
             <?php foreach (['C','Mn','P','S','Si','Cr','Ni','Mo','Cu','N','Al','V','W'] as $el): ?>
-              <td><?php echo htmlspecialchars($spec[$el . '_min'] ?? ''); ?></td>
+              <td>
+                <input type="number" class="chem-input" name="<?php echo $el . '_min'; ?>" id="<?php echo $el . '_min'; ?>"
+                       value="<?php echo htmlspecialchars($spec[$el . '_min'] ?? ''); ?>"
+                       placeholder="-" step="0.001" max="999.99"
+                       oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">
+              </td>
             <?php endforeach; ?>
           </tr>
           <tr>
             <td class="small">Max.</td>
             <?php foreach (['C','Mn','P','S','Si','Cr','Ni','Mo','Cu','N','Al','V','W'] as $el): ?>
-              <td><?php echo htmlspecialchars($spec[$el . '_max'] ?? ''); ?></td>
+              <td>
+                <input type="number" class="chem-input" name="<?php echo $el . '_max'; ?>" id="<?php echo $el . '_max'; ?>"
+                       value="<?php echo htmlspecialchars($spec[$el . '_max'] ?? ''); ?>"
+                       placeholder="-" step="0.001" max="999.99"
+                       oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">
+              </td>
             <?php endforeach; ?>
           </tr>
           <tr>
-            <td class="small">Obtido</td>
+            <td class="small">Obt.</td>
             <?php foreach (['C','Mn','P','S','Si','Cr','Ni','Mo','Cu','N','Al','V','W'] as $el): ?>
               <td>
-                <input type="number" name="<?php echo $el; ?>" id="<?php echo $el; ?>"
+                <input type="number" class="chem-input" name="<?php echo $el; ?>" id="<?php echo $el; ?>"
                        placeholder="-" step="0.001" max="999.99"
                        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">
               </td>
@@ -234,8 +255,10 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
           </tr>
         </tbody>
       </table>
+      </div>
 
       <!-- Tabela 2: elementos secundários -->
+      <div style="overflow-x: auto;">
       <table class="table" aria-label="Composição secundária">
         <thead>
           <tr>
@@ -247,20 +270,30 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
           <tr>
             <td class="small">Min.</td>
             <?php foreach (['Co','Ti','Pb','B','Ca','Mg','Ce','Zr','Ta','Sn'] as $el): ?>
-              <td><?php echo htmlspecialchars($spec[$el . '_min'] ?? ''); ?></td>
+              <td>
+                <input type="number" class="chem-input" name="<?php echo $el . '_min'; ?>" id="<?php echo $el . '_min'; ?>"
+                       value="<?php echo htmlspecialchars($spec[$el . '_min'] ?? ''); ?>"
+                       placeholder="-" step="0.001" max="999.99"
+                       oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">
+              </td>
             <?php endforeach; ?>
           </tr>
           <tr>
             <td class="small">Max.</td>
             <?php foreach (['Co','Ti','Pb','B','Ca','Mg','Ce','Zr','Ta','Sn'] as $el): ?>
-              <td><?php echo htmlspecialchars($spec[$el . '_max'] ?? ''); ?></td>
+              <td>
+                <input type="number" class="chem-input" name="<?php echo $el . '_max'; ?>" id="<?php echo $el . '_max'; ?>"
+                       value="<?php echo htmlspecialchars($spec[$el . '_max'] ?? ''); ?>"
+                       placeholder="-" step="0.001" max="999.99"
+                       oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">
+              </td>
             <?php endforeach; ?>
           </tr>
           <tr>
-            <td class="small">Obtido</td>
+            <td class="small">Obt.</td>
             <?php foreach (['Co','Ti','Pb','B','Ca','Mg','Ce','Zr','Ta','Sn'] as $el): ?>
               <td>
-                <input type="number" name="<?php echo $el; ?>" id="<?php echo $el; ?>"
+                <input type="number" class="chem-input" name="<?php echo $el; ?>" id="<?php echo $el; ?>"
                        placeholder="-" step="0.001" max="999.99"
                        oninput="if(this.value > 999.99) this.value = 999.99; if(this.value < 0) this.value = '';">
               </td>
@@ -268,6 +301,7 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="card">
@@ -355,26 +389,26 @@ $dataPrevista = $_SESSION['data_prevista'] ?? null;
     </section>
 
     <section class="card">
-      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
-      <table class="table">
-        <thead>
-          <tr><th>Data de Recepção</th><th>Data de Conclusão</th><th>Responsável Técnico 1</th><th>Responsável Técnico 2</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><?php echo $dataEntrada ? htmlspecialchars(date('d/m/Y', strtotime($dataEntrada))) : '-'; ?></td>
-            <td><?php echo $dataPrevista ? htmlspecialchars(date('d/m/Y', strtotime($dataPrevista))) : '-'; ?></td>
-            <td>Leonardo Martins T.<br><span class="small">Técnico de Laboratório</span></td>
-            <td>Johnny A. Pereira<br><span class="small">Técnico Responsável</span><br>CREA SP 5063009411</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="small" style="margin-top:12px;">
-        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
-        Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars((string)$revisao); ?>
-      </p>
-    </section>
+        <div class="tabela-titulo">Datas de Recepção e Conclusão</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Data de Recepção</th>
+              <th>Data de Conclusão</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><?php echo $dataEntrada ? htmlspecialchars(date('d/m/Y', strtotime($dataEntrada))) : '-'; ?></td>
+              <td><?php echo $dataPrevista ? htmlspecialchars(date('d/m/Y', strtotime($dataPrevista))) : '-'; ?></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:12px">
+          Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
+          Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars((string)$revisao); ?>
+        </p>
+      </section>
 
     <div style="text-align:center; margin-bottom:40px;">
       <button class="bts" type="submit" name="submit">Cadastrar</button>

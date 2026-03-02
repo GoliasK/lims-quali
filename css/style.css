@@ -14,8 +14,8 @@
 body {
 
     box-sizing: border-box; 
-    background-color: var(morta);
-    color: var(--cor-morta);
+    background-color: white;
+    color: black;
 }
 .cabecalho {
     display: flex;
@@ -85,7 +85,7 @@ body {
     display: flex;
     justify-content: center;
     gap: 16px;
-    border: 2px ridge  var(--cor-primaria);
+    border: 2px ridge  black;
     width: 370px;
     text-align: center;
     border-radius: 8px;
@@ -93,7 +93,7 @@ body {
     font-weight: 600;
     padding: 21.5px 0;
     text-decoration: none;
-    color: var(--cor-viva);
+    color: black;
     font-family: 'Montserrat', sans-serif;
 }
 .apresentacao__links__link:hover {

@@ -20,10 +20,11 @@ $sql = "SELECT
             certificado_de_calibracao_paquimetro_universal,
             maquina_auxiliar,
             termohigrometro,
-            certificado_de_calibracao_termohigrometro
+            certificado_de_calibracao_termohigrometro,
+            data_modificacao
         FROM analise_metalografica
         
-        ORDER BY CODM DESC
+        ORDER BY data_modificacao DESC
         LIMIT 1";
 
 $result = $dbMaquinas->query($sql);
@@ -42,13 +43,14 @@ if ($result && $result->num_rows > 0) {
     $maquina_auxiliar     = $row['maquina_auxiliar'];
     $termohigrometro      = $row['termohigrometro'];
     $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+    $data_modificacao = $row['data_modificacao'];
 } else {
     // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
     $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
     $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
     $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
     $certificado_calibracao_termohigrometro = $maquina_auxiliar =
-    $certificado_de_calibracao_termohigrometro = "";
+    $certificado_de_calibracao_termohigrometro = $data_modificacao = "";
     echo "<p>Registro não encontrado.</p>";
 }
 ?>
@@ -262,8 +264,8 @@ if ($result && $result->num_rows > 0) {
   <header class="cabecalho">
     <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
     </nav>
@@ -313,6 +315,10 @@ if ($result && $result->num_rows > 0) {
         <tr>
             <td><strong>Certificado de Calibração do Termohigrômetro:</strong></td>
             <td><?php echo htmlspecialchars($certificado_de_calibracao_termohigrometro); ?></td>
+        </tr>
+        <tr>
+            <td><strong>Data da última modificação:</strong></td>
+            <td><?php echo htmlspecialchars($data_modificacao); ?></td>
         </tr>
     </table>
 

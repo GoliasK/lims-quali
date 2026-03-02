@@ -1,787 +1,462 @@
-<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
-já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
-
 <?php
 session_start();
-$ordem_servico = $_SESSION['ordem_servico'] ;
 ini_set('default_charset', 'UTF-8');
-$COD =$_SESSION['cliente']; 
-echo 'cliente ' . $COD. '<br>';
-$versao = $_SESSION['versao'];
-echo $versao . '<br>';
+
 require_once '../config.php';
-$conn = connectToDatabase('relatorios');
 
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_quimica 
-                FROM analise_quimica 
-                WHERE id = ?";
+// Conexões com o banco de dados
+$conn = connectToDatabase('relatorio');
+$ronn = connectToDatabase('maquinas');
+$dbCliente = connectToDatabase('cliente');
 
+// Coleta de dados da sessão
+$ordem_servico = $_SESSION['ordem_servico'];
+$COD = $_SESSION['cliente'];
+$versao = $_SESSION['versao'];
+$endereco = $_SESSION['END_EMPRESA'];
+$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
+$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+
+// Atualiza o endereço do cliente se foi editado
+$edited_endereco = $_POST['endereco_editavel'] ?? $endereco;
+if ($dbCliente && $edited_endereco !== $endereco) {
+    $update_sql = "UPDATE clientes SET Endereco = ? WHERE COD_CLIENTE = ?";
+    $stmt_update = $dbCliente->prepare($update_sql);
+    if ($stmt_update) {
+        $client_id_for_update = $_SESSION['cliente_id'];
+        $stmt_update->bind_param("ss", $edited_endereco, $client_id_for_update);
+        if (!$stmt_update->execute()) {
+            error_log("Erro ao atualizar endereço do cliente: " . $stmt_update->error);
+        }
+        $stmt_update->close();
+    } else {
+        error_log("Erro ao preparar a query de atualização de endereço: " . $dbCliente->error);
+    }
+}
+
+// Lógica de revisão e sequência
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, analise_quimica FROM analise_quimica WHERE id = ?";
 $stmt = $conn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
 
+$sequencia = 1;
+$revisao = 0;
+$analise_quimica = '';
 if ($row = $result_revisao->fetch_assoc()) {
-    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
-    $max_revisao = $row['max_revisao'] ?? 0; // Última revisão registrada (ou 0 se não houver)
-   
-    $analise_quimica = $row['analise_quimica']; // Dados do ensaio
- 
-    // Incrementar a sequência corretamente
+    $total_revisoes = $row['total_revisoes'];
+    $max_revisao = $row['max_revisao'] ?? 0;
+    $analise_quimica = $row['analise_quimica'];
     $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
-
-    // Definir revisão corretamente
     $revisao = ($total_revisoes <= 1) ? 0 : $max_revisao + 1;
-
-    echo "Revisão: $revisao, Sequência: $sequencia"  . '<br>';
-} else {
-    die("Erro ao executar a consulta: " . $stmt->error);
 }
+$stmt->close();
 
+// Geração do número do relatório
 $ano = date("y");
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
 $cod_teste = "03";
+$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
+
+// Coleta e sanitização dos dados do formulário
 function substituir_php_por_hifen($string) {
     return empty($string) ? '-' : $string;
 }
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$responsavel = $_POST['responsavel'];
-$C  =  substituir_php_por_hifen( $_POST['C']);
-$Mn =  substituir_php_por_hifen($_POST['Mn']);
-$P  =  substituir_php_por_hifen( $_POST['P']);
-$S  =  substituir_php_por_hifen( $_POST['S']);
-$Si =  substituir_php_por_hifen($_POST['Si']);
-$Cr =  substituir_php_por_hifen($_POST['Cr']);
-$Ni =  substituir_php_por_hifen($_POST['Ni']);
-$Mo =  substituir_php_por_hifen($_POST['Mo']);
-$Cu =  substituir_php_por_hifen($_POST['Cu']);
-$N  =  substituir_php_por_hifen( $_POST['N']);
-$Al =  substituir_php_por_hifen($_POST['Al']);
-$V  =  substituir_php_por_hifen( $_POST['V']);
-$W  =  substituir_php_por_hifen( $_POST['W']);
-$Co =  substituir_php_por_hifen($_POST['Co']);
-$Ti =  substituir_php_por_hifen($_POST['Ti']);
-$Pb =  substituir_php_por_hifen($_POST['Pb']);
-$B  =  substituir_php_por_hifen( $_POST['B']);
-$Ca =  substituir_php_por_hifen($_POST['Ca']);
-$Mg =  substituir_php_por_hifen($_POST['Mg']);
-$Ce =  substituir_php_por_hifen($_POST['Ce']);
-$Zr =  substituir_php_por_hifen($_POST['Zr']);
-$Ta =  substituir_php_por_hifen($_POST['Ta']);
-$Sn =  substituir_php_por_hifen($_POST['Sn']);
-$conclusao   =   $_POST['conclusao'];
+
+$C = substituir_php_por_hifen($_POST['C']); $Mn = substituir_php_por_hifen($_POST['Mn']); $P = substituir_php_por_hifen($_POST['P']);
+$S = substituir_php_por_hifen($_POST['S']); $Si = substituir_php_por_hifen($_POST['Si']); $Cr = substituir_php_por_hifen($_POST['Cr']);
+$Ni = substituir_php_por_hifen($_POST['Ni']); $Mo = substituir_php_por_hifen($_POST['Mo']); $Cu = substituir_php_por_hifen($_POST['Cu']);
+$N = substituir_php_por_hifen($_POST['N']); $Al = substituir_php_por_hifen($_POST['Al']); $V = substituir_php_por_hifen($_POST['V']);
+$W = substituir_php_por_hifen($_POST['W']); $Co = substituir_php_por_hifen($_POST['Co']); $Ti = substituir_php_por_hifen($_POST['Ti']);
+$Pb = substituir_php_por_hifen($_POST['Pb']); $B = substituir_php_por_hifen($_POST['B']); $Ca = substituir_php_por_hifen($_POST['Ca']);
+$Mg = substituir_php_por_hifen($_POST['Mg']); $Ce = substituir_php_por_hifen($_POST['Ce']); $Zr = substituir_php_por_hifen($_POST['Zr']);
+$Ta = substituir_php_por_hifen($_POST['Ta']); $Sn = substituir_php_por_hifen($_POST['Sn']);
+$conclusao = $_POST['conclusao'];
 $comentarios = $_POST['comentarios'];
-$procediment = $_POST['procediment'];
-$prioridade1 = $_POST['prioridade1'];
-$prioridade2 = $_POST['prioridade2'];
-$prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
-$endereco    = $_SESSION['END_EMPRESA'];
-echo $num_relatorio . '<br>';
-echo "Codigo" . $cliente_id . "<br>";
-$estadoSql =1;
-$procediment_ = '';
-$prioridade_1 = '';
-$prioridade_2 = '';
-$prioridade_3 = '';
-$prioridade_4 = '';
-$sql = "SHOW CREATE TABLE analise_quimica;";
-// Executando a consulta
-$sql = "SHOW CREATE TABLE analise_quimica;";
-$result = $conn->query($sql);
 
-if ($result->num_rows > 0) {
-    // Pegando o resultado
-    $row = $result->fetch_assoc();
-    $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
+// Processamento dos responsáveis
+$responsavel = $_POST['responsavel'] ?? '';
+$supervisor = $_POST['supervisor'] ?? '';
 
-    // Exibindo formatado no HTML
-    echo "<h3>Comando SQL para criação da tabela:</h3>";
-    echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
-} else {
-    echo "Nenhum resultado encontrado.";
+$staff_info = [
+    "Jean Carlos dos Santos" => "Jean Carlos dos Santos\nTécnico de Laboratório Metalúrgico",
+    "Fernando Penteado Schmidt" => "Fernando Penteado Schmidt\nAnalista de Laboratório Metalúrgico",
+    "Vinícius Augusto do Espírito Santo" => "Vinícius Augusto do Espírito Santo\nGraduando em Engenharia Mecânica",
+    "Leonardo Martins Tavares" => "Leonardo Martins Tavares\nCoordenador Técnico\nCREA 5071452434",
+    "Johnny A. Pereira" => "Johnny A. Pereira\nTécnico Responsável\nCREA SP 5063009411",
+];
+
+$tecnico_responsavel_pdf = $staff_info[$responsavel] ?? '';
+$supervisor_pdf = $staff_info[$supervisor] ?? '';
+
+// Mapeamento de procedimentos
+function getProcedimentoTexto($id) {
+    switch ($id) {
+        case 1: return "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 021.";
+        case 2: return "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
+        case 3: return "Preparação dos corpos de prova para o ensaio de Química.";
+        case 4: return "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
+        case 5: return "Procedimento interno IT 001.";
+        default: return "";
+    }
 }
-switch ($procediment) {
-  case 1:
-      $procediment_ = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-      break;
-  case 2:
-      $procediment_ = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-      break;
-  case 3:
-      $procediment_ = "Preparação dos corpos de prova para o ensaio de Química.";
-      break;
-  case 4:
-    $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-      break;
-    case 5:
-      $procediment_ ="Procedimento interno IT 001.";
-  default:
-      echo  " ";
-      break;
-  }
-switch ($prioridade1) {
-    case 1:
-        $prioridade_1 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade_1 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade_1 = "Preparação dos corpos de prova para o ensaio de Química.";
-        break;
-    case 4:
-        $prioridade_1 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade_1 = "Procedimento interno IT 001.";
-    default:
-        echo " ";
-        break;
-  }
-  switch ($prioridade2) {
-    case 1:
-        $prioridade_2 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade_2 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade_2 = "Preparação dos corpos de prova para o ensaio de Química.";
-        break;
-    case 4:
-      $prioridade_2 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade_2 = "Procedimento interno IT 001.";
-    default:
-        echo " ";
-        break;
-  }
-  switch ($prioridade3) {
-    case 1:
-        $prioridade_3 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade_3 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade_3 = "Preparação dos corpos de prova para o ensaio de Química.";
-        break;
-    case 4:
-        $prioridade_3 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade_3 = "Procedimento interno IT 001.";
-    default:
-        echo "";
-        break;
-  }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade_4 = "As amostras foram preparadas e analisadas de acordo com o procedimento interno IT 021.";
-        break;
-    case 2:
-        $prioridade_4 = "Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023.";
-        break;
-    case 3:
-        $prioridade_4 = "Preparação dos corpos de prova para o ensaio de Química.";
-        break;
-    case 4:
-        $prioridade_4 = "O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente.";
-        break;
-    case 5:
-        $prioridade_4 = "Procedimento interno IT 001.";
-    default:
-        echo " ";
-        break;
-  }
-  $sql_insert = "INSERT INTO analise_quimica (id_cod,    num_relatorio,   C,    Mn,    P,    S,   Si,   Cr,    Ni,    Mo,    Cu,    N,   Al,   V,   W,   Co,   Ti,   Pb,   B,   Ca,   Mg,   Ce,   Zr,   Ta,   Sn,    conclusao,    comentarios,    sequencia,    procediment,    responsavel,      COD,    revisao,    versao,    id,              estadoSql,     analise_quimica,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4) 
-                                 VALUES ('$cliente_id','$num_relatorio','$C', '$Mn', '$P', '$S','$Si','$Cr', '$Ni', '$Mo', '$Cu', '$N','$Al','$V','$W','$Co','$Ti','$Pb','$B','$Ca','$Mg','$Ce','$Zr','$Ta','$Sn', '$conclusao', '$comentarios', '$sequencia', '$procediment', '$responsavel',   '$COD', '$revisao', '$versao', '$ordem_servico', '$estadoSql', '$analise_quimica', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
-if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
+$procediment = $_POST['procediment'] ?? '';
+$procediment_ = getProcedimentoTexto($procediment);
+$prioridade1 = $_POST['prioridade1'] ?? '';
+$prioridade_1 = getProcedimentoTexto($prioridade1);
+$prioridade2 = $_POST['prioridade2'] ?? '';
+$prioridade_2 = getProcedimentoTexto($prioridade2);
+$prioridade3 = $_POST['prioridade3'] ?? '';
+$prioridade_3 = getProcedimentoTexto($prioridade3);
+$prioridade4 = $_POST['prioridade4'] ?? '';
+$prioridade_4 = getProcedimentoTexto($prioridade4);
+
+// Inserção no banco de dados
+$estadoSql = 1;
+$sql_insert = "INSERT INTO analise_quimica (
+    id_cod, num_relatorio, C, Mn, P, S, Si, Cr, Ni, Mo, Cu, N, Al, V, W, Co, Ti, Pb, B, Ca, Mg, Ce, Zr, Ta, Sn,
+    conclusao, comentarios, sequencia, procediment, responsavel, supervisor, COD, revisao, versao, id, estadoSql,
+    analise_quimica, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_,
+    prioridade_1, prioridade_2, prioridade_3, prioridade_4
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+$stmt_insert = $conn->prepare($sql_insert);
+if ($stmt_insert) {
+    $types = "ssssssssssssssssssssssssssssisssssisiiissssssssss";
+    $stmt_insert->bind_param($types,
+        $cliente_id, $num_relatorio, $C, $Mn, $P, $S, $Si, $Cr, $Ni, $Mo, $Cu, $N, $Al, $V, $W, $Co, $Ti, $Pb, $B, $Ca, $Mg, $Ce, $Zr, $Ta, $Sn,
+        $conclusao, $comentarios, $sequencia, $procediment, $responsavel, $supervisor, $COD, $revisao, $versao, $ordem_servico, $estadoSql,
+        $analise_quimica, $prioridade1, $prioridade2, $prioridade3, $prioridade4, $edited_endereco, $procediment_,
+        $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4
+    );
+
+    if (!$stmt_insert->execute()) {
+        error_log("Erro ao inserir dados: " . $stmt_insert->error);
+    }
+    $stmt_insert->close();
 } else {
-    echo "Erro ao inserir dados: " . $conn->error;
+    error_log("Erro ao preparar a query de inserção: " . $conn->error);
 }
-$ronn = connectToDatabase('maquinas');
-$sql = "SELECT 
-            CODM,
-            versao_maquina,
-            maquina_de_ensaio_universal_analise_quimica,
-            modelo_maquina_de_ensaio,
-            certificado_de_calibracao_maquina_de_ensaio,
-            termohigrometro,
-            certificado_de_calibracao_termohigrometro
-        FROM analise_quimica
-        
-        ORDER BY CODM DESC
-        LIMIT 1";
 
+// --- Mirroring templat(quimica).php logic EXACTLY ---
+$maquina_de_ensaio_universal = '';
+$modelo_maquina_de_ensaio = '';
+$certificado_de_calibracao_maquina_de_ensaio = '';
+$termohigrometro = '';
+$certificado_de_calibracao_termohigrometro = '';
 
-$result = $ronn->query($sql);
-
-if ($result && $result->num_rows > 0) {
-    // Se encontrou, armazena os dados do registro
-    $row = $result->fetch_assoc();
-
-    $codm                                     = $row['CODM'];
-    $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_universal              = $row['maquina_de_ensaio_universal_analise_quimica'];
-    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $termohigrometro                          = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
+// Using the exact same query as the working template file
+$sql_maq_mirror = "SELECT CODM, versao_maquina, maquina_de_ensaio_universal_analise_quimica,
+                   modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio,
+                   termohigrometro, certificado_de_calibracao_termohigrometro
+            FROM analise_quimica
+            ORDER BY CODM DESC
+            LIMIT 1";
+$res_maq_mirror = $ronn->query($sql_maq_mirror);
+if ($res_maq_mirror && $res_maq_mirror->num_rows > 0) {
+    $r = $res_maq_mirror->fetch_assoc();
+    $maquina_de_ensaio_universal = (string) ($r['maquina_de_ensaio_universal_analise_quimica'] ?? '');
+    $modelo_maquina_de_ensaio    = (string) ($r['modelo_maquina_de_ensaio'] ?? '');
+    $certificado_de_calibracao_maquina_de_ensaio = (string) ($r['certificado_de_calibracao_maquina_de_ensaio'] ?? '');
+    $termohigrometro = (string) ($r['termohigrometro'] ?? '');
+    $certificado_de_calibracao_termohigrometro = (string) ($r['certificado_de_calibracao_termohigrometro'] ?? '');
 } else {
-    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_universal = $modelo_maquina_de_ensaio =
-    $certificado_de_calibracao_maquina_de_ensaio                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
-    $certificado_de_calibracao_termohigrometro = "";
-    echo "<p>Registro não encontrado.</p>";
+	error_log("Requinstida.php: A consulta ao banco de dados 'maquinas.analise_quimica' não retornou resultados.");
 }
-$cert1 = $modelo_maquina_de_ensaio;
-$cert2 =$certificado_de_calibracao_maquina_de_ensaio;
-$cert4 = $certificado_de_calibracao_termohigrometro;
 
-$text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$text3 ='   ' . $maquina_de_ensaio_universal . $cert1;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:       '. $cert2;
-$text6 ='Condições Ambientais';
-$text8 ='Temperatura          22°C';
-$text10 ='Umidade		50%';
-$text11 ='   ' . $termohigrometro;
-$text12 ='Certificado Calibração n°:       ' .$cert4;
-$traço = '-';
+// Preparação dos dados do equipamento para o PDF
+$equipamentos_pdf = [];
+if (empty($maquina_de_ensaio_universal)) {
+    $equipamentos_pdf[] = ['Nenhum equipamento encontrado no banco de dados.', ''];
+    $equipamentos_pdf[] = ['Por favor, verifique o cadastro de máquinas de Análise Química.', ''];
+} else {
+    $equipamentos_pdf = [
+        [$maquina_de_ensaio_universal, 'Temperatura: 22°C'],
+        ['Modelo: ' . $modelo_maquina_de_ensaio, 'Umidade: 50%'],
+        ['Certificado: ' . $certificado_de_calibracao_maquina_de_ensaio, ''],
+        [$termohigrometro, ''],
+        ['Certificado: ' . $certificado_de_calibracao_termohigrometro, ''],
+    ];
+}
+$pdf_data = [
+    'cliente' => $_SESSION['cliente'],
+    'endereco' => $edited_endereco,
+    'amostra' => $_SESSION['amostra'],
+    'material' => $_SESSION['material'],
+    'fornecedor' => $_SESSION['fornecedor'],
+    'num_relatorio' => $num_relatorio,
+    'revisao' => $revisao,
+    'data_entrada' => $_SESSION['data_entrada'],
+    'data_prevista' => $_SESSION['data_prevista'],
+    'tecnico_responsavel' => $tecnico_responsavel_pdf,
+    'supervisor' => $supervisor_pdf,
+    'elementos' => [
+        'C' => $C, 'Mn' => $Mn, 'P' => $P, 'S' => $S, 'Si' => $Si, 'Cr' => $Cr, 'Ni' => $Ni, 'Mo' => $Mo, 'Cu' => $Cu, 'N' => $N, 'Al' => $Al, 'V' => $V, 'W' => $W,
+        'Co' => $Co, 'Ti' => $Ti, 'Pb' => $Pb, 'B' => $B, 'Ca' => $Ca, 'Mg' => $Mg, 'Ce' => $Ce, 'Zr' => $Zr, 'Ta' => $Ta, 'Sn' => $Sn
+    ],
+    'spec' => [
+        'C_min' => $_SESSION['C_min'] ?? '-', 'C_max' => $_SESSION['C_max'] ?? '-', 'Mn_min' => $_SESSION['Mn_min'] ?? '-', 'Mn_max' => $_SESSION['Mn_max'] ?? '-', 'P_min' => $_SESSION['P_min'] ?? '-', 'P_max' => $_SESSION['P_max'] ?? '-',
+        'S_min' => $_SESSION['S_min'] ?? '-', 'S_max' => $_SESSION['S_max'] ?? '-', 'Si_min' => $_SESSION['Si_min'] ?? '-', 'Si_max' => $_SESSION['Si_max'] ?? '-', 'Cr_min' => $_SESSION['Cr_min'] ?? '-', 'Cr_max' => $_SESSION['Cr_max'] ?? '-',
+        'Ni_min' => $_SESSION['Ni_min'] ?? '-', 'Ni_max' => $_SESSION['Ni_max'] ?? '-', 'Mo_min' => $_SESSION['Mo_min'] ?? '-', 'Mo_max' => $_SESSION['Mo_max'] ?? '-', 'Cu_min' => $_SESSION['Cu_min'] ?? '-', 'Cu_max' => $_SESSION['Cu_max'] ?? '-',
+        'N_min' => $_SESSION['N_min'] ?? '-', 'N_max' => $_SESSION['N_max'] ?? '-', 'Al_min' => $_SESSION['Al_min'] ?? '-', 'Al_max' => $_SESSION['Al_max'] ?? '-', 'V_min' => $_SESSION['V_min'] ?? '-', 'V_max' => $_SESSION['V_max'] ?? '-',
+        'W_min' => $_SESSION['W_min'] ?? '-', 'W_max' => $_SESSION['W_max'] ?? '-', 'Co_min' => $_SESSION['Co_min'] ?? '-', 'Co_max' => $_SESSION['Co_max'] ?? '-', 'Ti_min' => $_SESSION['Ti_min'] ?? '-', 'Ti_max' => $_SESSION['Ti_max'] ?? '-',
+        'Pb_min' => $_SESSION['Pb_min'] ?? '-', 'Pb_max' => $_SESSION['Pb_max'] ?? '-', 'B_min' => $_SESSION['B_min'] ?? '-', 'B_max' => $_SESSION['B_max'] ?? '-', 'Ca_min' => $_SESSION['Ca_min'] ?? '-', 'Ca_max' => $_SESSION['Ca_max'] ?? '-',
+        'Mg_min' => $_SESSION['Mg_min'] ?? '-', 'Mg_max' => $_SESSION['Mg_max'] ?? '-', 'Ce_min' => $_SESSION['Ce_min'] ?? '-', 'Ce_max' => $_SESSION['Ce_max'] ?? '-', 'Zr_min' => $_SESSION['Zr_min'] ?? '-', 'Zr_max' => $_SESSION['Zr_max'] ?? '-',
+        'Ta_min' => $_SESSION['Ta_min'] ?? '-', 'Ta_max' => $_SESSION['Ta_max'] ?? '-', 'Sn_min' => $_SESSION['Sn_min'] ?? '-', 'Sn_max' => $_SESSION['Sn_max'] ?? '-'
+    ],
+    'conclusao' => $conclusao,
+    'comentarios' => $comentarios,
+    'procedimentos' => array_filter([$procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4]),
+    'equipamentos' => $equipamentos_pdf
+];
+
 $conn->close();
-function is_filled($value) {
-    return $value !== null && $value !== '' && $value !== '-';
-}
+$ronn->close();
+$dbCliente->close();
 ?>
-
-  <div id="header">
-    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
-
-    <h1>Gerar PDF</h1>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerando Relatório PDF</title>
+    <style>body { font-family: sans-serif; }</style>
+</head>
+<body>
+  <div id="header" style="display:none;">
+    <img src="../img/logo.png" alt="Logo" id="imagem_logo">
+    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode">
   </div>
-  <input type="file" id="imagem_usuario" onchange="converterImagem()">
-  <div id="apresentar-imagem"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
+  <h1>Gerar PDF</h1>
+  <p>Se o download não iniciar, verifique se o bloqueador de pop-ups está desativado.</p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
   <script>
-    function converterImagem(){
-function tratarValor(valor) {
-    return (valor === "-") ? valor : valor.toString();
-}
-        var ypagina =37;
-        var maxWidth = 200;
-        var receberArquivo = document.getElementById("imagem_usuario").files;
-        var carregarImagem = receberArquivo[0];
-        var lerArquivo = new FileReader();
-        lerArquivo.onloadend = function(arquivoCarregado){
-          var imagemBase64 = arquivoCarregado.target.result;
-          var novaImagem = document.createElement('img');
-          novaImagem.src = imagemBase64;
-          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-          var doc = new jsPDF(); 
-doc.setFontSize(10);  // Definindo o tamanho da fonte
-function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-    var parts = text.split(':'); // Divide o texto em duas partes
-    doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
-    doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getTextWidth(parts[0]); // Define a posição X para a segunda parte
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
-    for (var i = 0; i < textLines.length; i++) {
-        if (i > 0) {
-            ypagina +=4.5;
-            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
-        }
-        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
-    }
-    ypagina += 4.5; // Aumenta a posição y para a próxima linha
-}
-function addTextWithLineBreak1(text, x, y, maxWidth) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    for (var i = 0; i < textLines.length; i++) {
-        doc.text(textLines[i], x, ypagina);
-        ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
+    (function() {
+        var doc = new jsPDF();
+        var pdfData = <?php echo json_encode($pdf_data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE); ?>;
 
-    function addTextWithLineBreakAndStyle(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y +=4.5;
-            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
-        }
-        doc.text(textLines[i], secondPartX, y);
-        secondPartX = x; // Redefine x para a margem inicial após a primeira linha
-    }
-    ypagina += (4.5 * linesToAdd);
-}
-function addTextWithLineBreak(text, x, y, maxWidth) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    for (var i = 0; i < textLines.length; i++) {
-        doc.text(textLines[i], x, ypagina);
-        ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
-function addNTextWithLineBreak(text, x, y, maxWidth) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    for (var i = 0; i < textLines.length; i++) {
-        doc.text(textLines[i], x, ypagina);
-    }
-}
-function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/); // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garante que existam duas partes
-    }
+        // --- Funções Auxiliares ---
+        function addHeader() {
+            doc.addImage(document.getElementById('imagem_logo'), 'JPEG', 10, 10, 54, 18);
+            doc.addImage(document.getElementById('imagem_QRcode'), 'JPEG', 182, 9, 20, 20);
 
-    doc.setFontStyle('bold');
-    var title = parts[0] + ':'; 
-    doc.text(title, x, y);
+            doc.setFontSize(11);
+            doc.setTextColor(0, 0, 255);
+            doc.text('Laboratório de Análise e Ensaios de Materiais e Inspeções', 68, 13);
+            
+            doc.setFontSize(9);
+            doc.setTextColor(0, 0, 0);
+            doc.text('QualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br', 68, 17);
 
-    doc.setFontStyle('normal');
-    
-    // Calcula a largura do título em unidades de string e converte para posição real
-    var titleWidth = doc.getTextWidth(title)
-    
-    // Ajusta a posição da segunda parte do texto para seguir imediatamente após o título
-    var secondPartX = x + titleWidth + 2; 
-    var availableWidth = maxWidth - secondPartX; 
-
-    var textLines = doc.splitTextToSize(parts[1], availableWidth);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita as linhas a serem adicionadas
-
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i === 0) {
-            // Primeira linha continua na mesma linha do título
-            doc.text(textLines[i], secondPartX, y);
-        } else {
-            // Linhas seguintes começam na margem inicial
-            y += 4.5;
-            doc.text(textLines[i], x, y);
-        }
-    }
-
-    ypagina += (4.5 * linesToAdd); // Atualiza a posição da página corretamente
-}
-
-
-
-
-function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y += 4.5;
-            x = 10;
-        }
-        doc.text(textLines[i], secondPartX, y);
-    }
-    ypagina += (4.5 * linesToAdd);
-}
-
-function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        doc.text(textLines[i], x, ypagina);
-        ypagina += 4.5;
-    }}
-var marginTop = 2;
-var yStart = ypagina; // Salva a posição y inicial
-// Primeiro cabeçalho diferente.
-addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço: ' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
-doc.setFontStyle('bold');
-addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 1);
-doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 2);
-addTextWithLineBreakAndStyleLimited('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Fornecedor: ' + <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 2);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s):'+'   Análise Química', 10, ypagina, maxWidth, 3);
-
-if (ypagina < 76) {
-    ypagina = 76;
-}
-doc.setFontSize(12); 
-doc.setFontStyle('bold');
-ypagina +=5;
-addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
-doc.setFontSize(9);
-
-ytabela = 130;
-
-doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 10, 'F');
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-yTcima = ypagina;
-ypagina -= 2;
-ypagina += 6;
- 
-addTextWithLineBreak('Composição (% peso)', 88, ypagina, maxWidth);
-ypagina -= 1;
-y +=1.5;
-var x = 40;
-drawCenteredText(doc,'C ',  x + 15,     ypagina, maxWidth);  
-drawCenteredText(doc,'Mn',  x + 26.5,  ypagina, maxWidth);
-drawCenteredText(doc,'P ',  x + 38,   ypagina, maxWidth);
-drawCenteredText(doc,'S ',  x + 49.5,  ypagina, maxWidth);
-drawCenteredText(doc,'Si',  x + 61,  ypagina, maxWidth);
-drawCenteredText(doc,'Cr',  x + 72.5,   ypagina, maxWidth);
-drawCenteredText(doc,'Ni',  x + 84,  ypagina, maxWidth);
-drawCenteredText(doc,'Mo',  x + 95.5,  ypagina, maxWidth);
-drawCenteredText(doc,'Cu',  x + 107,  ypagina, maxWidth);
-drawCenteredText(doc,'N ',  x + 118.5, ypagina, maxWidth);
-drawCenteredText(doc,'Al',  x + 130, ypagina, maxWidth);
-drawCenteredText(doc,'V ',  x + 141.5,    ypagina, maxWidth);
-drawCenteredText(doc,'W ',  x + 153,    ypagina, maxWidth);
-ypagina += 3;
-
-doc.line(9, ypagina, 200, ypagina); // Linha meio cima
-ypagina += 10;
-
-addTextWithLineBreak('Especificado ', 14, ypagina, maxWidth);
-doc.setFontStyle('normal');
-ypagina -= 2;
-
-var y = ypagina-9;
-
-doc.setFontSize(9);
-function tratarValor(valor) {
-    return (valor === "-") ? valor : valor.toString();
-}
-function drawCenteredText(doc, text, xCenter, y) {
-    const textWidth = doc.getTextWidth(text);
-    const startX = xCenter - (textWidth / 2);
-    doc.text(text, startX, y);
-}
-
-doc.setFontStyle('bold');
-doc.text("Mínimo", 38, y+2);
-doc.setFontStyle('normal');
-
-
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['C_min'] )); ?>, x + 15,    y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Mn_min'])); ?>, x + 26.5, y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['P_min'] )); ?>, x + 38,  y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['S_min'] )); ?>, x + 49.5, y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Si_min'])); ?>, x + 61, y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Cr_min'])); ?>, x + 72.5,  y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ni_min'])); ?>, x + 84, y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Mo_min'])); ?>, x + 95.5, y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Cu_min'])); ?>, x + 107, y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['N_min'] )); ?>, x + 118.5,y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Al_min'])); ?>, x + 130,y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['V_min'] )); ?>, x + 141.5,   y + 2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['W_min'] )); ?>, x + 153,   y + 2);
-
-// Adiciona os valores máximos
-y += 10; // Ajusta a posição vertical para a próxima linha
-doc.setFontStyle('bold');
-doc.text("Máximo", 38, y);
-doc.setFontStyle('normal');
-
-
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['C_max'] )); ?>, x + 15,    y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Mn_max'])); ?>, x + 26.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['P_max'] )); ?>, x + 38,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['S_max'] )); ?>, x + 49.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Si_max'])); ?>, x + 61, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Cr_max'])); ?>, x + 72.5,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ni_max'])); ?>, x + 84, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Mo_max'])); ?>, x + 95.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Cu_max'])); ?>, x + 107, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['N_max'] )); ?>, x + 118.5,   y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Al_max'])); ?>, x + 130, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['V_max'] )); ?>, x + 141.5,   y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['W_max'] )); ?>, x + 153,   y);
- yLinha = y+4;
-doc.line(9, yLinha, 200, yLinha); // Linha inferior
-y += 9 ; // Ajusta a posição vertical para a próxima linha
-doc.setFontStyle('bold');
-doc.text("Obtido", 22, y);
-
-
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($C )); ?>, x + 15,     y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Mn)); ?>, x + 26.5,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($P )); ?>, x + 38,   y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($S )); ?>, x + 49.5,  y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Si)); ?>, x + 61,     y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Cr)); ?>, x + 72.5,   y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Ni)); ?>, x + 84,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Mo)); ?>, x + 95.5,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Cu)); ?>, x + 107,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($N )); ?>, x + 118.5,    y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Al)); ?>, x + 130,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($V )); ?>, x + 141.5,    y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($W )); ?>, x + 153,    y);
-
-
-yTbaixo = y+2;
-
-doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-
-ypagina += 15;
-doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 10, 'F');
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-yTcima = ypagina;
-ypagina -= 2;
-ypagina += 6;
-addTextWithLineBreak('Composição (% peso)', 88, ypagina, maxWidth);
-ypagina -= 1;
-drawCenteredText(doc,'Co',  x + 15,     ypagina, maxWidth);  
-drawCenteredText(doc,'Ti',  x + 26.5,  ypagina, maxWidth);
-drawCenteredText(doc,'Pb',  x + 38,   ypagina, maxWidth);
-drawCenteredText(doc,'B ',  x + 49.5,  ypagina, maxWidth);
-drawCenteredText(doc,'Ca',  x + 61,  ypagina, maxWidth);
-drawCenteredText(doc,'Mg',  x + 72.5,   ypagina, maxWidth);
-drawCenteredText(doc,'Ce',  x + 84,  ypagina, maxWidth);
-drawCenteredText(doc,'Zr',  x + 95.5,  ypagina, maxWidth);
-drawCenteredText(doc,'Ta',  x + 107,  ypagina, maxWidth);
-drawCenteredText(doc,'Sn',  x + 118.5, ypagina, maxWidth);
-ypagina += 2.85;
-doc.line(9, ypagina, 200, ypagina); // Linha meio cima
-ypagina += 10;
-addTextWithLineBreak('Especificado ', 14, ypagina, maxWidth);
-doc.setFontStyle('normal');
-ypagina -= 2;
-var x = 40;
-var y = ypagina-9;
-doc.setFontSize(9);
-function tratarValor(valor) {
-    return (valor === "-") ? valor : valor.toString();
-}
-// Adiciona os valores mínimos
-doc.setFontStyle('bold');
-doc.text("Mínimo", 38, y+2);
-doc.setFontStyle('normal');
-
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Co_min'])); ?>, x + 15,     y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ti_min'])); ?>, x + 26.5,  y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Pb_min'])); ?>, x + 38,   y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['B_min'] )); ?>, x + 49.5,  y+2); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ca_min'])); ?>, x + 61,  y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Mg_min'])); ?>, x + 72.5,   y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ce_min'])); ?>, x + 84,  y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Zr_min'])); ?>, x + 95.5,  y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ta_min'])); ?>, x + 107,  y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Sn_min'])); ?>, x + 118.5, y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço )); ?>, x + 130,  y+2);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço )); ?>, x + 141.1,    y+2); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço )); ?>, x + 153,    y+2); 
-
-
-// Adiciona os valores máximos
-y += 10; // Ajusta a posição vertical para a próxima linha
-doc.setFontStyle('bold');
-doc.text("Máximo", 38, y);
-doc.setFontStyle('normal');
-
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Co_max'])); ?>, x + 15,    y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ti_max'])); ?>, x + 26.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Pb_max'])); ?>, x + 38,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['B_max'] )); ?>, x + 49.5, y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ca_max'])); ?>, x + 61, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Mg_max'])); ?>, x + 72.5,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ce_max'])); ?>, x + 84, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Zr_max'])); ?>, x + 95.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Ta_max'])); ?>, x + 107, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($_SESSION['Sn_max'])); ?>, x + 118.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço )); ?>, x + 130,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço )); ?>, x + 141.5,    y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço )); ?>, x + 153,    y);
- yLinha = y+4;
-doc.line(9, yLinha, 200, yLinha); // Linha inferior
-y += 9 ; // Ajusta a posição vertical para a próxima linha
-doc.setFontStyle('bold');
-doc.text("Obtido", 22, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Co ));   ?>, x + 15,     y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Ti));    ?>, x + 26.5,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Pb));    ?>, x + 38,   y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($B ));    ?>, x + 49.5,  y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Ca));    ?>, x + 61,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Mg));    ?>, x + 72.5,   y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Ce));    ?>, x + 84,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Zr));    ?>, x + 95.5,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Ta));    ?>, x + 107,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($Sn));    ?>, x + 118.5, y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 130,  y);
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 141.5,    y); 
-drawCenteredText(doc, <?php echo json_encode(htmlspecialchars($traço)); ?>, x + 153,    y);
-
-yTbaixo = y+2;
-doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-ypagina = yTbaixo+7;
-
-if(ypagina<140){
-    ypagina = 140;
-}
-ypagina += 4;
-doc.setFontSize(12); 
-doc.setFontStyle('bold');
-var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
-doc.text(conclu,70, ypagina);
-doc.setFontSize(9);
-ypagina += 6;
-doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 4;
-addTextWithLineBreakAndStyleLimited('Conclusão: <?php   echo $conclusao ?>',  9,ypagina, maxWidth, 3);
-addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 3);
-if(ypagina+6 < 179){
-    ypagina = 179;
-}
-const tamanhoQuadradinho = 1;
-ypagina +=6
-doc.setFontSize(10);
-doc.setFontStyle('bold');
-doc.setFontStyle('bold');
-addNTextWithLineBreak('<?php echo $text1  ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text2  ?>',118,ypagina, maxWidth);
-doc.setFontSize(9);
-doc.setFontStyle('normal');
-addNTextWithLineBreak('<?php echo $text3  ?>',9,  ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text4  ?>',118,ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text5  ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text6  ?>',118,ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2,  tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text11 ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8  ?>',118,ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text10 ?>',118,ypagina, maxWidth);
-
-
-//-----------------
-if(ypagina+6<220){
-    ypagina=220;
-}
-ypagina +=3;
-doc.setFontSize(9);
-doc.setFontStyle('bold');
-addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
-doc.setFontStyle('normal');
-<?php if (!empty($procediment_)): ?>
-        addTextWithLineBreak1('<?php echo $procediment_; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_1)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_1; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_2)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_2; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_3)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_3; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_4)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-
-if(ypagina <272){
-    ypagina = 272;
-}
-ypagina +=1;
-// doc.line(9, ypagina-15, 200, ypagina-15);
-doc.setFillColor(192, 192, 192); // Cinza
-ypagina -=4;
-doc.rect(9,ypagina , 191, 5, 'F'); 
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina +=4;
-doc.setFontSize(10);
-doc.setFontStyle('bold');
-
-if (ypagina >= 272){
-    doc.line(9, ypagina-5, 200, ypagina-5);
-}else{
-doc.line(9, ypagina-10, 200, ypagina-10);
-}
-addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
-addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
-addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
-doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
-doc.setFontSize(9);
-doc.setFontStyle('normal');
-var hoje = new Date();
-var dia = hoje.getDate();
-var mes = hoje.getMonth() + 1; // Adiciona 1 porque os meses são indexados de 0 a 11
-var ano = hoje.getFullYear();
-var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + mes + '/' + ano;
-ypagina +=6;
-console.log(dataFormatada); // Por exemplo, "18/04/2024"
-doc.text(dataFormatada,67,ypagina+3);
-var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
-var dataReFormatada = dataRe.split('-').reverse().join('/');
-doc.text(dataReFormatada, 20, ypagina+3);
-var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
-doc.text(tecnicos,110, ypagina);
-var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009411'	;
-doc.text(assinatura,150, ypagina);	
-doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
-doc.setFontSize(8);
-ypagina +=12;
-addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
-addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-doc.setFontSize(10);  // Definindo o tamanho da fonte
-          doc.setFontStyle('bold');
-          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
-          doc.setFontStyle('bold');
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          doc.setFillColor(192, 192, 192); // Cinza
-          doc.rect(68, 25, 108, 5, 'F');
-          doc.text(rela, 68, 25);
-          doc.setFontSize(11); 
-          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
-          doc.setTextColor(0, 0, 255); // Vermelho
-          doc.text(cabecalhoTexto, 68, 13);
-                  // Adicionar imagens  
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          doc.setFontStyle('normal');
-          var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
-
-          doc.setTextColor(0, 0, 0); 
-          doc.text(retocabeçalho, 68, 13);
-          var imagem_logo = document.getElementById('imagem_logo');
-          var imagem_QRcode = document.getElementById('imagem_QRcode');
-          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
-          doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
-          // É aqui que finaliza o arquivo 
-          var num_relatorio = '<?php echo $num_relatorio; ?>';
-          doc.save(num_relatorio + '.pdf');
+            doc.setFillColor(192, 192, 192);
+            doc.rect(68, 25, 108, 5, 'F');
+            doc.setFontStyle('bold');
+            doc.text(`Relatório de Análise(s)/Ensaio(s) n°. : ${pdfData.num_relatorio}`, 70, 28.5);
         }
 
-        lerArquivo.readAsDataURL(carregarImagem);  
-       }
-    
+        function addFooter(revisao) {
+            doc.setFontSize(6);
+            doc.text('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.', 22, 290);
+            doc.text(`Formulário n° QS-LAB-002 Rev.: 0${revisao};`, 150, 290);
+        }
+
+        function drawSignatory(text, x, y) {
+            if (!text) return;
+            const lines = text.split('\n');
+            let currentY = y;
+            const baseFontSize = 8; // FIX: Font size reduced
+            const smallFontSize = 7; // FIX: Font size reduced
+            const lineHeight = 3.5;
+
+            doc.setFontSize(baseFontSize);
+            lines.forEach(line => {
+                if (line.startsWith('CREA')) {
+                    doc.setFontSize(smallFontSize);
+                } else {
+                    doc.setFontSize(baseFontSize);
+                }
+                doc.text(line, x, currentY, { align: 'center' });
+                currentY += lineHeight;
+            });
+        }
+        
+        function drawCenteredText(text, x, y) {
+            const textWidth = doc.getTextWidth(text);
+            doc.text(text, x - (textWidth / 2), y);
+        }
+        function drawDocumentFooter() {
+            y += 2;
+            doc.line(9, y, 201, y);
+            y = 265;
+            doc.setFillColor(192, 192, 192);
+            doc.rect(9, y, 192, 5, 'F');
+            doc.line(9, y, 201, y);
+            y += 3.5;
+            doc.setFontSize(10);
+            doc.setFontStyle('bold');
+            doc.text('Data de Recepção', 25, y);
+            doc.text('Data de Conclusão', 75, y);
+            doc.text('Responsáveis Técnicos', 145, y, {align: 'center'});
+            y += 2;
+            doc.line(9, y, 201, y);
+            y += 4;
+            
+            doc.setFontSize(9);
+            doc.setFontStyle('bold');
+            const dataEnt = pdfData.data_entrada ? new Date(pdfData.data_entrada + 'T00:00:00').toLocaleDateString('pt-BR') : '-';
+            const dataConc = pdfData.data_prevista ? new Date(pdfData.data_prevista + 'T00:00:00').toLocaleDateString('pt-BR') : '-'; // FIX: data_provista -> data_prevista
+            doc.text(dataEnt, 30, y+3);
+            doc.text(dataConc, 80, y+3);
+            doc.setFontStyle('normal');
+            drawSignatory(pdfData.tecnico_responsavel, 132, y); // FIX: Adjusted X and Y
+            drawSignatory(pdfData.supervisor, 182, y); // FIX: Adjusted X and Y
+            
+            y += 8;
+            doc.line(9, y, 201, y);
+            y += 10;
+            addFooter(pdfData.revisao);
+        }
+
+        // --- Geração do PDF ---
+        addHeader();
+        doc.setFontStyle('normal');
+        doc.setFontSize(9);
+
+        const drawField = (y, label, value, indent = 0) => {
+            const x = 10 + indent;
+            const valueX = x + doc.getTextWidth(label) + 2;
+            const maxWidth = 200 - valueX;
+            const lines = doc.splitTextToSize(String(value || '-'), maxWidth);
+            
+            doc.setFontStyle('bold');
+            doc.text(label, x, y);
+            doc.setFontStyle('normal');
+            doc.text(lines, valueX, y);
+            
+            return y + lines.length * 4.5;
+        };
+
+        let y = 37;
+        y = drawField(y, 'Solicitante: ', pdfData.cliente);
+        y = drawField(y, 'Endereço: ', pdfData.endereco);
+        doc.setFontStyle('bold');
+        doc.text('Identificação Fornecida Pelo Solicitante', 10, y);
+        y += 4.5;
+        
+        doc.setFontStyle('normal');
+        y = drawField(y, 'Amostra: ', pdfData.amostra);
+        y = drawField(y, 'Material: ', pdfData.material);
+        y = drawField(y, 'Fornecedor: ', pdfData.fornecedor);
+        y = drawField(y, 'Ensaio(s) / Análise(s) Solicitado(s): ', 'Análise Química');
+
+        y = Math.max(y, 76) + 5;
+
+        doc.setFontSize(12);
+        doc.setFontStyle('bold');
+        doc.text('RESULTADOS OBTIDOS', 105, y, { align: 'center' });
+        y += 5;
+
+        const drawTable = (elementos, startY) => {
+            let tableY = startY;
+            doc.setFontSize(9);
+            doc.setDrawColor(0);
+
+            doc.line(9, tableY, 201, tableY); // Top line
+
+            doc.setFillColor(192, 192, 192);
+            doc.rect(9, tableY, 192, 10, 'F'); // Gray box for both header lines
+            tableY += 4.5;
+
+            doc.setFontStyle('bold');
+            drawCenteredText('Composição (% peso)', 105, tableY);
+            tableY += 4;
+            doc.setFontStyle('normal');
+            
+            let xPos = 55;
+            elementos.forEach(el => {
+                drawCenteredText(el, xPos, tableY);
+                xPos += 11.5;
+            });
+            
+            tableY += 1.5;
+            doc.line(9, tableY, 201, tableY); // Line between header and data
+            tableY += 5.5;
+
+            doc.setFontStyle('bold');
+            doc.text('Especificado', 12, tableY + 3);
+            doc.setFontStyle('normal');
+            doc.text('Mínimo', 32, tableY);
+            doc.text('Máximo', 32, tableY + 5);
+            doc.text('Obtido', 32, tableY + 10);
+            
+            xPos = 55;
+            elementos.forEach(el => {
+                drawCenteredText(String(pdfData.spec[`${el}_min`] || '-'), xPos, tableY);
+                drawCenteredText(String(pdfData.spec[`${el}_max`] || '-'), xPos, tableY + 5);
+                drawCenteredText(String(pdfData.elementos[el] || '-'), xPos, tableY + 10);
+                xPos += 11.5;
+            });
+            
+            tableY += 13;
+            doc.line(9, tableY, 201, tableY); // Bottom line for data block
+
+            return tableY + 2;
+        };
+
+        const elementos1 = ['C','Mn','P','S','Si','Cr','Ni','Mo','Cu','N','Al','V','W'];
+        const elementos2 = ['Co','Ti','Pb','B','Ca','Mg','Ce','Zr','Ta','Sn'];
+        
+        y = drawTable(elementos1, y);
+        y = drawTable(elementos2, y);
+
+        y = Math.max(y, 140) + 4;
+        
+        doc.setFontSize(12);
+        doc.setFontStyle('bold');
+        doc.text('CONCLUSÃO / OBSERVAÇÃO', 105, y, { align: 'center' });
+        y += 6;
+        doc.line(9, y, 201, y);
+        y += 4.5;
+        doc.setFontSize(9);
+        y = drawField(y, 'Conclusão: ', pdfData.conclusao);
+        y = drawField(y, 'Comentários: ', pdfData.comentarios);
+
+        y = Math.max(y, 179) + 6;
+
+        doc.setFontSize(10);
+        doc.setFontStyle('bold');
+        doc.text('Equipamentos e Condições', 10, y);
+        doc.text('Condições ambientais dos ensaios:', 118, y);
+        y += 4;
+
+        let yEquip = y;
+        doc.setFontSize(9);
+        doc.setFontStyle('normal');
+        pdfData.equipamentos.forEach(line => {
+            if (line[0]) doc.text('- ' + line[0], 12, yEquip); // Replaced bullet with hyphen
+            if (line[1]) doc.text(line[1], 118, yEquip);
+            yEquip += 4;
+        });
+        
+        y = Math.max(y, yEquip, 220) + 3;
+
+        doc.setFontSize(9);
+        doc.setFontStyle('bold');
+        doc.text('Procedimentos / Métodos / Normas de referência:', 9, y);
+        y += 4.5;
+        doc.setFontStyle('normal');
+        pdfData.procedimentos.forEach(proc => {
+            const lines = doc.splitTextToSize(proc, 192);
+            doc.text(lines, 9, y);
+            y += lines.length * 4.5;
+        });
+        drawDocumentFooter();
+
+        doc.save(pdfData.num_relatorio + '.pdf');
+        
+        // Redireciona para a página anterior após um pequeno atraso
+        // setTimeout(() => window.history.back(), 1000);
+    })();
   </script>
 </body>
-
-</html> 
+</html>

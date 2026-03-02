@@ -18,7 +18,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
     $dbCadastro   = connectToDatabase("cadastro");
-    $dbRelatorios = connectToDatabase("relatorios");
+    $dbRelatorios = connectToDatabase("relatorio");
     $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
@@ -284,8 +284,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 <header class="cabecalho">
   <nav class="cabecalho__menu container">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>

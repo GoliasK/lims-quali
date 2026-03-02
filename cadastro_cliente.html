@@ -171,16 +171,17 @@ color: rgb(0, 0, 0);
 }
 
 
-</style>
+</style>  
 </head>
     <body class="apresentacao">
   <header class="cabecalho">
             <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-                <a class="cabecalho__menu__link" href="editar_cliente.html">Editar Cliente</a>
-                <a class="cabecalho__menu__link" href="banco_de_clientes.html"> Banco dos Cliente</a>                
-                <a class="cabecalho__menu__link" href="relatorio.html"> Relatórios</a>
+                <a class="cabecalho__menu__link" href="/index.html">Home</a>
+                <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+        <a class="cabecalho__menu__link" href="/banco_de_clientes.html">Banco dos Clientes</a> 
+                <a class="cabecalho__menu__link" href="/editar_cliente.html"> Editar Cliente</a>
+                    
+                <a class="cabecalho__menu__link" href="/selecionaros.html"> Relatórios</a>
             </nav>
   </header>
 
@@ -208,5 +209,25 @@ color: rgb(0, 0, 0);
       <button class="bts" type="submit" name="submit">Cadastrar</button>
     </div>
   </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+
+        if (status === 'success') {
+            alert('Cliente cadastrado com sucesso!');
+        } else if (status === 'error') {
+            alert('Ocorreu um erro ao cadastrar o cliente. Verifique os dados e tente novamente.');
+        }
+
+        // Limpar os parâmetros da URL para evitar que o alerta seja exibido novamente ao recarregar
+        if (window.history.replaceState) {
+            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            window.history.replaceState({path: cleanUrl}, '', cleanUrl);
+        }
+    });
+  </script>
+
 </body>
 </html>

@@ -11,221 +11,162 @@ apenas eu e o Murrei( minha esquisofrenia), agora apenas o Murrei! -->
         <link rel="stylesheet" href="././css/stylec.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+        h1.titulo {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #343a40;
+        }
         table {
             width: 100%;
-            border-collapse: separate;
-            color: #000000;
+            border-collapse: collapse;
+            color: #212529;
         }
         td, th {
-            text-align: center;
-            padding: 8px;
-            border-bottom: 1px solid #d0d1d4;
-            color: #000000;
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
         }
         th {
-            background-color: #d0d1d4;
-            font-size: 20px;
-            height: 50px;
-
-            font-weight: bold;
-            color: #000000;
-        }
-        tr:nth-child(even) {
-            background-color: #d0d1d4;
-        }
-        tr:hover {
-            background-color: #d0d1d4;
-        }
-        .cabecalho {
-            position: sticky;
-            top: 0;
-            background-color: white; /* Fundo branco para não ficar transparente */
-            z-index: 1000; /* Para manter-se acima dos outros elementos */
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Opcional: um sombreamento suave */
-            width: 153%;
-            
-        }
-        .titulo {
-width: 155%;
-        }
-        .apresentacao {
-            color: rgb(0, 0, 0);
-            background-color: #d0d1d4;
-        }
-        h1 {
-            position: sticky;
-            top: 60px;
-            background-color: white;
-            z-index: 900;
-            padding: 10px 0;
+            background-color: #e9ecef;
+            font-weight: 600;
         }
         .barra-pesquisa-minimalista {
-            position: fixed;
-            top: 70px;
-            right: 20px;
-            z-index: 1000;
             display: flex;
             align-items: center;
-            background-color: #9597bb;
-            border: 1px solid #555fa8;
+            background-color: #fff;
+            border: 1px solid #ced4da;
             border-radius: 8px;
-            padding: 6px 10px;
-            width: 240px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            padding: 6px 12px;
+            width: 300px;
+            margin-bottom: 20px;
         }
         .barra-pesquisa-minimalista input {
             background: transparent;
             border: none;
             outline: none;
-            color: #d0d1d4;
-            font-size: 14px;
             flex-grow: 1;
-            padding-left: 8px;
         }
-
-        .barra-pesquisa-minimalista input::placeholder {
-            color: #9597bb;
+        .pagination {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
         }
-
-        .barra-pesquisa-minimalista .icone-lupa {
-            color: #9597bb;
-            font-size: 16px;
+        .pagination a {
+            color: #007bff;
+            padding: 8px 16px;
+            text-decoration: none;
+            transition: background-color .3s;
+            border: 1px solid #dee2e6;
+            margin: 0 4px;
+            border-radius: 4px;
         }
-        thead th {
-            position: sticky;
-            top: 115px; /* valor ajustado conforme seu layout fixo acima */
-            color: #fff;
-            z-index: 500;
-            width: 200%;  
-            color: #000000;  
+        .pagination a.active {
+            background-color: #007bff;
+            color: white;
+            border: 1px solid #007bff;
         }
-        thead h1 {
-            position: fixed;
-            top: 75px; /* valor ajustado conforme seu layout fixo acima */
-            background-color: #9597bb; /* Fundo visível */
-            color: #fff;
-            z-index: 500;
-            width: 200%;      
+        .pagination a:hover:not(.active) {background-color: #e9ecef;}
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
         }
-.dropdown-sugestoes {
-  position: absolute;
-  background: #fff;
-  border: 1px solid #d0d1d4;
-  border-radius: 6px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-  width: 220px; /* mesmo tamanho do input */
-  max-height: 200px;
-  overflow-y: auto;
-  z-index: 2000;
-  display: none; /* só mostra quando tiver sugestões */
-}
-
-.dropdown-sugestoes div {
-  padding: 8px 12px;
-  cursor: pointer;
-  color: #333;
-}
-
-.dropdown-sugestoes div:hover {
-  background-color: #f0f0f0;
-}
-
-/* Campo de pesquisa */
-.search-input {
-    width: 100%;
-    padding: 8px 12px;
-    font-size: 1rem;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    background-color: #fff;
-    color: #000;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.search-input:focus {
-    border-color: #007BFF;
-    box-shadow: 0 0 4px rgba(0, 123, 255, 0.4);
-}
-
-/* Lista de resultados */
-.dropdown-list {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    border-top: none;
-    border-radius: 0 0 6px 6px;
-    max-height: 200px;
-    overflow-y: auto;
-    z-index: 999;
-    box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
-}
-
-/* Cada item do dropdown */
-.dropdown-item {
-    padding: 8px 12px;
-    cursor: pointer;
-    font-size: 0.95rem;
-    transition: background-color 0.15s;
-}
-
-.dropdown-item:hover {
-    background-color: #f1f1f1;
-}
-
 </style>
 </head>
-    <body class="apresentacao">
+<body class="apresentacao">
     <header class="cabecalho">
         <nav class="cabecalho__menu">
-            <a class="cabecalho__menu__link" href="index.html">Home</a>
-            <a class="cabecalho__menu__link" href="cadastro.html" >Cadastro Cliente</a>
-            <a class="cabecalho__menu__link" href="banco_de_clientes.html"> Banco dos Cliente</a>
-            <a class="cabecalho__menu__link" href="editar_cliente.html"> Editar Cliente</a>
-            <a class="cabecalho__menu__link" href="selecionaros.html" class ="btn">Relatórios</a>
+            <a class="cabecalho__menu__link" href="/index.html">Home</a>
+            <a class="cabecalho__menu__link" href="/cadastro.php" >Cadastro Cliente</a>
+                <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
+            <a class="cabecalho__menu__link" href="/editar_cliente.html"> Editar Cliente</a>
+            <a class="cabecalho__menu__link" href="/selecionaros.html" class ="btn">Relatórios</a>
         </nav>
-</header>
-    <div id="registros"></div>
+    </header>
 
-    <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
+    <div class="container">
+        <h1 class="titulo">Banco de Clientes</h1>
+
+        <form class="barra-pesquisa-minimalista" method="GET">
+            <input type="text" name="search" placeholder="Buscar por COD do cliente...">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <div class="table-wrapper">
+            <div id="clientes-lista"></div>
+        </div>
+        <div id="paginacao"></div>
+    </div>
+
     <script>
-  const inputFiltro = document.getElementById('filtro');
-const dropdown = document.getElementById('dropdown-sugestoes');
+        function carregarClientes(searchTerm = '', page = 1) {
+            let url = `actions/banco_de_clientes.php?page=${page}`;
+            if (searchTerm) {
+                url += `&search=${encodeURIComponent(searchTerm)}`;
+            }
 
-inputFiltro.addEventListener('keyup', function () {
-    const valor = this.value.toUpperCase();
-    const linhas = document.querySelectorAll('#tabela tr:not(:first-child)');
-    let sugestoes = [];
-
-    linhas.forEach(function (linha) {
-        const texto = linha.textContent.toUpperCase();
-        if (valor && texto.includes(valor)) {
-            sugestoes.push(linha.cells[0].textContent); // Exemplo: pegar COD_CLIENTE
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('clientes-lista').innerHTML = data.table;
+                    document.getElementById('paginacao').innerHTML = data.pagination;
+                })
+                .catch(error => console.error('Erro ao carregar clientes:', error));
         }
-    });
 
-    // Atualiza dropdown
-    dropdown.innerHTML = '';
-    if (sugestoes.length > 0) {
-        sugestoes.forEach(sugestao => {
-            const item = document.createElement('div');
-            item.textContent = sugestao;
-            item.onclick = function () {
-                inputFiltro.value = sugestao;
-                dropdown.style.display = 'none';
-            };
-            dropdown.appendChild(item);
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get('status');
+            if (status === 'success') {
+                alert('Cliente editado com sucesso!');
+            } else if (status === 'error') {
+                alert('Ocorreu um erro ao editar o cliente.');
+            }
+
+            const searchTerm = urlParams.get('search') || '';
+            const page = parseInt(urlParams.get('page')) || 1;
+
+            document.querySelector('input[name="search"]').value = searchTerm;
+
+            carregarClientes(searchTerm, page);
+
+            document.getElementById('paginacao').addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    e.preventDefault();
+                    const url = new URL(e.target.href);
+                    const newPage = url.searchParams.get('page');
+                    const currentSearchTerm = document.querySelector('input[name="search"]').value;
+                    
+                    const newUrl = `${window.location.pathname}?search=${encodeURIComponent(currentSearchTerm)}&page=${newPage}`;
+                    window.history.pushState({path: newUrl}, '', newUrl);
+
+                    carregarClientes(currentSearchTerm, newPage);
+                }
+            });
+
+            const searchForm = document.querySelector('form.barra-pesquisa-minimalista');
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const newSearchTerm = document.querySelector('input[name="search"]').value;
+                const newUrl = `${window.location.pathname}?search=${encodeURIComponent(newSearchTerm)}&page=1`;
+                window.history.pushState({path: newUrl}, '', newUrl);
+                carregarClientes(newSearchTerm, 1);
+            });
         });
-        dropdown.style.display = 'block';
-    } else {
-        dropdown.style.display = 'none';
-    }
-});
-
-</script>
+    </script>
 
 </body>
 </html>

@@ -2,218 +2,146 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banco de Dados de Metais</title>
-        <link rel='stylesheet' href='style.css'>
-        <link rel="stylesheet" href="././css/stylec.css">
-        <style>
-            body {
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-                background-color: #f8f9fa;
-                color: #212529;
-            }
-
-            .container {
-                max-width: 1200px;
-                margin: 20px auto;
-                padding: 20px;
-                background-color: #fff;
-                border-radius: 8px;
-                box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            }
-
-            h1.titulo {
-                text-align: center;
-                margin-bottom: 20px;
-                color: #343a40;
-            }
-
-            table {
-                width: 100%;
-                border-collapse: collapse;
-                color: #212529;
-            }
-            td, th {
-                text-align: left;
-                padding: 15px;
-                border-bottom: 1px solid #dee2e6;
-            }
-            th {
-                background-color: #e9ecef;
-                font-weight: 600;
-            }
-            tr:nth-child(even) {
-                background-color: #f8f9fa;
-            }
-            tr:hover {
-                background-color: #e9ecef;
-            }
-            .cabecalho {
-                width: 100%;
-                max-width: 100%;
-                display: flex;
-                justify-content: space-around;
-                align-items: center;
-                position: sticky;
-                top: 0;
-                background-color: white;
-                z-index: 1000;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            }
-            .apresentacao {
-                background-color: #f8f9fa;
-            }
-
-            .barra-pesquisa-container {
-                position: relative;
-                display: flex;
-                justify-content: flex-end;
-                margin-bottom: 20px;
-            }
-
-            .barra-pesquisa-minimalista {
-                display: flex;
-                align-items: center;
-                background-color: #fff;
-                border: 1px solid #ced4da;
-                border-radius: 8px;
-                padding: 6px 12px;
-                width: 300px;
-            }
-
-            .barra-pesquisa-minimalista input {
-                background: transparent;
-                border: none;
-                outline: none;
-                color: #495057;
-                font-size: 16px;
-                flex-grow: 1;
-                padding-left: 8px;
-            }
-
-            .barra-pesquisa-minimalista input::placeholder {
-                color: #6c757d;
-            }
-
-            .barra-pesquisa-minimalista .icone-lupa {
-                color: #6c757d;
-                font-size: 16px;
-            }
-
-            .suggestions-dropdown {
-                position: absolute;
-                top: 100%;
-                right: 0;
-                width: 300px;
-                background-color: #fff;
-                border: 1px solid #ced4da;
-                border-top: none;
-                border-radius: 0 0 8px 8px;
-                box-shadow: 0 8px 8px rgba(0,0,0,0.1);
-                z-index: 999;
-                display: none;
-            }
-
-            .suggestion-item {
-                padding: 12px;
-                cursor: pointer;
-            }
-
-            .suggestion-item:hover {
-                background-color: #f8f9fa;
-            }
-
-            .pagination {
-                display: flex;
-                justify-content: center;
-                padding: 20px 0;
-            }
-
-            .pagination a {
-                color: #007bff;
-                padding: 8px 16px;
-                text-decoration: none;
-                transition: background-color .3s;
-                border: 1px solid #dee2e6;
-                margin: 0 4px;
-                border-radius: 4px;
-            }
-
-            .pagination a.active {
-                background-color: #007bff;
-                color: white;
-                border: 1px solid #007bff;
-            }
-
-            .pagination a:hover:not(.active) {background-color: #e9ecef;}
-  
-        </style>
+    <title>Banco de Metais</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link para seu CSS principal -->
+    <style>
+        /* Estilos básicos para a página */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        #tabela-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        #tabela {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        #tabela th, #tabela td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        #tabela th {
+            background-color: #f2f2f2;
+        }
+        .pagination {
+            margin-top: 20px;
+        }
+        .pagination a {
+            margin: 0 5px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-decoration: none;
+            color: #333;
+        }
+        .pagination a.active {
+            background-color: #2563eb;
+            color: white;
+        }
+        .filtro-form {
+            margin-bottom: 20px;
+        }
+        .filtro-form input[type="text"] {
+            padding: 8px;
+            width: 300px;
+        }
+        .filtro-form button {
+            padding: 8px 12px;
+        }
+    </style>
 </head>
-    <body class="apresentacao">
+<body>
+
     <header class="cabecalho">
         <nav class="cabecalho__menu">
             <a class="cabecalho__menu__link" href="index.html">Home</a>
-            <a class="cabecalho__menu__link" href="cadastro_material.html">Cadastro Material</a>
-            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-            <a class="cabecalho__menu__link" href="banco_de_metais.html">Banco dos Metais</a>
-            <a class="cabecalho__menu__link" href="editar_metais.html">Editar Metais</a>
+            <a class="cabecalho__menu__link" href="cadastro.php">Cadastro</a>
+            <a class="cabecalho__menu__link" href="banco-de-dados.php">Banco de Dados OS</a>
+            <a class="cabecalho__menu__link" href="banco_de_metais.html">Banco de Metais</a>
+            <a class="cabecalho__menu__link" href="editar.html"> Editar Amostras</a>
             <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
         </nav>
     </header>
 
     <div class="container">
-        <h1 class="titulo">Dados do Formulário - Banco de Metais</h1>
-        
-<form class="barra-pesquisa-minimalista" method="GET" action="actions/banco_de_metais.php">
-      <input type="text" name="search" placeholder="Buscar por cliente..." value="">
-      <button type="submit">Buscar</button>
-    </form>
+        <h1>Banco de Metais</h1>
+        <p>Consulte os materiais cadastrados no sistema.</p>
 
-    <div id="clientes-lista"></div>
-    <div id="paginacao"></div>
+        <div class="filtro-form">
+            <input type="text" id="filtro_amostra" placeholder="Filtrar por nome da amostra/material...">
+            <button onclick="carregarRegistros(document.getElementById('filtro_amostra').value, 1)">Buscar</button>
+        </div>
 
+        <div id="tabela-container">
+            <!-- A tabela será carregada aqui via AJAX -->
+            <p>Carregando registros...</p>
+        </div>
+        <div id="paginacao-container">
+            <!-- A paginação será carregada aqui -->
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const page = urlParams.get('page') || 1;
-        const searchTerm = urlParams.get('search') || '';
-
-        function carregarClientes(page, searchTerm) {
-          let url = `actions/banco_de_metais.php?page=${page}`;
-          if (searchTerm) {
-            url += `&search=${encodeURIComponent(searchTerm)}`;
-          }
-
-          fetch(url)
-            .then(response => response.text())
-            .then(data => {
-              document.getElementById('clientes-lista').innerHTML = data;
-            })
-            .catch(error => console.error('Erro ao carregar clientes:', error));
+        function carregarRegistros(amostra, page) {
+            $.ajax({
+                url: 'actions/banco_de_metais.php',
+                type: 'GET',
+                data: {
+                    amostra: amostra,
+                    page: page
+                },
+                dataType: 'json',
+                success: function(response) {
+                    $('#tabela-container').html(response.table);
+                    $('#paginacao-container').html(response.pagination);
+                },
+                error: function(xhr, status, error) {
+                    console.error("Erro na requisição AJAX: " + status + ", " + error);
+                    $('#tabela-container').html('<p>Erro ao carregar os dados. Verifique o console para mais detalhes.</p>');
+                }
+            });
         }
 
-        carregarClientes(page, searchTerm);
+        $(document).ready(function() {
+            // Checa os parâmetros da URL para exibir alertas
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get('status');
 
-        // Live search (opcional, mas melhora a UX)
-        const searchInput = document.querySelector('input[name="search"]');
-        searchInput.addEventListener('keyup', function() {
-          const currentSearch = this.value;
-          // Sugestões em tempo real
-          if (currentSearch.length > 2) {
-            const xhr = new XMLHttpRequest();
-            xhr.onreadystatechange = function() {
-              if (xhr.readyState === 4 && xhr.status === 200) {
-                // Atualizar uma lista de sugestões (opcional)
-              }
-            };
-            xhr.open('GET', `actions/buscar_metais.php?term=${encodeURIComponent(currentSearch)}`, true);
-            xhr.send();
-          }
+            if (status === 'edit_success') {
+                alert('Material atualizado com sucesso! Uma nova versão foi criada.');
+            } else if (status === 'edit_error') {
+                alert('Ocorreu um erro ao atualizar o material.');
+            } else if (status === 'error_missing_field') {
+                alert('Erro: Campo essencial não preenchido. A atualização falhou.');
+            } else if (status === 'error_prepare') {
+                alert('Erro de sistema: Não foi possível preparar a atualização. Contate o suporte.');
+            }
+
+            // Limpa os parâmetros da URL para não mostrar o alerta novamente
+            if (window.history.replaceState) {
+                const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                window.history.replaceState({path: cleanUrl}, '', cleanUrl);
+            }
+
+            // Carrega os registros na primeira vez que a página é aberta
+            carregarRegistros('', 1);
+
+            // Adiciona um listener para a tecla Enter no campo de busca
+            $('#filtro_amostra').on('keypress', function(e) {
+                if (e.which === 13) { // 13 é o código da tecla Enter
+                    carregarRegistros($(this).val(), 1);
+                }
+            });
         });
-      });
     </script>
 
 </body>
-
 </html>

@@ -87,7 +87,7 @@ if ($result === false) {
     die("Error in executing the statement: " . $stmt->error);
 }
 
- header( 'Location: cadastro.html?success=1' );
+ header( 'Location: ../banco_de_clientes.html?status=success' );
 $stmt->close();
 $conn->close();
 exit();

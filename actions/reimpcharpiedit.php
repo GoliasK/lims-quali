@@ -618,10 +618,6 @@ ypagina +=12;
 addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
 addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
 doc.setFontSize(10);  // Definindo o tamanho da fonte
-/* eu pretendo ficar mais forte, e posteriormente começar uma guerra, se bem que aquele verme  já ta velho, entao talvez eu tenha que acelerar o processo, eu vou matar o atual rei"
-Ele soltou um suspiro, " É parece que voce já está decidido quanto a isso"
-" Ah, oque foi agora, vai me dizer que voce não tem vontade"
-O olhar dele mudou, uma face mais seria, de um soldado frio, " Eu quero matar ele, mas eu sei oque siginifica isso tambem, nesse exato instante oque eu mais queria era ir até lá e fazer algo com as minhas mãos, mas eu não posso"
 
           doc.setFontStyle('bold');
           var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';

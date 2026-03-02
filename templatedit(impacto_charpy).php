@@ -49,7 +49,7 @@ $cod_teste     = 4; // Ensaio Charpy
 
 // Consulta de revisão + dados do registro mais recente de impacto_charpy
 $revisao = 0;
-$responsavel = $impacto_charpy = $endereco = $conclusao = $comentarios = '';
+$responsavel = $supervisor = $impacto_charpy = $endereco = $conclusao = $comentarios = '';
 $procediment = $prioridade1 = $prioridade2 = $prioridade3 = $prioridade4 = '';
 
 $impacset = $impaccp1 = $impaccp2 = $impaccp3 = $impacmed = $impacesp = '';
@@ -60,6 +60,7 @@ try {
                 MAX(revisao) AS max_revisao,
                 MAX(sequencia) AS max_sequencia,
                 responsavel,
+                supervisor,
                 impacto_charpy,
                 endereco,
                 conclusao,
@@ -90,6 +91,7 @@ try {
         $revisao = $max_revisao;
 
         $responsavel = safe_val($row['responsavel']);
+        $supervisor = safe_val($row['supervisor']);
         $impacto_charpy = safe_val($row['impacto_charpy']);
         $endereco = safe_val($row['endereco']);
         $conclusao = safe_val($row['conclusao']);
@@ -308,7 +310,7 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="index.html">Home</a>
-    <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
+    <a class="cabecalho__menu__link" href="cadastro.php">Cadastro</a>
     <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
     <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
@@ -319,19 +321,24 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
   <form id="pdfForm" method="POST" action="reimpcharpiedit.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Ensaio de Impacto Charpy</h1>
-      <div class="responsavel">
-        <label for="responsavel">Responsável pelo Relatório</label>
-        <select id="responsavel" name="responsavel" required>
-          <option value="<?php echo h($responsavel); ?>"><?php echo h($responsavel ?: 'Selecione um responsável'); ?></option>
-          <option value="Johnny Pereira">Johnny Pereira</option>
-          <option value="Leonardo Martins">Leonardo Martins</option>
-          <option value="Jean C. Santos">Jean C. Santos</option>
-          <option value="Vinicius Santo">Vinicius Santo</option>
-          <option value="Julia">Julia</option>
-          <option value="Marizete">Marizete</option>
-          <option value="Mateus">Mateus</option>
-          <option value="Marcus P">Marcus P</option>
-        </select>
+      <div class="grid grid-2" style="align-items: end; gap: 16px;">
+        <div class="responsavel">
+          <label for="responsavel">Técnico Responsável</label>
+          <select id="responsavel" name="responsavel" required>
+            <option value="">Selecione um técnico</option>
+            <option value="Jean Carlos dos Santos" <?php if (isset($responsavel) && $responsavel == 'Jean Carlos dos Santos') echo 'selected'; ?>>Jean Carlos dos Santos</option>
+            <option value="Vinícius Augusto do Espírito Santo" <?php if (isset($responsavel) && $responsavel == 'Vinícius Augusto do Espírito Santo') echo 'selected'; ?>>Vinícius Augusto do Espírito Santo</option>
+            <option value="Fernando Penteado Schmidt" <?php if (isset($responsavel) && $responsavel == 'Fernando Penteado Schmidt') echo 'selected'; ?>>Fernando Penteado Schmidt</option>
+          </select>
+        </div>
+        <div class="responsavel">
+          <label for="supervisor">Supervisor</label>
+          <select id="supervisor" name="supervisor" required>
+            <option value="">Selecione um supervisor</option>
+            <option value="Leonardo Martins Tavares" <?php if (isset($supervisor) && $supervisor == 'Leonardo Martins Tavares') echo 'selected'; ?>>Leonardo Martins Tavares</option>
+            <option value="Johnny A. Pereira" <?php if (isset($supervisor) && $supervisor == 'Johnny A. Pereira') echo 'selected'; ?>>Johnny A. Pereira</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -339,7 +346,10 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
       <h2>Informações do Cliente</h2>
       <p class="muted">Versão: <?php echo h($_SESSION['versao'] ?? ''); ?></p>
       <p class="muted">Nome do Cliente: <?php echo h($_SESSION['cliente'] ?? ''); ?></p>
-      <p class="muted">Endereço: <?php echo h($_SESSION['END_EMPRESA'] ?? ''); ?></p>
+      <div class="input-group">
+        <label for="endereco_editavel">Endereço</label>
+        <input type="text" id="endereco_editavel" name="endereco_editavel" value="<?php echo h($_SESSION['END_EMPRESA'] ?? ''); ?>" maxlength="255">
+      </div>
       <h3>Número de Relatório: <?php echo h($num_relatorio); ?></h3>
       <h2>Teste Solicitado</h2>
       <p class="muted">Ensaio de Impacto Charpy</p>
@@ -463,17 +473,18 @@ function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE
     </section>
 
     <section class="card">
-      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
+      <div class="tabela-titulo">Datas de Recepção e Conclusão</div>
       <table class="table">
         <thead>
-          <tr><th>Data de Recepção</th><th>Data de Conclusão</th><th>Responsável Técnico 1</th><th>Responsável Técnico 2</th></tr>
+          <tr>
+            <th>Data de Recepção</th>
+            <th>Data de Conclusão</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
             <td><?php echo (isset($_SESSION['data_entrada']) ? h(date('d/m/Y', strtotime($_SESSION['data_entrada']))) : '-'); ?></td>
             <td><?php echo (isset($_SESSION['data_prevista']) ? h(date('d/m/Y', strtotime($_SESSION['data_prevista']))) : '-'); ?></td>
-            <td>Leonardo Martins T.<br><span class="muted">Técnico de Laboratório</span></td>
-            <td>Johnny A. Pereira<br><span class="muted">Técnico Responsável</span><br>CREA SP 5063009411</td>
           </tr>
         </tbody>
       </table>

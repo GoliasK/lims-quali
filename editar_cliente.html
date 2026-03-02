@@ -6,7 +6,7 @@ apenas eu e o Murrei (minha esquisofrenia), agora apenas o Murrei! -->
     <meta charset="UTF-8">
     <title>Formulário de Edição</title>
     <link rel='stylesheet' href='style.css'>
-    <link rel="stylesheet" href="././css/stylec.css">
+    <link rel="stylesheet" href="css/stylec.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
           :root{
@@ -197,10 +197,10 @@ color: rgb(0, 0, 0);
     <body class="apresentacao">
 <header class="cabecalho">
     <nav class="cabecalho__menu">
-        <a class="cabecalho__menu__link" href="index.html">Home</a>
-        <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-        <a class="cabecalho__menu__link" href="banco_de_clientes.html">Banco dos Clientes</a>                
-        <a class="cabecalho__menu__link" href="relatorio.html" class ="btn">Relatórios</a>
+        <a class="cabecalho__menu__link" href="/index.html">Home</a>
+        <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+        <a class="cabecalho__menu__link" href="/banco_de_clientes.html">Banco dos Clientes</a> 
+        <a class="cabecalho__menu__link" href="/selecionaros.html" class ="btn">Relatórios</a>
     </nav>
 </header>
 
@@ -213,8 +213,8 @@ color: rgb(0, 0, 0);
 
         <form action="actions/editar_cliente.php" method="post">
               <div class="input-group">
-                <label for="numeroversaoInput">Número de OS:</label>
-                <input type="text" id="numeroversaoInput" name="numeroversao" required>
+                <label for="clienteIdInput">Código do Cliente:</label>
+                <input type="text" id="clienteIdInput" name="cliente_id" required>
               </div>
               <button class="bts" type="submit">Buscar</button>
             </form>

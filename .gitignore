@@ -284,6 +284,15 @@ FakesAssemblies/
 # Node.js Tools for Visual Studio
 .ntvs_analysis.dat
 node_modules/
+vendor/
+config.php
+banco-de-dados.php
+.env
+*.log
+xampp/
+php_errors.log
+composer.phar
+.phpunit.result.cache
 
 # Visual Studio 6 build log
 *.plg

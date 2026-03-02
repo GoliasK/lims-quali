@@ -24,7 +24,7 @@ $material_info = $_SESSION['material'] ?? '';
 
 try {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-    $dbRel = connectToDatabase('relatorios');
+    $dbRel = connectToDatabase('relatorio');
     $dbMaquinas = connectToDatabase('maquinas');
 } catch (mysqli_sql_exception $e) {
     // Em produção, registar o erro em log em vez de exibir
@@ -236,8 +236,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <header class="cabecalho">
   <nav class="cabecalho__menu container">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>

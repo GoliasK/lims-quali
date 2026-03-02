@@ -62,6 +62,8 @@ $procediment_ = '';
 switch ($procediment_val) {
     case 1: $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $procediment_ = "ASTM A 370, ASTM A 450 e ASTM 530."; break;
+    case 3: $procediment_ = "Opção 3"; break;
+    case 4: $procediment_ = "Opção 4"; break;
     default: $procediment_ = ""; break;
 }
 
@@ -69,24 +71,35 @@ $prioridade_1 = '';
 switch ($prioridade1_val) {
     case 1: $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_1 = "ASTM A 370, ASTM A 450 e ASTM 530"; break;
+    case 3: $prioridade_1 = "Opção 3"; break;
+    case 4: $prioridade_1 = "Opção 4"; break;
     default: $prioridade_1 = ""; break;
 }
 
 $prioridade_2 = '';
 switch ($prioridade2_val) {
+    case 1: $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_2 = "ASTM A 370, ASTM A 450 e ASTM 530"; break;
+    case 3: $prioridade_2 = "Opção 3"; break;
+    case 4: $prioridade_2 = "Opção 4"; break;
     default: $prioridade_2 = ""; break;
 }
 
 $prioridade_3 = '';
 switch ($prioridade3_val) {
+    case 1: $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_3 = "ASTM A 370, ASTM A 450 e ASTM 530"; break;
+    case 3: $prioridade_3 = "Opção 3"; break;
+    case 4: $prioridade_3 = "Opção 4"; break;
     default: $prioridade_3 = ""; break;
 }
 
 $prioridade_4 = '';
 switch ($prioridade4_val) {
+    case 1: $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
     case 2: $prioridade_4 = "ASTM A 370, ASTM A 450 e ASTM 530"; break;
+    case 3: $prioridade_4 = "Opção 3"; break;
+    case 4: $prioridade_4 = "Opção 4"; break;
     default: $prioridade_4 = ""; break;
 }
 

@@ -237,11 +237,10 @@ section.card h3 {
 <body class="apresentacao">
     <header class="cabecalho">
         <nav class="cabecalho__menu">
-            <a class="cabecalho__menu__link" href="index.html">Home</a>
-            <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-            <a class="cabecalho__menu__link" href="editar_metais.html">Editar Metais</a>
-            <a class="cabecalho__menu__link" href="banco_de_metais.html">Banco de Metais</a>
-            <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+            <a class="cabecalho__menu__link" href="/index.html">Home</a>
+            <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+            <a class="cabecalho__menu__link" href="/editar_metais.html">Editar Metais</a>
+            <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
         </nav>
     </header>
 
@@ -249,7 +248,21 @@ section.card h3 {
     <h2>Mantenha o registro Unificado</h2>
     <h3>Use sempre letra maiúscula e "," durante os registros.</h3>
 
+    <div id="message-container" style="text-align: center; margin-top: 20px;"></div>
     <form action="actions/cadastrar_material.php" method="post">
+<script>
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const messageContainer = document.getElementById('message-container');
+
+        if (status === 'success') {
+            messageContainer.innerHTML = '<p style="color: green;">Material cadastrado com sucesso!</p>';
+        } else if (status === 'error') {
+            messageContainer.innerHTML = '<p style="color: red;">Erro ao cadastrar o material. Tente novamente.</p>';
+        }
+    };
+</script>
 <section class="card">
         <table>
             <tbody>

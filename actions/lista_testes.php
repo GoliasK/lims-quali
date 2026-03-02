@@ -117,11 +117,11 @@
 
 <header class="cabecalho">
   <nav class="cabecalho__menu">
-    <a class="cabecalho__menu__link" href="index.html">Home</a>
-    <a class="cabecalho__menu__link" href="cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="banco-de-dados.html">Banco de dados</a>
-    <a class="cabecalho__menu__link" href="editar.html">Editar Amostras</a>
-    <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+        <a class="cabecalho__menu__link" href="../index.html">Home</a>
+        <a class="cabecalho__menu__link" href="../cadastro_cliente.html">Cadastro Cliente</a>
+        <a class="cabecalho__menu__link" href="../banco-de-dados.php">Banco dos Clientes</a>
+        <a class="cabecalho__menu__link" href="../editar_cliente.html">Editar Cliente</a>
+        <a class="cabecalho__menu__link" href="../selecionaros.html">Relatórios</a>
   </nav>
 </header>
 
@@ -168,9 +168,9 @@ $_SESSION['END_EMPRESA']=$endereco;
 echo "<p class='info'>Endereço: {$_SESSION['END_EMPRESA']}</p>";
 
 // Listar testes
-$tiposTeste = ['analise_macrografica', 'analise_metalografica', 'analise_quimica', 'impacto_charpy', 'ensaio_achatamento', 'ensaio_achatamento_reverso', 'ensaio_dobramento_face_raiz_asme', 'ensaio_dobramento_lateral_ASME', 'ensaio_durezaHRC', 'ensaio_durezaHB', 'ensaio_durezaHV', 'ensaio_expansao', 'ensaio_flangamento', 'ensaio_tracao', 'ensaio_tracao_solda_ASME_IX',]; // (mantém igual)
-$opcoesDestacadas = ['analise_macrografica', 'analise_metalografica', 'analise_quimica', 'ensaio_durezaHRC', 'ensaio_durezaHB', 'ensaio_durezaHV', 'impacto_charpy', 'ensaio_expansao', 'ensaio_dobramento_face_raiz_asme', 'ensaio_tracao_solda_ASME_IX', 'ensaio_dobramento_lateral_ASME', 'ensaio_flangamento', 'ensaio_achatamento', 'ensaio_tracao', 'ensaio_achatamento_reverso']; // (mantém igual)
-$ronn = connectToDatabase('relatorios');
+$tiposTeste = ['analise_macrografica', 'analise_metalografica', 'analise_quimica', 'impacto_charpy', 'ensaio_achatamento', 'ensaio_achatamento_reverso', 'ensaio_dobramento_face_raiz_asme', 'ensaio_dobramento_lateral_asme', 'ensaio_durezahrc', 'ensaio_durezahb', 'ensaio_durezahv', 'ensaio_expansao', 'ensaio_flangamento', 'ensaio_tracao', 'ensaio_tracao_solda_asme_ix'];
+$opcoesDestacadas = ['analise_macrografica', 'analise_metalografica', 'analise_quimica', 'ensaio_durezahrc', 'ensaio_durezahb', 'ensaio_durezahv', 'impacto_charpy', 'ensaio_expansao', 'ensaio_dobramento_face_raiz_asme', 'ensaio_tracao_solda_asme_ix', 'ensaio_dobramento_lateral_asme', 'ensaio_flangamento', 'ensaio_achatamento', 'ensaio_tracao', 'ensaio_achatamento_reverso'];
+$ronn = connectToDatabase('relatorio');
 
 echo "<table class='table'><thead><tr><th>Lista de testes</th><th>Estado</th></tr></thead><tbody>";
 foreach ($tiposTeste as $tipoTeste) {

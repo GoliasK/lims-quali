@@ -5,8 +5,8 @@ require_once '../config.php';
 $conn = connectToDatabase('cliente');
 
 echo <<<HTML
-  <link rel="stylesheet" href="././css/stylec.css"> 
-   <link rel='stylesheet' href='style.css'> 
+  <link rel="stylesheet" href="../css/stylec.css"> 
+   <link rel='stylesheet' href='../style.css'> 
    
 <style>
   body {
@@ -93,11 +93,11 @@ echo <<<HTML
   
 <header class="cabecalho">
     <nav class="cabecalho__menu">
-        <a class="cabecalho__menu__link" href="index.html">Home</a>
-        <a class="cabecalho__menu__link" href="cadastro_cliente.html">Cadastro Cliente</a>
-        <a class="cabecalho__menu__link" href="banco_de_clientes.html">Banco dos Clientes</a>
-        <a class="cabecalho__menu__link" href="editar_cliente.html">Editar Cliente</a>
-        <a class="cabecalho__menu__link" href="selecionaros.html">Relatórios</a>
+        <a class="cabecalho__menu__link" href="../index.html">Home</a>
+        <a class="cabecalho__menu__link" href="../cadastro_cliente.html">Cadastro Cliente</a>
+        <a class="cabecalho__menu__link" href="../banco-de-dados.php">Banco dos Clientes</a>
+        <a class="cabecalho__menu__link" href="../editar_cliente.html">Editar Cliente</a>
+        <a class="cabecalho__menu__link" href="../selecionaros.html">Relatórios</a>
     </nav>
 </header>
 HTML;

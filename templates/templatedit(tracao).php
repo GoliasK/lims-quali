@@ -47,7 +47,7 @@
 
     try {
         $dbCadastro   = connectToDatabase("cadastro");
-        $dbRelatorios = connectToDatabase("relatorios");
+        $dbRelatorios = connectToDatabase("relatorio");
         $dbMaterial   = connectToDatabase("material");
         $dbMaquinas   = connectToDatabase("maquinas");
     } catch (mysqli_sql_exception $e) {
@@ -56,11 +56,11 @@
     }
     echo "<header class='cabecalho'>";
                 echo "<nav class='cabecalho__menu'>";
-                    echo "<a class='cabecalho__menu__link' href='index.html'>Home</a>";
-                    echo "<a class='cabecalho__menu__link' href='cadastro.html'>Cadastro</a>";
-                    echo "<a class='cabecalho__menu__link' href='banco-de-dados.html'>Banco de dados</a>";
-                    echo "<a class='cabecalho__menu__link' href='editar.html'> Editar Amostras</a>";
-                    echo "<a class='cabecalho__menu__link btn' href='selecionaros.html'>Relatórios</a>";
+                    echo "<a class='cabecalho__menu__link' href='/index.html'>Home</a>";
+                    echo "<a class='cabecalho__menu__link' href='/cadastro.php'>Cadastro</a>";
+                    echo "<a class='cabecalho__menu__link' href='/banco-de-dados.php'>Banco de dados</a>";
+                    echo "<a class='cabecalho__menu__link' href='/editar.html'> Editar Amostras</a>";
+                    echo "<a class='cabecalho__menu__link btn' href='/selecionaros.html'>Relatórios</a>";
 
                 echo "</nav>";
     echo "</header>"; 

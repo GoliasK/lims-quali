@@ -39,30 +39,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $insert_stmt->bind_param("isssssssssss", $COD_CLIENTE, $COD, $Endereco, $TELEFONE_1, $TELEFONE_2, $TELEFONE_3, $TELEFONE_4, $CNPJ, $IE, $EMAIL, $END_EMPRESA, $END_CORRESPONDENCIA);
 
         if ($insert_stmt->execute()) {
-            echo "Registro inserido com sucesso!";
+            header('Location: ../cadastro_cliente.html?status=success');
+            exit();
         } else {
-            echo "Erro ao inserir registro: " . $insert_stmt->error;
+            // Em caso de erro, redirecionar com status de erro
+            header('Location: ../cadastro_cliente.html?status=error');
+            exit();
         }
         $insert_stmt->close();
 
     } else {
-        echo "Erro ao obter o próximo COD_CLIENTE: " . $conn->error;
-    }
-
-    // Exibe o comando SQL de criação da tabela
-    $sql = "SHOW CREATE TABLE clientes";
-    $result = $conn->query($sql);
-    
-    if ($result && $result->num_rows > 0) { 
-        $row = $result->fetch_assoc();
-        $createTableSQL = $row['Create Table'];
-        echo "<h3>Comando SQL para criação da tabela:</h3>";
-        echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
-    } else {
-        echo "Nenhum resultado encontrado para o SHOW CREATE TABLE.";
+        // Se não conseguir obter o MAX(COD_CLIENTE), redireciona com erro
+        header('Location: ../cadastro_cliente.html?status=error');
+        exit();
     }
 
     // Fecha a conexão
     $conn->close();
+} else {
+    // Se o método não for POST, redirecionar para a página do formulário
+    header('Location: ../cadastro_cliente.html');
+    exit();
 }
 ?>

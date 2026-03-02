@@ -12,7 +12,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 // Conexões (separadas por responsabilidade)
 try {
     $dbCadastro   = connectToDatabase("cadastro");
-    $dbRelatorios = connectToDatabase("relatorios");
+    $dbRelatorios = connectToDatabase("relatorio");
     $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
@@ -146,8 +146,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>
@@ -164,19 +164,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
   <form method="POST" action="../actions/remacrografo.php" enctype="multipart/form-data">
     <div class="header-relatorio card">
       <h1 class="mb-0">Análise Macrográfica</h1>
-      <div class="responsavel">
-        <label for="responsavel">Responsável pelo Relatório</label>
-        <select id="responsavel" name="responsavel" required>
-          <option value="">Selecione um responsável</option>
-          <option value="Johnny Pereira">Johnny Pereira</option>
-          <option value="Leonardo Martins">Leonardo Martins</option>
-          <option value="Jean C. Santos">Jean C. Santos</option>
-          <option value="Vinicius Santo">Vinicius Santo</option>
-          <option value="Julia">Julia</option>
-          <option value="Marizete">Marizete</option>
-          <option value="Mateus">Mateus</option>
-          <option value="Marcus P">Marcus P</option>
-        </select>
+      <div class="grid grid-2" style="align-items: end; gap: 16px;">
+        <div class="responsavel">
+          <label for="responsavel">Técnico Responsável</label>
+          <select id="responsavel" name="responsavel" required>
+            <option value="">Selecione um técnico</option>
+            <option value="Jean Carlos dos Santos">Jean Carlos dos Santos</option>
+            <option value="Vinícius Augusto do Espírito Santo">Vinícius Augusto do Espírito Santo</option>
+          </select>
+        </div>
+        <div class="responsavel">
+          <label for="supervisor">Supervisor</label>
+          <select id="supervisor" name="supervisor" required>
+            <option value="">Selecione um supervisor</option>
+            <option value="Leonardo Martins Tavares">Leonardo Martins Tavares</option>
+            <option value="Johnny A. Pereira">Johnny A. Pereira</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -185,7 +189,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
       <p class="small-muted">Versão: <?php echo htmlspecialchars($versao); ?></p>
       <p class="small-muted">Nome do Cliente: <?php echo htmlspecialchars($cliente); ?></p>
       <p class="small-muted">Nome do Fornecedor: <?php echo htmlspecialchars($fornecedor); ?></p>
-      <p class="small-muted">Endereço: <?php echo htmlspecialchars($endEmpresa); ?></p>
+      <div class="input-group">
+          <label for="endereco_editavel">Endereço</label>
+          <input type="text" id="endereco_editavel" name="endereco_editavel" value="<?php echo htmlspecialchars($endEmpresa); ?>" maxlength="255">
+      </div>
       <h3>Número de Relatório: <?php echo htmlspecialchars($num_relatorio); ?></h3>
       <h2>Teste Solicitado</h2>
       <p class="small-muted">Teste(s)/Análise(s) Solicitado(a): Análise Macrográfica</p>
@@ -313,31 +320,26 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)
     </section>
 
     <section class="card">
-      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
-      <table class="table" role="table" aria-label="datas">
-        <thead>
-          <tr>
-            <th>Data de Recepção</th>
-            <th>Data de Conclusão</th>
-            <th>Responsável Técnico 1</th>
-            <th>Responsável Técnico 2</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><?php echo $dataEntrada ? htmlspecialchars(date('d/m/Y', strtotime($dataEntrada))) : '-'; ?></td>
-            <td><?php echo $dataPrevista ? htmlspecialchars(date('d/m/Y', strtotime($dataPrevista))) : '-'; ?></td>
-            <td>Leonardo Martins T.<br><span class="small-muted">Técnico de Laboratório</span></td>
-            <td>Johnny A. Pereira<br><span class="small-muted">Técnico Responsável</span><br>CREA SP 5063009411</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="small-muted" style="margin-top:12px">
-        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
-        Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars((string)$revisao); ?>
-      </p>
-    </section>
+      <div class="tabela-titulo">Datas de Recepção e Conclusão</div>
+      <table class="table">
+          <thead>
+            <tr>
+              <th>Data de Recepção</th>
+              <th>Data de Conclusão</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><?php echo $dataEntrada ? htmlspecialchars(date('d/m/Y', strtotime($dataEntrada))) : '-'; ?></td>
+              <td><?php echo $dataPrevista ? htmlspecialchars(date('d/m/Y', strtotime($dataPrevista))) : '-'; ?></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:12px">
+          Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
+          Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars((string)$revisao); ?>
+        </p>
+      </section>
 
     <div style="text-align:center; margin-bottom:40px;">
       <button class="bts" type="submit" name="submit">Cadastrar</button>

@@ -11,7 +11,7 @@ $_SESSION['ordem_servico'] = $ordem_servico;
 // --- Buscar dados principais ---
 $connCadastro = connectToDatabase("cadastro");
 $connCliente  = connectToDatabase("cliente");
-$connRelatorios = connectToDatabase("relatorios");
+$connRelatorios = connectToDatabase("relatorio");
 
 // Endereço do cliente
 $resCliente = $connCliente->query("SELECT Endereco FROM clientes LIMIT 1");
@@ -34,8 +34,8 @@ $_SESSION = array_merge($_SESSION, compact('versao','id','cliente','amostra','ma
 $tiposTeste = [
     'analise_macrografica','analise_metalografica','analise_quimica','impacto_charpy',
     'ensaio_achatamento','ensaio_achatamento_reverso','ensaio_dobramento_face_raiz_asme',
-    'ensaio_dobramento_lateral_ASME','ensaio_durezaHRC','ensaio_durezaHB','ensaio_durezaHV',
-    'ensaio_expansao','ensaio_flangamento','ensaio_tracao','ensaio_tracao_solda_ASME_IX'
+    'ensaio_dobramento_lateral_asme','ensaio_durezahrc','ensaio_durezahb','ensaio_durezahv',
+    'ensaio_expansao','ensaio_flangamento','ensaio_tracao','ensaio_tracao_solda_asme_ix'
 ];
 
 // --- Buscar estado de cada teste ---

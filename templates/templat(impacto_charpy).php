@@ -20,7 +20,7 @@ $dataPrevista  = $_SESSION['data_prevista'] ?? null;
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
     $dbCadastro   = connectToDatabase("cadastro");
-    $dbRelatorios = connectToDatabase("relatorios");
+    $dbRelatorios = connectToDatabase("relatorio");
     $dbMaterial   = connectToDatabase("material");
     $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
@@ -127,8 +127,8 @@ try {
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>
@@ -144,27 +144,35 @@ try {
   <form id="pdfForm" method="POST" action="../actions/reimpchapi.php" autocomplete="off">
     <div class="header-relatorio card">
       <h1>Ensaio de Impacto Charpy</h1>
-      <div>
-        <label for="responsavel">Responsável pelo Relatório</label>
-        <select id="responsavel" name="responsavel" required>
-          <option value="">Selecione um responsável</option>
-          <option value="Johnny Pereira">Johnny Pereira</option>
-          <option value="Leonardo Martins">Leonardo Martins</option>
-          <option value="Jean C. Santos">Jean C. Santos</option>
-          <option value="Vinicius Santo">Vinicius Santo</option>
-          <option value="Julia">Julia</option>
-          <option value="Marizete">Marizete</option>
-          <option value="Mateus">Mateus</option>
-          <option value="Marcus P">Marcus P</option>
-        </select>
-      </div>
-    </div>
+          <div class="grid grid-2" style="align-items: end; gap: 16px;">
+            <div class="responsavel">
+              <label for="responsavel">Técnico Responsável</label>
+              <select id="responsavel" name="responsavel" required>
+                <option value="">Selecione um técnico</option>
+                <option value="Jean Carlos dos Santos">Jean Carlos dos Santos</option>
+                <option value="Vinícius Augusto do Espírito Santo">Vinícius Augusto do Espírito Santo</option>
+                <option value="Fernando Penteado Schmidt">Fernando Penteado Schmidt</option>
+              </select>
+            </div>
+            <div class="responsavel">
+              <label for="supervisor">Supervisor</label>
+              <select id="supervisor" name="supervisor" required>
+                <option value="">Selecione um supervisor</option>
+                <option value="Leonardo Martins Tavares">Leonardo Martins Tavares</option>
+                <option value="Johnny A. Pereira">Johnny A. Pereira</option>
+              </select>
+            </div>
+          </div>    </div>
 
     <section class="card">
       <h2>Informações do Cliente</h2>
       <p class="muted">Versão: <?php echo htmlspecialchars($versao); ?></p>
       <p class="muted">Nome do Cliente: <?php echo htmlspecialchars($cliente); ?></p>
-      <p class="muted">Endereço: <?php echo htmlspecialchars($endEmpresa); ?></p>
+      <div class="input-group">
+        <label for="endereco_editavel">Endereço</label>
+        <input type="text" id="endereco_editavel" name="endereco_editavel" value="<?php echo
+   htmlspecialchars($endEmpresa); ?>" maxlength="255">
+      </div>
       <h3>Número de Relatório: <?php echo htmlspecialchars($num_relatorio); ?></h3>
       <p class="muted">Teste(s)/Análise(s): Ensaio de Impacto Charpy</p>
     </section>
@@ -310,23 +318,24 @@ try {
         </div>
  </section>
     <section class="card">
-      <div class="tabela-titulo">Datas de Recepção, Conclusão e Responsáveis Técnicos</div>
+      <div class="tabela-titulo">Datas de Recepção e Conclusão</div>
       <table class="table">
         <thead>
-          <tr><th>Data de Recepção</th><th>Data de Conclusão</th><th>Responsável Técnico 1</th><th>Responsável Técnico 2</th></tr>
+          <tr>
+            <th>Data de Recepção</th>
+            <th>Data de Conclusão</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
             <td><?php echo $dataEntrada ? htmlspecialchars(date('d/m/Y', strtotime($dataEntrada))) : '-'; ?></td>
             <td><?php echo $dataPrevista ? htmlspecialchars(date('d/m/Y', strtotime($dataPrevista))) : '-'; ?></td>
-            <td>Leonardo Martins T.<br><span class="muted">Técnico de Laboratório</span></td>
-            <td>Johnny A. Pereira<br><span class="muted">Técnico Responsável</span><br>CREA SP 5063009411</td>
           </tr>
         </tbody>
       </table>
-
       <p class="muted" style="margin-top:12px">
-        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita do Laboratório.
+        Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação
+    escrita do Laboratório.
         Formulário n° QS-LAB-002 Rev.: 00<?php echo htmlspecialchars((string)$revisao); ?>
       </p>
     </section>

@@ -67,21 +67,41 @@ $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
-
+ 
 switch ($procediment) {
     case 1: $procediment_ = "ASTM E-18 2019"; break;
+    case 2: $procediment_ ="Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023."; break;
+    case 3: $procediment_ ="Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)."; break;
+    case 4: $procediment_ ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente."; break;
+    case 5: $procediment_ ="Procedimento interno IT 001."; break;
 }
 switch ($prioridade1) {
     case 1: $prioridade_1 = "ASTM E-18 2019"; break;
+    case 2: $prioridade_1 ="Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023."; break;
+    case 3: $prioridade_1 ="Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)."; break;
+    case 4: $prioridade_1 ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente."; break;
+    case 5: $prioridade_1 ="Procedimento interno IT 001."; break;
 }
 switch ($prioridade2) {
     case 1: $prioridade_2 = "ASTM E-18 2019"; break;
+    case 2: $prioridade_2 ="Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023."; break;
+    case 3: $prioridade_2 ="Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)."; break;
+    case 4: $prioridade_2 ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente."; break;
+    case 5: $prioridade_2 ="Procedimento interno IT 001."; break;
 }
 switch ($prioridade3) {
     case 1: $prioridade_3 = "ASTM E-18 2019"; break;
+    case 2: $prioridade_3 ="Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023."; break;
+    case 3: $prioridade_3 ="Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)."; break;
+    case 4: $prioridade_3 ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente."; break;
+    case 5: $prioridade_3 ="Procedimento interno IT 001."; break;
 }
 switch ($prioridade4) {
     case 1: $prioridade_4 = "ASTM E-18 2019"; break;
+    case 2: $prioridade_4 ="Os corpos de prova foram ensaiados conforme QW-152 e QW-153 ASME Seção IX Edição 2023."; break;
+    case 3: $prioridade_4 ="Preparação dos corpos de prova para o ensaio de tração conforme ASME Seção IX Edição 2023 QW-462.1(d)."; break;
+    case 4: $prioridade_4 ="O procedimento de amostragem e a confecção dos corpos de prova foram realizados pelo cliente."; break;
+    case 5: $prioridade_4 ="Procedimento interno IT 001."; break;
 }
 
 // Insert data into the database
@@ -95,7 +115,7 @@ $sql_insert = "INSERT INTO ensaio_durezahrc (sequencia, responsavel, COD, conclu
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt_insert = $conn->prepare($sql_insert);
-$types = "issssisiiisssssssssssssssssssss";
+$types = "issssisiiisssssssssssssssssssssss";
 $stmt_insert->bind_param($types, 
     $sequencia, $responsavel, $cliente_session, $conclusao, $comentarios, $estadoSql, $versao_session, $id, $ensaio_durezahrc, $revisao, $cliente_id, $num_relatorio, $procediment, $prioridade1, $prioridade2, $prioridade3, $prioridade4, $endereco_session, $procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4, $nucleo1, $nucleo2, $nucleo3, $nucleom, $nponton, $superficie1, $superficie3, $superficiem, $sponton, $superficie2
 );
@@ -107,7 +127,7 @@ $stmt_insert->close();
 
 // Fetch machine data
 $dbMaquinas = connectToDatabase('maquinas');
-$sql_maquina = "SELECT durometro_ensaio_dureza_rockwell, modelo_durametro_rockwell, certificado_de_calibracao_durametro_rockwell, paquimetro_universal, certificado_de_calibracao_paquimetro_universal, termohigrometro, certificado_de_calibracao_termohigrometro FROM ensaio_durezahrc ORDER BY CODM DESC LIMIT 1";
+$sql_maquina = "SELECT maquina_de_ensaio_durometro_vickers_marca_microtest, modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio, termohigrometro, certificado_de_calibracao_termohigrometro FROM ensaio_durezahrc ORDER BY CODM DESC LIMIT 1";
 $result_maquina = $dbMaquinas->query($sql_maquina);
 $maquina_data = $result_maquina->fetch_assoc() ?? [];
 $dbMaquinas->close();
@@ -135,9 +155,9 @@ $pdf_data = [
     'equipamentos' => [
         'text1' => 'Equipamentos utilizados na realização dos ensaios',
         'text2' => 'Condições ambientais dos ensaios',
-        'text3' => '   ' . ($maquina_data['durometro_ensaio_dureza_rockwell'] ?? '') . ' ' . ($maquina_data['modelo_durametro_rockwell'] ?? ''),
+        'text3' => '   ' . ($maquina_data['maquina_de_ensaio_durometro_vickers_marca_microtest'] ?? '') . ' ' . ($maquina_data['modelo_maquina_de_ensaio'] ?? ''),
         'text4' => 'Temperatura de realização do ensaio/análise',
-        'text5' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_durametro_rockwell'] ?? ''),
+        'text5' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_maquina_de_ensaio'] ?? ''),
         'text6' => 'Condições Ambientais',
         'text7' => '   ' . ($maquina_data['paquimetro_universal'] ?? ''),
         'text8' => 'Temperatura          22°C',
@@ -155,7 +175,6 @@ $pdf_data = [
     <meta charset="UTF-8">
     <title>Gerar PDF - Ensaio de Dureza HRC</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.js"></script>
 </head>
 <body>
     <div id="header" style="display:none;">
@@ -225,28 +244,47 @@ $pdf_data = [
             ypagina = addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);
             doc.setFontSize(9);
             
-            doc.autoTable({
-                startY: ypagina,
-                head: [['Região de Ensaio', 'Ponto 1', 'Ponto 2', 'Ponto 3', 'Média']],
-                body: pdfData.dureza_data.map(d => [d.regiao, d.p1, d.p2, d.p3, d.media]),
-                theme: 'grid',
-                styles: {
-                    font: 'helvetica',
-                    fontSize: 8,
-                    cellPadding: 2,
-                    halign: 'center'
-                },
-                headStyles: {
-                    fillColor: [192, 192, 192],
-                    textColor: 0,
-                    fontStyle: 'bold'
-                },
-                didDrawPage: function (data) {
-                    ypagina = data.cursor.y;
-                }
-            });
+            function drawDurezaTable(data) {
+                const startX = 10;
+                const startY = ypagina;
+                const rowHeight = 8;
+                const colWidths = [40, 30, 30, 30, 60];
 
-            ypagina = addTextWithLineBreak('Obs: Os pontos foram realizados na(o) ' + pdfData.sponton + ' da amostra, conforme solicitação do cliente, e os valores apresentados representam a média de ' + pdfData.nponton + ' ponto(s) em cada região.', 10, ypagina + 2, 190);
+                // Cabeçalho
+                doc.setFillColor(192, 192, 192);
+                doc.rect(startX, startY, colWidths.reduce((a, b) => a + b), rowHeight, 'F');
+                doc.setFontStyle('bold');
+                doc.setTextColor(0, 0, 0);
+                let currentX = startX;
+                const headers = ['Região de Ensaio', 'Ponto 1', 'Ponto 2', 'Ponto 3', 'Média'];
+                headers.forEach((header, i) => {
+                    doc.text(header, currentX + colWidths[i] / 2, startY + rowHeight / 2, { align: 'center', baseline: 'middle' });
+                    currentX += colWidths[i];
+                });
+
+                ypagina += rowHeight;
+
+                // Corpo da Tabela
+                doc.setFontStyle('normal');
+                data.forEach(rowData => {
+                    currentX = startX;
+                    const row = [rowData.regiao, rowData.p1, rowData.p2, rowData.p3, rowData.media];
+                    row.forEach((cell, i) => {
+                        doc.rect(currentX, ypagina, colWidths[i], rowHeight);
+                        doc.text(String(cell), currentX + colWidths[i] / 2, ypagina + rowHeight / 2, { align: 'center', baseline: 'middle' });
+                        currentX += colWidths[i];
+                    });
+                    ypagina += rowHeight;
+                });
+            }
+
+            if (pdfData.dureza_data && pdfData.dureza_data.length > 0) {
+                drawDurezaTable(pdfData.dureza_data);
+            } else {
+                ypagina = addTextWithLineBreak('Nenhum resultado de dureza para exibir.', 10, ypagina, maxWidth);
+            }
+
+            ypagina = addTextWithLineBreak('Obs: Os pontos foram realizados na(o) ' + pdfData.sponton + ' da amostra, conforme solicitação do cliente, e os valores apresentados representam a média de ' + pdfData.nponton + ' ponto(s) em cada região.', 10, ypagina + 4, 190);
 
             if(ypagina < 170) ypagina = 170;
 

@@ -1,615 +1,409 @@
-<!-- esse php é voltado para gerar o pdf, de preferencia que ele funcione como uma coisa necessária para o php, pois ele é um php, e não um html.
-já que considerando que esse site está funcionando, e ainda recebendo variavel de php mesmo assim  -->
-
 <?php
 session_start();
-$ordem_servico = $_SESSION['ordem_servico'] ;
 ini_set('default_charset', 'UTF-8');
-$COD =$_SESSION['cliente']; 
-echo 'cliente ' . $COD. '<br>';
-$versao = $_SESSION['versao'];
-echo $versao . '<br>';
+
 require_once '../config.php';
+
+// --- Helper Functions ---
+function s($value) {
+    return empty($value) ? '-' : $value;
+}
+
+function get_image_data($path) {
+    if (!empty($path) && file_exists($path)) {
+        return base64_encode(file_get_contents($path));
+    }
+    if (!empty($path)) {
+        error_log("Image not found at path: " . $path);
+    }
+    return '';
+}
+
+function upload_image($file_key, $target_dir, $num_relatorio, $suffix) {
+    if (isset($_FILES[$file_key]) && $_FILES[$file_key]["error"] == 0) {
+        $tmp_name = $_FILES[$file_key]["tmp_name"];
+        $imageFileType = strtolower(pathinfo($_FILES[$file_key]["name"], PATHINFO_EXTENSION));
+        $target_file = $target_dir . $num_relatorio . $suffix . "." . $imageFileType;
+        if (move_uploaded_file($tmp_name, $target_file)) {
+            return $target_file;
+        }
+    }
+    return null;
+}
+
+// --- Database and Session Data ---
+$ordem_servico = $_SESSION['ordem_servico'] ?? 0;
+$id = $_SESSION['id'] ?? 0;
+$cliente_id_sess = $_SESSION['cliente_id'] ?? '0';
+$os_sess = $_SESSION['id'] ?? '0';
+
 $conn = connectToDatabase('relatorios');
 
-$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, ensaio_flangamento  
+// --- Revision and Sequence Calculation ---
+$sql_revisao = "SELECT COUNT(*) AS total_revisoes, MAX(revisao) AS max_revisao, MAX(sequencia) AS max_sequencia, 
+                       ensaio_flangamento, image1_path, image2_path 
                 FROM ensaio_flangamento 
                 WHERE id = ?";
-
 $stmt = $conn->prepare($sql_revisao);
 $stmt->bind_param("i", $ordem_servico);
 $stmt->execute();
 $result_revisao = $stmt->get_result();
 
-if ($result_revisao && $row = $result_revisao->fetch_assoc()) {
-    $total_revisoes = $row['total_revisoes']; // Quantidade de revisões registradas
-    $max_revisao = $row['max_revisao']; // Última revisão registrada
-    $ensaio_flangamento = $row['ensaio_flangamento']; // Dados do ensaio
+$revisao = 0;
+$sequencia = 1;
+$ensaio_flangamento = '';
+$image1_path_db = '';
+$image2_path_db = '';
 
-    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
+if ($row = $result_revisao->fetch_assoc()) {
+    $ensaio_flangamento = $row['ensaio_flangamento'];
+    $image1_path_db = $row['image1_path'];
+    $image2_path_db = $row['image2_path'];
     $revisao = ($row['max_revisao'] <= 1) ? 0 : 0;
-} else {
-    die("Erro ao executar a consulta: " . $conn->error);
+    $sequencia = ($row['max_sequencia'] !== null) ? $row['max_sequencia'] + 1 : 1;
 }
-// Agora, a variável $revisao tem o valor correto
+$stmt->close();
 
+// --- Report Number Generation ---
 $ano = date("y");
-$cliente_id = str_pad($_SESSION['cliente_id'], 4, "0", STR_PAD_LEFT);
-$os = str_pad($_SESSION['id'], 4, "0", STR_PAD_LEFT);
+$cliente_id = str_pad($cliente_id_sess, 4, "0", STR_PAD_LEFT);
+$os = str_pad($os_sess, 4, "0", STR_PAD_LEFT);
 $cod_teste = "13";
-function substituir_php_por_hifen($string) {
-    return empty($string) ? '-' : $string;
-}
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_dir = "../image-app/uploads/";
-$uploadOk = 1;
-if ($uploadOk == 0) {
-    echo "Sorry, your file was not uploaded.";
-} 
-$responsavel  = $_POST['responsavel'];
-$conclusao   = $_POST['conclusao'];
-$comentarios = $_POST['comentarios'];
-$procediment = $_POST['procediment'];
-$prioridade1 = $_POST['prioridade1'];
-$prioridade2 = $_POST['prioridade2'];
-$prioridade3 = $_POST['prioridade3'];
-$prioridade4 = $_POST['prioridade4'];
-$endereco    = $_SESSION['END_EMPRESA'];
-echo $num_relatorio . '<br>';
-echo "conclusao: "              . $conclusao               . "<br>";
-echo "comentarios: "            . $comentarios             . "<br>";
-echo "procedimento: "           . $procediment             . "<br>";
-echo "ensaio_flangamento: "     . $ensaio_flangamento      . "<br>";
-echo "Codigo"                   . $cliente_id              . "<br>";
-$estadoSql =1;
+$num_relatorio = "$ano.$cliente_id.$os.$cod_teste.R0$revisao";
+
+// --- POST Data Handling ---
+$responsavel = s($_POST['responsavel'] ?? '');
+$conclusao = s($_POST['conclusao'] ?? '');
+$comentarios = s($_POST['comentarios'] ?? '');
+$procediment = s($_POST['procediment'] ?? '');
+$prioridade1 = s($_POST['prioridade1'] ?? '');
+$prioridade2 = s($_POST['prioridade2'] ?? '');
+$prioridade3 = s($_POST['prioridade3'] ?? '');
+$prioridade4 = s($_POST['prioridade4'] ?? '');
+
+// --- Procedure Text Generation ---
 $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
 $prioridade_4 = '';
-$sql = "SHOW CREATE TABLE ensaio_flangamento;";
-// Executando a consulta
-$sql = "SHOW CREATE TABLE ensaio_flangamento;";
-$result = $conn->query($sql);
 
-if ($result->num_rows > 0) {
-    // Pegando o resultado
-    $row = $result->fetch_assoc();
-    $createTableSQL = $row['Create Table']; // Pega o comando SQL de criação
-
-    // Exibindo formatado no HTML
-    echo "<h3>Comando SQL para criação da tabela:</h3>";
-    echo "<pre>" . htmlspecialchars($createTableSQL) . "</pre>";
-} else {
-    echo "Nenhum resultado encontrado.";
-}
 switch ($procediment) {
-  case 1:
-      $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-      break;
-  case 2:
-      $procediment_ = "ASTM E 3 e ASTM E 112.";
-      break;
-  case 3:
-      $procediment_ = "3";
-      break;
-  case 4:
-    $procediment_ ="4";
-      break;
-    case 5:
-      $procediment_ ="5";
-  default:
-      echo  " ";
-      break;
+    case 1: $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
+    case 2: $procediment_ = "ASTM A 370, ASTM A 450 e ASTM 530."; break;
+    case 3: $procediment_ = "Opção 3"; break;
+    case 4: $procediment_ = "Opção 4"; break;
 }
 switch ($prioridade1) {
-    case 1:
-        $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_1 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_1 = "3";
-        break;
-    case 4:
-        $prioridade_1 = "4";
-        break;
-    case 5:
-        $prioridade_1 = "5";
-    default:
-        echo " ";
-        break;
-  }
-  switch ($prioridade2) {
-    case 1:
-        $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_2 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_2 = "3";
-        break;
-    case 4:
-      $prioridade_2 = "4";
-        break;
-    case 5:
-        $prioridade_2 = "5";
-    default:
-        echo " ";
-        break;
-  }
-  switch ($prioridade3) {
-    case 1:
-        $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_3 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_3 = "3";
-        break;
-    case 4:
-        $prioridade_3 = "4";
-        break;
-    case 5:
-        $prioridade_3 = "5";
-    default:
-        echo "";
-        break;
-  }
-  switch ($prioridade4) {
-    case 1:
-        $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005.";
-        break;
-    case 2:
-        $prioridade_4 = "ASTM E 3 e ASTM E 112.";
-        break;
-    case 3:
-        $prioridade_4 = "3";
-        break;
-    case 4:
-        $prioridade_4 = "4";
-        break;
-    case 5:
-        $prioridade_4 = "5";
-    default:
-        echo " ";
-        break;
-  }
+    case 1: $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
+    case 2: $prioridade_1 = "ASTM A 370, ASTM A 450 e ASTM 530."; break;
+    case 3: $prioridade_1 = "Opção 3"; break;
+    case 4: $prioridade_1 = "Opção 4"; break;
+}
+switch ($prioridade2) {
+    case 1: $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
+    case 2: $prioridade_2 = "ASTM A 370, ASTM A 450 e ASTM 530."; break;
+    case 3: $prioridade_2 = "Opção 3"; break;
+    case 4: $prioridade_2 = "Opção 4"; break;
+}
+switch ($prioridade3) {
+    case 1: $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
+    case 2: $prioridade_3 = "ASTM A 370, ASTM A 450 e ASTM 530."; break;
+    case 3: $prioridade_3 = "Opção 3"; break;
+    case 4: $prioridade_3 = "Opção 4"; break;
+}
+switch ($prioridade4) {
+    case 1: $prioridade_4 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 001 e IT 005."; break;
+    case 2: $prioridade_4 = "ASTM A 370, ASTM A 450 e ASTM 530."; break;
+    case 3: $prioridade_4 = "Opção 3"; break;
+    case 4: $prioridade_4 = "Opção 4"; break;
+}
 
-$tmp_name = $_FILES["image1"]["tmp_name"];
-$image1FileType = strtolower(pathinfo($_FILES["image1"]["name"], PATHINFO_EXTENSION));
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_file = $target_dir. $num_relatorio. "-01.". $image1FileType;
-if (!move_uploaded_file($tmp_name, $target_file)) {
-    echo "Sorry, there was an error uploading your file.";
-}
-$image1_path = $target_file;
-$image1_date = base64_encode(file_get_contents($image1_path));
-// imagem 2 
-$tmp_name = $_FILES["image2"]["tmp_name"];
-$image2FileType = strtolower(pathinfo($_FILES["image2"]["name"], PATHINFO_EXTENSION));
-$num_relatorio = "$ano.$cliente_id.$os.0$cod_teste.R0$revisao";
-$target_file = $target_dir. $num_relatorio. "-02.". $image2FileType;
-if (!move_uploaded_file($tmp_name, $target_file)) {
-    echo "Sorry, there was an error uploading your file.";
-}
-$image2_path = $target_file;
-$image2_date = base64_encode(file_get_contents($image2_path));
+// --- Image Handling ---
+$image1_path = upload_image('image1', "../image-app/uploads/", $num_relatorio, "-01") ?? $image1_path_db;
+$image2_path = upload_image('image2', "../image-app/uploads/", $num_relatorio, "-02") ?? $image2_path_db;
+
+$image1_data = get_image_data($image1_path);
+$image2_data = get_image_data($image2_path);
+
+// --- Database Insertion ---
 $estadoSql = 1;
-$id =$_SESSION['id'];
-  $sql_insert = "INSERT INTO ensaio_flangamento    (sequencia,    responsavel,    COD,    conclusao,    comentarios,     image1_path,     image2_path,    estadoSql,    versao,    id,    ensaio_flangamento,    revisao,    id_cod,        num_relatorio,      procediment,    prioridade1,    prioridade2,    prioridade3,    prioridade4,    endereco,   procediment_,    prioridade_1,    prioridade_2,    prioridade_3,    prioridade_4)
-                                          VALUES ('$sequencia', '$responsavel', '$COD', '$conclusao',  '$comentarios', '$image1_path',  '$image2_path', '$estadoSql', '$versao', '$id', '$ensaio_flangamento', '$revisao', '$cliente_id', '$num_relatorio',  '$procediment', '$prioridade1', '$prioridade2', '$prioridade3', '$prioridade4', '$endereco','$procediment_', '$prioridade_1', '$prioridade_2', '$prioridade_3', '$prioridade_4')";
+$cliente_session = $_SESSION['cliente'] ?? '';
+$versao_session = $_SESSION['versao'] ?? '';
+$endereco_session = $_SESSION['END_EMPRESA'] ?? '';
 
-if ($conn->query($sql_insert) === TRUE) {
-    echo "Dados inseridos com sucesso!";
-} else {
-    echo "Erro ao inserir dados: " . $conn->error;
+$sql_insert = "INSERT INTO ensaio_flangamento (sequencia, responsavel, COD, conclusao, comentarios, image1_path, image2_path, estadoSql, versao, id, ensaio_flangamento, revisao, id_cod, num_relatorio, procediment, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+$stmt_insert = $conn->prepare($sql_insert);
+$types = "issssssisiissssssssssssss";
+$stmt_insert->bind_param($types, 
+    $sequencia, $responsavel, $cliente_session, $conclusao, $comentarios, $image1_path, $image2_path, $estadoSql, $versao_session, $id, $ensaio_flangamento, $revisao, $cliente_id, $num_relatorio, $procediment, $prioridade1, $prioridade2, $prioridade3, $prioridade4, $endereco_session, $procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4
+);
+if (!$stmt_insert->execute()) {
+    error_log("Erro ao inserir dados em ensaio_flangamento: " . $stmt_insert->error);
 }
-$ronn = connectToDatabase('maquinas');
+$stmt_insert->close();
 
-// Recebe o parâmetro que identifica o registro (neste exemplo, 'versao_maquina')
-$versao_maquina_param = isset($_GET['versao_maquina']) ? $_GET['versao_maquina'] : '';
-$versao_maquina_param = $ronn->real_escape_string($versao_maquina_param);
-
-// Query para buscar o registro atual na tabela 'analise_macrografica'
-$sql = "SELECT 
-            CODM,
-            versao_maquina,
-            maquina_de_ensaio_universal_ensaio_flangamento,
-            modelo_maquina_de_ensaio,
-            certificado_de_calibracao_maquina_de_ensaio,
-            paquimetro_universal,
-            certificado_de_calibracao_paquimetro_universal,
-            termohigrometro,
-            certificado_de_calibracao_termohigrometro
-        FROM ensaio_flangamento
-        
-        ORDER BY CODM DESC
-        LIMIT 1";
-
-
-$result = $ronn->query($sql);
-
-if ($result && $result->num_rows > 0) {
-    // Se encontrou, armazena os dados do registro
-    $row = $result->fetch_assoc();
-
-    $codm                                     = $row['CODM'];
-    $versao_maquina                           = $row['versao_maquina'];
-    $maquina_de_ensaio_universal_ensaio_flangamento              = $row['maquina_de_ensaio_universal_ensaio_flangamento'];
-    $modelo_maquina_de_ensaio                 = $row['modelo_maquina_de_ensaio'];
-    $certificado_de_calibracao_maquina_de_ensaio           = $row['certificado_de_calibracao_maquina_de_ensaio'];
-    $paquimetro_universal                     = $row['paquimetro_universal'];
-    $certificado_de_calibracao_paquimetro_universal        = $row['certificado_de_calibracao_paquimetro_universal'];
-    $termohigrometro                          = $row['termohigrometro'];
-    $certificado_de_calibracao_termohigrometro   = $row['certificado_de_calibracao_termohigrometro'];
-} else {
-    // Caso não encontre o registro, define variáveis vazias ou exibe uma mensagem
-    $codm = $versao_maquina = $maquina_de_ensaio_universal_ensaio_flangamento = $modelo_maquina_de_ensaio =
-    $certificado_de_calibracao_maquina_de_ensaio = $paquimetro_universal =
-    $certificado_de_calibracao_paquimetro_universal = $termohigrometro =
-    $certificado_calibracao_termohigrometro = "";
-    $certificado_de_calibracao_termohigrometro = "";
-    echo "<p>Registro não encontrado.</p>";
-} 
-$cert1 =' ' . $certificado_de_calibracao_maquina_de_ensaio;
-$cert2 = ' ' . $modelo_maquina_de_ensaio;
-$cert3 =$certificado_de_calibracao_paquimetro_universal;
-$cert5 =$certificado_de_calibracao_termohigrometro;
-
-$text1 = 'Equipamentos utilizados na realização dos ensaios';
-$text2 ='Condições ambientais dos ensaios';
-$text3 ='   ' . $maquina_de_ensaio_universal_ensaio_flangamento . $cert2;
-$text4 ='Temperatura de realização do ensaio/análise';
-$text5 ='Certificado Calibração n°:       ' . $cert1;
-$text6 ='Condições Ambientais';
-$text7 ='   ' . $paquimetro_universal;
-$text8 ='Temperatura          22°C';
-$text9 = 'Certificado Calibração n°:       ' . $cert3;
-$text10 ='Umidade		50%';
-$text11 ='   ' . $termohigrometro;
-$text12 ='Certificado Calibração n°:       ' . $cert5;
-
+// --- Machine Data Fetching ---
+$dbMaquinas = connectToDatabase('maquinas');
+$sql_maquina = "SELECT maquina_de_ensaio_universal_ensaio_flangamento, modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio, paquimetro_universal, certificado_de_calibracao_paquimetro_universal, termohigrometro, certificado_de_calibracao_termohigrometro FROM ensaio_flangamento ORDER BY CODM DESC LIMIT 1";
+$result_maquina = $dbMaquinas->query($sql_maquina);
+$maquina_data = $result_maquina->fetch_assoc() ?? [];
+$dbMaquinas->close();
 $conn->close();
+
+// --- Prepare Data for PDF ---
+$pdf_data = [
+    'cliente' => $_SESSION['cliente'] ?? '',
+    'endereco' => $_SESSION['END_EMPRESA'] ?? '',
+    'amostra' => $_SESSION['amostra'] ?? '',
+    'material' => $_SESSION['material'] ?? '',
+    'fornecedor' => $_SESSION['fornecedor'] ?? '',
+    'num_relatorio' => $num_relatorio,
+    'revisao' => $revisao,
+    'data_entrada' => $_SESSION['data_entrada'] ?? date('Y-m-d'),
+    'conclusao' => $conclusao,
+    'comentarios' => $comentarios,
+    'image1_data' => $image1_data,
+    'image2_data' => $image2_data,
+    'procedimentos' => array_values(array_filter([$procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4])),
+    'equipamentos' => [
+        'text1' => 'Equipamentos utilizados na realização dos ensaios',
+        'text2' => 'Condições ambientais dos ensaios',
+        'text3' => '   ' . ($maquina_data['maquina_de_ensaio_universal_ensaio_flangamento'] ?? '') . ' ' . ($maquina_data['modelo_maquina_de_ensaio'] ?? ''),
+        'text4' => 'Temperatura de realização do ensaio/análise',
+        'text5' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_maquina_de_ensaio'] ?? ''),
+        'text6' => 'Condições Ambientais',
+        'text7' => '   ' . ($maquina_data['paquimetro_universal'] ?? ''),
+        'text8' => 'Temperatura          22°C',
+        'text10' => 'Umidade		50%',
+        'text12' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_termohigrometro'] ?? ''),
+        'text13' => '   ' . ($maquina_data['termohigrometro'] ?? ''),
+        'text14' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_termohigrometro'] ?? ''),
+    ]
+];
 ?>
-  <div id="header">
-    <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo" style="display:none;">
-    <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode" style="display:none;">
-    <h1>Gerar PDF</h1>
-  </div>
-  <input type="file" id="imagem_usuario" onchange="converterImagem()">
-  <div id="apresentar-imagem"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
-  <script>
-    function converterImagem(){
-function tratarValor(valor) {
-    return (valor === "-") ? valor : valor.toString();
-}
-        var ypagina =37;
-        var maxWidth = 200;
-        var receberArquivo = document.getElementById("imagem_usuario").files;
-        var carregarImagem = receberArquivo[0];
-        var lerArquivo = new FileReader();
-        lerArquivo.onloadend = function(arquivoCarregado){
-          var imagemBase64 = arquivoCarregado.target.result;
-          var novaImagem = document.createElement('img');
-          novaImagem.src = imagemBase64;
-          document.getElementById("apresentar-imagem").innerHTML = novaImagem.outerHTML;
-          var doc = new jsPDF(); 
-doc.setFontSize(10);  // Definindo o tamanho da fonte
-function addTextWithLineBreakAndStyle1(text, x, y, maxWidth) {
-    var parts = text.split(':'); // Divide o texto em duas partes
-    doc.setFontStyle('bold'); // Define o estilo como negrito
-    doc.text(parts[0] + ':', x, y); // Adiciona a primeira parte com estilo negrito
-    doc.setFontStyle('normal'); // Define o estilo normal
-    var secondPartX = x + doc.getTextWidth(parts[0]); // Define a posição X para a segunda parte
-    var textLines = doc.splitTextToSize(parts[1], maxWidth-secondPartX); // Divide a segunda parte do texto em linhas com base no espaço disponível
-    for (var i = 0; i < textLines.length; i++) {
-        if (i > 0) {
-            ypagina +=4.5;
-            y += 4.5; // Aumenta a posição y apenas se houver mais de uma linha
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerar PDF - Ensaio de Flangeamento</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
+</head>
+<body>
+    <div id="header" style="display:none;">
+        <img src="../img/logo.png" alt="Logo da Empresa" id="imagem_logo">
+        <img src="../img/QRcode.jpg" alt="QRcode" id="imagem_QRcode">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const pdfData = <?php echo json_encode($pdf_data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE); ?>;
+            gerarPDF(pdfData);
+        });
+
+        function gerarPDF(pdfData) {
+            var doc = new jsPDF();
+            var ypagina = 37;
+            var maxWidth = 200;
+
+            // Funções auxiliares
+            function addTextWithLineBreak(text, x, y, maxWidth, v_space) {
+                if (!text || text.trim() === '') return y;
+                var textLines = doc.splitTextToSize(text, maxWidth);
+                doc.text(textLines, x, y);
+                return y + (textLines.length * (v_space || 4.5));
+            }
+
+            function addTextWithLineBreakAndStyle(text, x, y, maxWidth, maxLines) {
+                if (!text) return y;
+                var parts = text.split(/:(.+)/);
+                if (parts.length < 2) parts.push('');
+                doc.setFontStyle('bold');
+                var title = parts[0] + ':';
+                doc.text(title, x, y);
+                doc.setFontStyle('normal');
+                var titleWidth = doc.getTextWidth(title);
+                var secondPartX = x + titleWidth + 2;
+                var availableWidth = maxWidth - (secondPartX - x);
+                var textLines = doc.splitTextToSize(parts[1], availableWidth);
+                var linesToAdd = Math.min(textLines.length, maxLines || textLines.length); // Limita o número de linhas a serem adicionadas
+                for (var i = 0; i < linesToAdd; i++) {
+                    let currentY = y + (i * 4.5);
+                    if (i === 0) doc.text(textLines[i], secondPartX, currentY);
+                    else doc.text(textLines[i], x, currentY);
+                }
+                return y + (linesToAdd * 4.5);
+            }
+
+            // Cabeçalho do Relatório
+            doc.setFontSize(10);
+            ypagina = addTextWithLineBreakAndStyle('Solicitante: ' + pdfData.cliente, 10, ypagina, maxWidth, 1);
+            ypagina = addTextWithLineBreakAndStyle('Endereço: ' + pdfData.endereco, 10, ypagina, maxWidth, 2);
+            doc.setFontStyle('bold');
+            ypagina += 2;
+            ypagina = addTextWithLineBreak('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth);
+            doc.setFontStyle('normal');
+            ypagina = addTextWithLineBreakAndStyle('Amostra: ' + pdfData.amostra, 10, ypagina, 180, 1);
+            ypagina = addTextWithLineBreakAndStyle('Material: ' + pdfData.material, 10, ypagina, maxWidth, 1);
+            ypagina = addTextWithLineBreakAndStyle('Fornecedor: ' + pdfData.fornecedor, 10, ypagina, maxWidth, 1);
+            ypagina = addTextWithLineBreakAndStyle('Ensaio(s) / Análise(s) Solicitado(s): ' + '    Ensaio de Flangeamento', 10, ypagina, maxWidth, 2);
+            
+            if (ypagina < 70) ypagina = 70;
+
+            // Resultados
+            doc.setFontSize(12);
+            doc.setFontStyle('bold');
+            ypagina += 5;
+            ypagina = addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);
+            doc.setFontSize(9);
+            
+            ypagina -= 1;
+            doc.setFillColor(192, 192, 192);
+            doc.rect(9, ypagina, 191, 5.5, 'F');
+            doc.line(9, ypagina, 200, ypagina);
+            ypagina += 5.5;
+            doc.line(9, ypagina, 200, ypagina);
+            ypagina += 3.5;
+
+            if (pdfData.image1_data) {
+                doc.addImage('data:image/jpeg;base64,' + pdfData.image1_data, 'JPEG', 15, ypagina, 85, 75);
+            }
+            if (pdfData.image2_data) {
+                doc.addImage('data:image/jpeg;base64,' + pdfData.image2_data, 'JPEG', 110, ypagina, 85, 75);
+            }
+            
+            var yTbaixo = ypagina + 76;
+            doc.line(9, yTbaixo, 200, yTbaixo);
+            ypagina = yTbaixo + 6;
+            doc.setFontSize(9);
+            doc.setFontStyle('normal');
+            let yFoto1 = addTextWithLineBreak('Foto 01: Aspectos visual do corpo de prova após o ensaio de flangeamento (1ª Etapa)', 10, ypagina, 90);
+            let yFoto2 = addTextWithLineBreak('Foto 02: Aspectos visual do corpo de prova após o ensaio de flangeamento (2ª Etapa)', 110, ypagina, 90);
+            ypagina = Math.max(yFoto1, yFoto2);
+
+            if(ypagina < 170) ypagina = 170;
+
+            // Conclusão
+            doc.line(9, ypagina, 200, ypagina);
+            ypagina += 4;
+            doc.setFontSize(12);
+            doc.setFontStyle('bold');
+            doc.text('CONCLUSÃO / OBSERVAÇÃO', 70, ypagina);
+            ypagina += 5;
+            doc.line(9, ypagina, 200, ypagina);
+            ypagina += 4;
+            doc.setFontSize(9);
+            doc.setFontStyle('normal');
+            ypagina = addTextWithLineBreakAndStyle('Conclusão: ' + pdfData.conclusao, 9, ypagina, maxWidth, 4);
+            ypagina = addTextWithLineBreakAndStyle('Comentarios: ' + pdfData.comentarios, 9, ypagina, maxWidth, 4);
+
+            if(ypagina < 199) ypagina = 199;
+
+            // Equipamentos
+            function drawEquipamentosRow(leftText, rightText) {
+                let yStart = ypagina;
+                let leftLines = doc.splitTextToSize(leftText, 100);
+                doc.text(leftLines, 10, yStart);
+                
+                if (rightText) {
+                    let rightLines = doc.splitTextToSize(rightText, 80);
+                    doc.text(rightLines, 118, yStart);
+                    let leftHeight = leftLines.length * 4.5;
+                    let rightHeight = rightLines.length * 4.5;
+                    ypagina = yStart + Math.max(leftHeight, rightHeight) + 1;
+                } else {
+                    ypagina = yStart + (leftLines.length * 4.5) + 1;
+                }
+            }
+
+            const tamanhoQuadradinho = 1;
+            ypagina += 1;
+            doc.setFontSize(10);
+            doc.setFontStyle('bold');
+            doc.text(pdfData.equipamentos.text1, 9, ypagina);
+            doc.text(pdfData.equipamentos.text2, 118, ypagina);
+            ypagina += 4.5;
+            doc.setFontSize(9);
+            doc.setFontStyle('normal');
+            
+            doc.rect(9, ypagina - 1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+            drawEquipamentosRow(pdfData.equipamentos.text3, pdfData.equipamentos.text4);
+            drawEquipamentosRow(pdfData.equipamentos.text5, pdfData.equipamentos.text6);
+            
+            doc.rect(9, ypagina - 1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+            drawEquipamentosRow(pdfData.equipamentos.text7, pdfData.equipamentos.text8);
+            drawEquipamentosRow(pdfData.equipamentos.text12, pdfData.equipamentos.text10);
+
+            doc.rect(9, ypagina - 1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
+            drawEquipamentosRow(pdfData.equipamentos.text13, '');
+            drawEquipamentosRow(pdfData.equipamentos.text14, '');
+
+            if(ypagina < 238) ypagina = 238;
+
+            // Procedimentos
+            doc.setFontSize(9);
+            doc.setFontStyle('bold');
+            ypagina = addTextWithLineBreak('Procedimentos / Métodos / Normas de referêcias:', 9, ypagina, maxWidth);
+            doc.setFontStyle('normal');
+            pdfData.procedimentos.forEach(proc => {
+                ypagina = addTextWithLineBreak(proc, 9, ypagina, maxWidth);
+            });
+
+            // Rodapé
+            if(ypagina < 272) ypagina = 272;
+            ypagina += 1;
+            doc.setFillColor(192, 192, 192);
+            ypagina -= 4;
+            doc.rect(9, ypagina, 191, 5, 'F');
+            doc.line(9, ypagina, 200, ypagina);
+            ypagina += 4;
+            doc.setFontSize(10);
+            doc.setFontStyle('bold');
+            doc.line(9, ypagina - 5, 200, ypagina - 5);
+            doc.text('   Data de Recepção', 9, ypagina);
+            doc.text('Data de Conclusão', 60, ypagina);
+            doc.text('Responsáveis Técnicos', 130, ypagina);
+            doc.line(9, ypagina + 1, 200, ypagina + 1);
+            doc.setFontSize(9);
+            doc.setFontStyle('normal');
+            var hoje = new Date();
+            var dia = hoje.getDate().toString().padStart(2, '0');
+            var mes = (hoje.getMonth() + 1).toString().padStart(2, '0');
+            var ano = hoje.getFullYear();
+            var dataFormatada = dia + '/' + mes + '/' + ano;
+            ypagina += 6;
+            doc.text(dataFormatada, 67, ypagina + 3);
+            var dataRe = pdfData.data_entrada.split('-').reverse().join('/');
+            doc.text(dataRe, 20, ypagina + 3);
+            doc.text('Leonardo Martins T.\nTécnico de Laboratório', 110, ypagina);
+            doc.text('Johnny A. Pereira\nTécnico Responsável\nCREA SP 5063009411', 150, ypagina);
+            doc.line(9, ypagina + 8, 200, ypagina + 8);
+            doc.setFontSize(8);
+            ypagina += 12;
+            doc.text('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.', 22, ypagina, { maxWidth: 120 });
+            doc.text('Formulário n° QS-LAB-002 Rev.: 0' + pdfData.revisao + ';', 150, ypagina, { maxWidth: 50 });
+
+            // Cabeçalho Final
+            var imagem_logo = document.getElementById('imagem_logo');
+            var imagem_QRcode = document.getElementById('imagem_QRcode');
+            doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
+            doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
+            doc.setFontSize(11);
+            doc.setTextColor(0, 0, 255);
+            doc.text('Laboratório de Análise e Ensaios de Materiais e Inspeções', 68, 13);
+            doc.setFontSize(9);
+            doc.setTextColor(0, 0, 0);
+            doc.setFontStyle('normal');
+            doc.text('QualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br', 68, 17);
+            doc.setFillColor(192, 192, 192);
+            doc.rect(68, 25, 108, 5, 'F');
+            doc.setFontStyle('bold');
+            doc.text('Relatório de Análise(s)/Ensaio(s) n°.: ' + pdfData.num_relatorio, 69, 28.5);
+
+            // Salvar o PDF
+            doc.save(pdfData.num_relatorio + '.pdf');
         }
-        doc.text(textLines[i], secondPartX, y); // Adiciona a linha de texto
-    }
-    ypagina += 4.5; // Aumenta a posição y para a próxima linha
-}
-function addTextWithLineBreak1(text, x, y, maxWidth) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    for (var i = 0; i < textLines.length; i++) {
-        doc.text(textLines[i], x, ypagina);
-        ypagina += 4; // Aumenta a posição y para a próxima linha
-    }
-}
-
-    function addTextWithLineBreakAndStyle(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 15;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y +=4.5;
-            x = 10; // Redefine a posição y para 10 ao iniciar uma nova linha
-        }
-        doc.text(textLines[i], secondPartX, y);
-        secondPartX = x; // Redefine x para a margem inicial após a primeira linha
-    }
-    ypagina += (4.5 * linesToAdd);
-}
-function addTextWithLineBreak(text, x, y, maxWidth) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    for (var i = 0; i < textLines.length; i++) {
-        doc.text(textLines[i], x, ypagina);
-        ypagina += 4.5; // Aumenta a posição y para a próxima linha
-    }
-}
-function addNTextWithLineBreak(text, x, y, maxWidth) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    for (var i = 0; i < textLines.length; i++) {
-        doc.text(textLines[i], x, ypagina);
-    }
-}
-function addTextWithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/); // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garante que existam duas partes
-    }
-
-    doc.setFontStyle('bold');
-    var title = parts[0] + ':'; 
-    doc.text(title, x, y);
-
-    doc.setFontStyle('normal');
-    
-    // Calcula a largura do título em unidades de string e converte para posição real
-    var titleWidth = doc.getTextWidth(title)
-    
-    // Ajusta a posição da segunda parte do texto para seguir imediatamente após o título
-    var secondPartX = x + titleWidth + 2; 
-    var availableWidth = maxWidth - secondPartX; 
-
-    var textLines = doc.splitTextToSize(parts[1], availableWidth);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita as linhas a serem adicionadas
-
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i === 0) {
-            // Primeira linha continua na mesma linha do título
-            doc.text(textLines[i], secondPartX, y);
-        } else {
-            // Linhas seguintes começam na margem inicial
-            y += 4.5;
-            doc.text(textLines[i], x, y);
-        }
-    }
-
-    ypagina += (4.5 * linesToAdd); // Atualiza a posição da página corretamente
-}
-
-
-
-
-function addText2WithLineBreakAndStyleLimited(text, x, y, maxWidth, maxLines) {
-    var parts = text.split(/:(.+)/);  // Divide a string no primeiro ':'
-    if (parts.length < 2) {
-        parts.push('');  // Garantir que existam duas partes, mesmo se não houver ':'
-    }
-    doc.setFontStyle('bold');
-    doc.text(parts[0] + ':', x, y);
-    doc.setFontStyle('normal');
-    var secondPartX = x + doc.getStringUnitWidth(parts[0] + ':') + 13;
-    var textLines = doc.splitTextToSize(parts[1], maxWidth - secondPartX);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        if (i > 0) {
-            y += 4.5;
-            x = 10;
-        }
-        doc.text(textLines[i], secondPartX, y);
-    }
-    ypagina += (4.5 * linesToAdd);
-}
-
-function addTextWithLineBreakLimited(text, x, y, maxWidth, maxLines) {
-    var textLines = doc.splitTextToSize(text, maxWidth);
-    var linesToAdd = Math.min(textLines.length, maxLines); // Limita o número de linhas a serem adicionadas
-    for (var i = 0; i < linesToAdd; i++) {
-        doc.text(textLines[i], x, ypagina);
-        ypagina += 4.5;
-    }}
-var marginTop = 2;
-var yStart = ypagina; // Salva a posição y inicial
-// Primeiro cabeçalho diferente.
-addTextWithLineBreakAndStyleLimited('Solicitante:' + <?php echo json_encode(htmlspecialchars($_SESSION['cliente'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Endereço:' + <?php echo json_encode(htmlspecialchars($endereco)); ?>, 10, ypagina, maxWidth, 2);
-doc.setFontStyle('bold');
-addTextWithLineBreakLimited('Identificação Fornecida Pelo Solicitante', 10, ypagina, maxWidth, 3);
-doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Amostra: ' + <?php echo json_encode(htmlspecialchars($_SESSION['amostra'])); ?>, 10, ypagina, 180, 1);
-addTextWithLineBreakAndStyleLimited('Material: ' + <?php echo json_encode(htmlspecialchars($_SESSION['material'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Fornecedor: ' + <?php echo json_encode(htmlspecialchars($_SESSION['fornecedor'])); ?>, 10, ypagina, maxWidth, 1);
-addTextWithLineBreakAndStyleLimited('Ensaio(s) / Análise(s) Solicitado(s): ' + '   Ensaio Flangamento', 10, ypagina, maxWidth, 3);
-if (ypagina < 70) {
-    ypagina = 70;
-}
-doc.setFontSize(12); 
-doc.setFontStyle('bold');
-ypagina += 5;
-addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);	
-doc.setFontSize(9);
-ytabela = 130;
-ypagina -= 1;
-doc.setFillColor(192, 192, 192); // Cinza
-doc.rect(9, ypagina, 191, 5.5, 'F');
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina += 5.5;
-doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 1;
-doc.addImage('<?php echo $image1_date;?>', 'JPEG', 15, ypagina, 85, 75);
-doc.addImage('<?php echo $image2_date;?>', 'JPEG', 110, ypagina, 85, 75);
-yTbaixo =ypagina +76;
-doc.line(9, yTbaixo, 200, yTbaixo); // Linha inferior
-ypagina = yTbaixo-5.4;
-ypagina +=3.5; 
-ypagina += 6;
-doc.setFontSize(9);
-doc.setFontStyle('normal');
-addTextWithLineBreakAndStyleLimited('Foto 01: '+' Aspectos visual do corpo de prova após o ensaio de achatamento (1ª Etapa)', 10, ypagina, 100, 3);
-ypagina -= 9;
-addTextWithLineBreakAndStyleLimited('Foto 02: '+' Aspectos visual do corpo de prova após o ensaio de achatamento (2ª Etapa)', 110, ypagina, maxWidth, 3);
-ypagina -=2;
-if(ypagina<140){
-    ypagina = 140;
-}
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina += 4;
-ypag = ypagina + 2; 
-doc.setFontSize(12); 
-doc.setFontStyle('bold');
-var conclu = 'CONCLUSÃO / OBSERVAÇÃO	'
-doc.text(conclu,70, ypag);
-doc.setFontSize(9);
-ypagina += 6;
-doc.line(9, ypagina, 200, ypagina); // Linha inferior
-ypagina += 4;
-addTextWithLineBreakAndStyleLimited('Conclusão: <?php echo $conclusao ?>', 9,ypagina, maxWidth,4);
-addTextWithLineBreakAndStyleLimited('Comentarios: <?php echo $comentarios ?>',9,ypagina, maxWidth, 4);
-if(ypagina+6 < 179){
-    ypagina = 179;
-}
-const tamanhoQuadradinho = 1;
-ypagina +=5;
-doc.setFontSize(10);
-doc.setFontStyle('bold');
-addNTextWithLineBreak('<?php echo $text1 ?>',9, ypagina,maxWidth);
-addTextWithLineBreak1('<?php echo $text2 ?>',118, ypagina, maxWidth);
-doc.setFontSize(9);
-doc.setFontStyle('normal');
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text4 ?>',118, ypagina, maxWidth);
-addTextWithLineBreakLimited('<?php echo $text3 ?>', 9, ypagina,110,4);
-addNTextWithLineBreak('<?php echo $text6 ?>',118, ypagina,maxWidth);
-addTextWithLineBreak1('<?php echo $text5 ?>', 9, ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addNTextWithLineBreak('<?php echo $text7 ?>', 9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text8 ?>',118, ypagina, maxWidth);
-addNTextWithLineBreak('<?php echo $text10 ?>',118, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text9 ?>', 9,  ypagina, maxWidth);
-doc.rect(9, ypagina-1 - tamanhoQuadradinho /  2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-addTextWithLineBreak1('<?php echo $text11 ?>',9, ypagina, maxWidth);
-addTextWithLineBreak1('<?php echo $text12 ?>',9,  ypagina, maxWidth);
-if(ypagina+6<220){
-    ypagina=220;
-}
-ypagina +=3;
-doc.setFontSize(9);
-doc.setFontStyle('bold');
-addTextWithLineBreak1('Procedimentos / Métodos / Normas de referêcias:' ,9, ypagina, maxWidth);
-doc.setFontStyle('normal');
-<?php if (!empty($procediment_)): ?>
-        addTextWithLineBreak1('<?php echo $procediment_; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_1)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_1; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_2)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_2; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_3)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_3; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-    
-    <?php if (!empty($prioridade_4)): ?>
-        addTextWithLineBreak1('<?php echo $prioridade_4; ?>', 9, ypagina, maxWidth);
-    <?php endif; ?>
-
-if(ypagina <272){
-    ypagina = 272;
-}
-ypagina +=1;
-// doc.line(9, ypagina-15, 200, ypagina-15);
-doc.setFillColor(192, 192, 192); // Cinza
-ypagina -=4;
-doc.rect(9,ypagina , 191, 5, 'F'); 
-doc.line(9, ypagina, 200, ypagina); // Linha superior
-ypagina +=4;
-doc.setFontSize(10);
-doc.setFontStyle('bold');
-
-if (ypagina >= 272){
-    doc.line(9, ypagina-5, 200, ypagina-5);
-}else{
-doc.line(9, ypagina-10, 200, ypagina-10);
-}
-addNTextWithLineBreak('   Data de Recepção',9,  ypagina, maxWidth);
-addNTextWithLineBreak('Data de Conclusão',60,  ypagina, maxWidth);
-addNTextWithLineBreak('Responsáveis Técnicos',130,  ypagina, maxWidth);
-doc.line(9, ypagina+1, 200, ypagina+1); // Linha superior
-doc.setFontSize(9);
-doc.setFontStyle('normal');
-var hoje = new Date();
-var dia = hoje.getDate();
-var mes = hoje.getMonth() + 1; // Adiciona 1 porque os meses são indexados de 0 a 11
-var ano = hoje.getFullYear();
-var dataFormatada = (dia < 10 ? '0' : '') + dia + '/' + (mes < 10 ? '0' : '') + mes + '/' + ano;
-ypagina +=6;
-console.log(dataFormatada); // Por exemplo, "18/04/2024"
-doc.text(dataFormatada,67,ypagina+3);
-var dataRe ='<?php echo $_SESSION['data_entrada']; ?>'
-var dataReFormatada = dataRe.split('-').reverse().join('/');
-doc.text(dataReFormatada, 20, ypagina+3);
-var tecnicos = '   Leonardo Martins T.\nTécnico de Laboratório ';
-doc.text(tecnicos,110, ypagina);
-var assinatura = '   Johnny A. Pereira\n Técnico Responsável\n CREA SP 5063009411'	;
-doc.text(assinatura,150, ypagina);	
-doc.line(9, ypagina+8, 200, ypagina+8); // Linha inferior
-doc.setFontSize(8);
-ypagina +=12;
-addTextWithLineBreak1('Este Relatório de Ensaio/Análise só deve ser reproduzido completo. Reprodução de partes requer aprovação escrita da QualyService.',22,ypagina, maxWidth);
-addNTextWithLineBreak('Formulário n° QS-LAB-002 Rev.: 0<?php echo $revisao ?>;',150,ypagina, maxWidth);
-doc.setFontSize(10);  // Definindo o tamanho da fonte
-          doc.setFontStyle('bold');
-          var rela = '\n            Relatório de Análise(s)/Ensaio(s) n°.: <?php echo $num_relatorio; ?>';
-          doc.setFontStyle('bold');
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          doc.setFillColor(192, 192, 192); // Cinza
-          doc.rect(68, 25, 108, 5, 'F');
-          doc.text(rela, 68, 25);
-          doc.setFontSize(11); 
-          var cabecalhoTexto = 'Laboratório de Análise e Ensaios de Materiais e Inspeções'
-          doc.setTextColor(0, 0, 255); // Vermelho
-          doc.text(cabecalhoTexto, 68, 13);
-                  // Adicionar imagens  
-          doc.setFontSize(9);  // Definindo o tamanho da fonte
-          doc.setFontStyle('normal');
-          var retocabeçalho ='\nQualyService Soluções em Soldagem Teste e Controle Ltda - ME.\nRua: Barão do Rio Branco, 2.175 Centro, CEP 14160-570 Sertãozinho-SP\nFone (16) 3041-2819 e-mail: comercial@qualyservice.ind.br';
-
-          doc.setTextColor(0, 0, 0); 
-          doc.text(retocabeçalho, 68, 13);
-          var imagem_logo = document.getElementById('imagem_logo');
-          var imagem_QRcode = document.getElementById('imagem_QRcode');
-          doc.addImage(imagem_logo, 'JPEG', 10, 10, 54, 18);
-          doc.addImage(imagem_QRcode, 'JPEG', 182, 9, 20, 20);
-          // É aqui que finaliza o arquivo 
-          var num_relatorio = '<?php echo $num_relatorio; ?>';
-          doc.save(num_relatorio + '.pdf');
-        }
-
-        lerArquivo.readAsDataURL(carregarImagem);  
-       }
-    
-  </script>
+    </script>
 </body>
-
-</html> 
+</html>

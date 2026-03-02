@@ -13,11 +13,22 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 require_once __DIR__ . '/../config.php';
 
+function getProcedimentoLabel($value) {
+    switch ($value) {
+        case '1': return 'IT 001 e IT 005';
+        case '2': return 'ASTM E 3 e ASTM E 112';
+        case '3': return '3';
+        case '4': return '4';
+        case '5': return '5';
+        default: return 'Selecione o procedimento';
+    }
+}
+
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
     $dbCadastro   = connectToDatabase("cadastro");
-    $dbRelatorios = connectToDatabase("relatorios");
+    $dbRelatorios = connectToDatabase("relatorio");
     $dbMaterial   = connectToDatabase("material");
     $dbMaquinas   = connectToDatabase("maquinas");
 } catch (mysqli_sql_exception $e) {
@@ -170,8 +181,8 @@ try {
 <header class="cabecalho">
   <nav class="cabecalho__menu">
     <a class="cabecalho__menu__link" href="/index.html">Home</a>
-    <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-    <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+    <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+    <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
     <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
     <a class="cabecalho__menu__link" href="/selecionaros.html">Relatórios</a>
   </nav>
@@ -292,7 +303,7 @@ try {
           <select id="procedimentInput" name="procediment">
             <?php if ($procediment): ?>
               <option value="<?php echo htmlspecialchars($procediment); ?>">
-                <?php echo htmlspecialchars($procediment_label ?: $procediment); ?>
+                <?php echo htmlspecialchars(getProcedimentoLabel($procediment)); ?>
               </option>
             <?php else: ?>
               <option value="">Selecione o procedimento</option>
@@ -307,7 +318,7 @@ try {
           <select id="prioridade1Input" name="prioridade1">
             <?php if ($prioridade1): ?>
               <option value="<?php echo htmlspecialchars($prioridade1); ?>">
-                <?php echo htmlspecialchars($prioridade1_label ?: $prioridade1); ?>
+                <?php echo htmlspecialchars(getProcedimentoLabel($prioridade1)); ?>
               </option>
             <?php else: ?>
               <option value="">Selecione o procedimento</option>
@@ -322,7 +333,7 @@ try {
           <select id="prioridade2Input" name="prioridade2">
             <?php if ($prioridade2): ?>
               <option value="<?php echo htmlspecialchars($prioridade2); ?>">
-                <?php echo htmlspecialchars($prioridade2_label ?: $prioridade2); ?>
+                <?php echo htmlspecialchars(getProcedimentoLabel($prioridade2)); ?>
               </option>
             <?php else: ?>
               <option value="">Selecione o procedimento</option>
@@ -337,7 +348,7 @@ try {
           <select id="prioridade3Input" name="prioridade3">
             <?php if ($prioridade3): ?>
               <option value="<?php echo htmlspecialchars($prioridade3); ?>">
-                <?php echo htmlspecialchars($prioridade3_label ?: $prioridade3); ?>
+                <?php echo htmlspecialchars(getProcedimentoLabel($prioridade3)); ?>
               </option>
             <?php else: ?>
               <option value="">Selecione o procedimento</option>

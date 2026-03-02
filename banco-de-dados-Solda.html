@@ -155,8 +155,8 @@
     <header class="cabecalho">
         <nav class="cabecalho__menu">
             <a class="cabecalho__menu__link" href="/index.html">Home</a>
-            <a class="cabecalho__menu__link" href="/cadastro.html">Cadastro</a>
-            <a class="cabecalho__menu__link" href="/banco-de-dados.html">Banco de dados</a>
+            <a class="cabecalho__menu__link" href="/cadastro.php">Cadastro</a>
+                <a class="cabecalho__menu__link" href="/banco-de-dados.php">Banco de dados</a>
             <a class="cabecalho__menu__link" href="/banco-de-dados-Solda.html">Consultar Banco de Soldas</a>
             <a class="cabecalho__menu__link" href="/actions/consutar_B.php">Consulta Completa</a>
             <a class="cabecalho__menu__link" href="/editar.html">Editar Amostras</a>
@@ -182,31 +182,57 @@
         <div id="pagination">
             <!-- A paginação será carregada aqui -->
         </div>
+
+        <!-- Container para a depuração -->
+        <div id="debug-container" style="margin-top: 20px; padding: 15px; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; color: #721c24; font-family: monospace; white-space: pre-wrap;">
+            <h3>Log de Depuração do Servidor:</h3>
+            <div id="debug-output">Aguardando dados...</div>
+        </div>
     </div>
 
 <script>
     function carregarRegistros(cliente = '', page = 1) {
+        console.log('A função carregarRegistros foi chamada.');
         const xhr = new XMLHttpRequest();
-        let url = `consultar_banco_Solda.php?page=${page}`;
+        let url = `actions/consultar_banco_Solda.php?page=${page}`;
         if (cliente) {
             url += '&cliente=' + encodeURIComponent(cliente);
         }
         xhr.open('GET', url, true);
         xhr.onload = function () {
+            console.log("Resposta recebida do servidor:", xhr.responseText); // Log a resposta bruta
+            const debugOutput = document.getElementById('debug-output');
+
             if (xhr.status === 200) {
                 try {
                     const response = JSON.parse(xhr.responseText);
+
+                    // Exibe a tabela e a paginação
                     document.getElementById('registros').innerHTML = response.table;
                     document.getElementById('pagination').innerHTML = response.pagination;
+
+                    // Exibe as mensagens de depuração na página
+                    if (response.debug && Array.isArray(response.debug)) {
+                        debugOutput.innerHTML = response.debug.join('\n');
+                    } else {
+                        debugOutput.innerHTML = "Nenhuma informação de depuração recebida.";
+                    }
+
                 } catch (e) {
-                    document.getElementById('registros').innerHTML = "<p>Erro ao processar a resposta do servidor.</p>";
+                    console.error("Falha ao analisar JSON:", e);
+                    document.getElementById('registros').innerHTML = "<p>Erro ao processar a resposta do servidor. Verifique o console para detalhes.</p>";
+                    // Exibe a resposta bruta no contêiner de depuração para análise
+                    debugOutput.innerHTML = "<strong>Erro ao analisar JSON. Resposta bruta do servidor:</strong>\n" + xhr.responseText;
                 }
             } else {
-                document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros.</p>";
+                console.error("Erro na requisição. Status:", xhr.status);
+                document.getElementById('registros').innerHTML = "<p>Erro ao carregar os registros. Verifique o console para detalhes.</p>";
+                debugOutput.innerHTML = `Erro na requisição. Status: ${xhr.status}\nResposta: ${xhr.responseText}`;
             }
         };
         xhr.onerror = function () {
             document.getElementById('registros').innerHTML = "<p>Erro na requisição AJAX.</p>";
+            document.getElementById('debug-output').innerHTML = "Ocorreu um erro de rede que impediu a conclusão da requisição.";
         };
         xhr.send();
     }

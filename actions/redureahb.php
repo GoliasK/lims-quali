@@ -60,28 +60,40 @@ $procediment = s($_POST['procediment'] ?? '');
 $prioridade1 = s($_POST['prioridade1'] ?? '');
 $prioridade2 = s($_POST['prioridade2'] ?? '');
 $prioridade3 = s($_POST['prioridade3'] ?? '');
-$prioridade4 = s($_POST['prioridade4'] ?? '');
+$prioridade3 = s($_POST['prioridade3'] ?? '');
 
 $procediment_ = '';
 $prioridade_1 = '';
 $prioridade_2 = '';
 $prioridade_3 = '';
-$prioridade_4 = '';
 
 switch ($procediment) {
-    case 1: $procediment_ = "ASTM E-10 2018"; break;
+    case 1: $procediment_ = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018."; break;
+    case 2: $procediment_ = "ASTM E 10, ASTM E 370 e ASTM E 140"; break;
+    case 3: $procediment_ = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas."; break;
+    case 4: $procediment_ = "4"; break;
+    case 5: $procediment_ = "5"; break;
 }
 switch ($prioridade1) {
-    case 1: $prioridade_1 = "ASTM E-10 2018"; break;
+    case 1: $prioridade_1 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018."; break;
+    case 2: $prioridade_1 = "ASTM E 10, ASTM E 370 e ASTM E 140"; break;
+    case 3: $prioridade_1 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas."; break;
+    case 4: $prioridade_1 = "4"; break;
+    case 5: $prioridade_1 = "5"; break;
 }
 switch ($prioridade2) {
-    case 1: $prioridade_2 = "ASTM E-10 2018"; break;
+    case 1: $prioridade_2 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018."; break;
+    case 2: $prioridade_2 = "ASTM E 10, ASTM E 370 e ASTM E 140"; break;
+    case 3: $prioridade_2 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas."; break;
+    case 4: $prioridade_2 = "4"; break;
+    case 5: $prioridade_2 = "5"; break;
 }
 switch ($prioridade3) {
-    case 1: $prioridade_3 = "ASTM E-10 2018"; break;
-}
-switch ($prioridade4) {
-    case 1: $prioridade_4 = "ASTM E-10 2018"; break;
+    case 1: $prioridade_3 = "Os corpos de prova foram preparados e analisados de acordo com o procedimento interno IT 018."; break;
+    case 2: $prioridade_3 = "ASTM E 10, ASTM E 370 e ASTM E 140"; break;
+    case 3: $prioridade_3 = "Os resultados obtidos no ensaio(s) e/ou análise(s) apresentados no presente relatório têm significação restrita e se aplicam apenas às amostras ensaiadas/analisadas."; break;
+    case 4: $prioridade_3 = "4"; break;
+    case 5: $prioridade_3 = "5"; break;
 }
 
 // Insert data into the database
@@ -91,13 +103,13 @@ $cliente_session = $_SESSION['cliente'] ?? '';
 $versao_session = $_SESSION['versao'] ?? '';
 $endereco_session = $_SESSION['END_EMPRESA'] ?? '';
 
-$sql_insert = "INSERT INTO ensaio_durezahb (sequencia, responsavel, COD, conclusao, comentarios, estadoSql, versao, id, ensaio_durezahb, revisao, id_cod, num_relatorio, procediment, prioridade1, prioridade2, prioridade3, prioridade4, endereco, procediment_, prioridade_1, prioridade_2, prioridade_3, prioridade_4, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie3, superficiem, sponton, superficie2)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+$sql_insert = "INSERT INTO ensaio_durezahb (sequencia, responsavel, COD, conclusao, comentarios, estadoSql, versao, id, ensaio_durezahb, revisao, id_cod, num_relatorio, procediment, prioridade1, prioridade2, prioridade3, endereco, procediment_, prioridade_1, prioridade_2, prioridade_3, nucleo1, nucleo2, nucleo3, nucleom, nponton, superficie1, superficie3, superficiem, sponton, superficie2)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt_insert = $conn->prepare($sql_insert);
 $types = "issssisiiisssssssssssssssssssss";
 $stmt_insert->bind_param($types, 
-    $sequencia, $responsavel, $cliente_session, $conclusao, $comentarios, $estadoSql, $versao_session, $id, $ensaio_durezahb, $revisao, $cliente_id, $num_relatorio, $procediment, $prioridade1, $prioridade2, $prioridade3, $prioridade4, $endereco_session, $procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4, $nucleo1, $nucleo2, $nucleo3, $nucleom, $nponton, $superficie1, $superficie3, $superficiem, $sponton, $superficie2
+    $sequencia, $responsavel, $cliente_session, $conclusao, $comentarios, $estadoSql, $versao_session, $id, $ensaio_durezahb, $revisao, $cliente_id, $num_relatorio, $procediment, $prioridade1, $prioridade2, $prioridade3, $endereco_session, $procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $nucleo1, $nucleo2, $nucleo3, $nucleom, $nponton, $superficie1, $superficie3, $superficiem, $sponton, $superficie2
 );
 
 if (!$stmt_insert->execute()) {
@@ -107,7 +119,7 @@ $stmt_insert->close();
 
 // Fetch machine data
 $dbMaquinas = connectToDatabase('maquinas');
-$sql_maquina = "SELECT durametro_ensaio_dureza_brinell, modelo_durametro_brinell, certificado_de_calibracao_durametro_brinell, paquimetro_universal, certificado_de_calibracao_paquimetro_universal, termohigrometro, certificado_de_calibracao_termohigrometro FROM ensaio_durezahb ORDER BY CODM DESC LIMIT 1";
+$sql_maquina = "SELECT maquina_de_ensaio_universal_durometro_de_bancada_modelo, modelo_maquina_de_ensaio, certificado_de_calibracao_maquina_de_ensaio, termohigrometro, certificado_de_calibracao_termohigrometro FROM ensaio_durezahb ORDER BY CODM DESC LIMIT 1";
 $result_maquina = $dbMaquinas->query($sql_maquina);
 $maquina_data = $result_maquina->fetch_assoc() ?? [];
 $dbMaquinas->close();
@@ -125,7 +137,7 @@ $pdf_data = [
     'data_entrada' => $_SESSION['data_entrada'] ?? date('Y-m-d'),
     'conclusao' => $conclusao,
     'comentarios' => $comentarios,
-    'procedimentos' => array_values(array_filter([$procediment_, $prioridade_1, $prioridade_2, $prioridade_3, $prioridade_4])),
+    'procedimentos' => array_values(array_filter([$procediment_, $prioridade_1, $prioridade_2, $prioridade_3])),
     'dureza_data' => [
         ['regiao' => 'Superfície', 'p1' => $superficie1, 'p2' => $superficie2, 'p3' => $superficie3, 'media' => $superficiem],
         ['regiao' => 'Núcleo', 'p1' => $nucleo1, 'p2' => $nucleo2, 'p3' => $nucleo3, 'media' => $nucleom],
@@ -135,16 +147,14 @@ $pdf_data = [
     'equipamentos' => [
         'text1' => 'Equipamentos utilizados na realização dos ensaios',
         'text2' => 'Condições ambientais dos ensaios',
-        'text3' => '   ' . ($maquina_data['durametro_ensaio_dureza_brinell'] ?? '') . ' ' . ($maquina_data['modelo_durametro_brinell'] ?? ''),
+        'text3' => '   ' . ($maquina_data['maquina_de_ensaio_universal_durometro_de_bancada_modelo'] ?? '') . ' ' . ($maquina_data['modelo_maquina_de_ensaio'] ?? ''),
         'text4' => 'Temperatura de realização do ensaio/análise',
-        'text5' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_durametro_brinell'] ?? ''),
+        'text5' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_maquina_de_ensaio'] ?? ''),
         'text6' => 'Condições Ambientais',
-        'text7' => '   ' . ($maquina_data['paquimetro_universal'] ?? ''),
+        'text7' => '   ' . ($maquina_data['termohigrometro'] ?? ''),
         'text8' => 'Temperatura          22°C',
         'text10' => 'Umidade		50%',
-        'text12' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_paquimetro_universal'] ?? ''),
-        'text13' => '   ' . ($maquina_data['termohigrometro'] ?? ''),
-        'text14' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_termohigrometro'] ?? ''),
+        'text12' => 'Certificado Calibração n°:       ' . ($maquina_data['certificado_de_calibracao_termohigrometro'] ?? ''),
     ]
 ];
 
@@ -155,7 +165,6 @@ $pdf_data = [
     <meta charset="UTF-8">
     <title>Gerar PDF - Ensaio de Dureza HB</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.js"></script>
 </head>
 <body>
     <div id="header" style="display:none;">
@@ -225,28 +234,47 @@ $pdf_data = [
             ypagina = addTextWithLineBreak('RESULTADO OBTIDOS', 80, ypagina, maxWidth);
             doc.setFontSize(9);
             
-            doc.autoTable({
-                startY: ypagina,
-                head: [['Região de Ensaio', 'Ponto 1', 'Ponto 2', 'Ponto 3', 'Média']],
-                body: pdfData.dureza_data.map(d => [d.regiao, d.p1, d.p2, d.p3, d.media]),
-                theme: 'grid',
-                styles: {
-                    font: 'helvetica',
-                    fontSize: 8,
-                    cellPadding: 2,
-                    halign: 'center'
-                },
-                headStyles: {
-                    fillColor: [192, 192, 192],
-                    textColor: 0,
-                    fontStyle: 'bold'
-                },
-                didDrawPage: function (data) {
-                    ypagina = data.cursor.y;
-                }
-            });
+            function drawDurezaTable(data) {
+                const startX = 10;
+                const startY = ypagina;
+                const rowHeight = 8;
+                const colWidths = [40, 30, 30, 30, 60];
 
-            ypagina = addTextWithLineBreak('Obs: Os pontos foram realizados na(o) ' + pdfData.sponton + ' da amostra, conforme solicitação do cliente, e os valores apresentados representam a média de ' + pdfData.nponton + ' ponto(s) em cada região.', 10, ypagina + 2, 190);
+                // Cabeçalho
+                doc.setFillColor(192, 192, 192);
+                doc.rect(startX, startY, colWidths.reduce((a, b) => a + b), rowHeight, 'F');
+                doc.setFontStyle('bold');
+                doc.setTextColor(0, 0, 0);
+                let currentX = startX;
+                const headers = ['Região de Ensaio', 'Ponto 1', 'Ponto 2', 'Ponto 3', 'Média'];
+                headers.forEach((header, i) => {
+                    doc.text(header, currentX + colWidths[i] / 2, startY + rowHeight / 2, { align: 'center', baseline: 'middle' });
+                    currentX += colWidths[i];
+                });
+
+                ypagina += rowHeight;
+
+                // Corpo da Tabela
+                doc.setFontStyle('normal');
+                data.forEach(rowData => {
+                    currentX = startX;
+                    const row = [rowData.regiao, rowData.p1, rowData.p2, rowData.p3, rowData.media];
+                    row.forEach((cell, i) => {
+                        doc.rect(currentX, ypagina, colWidths[i], rowHeight);
+                        doc.text(String(cell), currentX + colWidths[i] / 2, ypagina + rowHeight / 2, { align: 'center', baseline: 'middle' });
+                        currentX += colWidths[i];
+                    });
+                    ypagina += rowHeight;
+                });
+            }
+
+            if (pdfData.dureza_data && pdfData.dureza_data.length > 0) {
+                drawDurezaTable(pdfData.dureza_data);
+            } else {
+                ypagina = addTextWithLineBreak('Nenhum resultado de dureza para exibir.', 10, ypagina, maxWidth);
+            }
+
+            ypagina = addTextWithLineBreak('Obs: Os pontos foram realizados na(o) ' + pdfData.sponton + ' da amostra, conforme solicitação do cliente, e os valores apresentados representam a média de ' + pdfData.nponton + ' ponto(s) em cada região.', 10, ypagina + 4, 190);
 
             if(ypagina < 170) ypagina = 170;
 
@@ -300,10 +328,6 @@ $pdf_data = [
             doc.rect(9, ypagina - 1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
             drawEquipamentosRow(pdfData.equipamentos.text7, pdfData.equipamentos.text8);
             drawEquipamentosRow(pdfData.equipamentos.text12, pdfData.equipamentos.text10);
-
-            doc.rect(9, ypagina - 1 - tamanhoQuadradinho / 2, tamanhoQuadradinho, tamanhoQuadradinho, 'F');
-            drawEquipamentosRow(pdfData.equipamentos.text13, '');
-            drawEquipamentosRow(pdfData.equipamentos.text14, '');
 
             if(ypagina < 238) ypagina = 238;
 
